@@ -15,6 +15,10 @@ out_of_scope:
   - "Data/env construction for coding-agent RL from source code (CodeMidas)"
   - "Multi-stage agent continual learning (ACLArena)"
 redirects:
+  - when: "graph-grounded skill evolution without extra LLM generation (G-Skill; not CANOPY coverage / not ACE playbook)"
+    to: "method:g-skill"
+  - when: "preregistered TreeOPSD replication / posterior vs clipped TreePO"
+    to: "paper:treeopsd-replication"
   - when: "all-fail GRPO splice salvage (SPLICE; not GRAFT / not Harness-S / not CANOPY coverage)"
     to: "method:splice"
   - when: "prefix-replay OPD (CARE-OPD; not CANOPY coverage / not CARE-PO)"
@@ -171,6 +175,7 @@ current_sota:
     value: "86.9 / 67.6"
     notes: "CANOPY (2609.01245). Sparse outcome reward, n=32, KL-anchored on-policy. Does not replace SAO, FoldGRPO, CISPO, mini-swe-agent, or omp2-harness. DRACO is the outcome-blind rubric sibling, not a supersession."
 methods:
+  - method:g-skill
   - method:splice
   - method:care-opd
   - method:rlvb
@@ -244,7 +249,7 @@ methods:
   - method:scad
   - method:metarubric
   - method:hierarchical-moe-routing-control
-last_reviewed: '2026-11-26'
+last_reviewed: '2026-11-30'
 tags:
   - post-training
   - agentic
@@ -269,6 +274,8 @@ Two siblings share this task and are not substitutes:
 
 ## SOTA Recommendation (as of 2026-09-04)
 
+- **Optional graph-grounded skill evolution (not this coverage default)**: `method:g-skill` (`arXiv:2611.36935`). Persistent task graphs; Task / Step Skills via reverse BFS; no extra LLM generation. Qwen2.5-3B WebShop 62.8±3.4→89.4±2.0; Qwen3-4B ALFWorld 38.7→77.6 with GRPO. Code XMUDeepLIT/G-Skill. Mention on `task:agent-memory`. Distinct from ACE / Code2Skill / MDSkill. Does not replace CANOPY.
+- **Gotcha (preregistered TreeOPSD replication)**: `paper:treeopsd-replication` (`arXiv:2611.35156`). vs unclipped TreePO QA +3.76 [+2.81,+4.76], BC+ +3.45 with seed CIs including 0; posterior term 1.05% < 2%. vs clipped TreePO BC+ +0.08 [−1.24,+1.41]. Unclipped TreePO destabilizes. Does not retarget CANOPY.
 - **Optional all-fail GRPO splice salvage (not this coverage default)**: `method:splice` (`arXiv:2611.34777`). Frozen proposal splices bounded options at a branch point; learner-conditioned continuations. +2.8–9.8pp vs GRPO on SWE-Verified and BrowseComp-Plus; +10.8pp graduation on initially failed SWE. Mentions on `task:all-zero-verifier-groups` / `task:agentic-async-rl`. Distinct from GRAFT / Harness-S / PICO / VeriGate. No public code. Does not replace CANOPY.
 - **Related prefix-replay OPD (not this coverage default)**: `method:care-opd` (`arXiv:2611.34756`) on `task:student-distillation`. SWE-Verified 59.5% vs async online OPD; −45% E2E / −44% env actions. Distinct from CARE-PO. No public code. Does not replace CANOPY or OPD.
 - **Optional verifiable-belief RL (not this coverage default)**: `method:rlvb` (`arXiv:2611.32884`). Simulator posterior over a hidden answer; never reads the written belief. +17.1% vs base; GRPO/PPO fall below base. Code declare-lab/RLVB. Does not replace CANOPY or CISPO.

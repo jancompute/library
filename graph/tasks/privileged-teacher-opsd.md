@@ -5,6 +5,10 @@ title: "Privileged-Teacher On-Policy Self-Distillation"
 domain: "post-training"
 summary: "On-policy self-distillation where a same-size teacher is privileged with a gold reference solution and a deterministic outcome verifier, rather than a larger frozen teacher model."
 redirects:
+  - when: "OPSD does not require verified privileged info / incorrect expert traces still help"
+    to: "paper:opsd-incorrect-pi"
+  - when: "more informed RAG teachers, less reliable OPD (gold evidence vs answer-only)"
+    to: "paper:privileged-opd-rag"
   - when: "termination-aware OPSD / stop-continue plus repetition unlikelihood (TA-OPSD)"
     to: "method:ta-opsd"
   - when: "MLLM crop-filter privileged OPSD (VisAlloc; not gold-solution VISTA / not Where-OPD)"
@@ -130,7 +134,7 @@ methods:
   - method:sampling-sft
   - method:air-opd
   - method:rc-opd
-last_reviewed: '2026-11-20'
+last_reviewed: '2026-11-30'
 tags:
   - post-training
   - distillation
@@ -151,6 +155,8 @@ Train a problem-only student on its own rollouts using dense token-level targets
 
 ## SOTA Recommendation (as of 2026-09-08)
 
+- **Gotcha (OPSD does not require correct privileged info)**: `paper:opsd-incorrect-pi` (`arXiv:2611.35936`). Qwen3-4B + Qwen3.6-35B-A3B expert: OPSD +1.95 text avg for both correct and incorrect expert traces; SFT on correct −5.65; B×E✓ OPSD +11.8 vs SFT +5.3. VL incorrect +2.98 vs correct +3.69. Complements privileged-context-drift. No public code. Does not retarget VISTA.
+- **Gotcha (more informed RAG teachers, less reliable OPD)**: `paper:privileged-opd-rag` (`arXiv:2611.36826`). Gold evidence vs answer-only: HotpotQA F1 −2.05, MuSiQue −2.72. Matching scored sequence contracts 93.8–99.3% of the SFT–OPD gradient-coherence gap. Mention on `task:student-distillation`. No public code. Does not retarget VISTA or OPD.
 - **Optional termination-aware OPSD (not this gold-solution default)**: `method:ta-opsd` (`arXiv:2611.19925`). Stop/Continue Distillation plus Repetition-Aware Unlikelihood. Qwen3 1.7B/4B/8B beats OPSD. Distinct from `method:opd-eos`. Code gtbxdf4/TA-OPSD. Does not replace VISTA.
 - **Optional MLLM crop-filter OPSD (not this gold-solution default)**: `method:visalloc` (`arXiv:2611.25069`). Sample-level crop filter plus conserved token-budget OPSD. Qwen3.5-4B/9B eight-bench macro 81.44/84.92 vs Vision-OPD 80.47/84.40. Code Kaelyn01/VisAlloc. Mention on `task:student-distillation`. Distinct from Where-OPD / CV-OPD. Vision-OPD is not a library node. Does not replace VISTA.
 - **Optional brief-conditioned OPSD without GT (not this gold-solution default)**: `method:b-opsd` (`arXiv:2611.19273`). Self-generated problem briefs, no answer. Beats OPSD average at three Qwen3 sizes on AIME24/25/HMMT25. Distinct from `method:bopd`. Code ZevineXu/B-OPSD. Does not replace VISTA or u-OPSD.
