@@ -6,6 +6,51 @@ rewrite history. Format: [docs/ingestion-guide.md](../docs/ingestion-guide.md) �
 
 ---
 
+### 2026-11-30 — weekday SOTA sweep (Repair Witnesses, PocketRL, SERF, Ternix, MOPA, G-Skill; notes OPSD-incorrect-PI, endogenous-forgetting-RL, privileged-OPD-RAG, TreeOPSD-replication)
+- Six active plug-ins plus four paper-only notes. No current_sota retarget (Muon2 / CISPO / OPD / Open-MOPD / SAPO / SAO / CANOPY / DRACO / SCALE / Quartet-II / AQLoRA-Q / Iris / Uno / OraRL / omp2 / RecreationWorld / Claude computer-use / Miles / mini-SWE-agent / DiffusionOPSD / Self-OPD / CodeMidas / BPCO / GradCodeS / VISTA / OLMo-3 / Mamba-2 / lr-matters-lora / SemiCat / Cross-Tokenizer OPD / J-Zero / NeoHorse-1 / ACE / TTPO / SAS / Vision-RL2 / Sparse-BitNet / A2D / CorrGRPO / DARA / TRACE / TRIAGE / RLT / VeriGate / u-OPSD / MAGIC / Representation Guidance / Repeated-Token Worth / PACE / OPSA / ES-reasoning / ELR / SMELT / ScaleQ-1.58).
+- Window: 2026-11-30 Librarian weekday sweep after merged PR 75 (watermark 2611.34923 ingest / listing considered 2611.34938, af812ee, 2489 nodes / 10076 edges). Covers Friday 27 Nov 2026 evening through Monday 30 Nov 2026 arXiv cs.LG/cs.CL/cs.AI after 2611.34938 plus any 2612.* (none) plus HF Daily 2026-11-27 leftovers / 2026-11-28 (empty) / 2026-11-29 / 2026-11-30. Monday dump starts 2611.34954. Highest ingested paper this sweep is PocketRL 2611.37942. Listing considered moves to 2611.37942. Distinct slug `repair-witnesses` from VeriGate / SPLICE / GRAFT / PICO / projected-distillation / SRD. Distinct `pocketrl` from SCALE / LoGRA. Distinct `serf` from DiffusionOPSD / Self-OPD / MEND / iTDM / eDMD. Distinct `ternix` from ScaleQ-1.58 / Sparse-BitNet. Distinct `mopa` from OPD / OPDVR / VOPD / DiffGate / CORD (paper γOPD is not the library 83.4% bake-off). Distinct `g-skill` from ACE / Code2Skill / MDSkill / CANOPY.
+- SKIP (considered, not ingested): SkillACE 2611.37670 (ACE cousin, not a new train kernel); SpecZip 2611.35534 (serving/spec decode); Looped Transformers survey 2611.35712; CED-MoE / RScale serving; BaseRSI already SKIPPED; honor 2611.34935 Can image generation help visual reasoning; 2611.34938 Tokenisation is not in APX; honor Search-Native 2611.26809 SKIP from PR 70/71; honor PR 74 SKIP list (KiRA, SWGDN, CONTLORA, Learning from Recurrence, DLM KD, TTS, Any-Rate PTQ, T2I analysis, Single-Database Rewards, TransHarness, vSFT, Semantic Density, NOPO). HF Daily 2026-11-28 empty. No 2612.* IDs.
+
+### 2026-11-30 — ingest method:repair-witnesses (active on task:math-code-rl-dense; does not supersede method:cispo / method:verigate / method:splice / method:graft / method:pico)
+- Added paper:repair-witnesses, method:repair-witnesses, recipe:repair-witnesses (`code_status: none`, `repo_url: none found`). Mention on task:all-zero-verifier-groups.
+- Status active (`sota_for: []`). Nearest-verified-program SFT on failed GRPO rollouts. HumanEval+ T=0.2 73.2–82.2% vs GRPO 37.1–58.2 points below; 19/19 wins. Qwen3-14B Hanoi-Hard 93.6% in 230 calls vs GRPO 68.3% at 1600; 6.5× GPU.
+
+### 2026-11-30 — ingest method:pocketrl (active on task:full-param-memory-efficient-pretrain; does not supersede method:scale / method:cispo / method:logra)
+- Added paper:pocketrl, method:pocketrl, recipe:pocketrl (`code_status: released`, dualverse-ai/pocketrl). Mention on task:math-code-rl-dense.
+- Status active (`sota_for: []`). Activation-fitted QR (ActGRA). Rank 128 retains 45% vs LoGRA random 7%. 7B 113→18 GiB. MATH-500 79.9±0.6 vs LoGRA 77.6±0.4.
+
+### 2026-11-30 — ingest method:serf (active on task:posttrain-diffusion; does not supersede method:diffusion-opsd / method:self-opd / method:mend)
+- Added paper:serf, method:serf, recipe:serf (`code_status: released`, francescoshox/simple-endpoint-reward-finetuning).
+- Status active (`sota_for: []`). Re-noise endpoints then regress velocity toward reference plus reward gradient. No BTT. ~3 GPU hours; ~13× faster than Adjoint Matching. GenEval 67.37% vs base 63.34%.
+
+### 2026-11-30 — ingest method:ternix (active on task:post-training-ternary-quantization; does not supersede method:scaleq-158 / method:sparse-bitnet)
+- Added paper:ternix, method:ternix, recipe:ternix (`code_status: none`, `repo_url: none found`).
+- Status active (`sota_for: []`). Online distill of ternary 9B from a same-size teacher. Mean 50.16% (76.9% of BF16 65.25); 2.53 GB. Ternix.cpp not public.
+
+### 2026-11-30 — ingest method:mopa (active on task:student-distillation; does not supersede method:opd / method:open-mopd / method:opdvr / method:cispo)
+- Added paper:mopa, method:mopa, recipe:mopa (`code_status: none`, `repo_url: none found`). Mention on task:math-code-rl-dense.
+- Status active (`sota_for: []`). Three-signal fusion of verifier + discrepancy + teacher-adaptation. 79.9% of three-signal tokens conflict. Qwen3-4B teacher-norm avg 104.06 vs γOPD +1.60; vs STAPO +6.76 accuracy. Paper γOPD is not the library 83.4% bake-off.
+
+### 2026-11-30 — ingest method:g-skill (active on task:outcome-only-long-horizon-agent-rl; does not supersede method:canopy / method:ace / method:code2skill / method:mdskill)
+- Added paper:g-skill, method:g-skill, recipe:g-skill (`code_status: released`, XMUDeepLIT/G-Skill). Mention on task:agent-memory.
+- Status active (`sota_for: []`). Graph-grounded skill evolution without extra LLM generation. Qwen2.5-3B WebShop 62.8±3.4→89.4±2.0; Qwen3-4B ALFWorld 38.7→77.6 with GRPO.
+
+### 2026-11-30 — ingest paper:opsd-incorrect-pi (gotcha on method:vista; does not retarget that first hop)
+- Added paper:opsd-incorrect-pi. Redirect on task:privileged-teacher-opsd.
+- OPSD +1.95 text avg for both correct and incorrect expert traces; SFT on correct −5.65. Complements paper:privileged-context-drift.
+
+### 2026-11-30 — ingest paper:endogenous-forgetting-rl (gotcha on method:cispo; does not retarget that first hop)
+- Added paper:endogenous-forgetting-rl. Redirect on task:math-code-rl-dense.
+- Forgetting under i.i.d. prompts; ordered SFT on successful traces forgets more than shuffled; successful-trajectory replay mitigates. Distinct from TAR.
+
+### 2026-11-30 — ingest paper:privileged-opd-rag (gotcha on method:opd / method:vista; does not retarget those first hops)
+- Added paper:privileged-opd-rag. Redirects on task:student-distillation / task:privileged-teacher-opsd.
+- Gold evidence vs answer-only: HotpotQA F1 −2.05, MuSiQue −2.72. Matching scored sequence contracts 93.8–99.3% of the SFT–OPD gradient-coherence gap.
+
+### 2026-11-30 — ingest paper:treeopsd-replication (gotcha on method:treeopsd / method:canopy; does not retarget CANOPY)
+- Added paper:treeopsd-replication. Redirect on task:outcome-only-long-horizon-agent-rl. Linked from method:treeopsd.
+- vs unclipped TreePO QA +3.76 [+2.81,+4.76], BC+ +3.45 with seed CIs including 0; posterior 1.05%<2%. vs clipped TreePO BC+ +0.08 [−1.24,+1.41].
+
 ### 2026-11-27 — weekday SOTA sweep (Stable GDN-2, BReD, Maco-RL; notes LoopTitan, Tune for Retention)
 - Three active plug-ins plus two paper-only notes. No current_sota retarget (Muon2 / CISPO / OPD / Open-MOPD / SAPO / SAO / CANOPY / DRACO / SCALE / Quartet-II / AQLoRA-Q / Iris / Uno / OraRL / omp2 / RecreationWorld / Claude computer-use / Miles / mini-SWE-agent / DiffusionOPSD / Self-OPD / CodeMidas / BPCO / GradCodeS / VISTA / OLMo-3 / Mamba-2 / lr-matters-lora / SemiCat / Cross-Tokenizer OPD / J-Zero / NeoHorse-1 / ACE / TTPO / SAS / Vision-RL2 / Sparse-BitNet / A2D / CorrGRPO / DARA / TRACE / TRIAGE / RLT / VeriGate / u-OPSD / MAGIC / Representation Guidance / Repeated-Token Worth / PACE / OPSA / ES-reasoning / ELR / SMELT).
 - Window: 2026-11-27 Librarian weekday sweep after merged PR 74 (watermark 2611.34923 ingest / listing considered 2611.34934, 82efa09, 2478 nodes / 9991 edges). Covers Thursday 26 Nov 2026 leftovers through Friday 27 Nov 2026 (US holiday after Thanksgiving). Friday arXiv dump is absent; cs.LG/cs.CL/cs.AI new listings still Thu 26 Nov. Highest ingested paper this sweep is LoopTitan 2611.34821 (below MoLT 2611.34923). Listing considered moves to 2611.34938. Distinct slug `stable-gdn-2` from `method:gated-deltanet-2` (2605.22791 stub). Distinct `bred` from SCALE / ZIP-SR. Distinct `maco-rl` from SAO / ACLArena / Category-Aware SWE Experts.

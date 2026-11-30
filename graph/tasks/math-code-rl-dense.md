@@ -19,6 +19,14 @@ out_of_scope:
   - "Cancellation-aware off-policy sequence masking (CARM)"
   - "MCMC projection sampling then ordinary SFT (Sampling SFT)"
 redirects:
+  - when: "nearest-verified-program SFT on failed GRPO rollouts (Repair Witnesses; not Pass@1 CISPO / not PICO / not GRAFT)"
+    to: "method:repair-witnesses"
+  - when: "activation-fitted QR projection for 24GB RLVR (PocketRL / ActGRA; not Pass@1 CISPO / not SCALE)"
+    to: "method:pocketrl"
+  - when: "three-signal fusion of verifier + teacher discrepancy + teacher adaptation (MOPA; not Pass@1 CISPO / not OPDVR)"
+    to: "method:mopa"
+  - when: "endogenous forgetting in on-policy RL / successful-trajectory replay (not Pass@1 CISPO / not TAR diversity replay)"
+    to: "paper:endogenous-forgetting-rl"
   - when: "attention process RM mixed into GRPO/GPG/DAPO (APRM; not TIPS / not Pass@1 CISPO)"
     to: "method:aprm"
   - when: "SAE-guided token credit on GRPO/GSPO (SAEPO; not GMTS |E·ω| / not CreditFilter)"
@@ -229,6 +237,9 @@ current_sota:
     value: "Default SOTA for Dense RL"
     notes: "CISPO via MiniMax-M1 (2506.13585) + ScaleRL (2510.13786)."
 methods:
+  - method:repair-witnesses
+  - method:pocketrl
+  - method:mopa
   - method:aprm
   - method:saepo
   - method:creditfilter
@@ -334,7 +345,7 @@ methods:
   - method:mesh-learning
   - method:opsft
   - method:rgpo
-last_reviewed: '2026-11-24'
+last_reviewed: '2026-11-30'
 tags:
   - post-training
   - reasoning
@@ -350,6 +361,10 @@ Training dense language models to generate long chains of thought (CoT) and veri
 
 ## SOTA Recommendation (as of 2026-09-09)
 
+- **Optional nearest-verified-program SFT on failed GRPO rollouts (not Pass@1 CISPO)**: `method:repair-witnesses` (`arXiv:2611.35651`). Teacher-free bank of nearest verified programs. HumanEval+ T=0.2 73.2–82.2% vs GRPO 37.1–58.2 points below; 19/19 wins. Qwen3-14B Hanoi-Hard 93.6% in 230 calls vs GRPO 68.3% at 1600; 6.5× GPU. Mention on `task:all-zero-verifier-groups`. Distinct from VeriGate / SPLICE / GRAFT / PICO / projected-distillation / SRD. No public code. Does not replace CISPO.
+- **Related 24GB RLVR memory stack (not Pass@1 CISPO)**: `method:pocketrl` (`arXiv:2611.37942`) on `task:full-param-memory-efficient-pretrain`. ActGRA rank 128 retains 45% vs LoGRA random 7%. 7B 113→18 GiB. MATH-500 79.9±0.6 vs LoGRA 77.6±0.4. Code dualverse-ai/pocketrl. Does not replace CISPO or SCALE.
+- **Related three-signal OPD fusion (not Pass@1 CISPO)**: `method:mopa` (`arXiv:2611.37385`) on `task:student-distillation`. vs STAPO RLVR +6.76 accuracy at 4B. 79.9% of three-signal tokens conflict. No public code. Does not replace CISPO or OPD.
+- **Gotcha (endogenous forgetting in on-policy RL)**: `paper:endogenous-forgetting-rl` (`arXiv:2611.35529`). Forgetting under i.i.d. prompts; ordered SFT on successful traces forgets more than shuffled; successful-trajectory replay mitigates. Distinct from TAR. No public code. Does not retarget CISPO.
 - **Optional attention process RM (not Pass@1 CISPO)**: `method:aprm` (`arXiv:2611.30627`). ~46M attention process RM, ranking+counterfactual, \(\beta=0.3\). Average pass@8 +2.88%. Qwen3-1.7B GRPO 52.62→55.97; 4B GRPO 61.68→65.06. Distinct from TIPS / SAEPO. No public code. Does not replace CISPO.
 - **Optional SAE-guided token credit (not Pass@1 CISPO)**: `method:saepo` (`arXiv:2611.29936`). Frozen SAE contrast of correct vs incorrect group tokens. Qwen3-1.7B GRPO math 35.56→38.68; 4B GRPO code 12.11→17.68. Distinct from GMTS / CreditFilter / APRM. No public code. Does not replace CISPO.
 - **Optional within-response entropy-rank token window (not Pass@1 CISPO)**: `method:creditfilter` (`arXiv:2611.27227`). DAPO host. Three-seed vs DAPO MATH500 0.860±0.025 vs 0.783±0.107 (+7.7), AIME24 +10.5, AIME25 +9.1. Code yoctta/CreditFilter. Distinct from GMTS. Does not replace CISPO.

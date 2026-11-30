@@ -16,9 +16,10 @@ do_not_use_for:
 assumptions:
 - 'Long-horizon agent RL with branched continuations from shared prefixes. Paper: Qwen3-30B-A3B-Thinking-2507 Deep Research.'
 - 'No public code as of 2026-10-19.'
-last_reviewed: '2026-10-19'
+last_reviewed: '2026-11-30'
 papers:
 - paper:treeopsd
+- paper:treeopsd-replication
 recipes:
 - recipe:treeopsd
 claims:

@@ -97,6 +97,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when System-One control plane for memory ops (typing, routing, budget, traversal) → `method:jev-mem`
   - do not use when read-time curation of raw trajectories (not write-time playbook) → `method:jitmem`
 - **Redirects**:
+  - when graph-grounded skill evolution (G-Skill; not write-time playbook) → `method:g-skill`
   - when Experience-Handoff RL of ACE actor/reflector/curator (ACE-RL; not write-time playbook) → `method:acerl`
   - when multimodal horizontal expansion + vertical evidence composition (HiVe-Mem; not write-time playbook) → `method:hive-mem`
   - when history cleaning after a wrong write / completed-action rewrite (not write-time playbook) → `paper:history-cleaning-hurts`
@@ -332,6 +333,8 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 
 ### task:post-training-ternary-quantization — Post-Training Ternary Quantization of Existing LLMs
 - **SOTA**: `method:scaleq-158` `2608.01078` (as_of 2026-08-26) — Post-Training Ternarization Benchmark: Default SOTA for ternarizing existing models
+- **Redirects**:
+  - when ternary 9B via online distill from a same-size teacher (Ternix; not ScaleQ-1.58 default) → `method:ternix`
 
 ## control
 
@@ -440,6 +443,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when flow-model RL via proximal velocity matching (~100 updates vs Flow-GRPO ~4k) → `method:mend`
   - do not use when signed advantages + Lagrange velocity-drift budget for flow RL (SIFR) → `method:sifr`
 - **Redirects**:
+  - when simple endpoint reward finetuning / re-noise endpoints then regress velocity (SERF; not DiffusionOPSD default) → `method:serf`
   - when instantaneous trajectory distribution matching for diffusion RL (iTDM; not DiffusionOPSD default) → `method:itdm`
   - when endpoint-only fake-score DMD for few-step distill (eDMD; not DiffusionOPSD default) → `method:edmd`
   - when code-as-privilege video OPSD (PhysOPSD; not DiffusionOPSD default) → `method:physopsd`
@@ -543,6 +547,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when choosing the ~7B dense pretrain optimizer → `method:muon2`
   - do not use when 4-bit EMA optimizer-state dithering (BReD; not SCALE subspace) → `method:bred`
 - **Redirects**:
+  - when activation-fitted QR projection for 24GB RLVR (PocketRL / ActGRA; not SCALE subspace / not LoGRA random sketches) → `method:pocketrl`
   - when principal-random subspace Muon with linear rank reallocation (DRAM; not SCALE / not PMRC) → `method:dram`
   - when Factored One-sided Adam-Moment SOAP (FOAM; not SCALE subspace) → `method:foam`
   - when in-backward MoE expert updates (Sonar-MoE; not SCALE subspace) → `method:sonar-moe`
@@ -852,6 +857,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when hindsight-to-foresight distillation when verifier groups are silent → `method:srd`
   - do not use when multi-model / all-fail group salvage by peer trajectory exchange → `method:graft`
 - **Redirects**:
+  - when nearest-verified-program SFT on failed GRPO rollouts (Repair Witnesses; not PICO / not GRAFT / not SPLICE) → `method:repair-witnesses`
   - when all-fail GRPO splice salvage (SPLICE; not PICO / not GRAFT) → `method:splice`
   - when policy-compatible joint decoding when all rollouts fail (PICO) → `method:pico`
   - when hindsight-to-foresight distillation when verifier groups are silent (SRD) → `method:srd`
@@ -1122,6 +1128,10 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when on-policy parameter update direction SFT (OPSFT), not Pass@1 RLVR → `method:opsft`
   - do not use when adaptive ground-truth rationale scaffolding for sparse-reward RLVR → `method:rgpo`
 - **Redirects**:
+  - when nearest-verified-program SFT on failed GRPO rollouts (Repair Witnesses; not Pass@1 CISPO / not PICO / not GRAFT) → `method:repair-witnesses`
+  - when activation-fitted QR projection for 24GB RLVR (PocketRL / ActGRA; not Pass@1 CISPO / not SCALE) → `method:pocketrl`
+  - when three-signal fusion of verifier + teacher discrepancy + teacher adaptation (MOPA; not Pass@1 CISPO / not OPDVR) → `method:mopa`
+  - when endogenous forgetting in on-policy RL / successful-trajectory replay (not Pass@1 CISPO / not TAR diversity replay) → `paper:endogenous-forgetting-rl`
   - when attention process RM mixed into GRPO/GPG/DAPO (APRM; not TIPS / not Pass@1 CISPO) → `method:aprm`
   - when SAE-guided token credit on GRPO/GSPO (SAEPO; not GMTS |E·ω| / not CreditFilter) → `method:saepo`
   - when entropy-rank token keep-mask on DAPO/GRPO (CreditFilter; not GMTS |E·ω|) → `method:creditfilter`
@@ -1414,6 +1424,8 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when learning rubric rewards for rubric-based RL (vacuous credit) → `method:metarubric`
   - do not use when per-state shrinkage of step-level advantage for agentic RL (GiGPO-style groups) → `method:adastep`
 - **Redirects**:
+  - when graph-grounded skill evolution without extra LLM generation (G-Skill; not CANOPY coverage / not ACE playbook) → `method:g-skill`
+  - when preregistered TreeOPSD replication / posterior vs clipped TreePO → `paper:treeopsd-replication`
   - when all-fail GRPO splice salvage (SPLICE; not GRAFT / not Harness-S / not CANOPY coverage) → `method:splice`
   - when prefix-replay OPD (CARE-OPD; not CANOPY coverage / not CARE-PO) → `method:care-opd`
   - when RL with verifiable beliefs / simulator posterior commit-vs-continue (RLVB; not CANOPY coverage) → `method:rlvb`
@@ -1531,6 +1543,8 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when privileged-context content (demo vs feedback vs rephrase) as OPSD drift, not a trainer → `method:privileged-context-drift`
   - do not use when teachable prefixes + recoverability verification against Teacher Drift (TOPSD) → `method:topsd`
 - **Redirects**:
+  - when OPSD does not require verified privileged info / incorrect expert traces still help → `paper:opsd-incorrect-pi`
+  - when more informed RAG teachers, less reliable OPD (gold evidence vs answer-only) → `paper:privileged-opd-rag`
   - when termination-aware OPSD / stop-continue plus repetition unlikelihood (TA-OPSD) → `method:ta-opsd`
   - when MLLM crop-filter privileged OPSD (VisAlloc; not gold-solution VISTA / not Where-OPD) → `method:visalloc`
   - when OPSD without GT via self-generated problem briefs (B-OPSD; not bootstrapped BOPD) → `method:b-opsd`
@@ -1764,6 +1778,8 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when representation-level (hidden-state) multi-teacher OPD → `method:latent-mopd`
   - do not use when parameter-prior MOPD (experts as trainable mixing coefficients; P2-MOPD) → `method:p2-mopd`
 - **Redirects**:
+  - when three-signal fusion of verifier + teacher discrepancy + teacher adaptation (MOPA; not Open-MOPD default / not OPDVR) → `method:mopa`
+  - when more informed RAG teachers, less reliable OPD (gold evidence vs answer-only) → `paper:privileged-opd-rag`
   - when uniform merge then short full-vocab reverse-KL MOPD (Uni-MOPD; not Open-MOPD default / not BaC-MOPD) → `method:uni-mopd`
   - when prefix-replay OPD (CARE-OPD; not SWE-OPD / not CARE-PO) → `method:care-opd`
   - when action-only distill with empty think block / CoT-proxies (CoT-Proxy; not ActionOPD / not Muted Distillation) → `method:cot-proxy`

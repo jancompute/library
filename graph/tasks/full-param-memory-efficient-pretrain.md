@@ -10,6 +10,8 @@ out_of_scope:
   - "Native FP4 hardware training from scratch (Quartet-II)"
   - "Quality LoRA on 24GB (vanilla LoRA + rsLoRA + LR sweep)"
 redirects:
+  - when: "activation-fitted QR projection for 24GB RLVR (PocketRL / ActGRA; not SCALE subspace / not LoGRA random sketches)"
+    to: "method:pocketrl"
   - when: "principal-random subspace Muon with linear rank reallocation (DRAM; not SCALE / not PMRC)"
     to: "method:dram"
   - when: "Factored One-sided Adam-Moment SOAP (FOAM; not SCALE subspace)"
@@ -68,10 +70,11 @@ methods:
   - method:bred
   - method:clean
   - method:logra
+  - method:pocketrl
   - method:scale
   - method:galore
   - method:taco
-last_reviewed: '2026-11-27'
+last_reviewed: '2026-11-30'
 tags:
   - efficiency
   - optimizer
@@ -83,6 +86,7 @@ tags:
 
 ## SOTA Recommendation (as of 2026-08-26)
 
+- **Optional 24GB RLVR ActGRA stack (not this SCALE default)**: `method:pocketrl` (`arXiv:2611.37942`). Activation-fitted QR; rank 128 retains 45% vs LoGRA random 7%. 7B 113→18 GiB; MATH-500 79.9±0.6 vs LoGRA 77.6±0.4. Code dualverse-ai/pocketrl. Mention on `task:math-code-rl-dense`. Distinct from LoGRA / SCALE / ZIP-SR. Does not replace SCALE or CISPO.
 - **Optional principal-random subspace Muon (not this SCALE default)**: `method:dram` (`arXiv:2611.28595`). Rank reallocation \((k-1,1)\to(0,k)\). LLaMA-60/130/350M C4 avg 36.28 / 37.19 / 38.55 best low-memory; FT peak mem vs Full-Muon 17.9–20.7%. Mention on `task:llm-pretraining-optimization`. Distinct from PMRC / SCALE. No public code. Does not replace SCALE or Muon2.
 - **Related input-only SOAP (not this SCALE default)**: `method:foam` (`arXiv:2611.16905`) on `task:llm-pretraining-optimization`. Half SOAP optimizer state; AdamW-like wall-clock. Does not replace SCALE, Muon2, or KL-SOAP.
 - **Optional in-backward MoE experts**: `method:sonar-moe` (`arXiv:2611.03577`). 19–22% peak mem; bitwise-identical without expert clip. No public code. Does not replace SCALE.

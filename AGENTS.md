@@ -56,6 +56,7 @@ task:agent-harness-runtime -> method:omp2-harness (2610.27889, 2026-09-02)
   when harness curriculum as a non-stationary bandit over failure-pattern arms -> method:activesaddler
   when recurrent textual harness for agentic continual learning (not the production kernel) -> method:reharness
 task:agent-memory -> method:ace (2611.16409, 2025-10)
+  when graph-grounded skill evolution (G-Skill; not write-time playbook) -> method:g-skill
   when Experience-Handoff RL of ACE actor/reflector/curator (ACE-RL; not write-time playbook) -> method:acerl
   when multimodal horizontal expansion + vertical evidence composition (HiVe-Mem; not write-time playbook) -> method:hive-mem
   when history cleaning after a wrong write / completed-action rewrite (not write-time playbook) -> paper:history-cleaning-hurts
@@ -164,6 +165,7 @@ task:fp4-hardware-training -> method:quartet-ii (2611.16426, 2026-08-26) + metho
   when FP4 RL train-side vs rollout-side quantization mismatch (TRACE / TRIAGE) -> task:fp4-rl-train-rollout-alignment
   when mixed-precision scaling law for which forward/backward pass to keep high precision -> method:mixed-precision-scaling
 task:post-training-ternary-quantization -> method:scaleq-158 (2608.01078, 2026-08-26)
+  when ternary 9B via online distill from a same-size teacher (Ternix; not ScaleQ-1.58 default) -> method:ternix
 task:continuous-control-world-model -> method:efficienttdmpc (2605.16692, 2026-08-26) + method:dream-mpc (2605.04568, 2026-08-26)
   when structure-aware numerical stabilization for half-precision PPO (control, not LLM) -> method:ppo-fp16
   when continual RL of a frozen robot policy via world-model imagination rehearsal (D2R) -> method:d2r
@@ -206,6 +208,7 @@ task:pixel-diffusion-pretrain -> method:representation-guidance (2610.12978, 202
   when continuous diffusion language model pretrain (not pixel DiT) -> task:continuous-diffusion-lm-pretrain
   when recycle an AR post-training weight delta onto a converted dLLM -> task:diffusion-lm-ar-delta-recycle
 task:posttrain-diffusion -> method:diffusion-opsd (2611.30986, 2026-08-27) + method:self-opd (2611.30986, 2026-08-28)
+  when simple endpoint reward finetuning / re-noise endpoints then regress velocity (SERF; not DiffusionOPSD default) -> method:serf
   when instantaneous trajectory distribution matching for diffusion RL (iTDM; not DiffusionOPSD default) -> method:itdm
   when endpoint-only fake-score DMD for few-step distill (eDMD; not DiffusionOPSD default) -> method:edmd
   when code-as-privilege video OPSD (PhysOPSD; not DiffusionOPSD default) -> method:physopsd
@@ -257,6 +260,7 @@ task:full-lowbit-finetune -> method:gradcodes (2611.13410, 2026-09-01)
   when native FP4 forward/backward hardware training from scratch -> task:fp4-hardware-training
   when quality LoRA on 24GB without a fully quantized checkpoint constraint -> task:lora-quality-tuning
 task:full-param-memory-efficient-pretrain -> method:scale (2611.33951, 2026-08-26)
+  when activation-fitted QR projection for 24GB RLVR (PocketRL / ActGRA; not SCALE subspace / not LoGRA random sketches) -> method:pocketrl
   when principal-random subspace Muon with linear rank reallocation (DRAM; not SCALE / not PMRC) -> method:dram
   when Factored One-sided Adam-Moment SOAP (FOAM; not SCALE subspace) -> method:foam
   when in-backward MoE expert updates (Sonar-MoE; not SCALE subspace) -> method:sonar-moe
@@ -406,6 +410,7 @@ task:agentic-rsi-routing-posttrain -> method:neohorse-1 (2611.08318, 2026-09-09)
   when recursive self-rewrite of a research-agent harness, not routing-guided OPD -> method:aide2
   when harness curriculum as a non-stationary bandit over failure-pattern arms -> method:activesaddler
 task:all-zero-verifier-groups -> method:verigate (2611.34777, 2026-08-26)
+  when nearest-verified-program SFT on failed GRPO rollouts (Repair Witnesses; not PICO / not GRAFT / not SPLICE) -> method:repair-witnesses
   when all-fail GRPO splice salvage (SPLICE; not PICO / not GRAFT) -> method:splice
   when policy-compatible joint decoding when all rollouts fail (PICO) -> method:pico
   when hindsight-to-foresight distillation when verifier groups are silent (SRD) -> method:srd
@@ -488,6 +493,10 @@ task:label-free-reasoner-posttrain -> method:u-opsd (2611.20691, 2026-08-28)
 task:label-free-test-time-reasoner -> method:ttpo (2608.27448, 2026-08-28)
   when multiple-solution test-time RL that breaks the frequency conflict (MS-TTRL) -> method:ms-ttrl
 task:math-code-rl-dense -> method:cispo (2611.27227, 2026-08-26)
+  when nearest-verified-program SFT on failed GRPO rollouts (Repair Witnesses; not Pass@1 CISPO / not PICO / not GRAFT) -> method:repair-witnesses
+  when activation-fitted QR projection for 24GB RLVR (PocketRL / ActGRA; not Pass@1 CISPO / not SCALE) -> method:pocketrl
+  when three-signal fusion of verifier + teacher discrepancy + teacher adaptation (MOPA; not Pass@1 CISPO / not OPDVR) -> method:mopa
+  when endogenous forgetting in on-policy RL / successful-trajectory replay (not Pass@1 CISPO / not TAR diversity replay) -> paper:endogenous-forgetting-rl
   when attention process RM mixed into GRPO/GPG/DAPO (APRM; not TIPS / not Pass@1 CISPO) -> method:aprm
   when SAE-guided token credit on GRPO/GSPO (SAEPO; not GMTS |E·ω| / not CreditFilter) -> method:saepo
   when entropy-rank token keep-mask on DAPO/GRPO (CreditFilter; not GMTS |E·ω|) -> method:creditfilter
@@ -645,6 +654,8 @@ task:olympiad-math-posttrain -> method:nemotron-imo-gold (2609.10712, 2026-09-11
   when general chat / instruct SFT -> task:instruct-sft-alignment
   when choosing the Nemotron 3 Ultra / frontier MoE architecture -> task:pretrain-moe-frontier
 task:outcome-only-long-horizon-agent-rl -> method:canopy (2611.34777, 2026-09-04)
+  when graph-grounded skill evolution without extra LLM generation (G-Skill; not CANOPY coverage / not ACE playbook) -> method:g-skill
+  when preregistered TreeOPSD replication / posterior vs clipped TreePO -> paper:treeopsd-replication
   when all-fail GRPO splice salvage (SPLICE; not GRAFT / not Harness-S / not CANOPY coverage) -> method:splice
   when prefix-replay OPD (CARE-OPD; not CANOPY coverage / not CARE-PO) -> method:care-opd
   when RL with verifiable beliefs / simulator posterior commit-vs-continue (RLVB; not CANOPY coverage) -> method:rlvb
@@ -724,6 +735,8 @@ task:passk-reasoning-coverage -> method:es-reasoning (2610.39295, 2026-08-31)
   when routed off-mode GRPO diversity (ROAM-GRPO; not ES-reasoning) -> method:roam-grpo
   when pass@1 vs pass@k no-free-lunch under RLVR -> paper:rlvr-no-free-lunch
 task:privileged-teacher-opsd -> method:vista (2611.19925, 2026-08-31)
+  when OPSD does not require verified privileged info / incorrect expert traces still help -> paper:opsd-incorrect-pi
+  when more informed RAG teachers, less reliable OPD (gold evidence vs answer-only) -> paper:privileged-opd-rag
   when termination-aware OPSD / stop-continue plus repetition unlikelihood (TA-OPSD) -> method:ta-opsd
   when MLLM crop-filter privileged OPSD (VisAlloc; not gold-solution VISTA / not Where-OPD) -> method:visalloc
   when OPSD without GT via self-generated problem briefs (B-OPSD; not bootstrapped BOPD) -> method:b-opsd
@@ -764,6 +777,8 @@ task:privileged-teacher-opsd -> method:vista (2611.19925, 2026-08-31)
 task:reasoning-rl-alignment -> method:cispo (2611.27227, 2026-08-26) + method:sapo (2511.20347, 2026-08-26)
   when NO-THINK-mode GRPO gains that reactivate THINK-mode behavior -> paper:thinking-leakage
 task:student-distillation -> method:opd (2611.34756, 2026-08-26) + method:open-mopd (2611.34397, 2026-08-28)
+  when three-signal fusion of verifier + teacher discrepancy + teacher adaptation (MOPA; not Open-MOPD default / not OPDVR) -> method:mopa
+  when more informed RAG teachers, less reliable OPD (gold evidence vs answer-only) -> paper:privileged-opd-rag
   when uniform merge then short full-vocab reverse-KL MOPD (Uni-MOPD; not Open-MOPD default / not BaC-MOPD) -> method:uni-mopd
   when prefix-replay OPD (CARE-OPD; not SWE-OPD / not CARE-PO) -> method:care-opd
   when action-only distill with empty think block / CoT-proxies (CoT-Proxy; not ActionOPD / not Muted Distillation) -> method:cot-proxy
@@ -2164,6 +2179,26 @@ task:rl-video-mllm -> method:orarl (2608.20492, 2026-08-27)
 
 720. **Tune for Retention** (claim note, no new method): `paper:tune-for-retention` (`arXiv:2611.34579`) on `task:instruct-sft-alignment`. Lower SFT LR and batch forget less at matched steps. Code nirmitj6/tune-for-retention-sft. Mention on `task:agent-continual-learning`. Does **not** retarget OLMo-3 or ACLArena.
 
+721. **Repair Witnesses**: **Repair Witnesses** (`method:repair-witnesses`, `arXiv:2611.35651`) on `task:math-code-rl-dense`. Active plug-in. Nearest-verified-program SFT on failed GRPO rollouts. HumanEval+ T=0.2 73.2–82.2% vs GRPO 37.1–58.2 points below; 19/19 wins. Qwen3-14B Hanoi-Hard 93.6% in 230 calls vs GRPO 68.3% at 1600; 6.5× GPU. Mention on `task:all-zero-verifier-groups`. No public code. Does **not** replace CISPO, VeriGate, SPLICE, GRAFT, or PICO.
+
+722. **PocketRL**: **PocketRL** (`method:pocketrl`, `arXiv:2611.37942`) on `task:full-param-memory-efficient-pretrain`. Active plug-in. Activation-fitted QR (ActGRA). Rank 128 retains 45% vs LoGRA random 7%. 7B 113→18 GiB. MATH-500 79.9±0.6 vs LoGRA 77.6±0.4. Code dualverse-ai/pocketrl. Mention on `task:math-code-rl-dense`. Does **not** replace SCALE or CISPO.
+
+723. **SERF**: **SERF** (`method:serf`, `arXiv:2611.36026`) on `task:posttrain-diffusion`. Active plug-in. Re-noise endpoints then regress velocity toward reference plus reward gradient. No BTT. ~3 GPU hours; ~13× faster than Adjoint Matching. GenEval 67.37% vs base 63.34%. Code francescoshox/simple-endpoint-reward-finetuning. Does **not** replace DiffusionOPSD, Self-OPD, or MEND.
+
+724. **Ternix**: **Ternix** (`method:ternix`, `arXiv:2611.36480`) on `task:post-training-ternary-quantization`. Active plug-in. Online distill of ternary 9B from a same-size teacher. Mean 50.16% (76.9% of BF16 65.25); 2.53 GB. No public code. Does **not** replace ScaleQ-1.58 or Sparse-BitNet.
+
+725. **MOPA**: **MOPA** (`method:mopa`, `arXiv:2611.37385`) on `task:student-distillation`. Active plug-in. Three-signal fusion of verifier + discrepancy + teacher-adaptation. 79.9% of three-signal tokens conflict. Qwen3-4B teacher-norm avg 104.06 vs γOPD +1.60; vs STAPO +6.76 accuracy. Paper γOPD is not the library 83.4% bake-off. Mention on `task:math-code-rl-dense`. No public code. Does **not** replace OPD, Open-MOPD, or CISPO.
+
+726. **G-Skill**: **G-Skill** (`method:g-skill`, `arXiv:2611.36935`) on `task:outcome-only-long-horizon-agent-rl`. Active plug-in. Graph-grounded skill evolution without extra LLM generation. Qwen2.5-3B WebShop 62.8±3.4→89.4±2.0; Qwen3-4B ALFWorld 38.7→77.6 with GRPO. Code XMUDeepLIT/G-Skill. Mention on `task:agent-memory`. Does **not** replace CANOPY or ACE.
+
+727. **OPSD incorrect PI** (claim note, no new method): `paper:opsd-incorrect-pi` (`arXiv:2611.35936`) on `task:privileged-teacher-opsd`. OPSD +1.95 text avg for both correct and incorrect expert traces; SFT on correct −5.65. Complements `paper:privileged-context-drift`. Does **not** retarget VISTA.
+
+728. **Endogenous forgetting in on-policy RL** (claim note, no new method): `paper:endogenous-forgetting-rl` (`arXiv:2611.35529`) on `task:math-code-rl-dense`. Forgetting under i.i.d. prompts; ordered SFT on successful traces forgets more than shuffled; successful-trajectory replay mitigates. Distinct from TAR. Does **not** retarget CISPO.
+
+729. **Privileged OPD RAG** (claim note, no new method): `paper:privileged-opd-rag` (`arXiv:2611.36826`) on `task:student-distillation`. Gold evidence vs answer-only: HotpotQA F1 −2.05, MuSiQue −2.72. Matching scored sequence contracts 93.8–99.3% of the SFT–OPD gradient-coherence gap. Mention on `task:privileged-teacher-opsd`. Does **not** retarget OPD or VISTA.
+
+730. **TreeOPSD replication** (claim note, no new method): `paper:treeopsd-replication` (`arXiv:2611.35156`) on `task:outcome-only-long-horizon-agent-rl`. vs unclipped TreePO QA +3.76 [+2.81,+4.76], BC+ +3.45 with seed CIs including 0; posterior 1.05%<2%. vs clipped TreePO BC+ +0.08 [−1.24,+1.41]. Does **not** retarget CANOPY.
+
 
 ---
 
@@ -2886,6 +2921,16 @@ The knowledge graph encodes the following explicit supersession relationships:
 - `maco-rl` (2611.34703) is an active quota MixRL skill-add plug-in. It does not supersede `sao`, `aclarena`, or `category-aware-swe-experts`.
 - `paper:looptitan` (2611.34821) is a looped-pretrain revisit gotcha. It does not retarget `smelt` or `gated-loop-moe`.
 - `paper:tune-for-retention` (2611.34579) is an SFT LR/batch forgetting gotcha. It does not retarget `olmo-3` or `aclarena`.
+- `repair-witnesses` (2611.35651) is an active nearest-verified-program SFT plug-in on failed GRPO rollouts. It does not supersede `cispo`, `verigate`, `splice`, `graft`, or `pico`.
+- `pocketrl` (2611.37942) is an active 24GB RLVR ActGRA stack. Distinct from LoGRA random sketches. It does not supersede `scale` or `cispo`.
+- `serf` (2611.36026) is an active endpoint re-noise velocity-regression plug-in. It does not supersede `diffusion-opsd`, `self-opd`, or `mend`.
+- `ternix` (2611.36480) is an active ternary 9B online-distill plug-in. It does not supersede `scaleq-158` or `sparse-bitnet`.
+- `mopa` (2611.37385) is an active three-signal OPD fusion plug-in. Paper γOPD is not the library 83.4% bake-off. It does not supersede `opd`, `open-mopd`, `opdvr`, or `cispo`.
+- `g-skill` (2611.36935) is an active graph-grounded skill-evolution plug-in. It does not supersede `canopy`, `ace`, `code2skill`, or `mdskill`.
+- `paper:opsd-incorrect-pi` (2611.35936) is an OPSD incorrect-privileged-info gotcha. It does not retarget `vista`.
+- `paper:endogenous-forgetting-rl` (2611.35529) is an on-policy RL forgetting gotcha. Distinct from TAR. It does not retarget `cispo`.
+- `paper:privileged-opd-rag` (2611.36826) is a gold-evidence OPD gotcha. It does not retarget `opd` or `vista`.
+- `paper:treeopsd-replication` (2611.35156) is a preregistered TreeOPSD replication. It does not retarget `canopy`.
 
 
 ---
