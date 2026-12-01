@@ -12,6 +12,12 @@ current_sota:
     value: "~2x token efficiency vs AdamW"
     notes: "Muon2 (2604.09967) + KL-SOAP (2607.20548) if memory allows."
 redirects:
+  - when: "local ortho + on-demand global (Muon-LoGo; not Muon2 / not Polar Switch / not EnergyCal)"
+    to: "method:muon-logo"
+  - when: "when and why Muon wins vs SGD / operator-nuclear norms / spectral noise concentration"
+    to: "paper:muon-wins"
+  - when: "embedding table exempt from weight decay / table-gain mismatches"
+    to: "paper:selective-weight-decay"
   - when: "grouped Hyper-Connection residual read/write (GHC; not cmHC / not SimpleHC / not TPHC)"
     to: "method:ghc"
   - when: "principal-random subspace Muon with linear rank reallocation (DRAM; not Muon2 / not SCALE subspace)"
@@ -139,6 +145,7 @@ redirects:
   - when: "finite Newton-Schulz plus epsilon loses Muon spectral max-margin"
     to: "paper:muon-ns-bias"
 methods:
+  - method:muon-logo
   - method:ghc
   - method:dram
   - method:cmhc
@@ -195,7 +202,7 @@ methods:
   - method:muonio
   - method:adam-beta-cubic
   - method:bulkboost
-last_reviewed: '2026-11-27'
+last_reviewed: '2026-12-01'
 tags:
   - pretraining
   - optimizer
@@ -209,6 +216,9 @@ Pretraining modern neural network models involves minimizing cross-entropy loss 
 
 ## SOTA Landscape (as of 2026-09-08)
 
+- **Optional on-demand full Muon ortho (not this optimizer default)**: `method:muon-logo` (`arXiv:2611.39929`, EACL 2027 Findings). Blockwise vs full orthogonalization from shard spectral-norm CV. 0.4B MoE val loss within 0.5% of Full Muon; 65.0% less full-ortho comm. Code shenjiarun/Megatron-LM/tree/adaptivemuon. Mention on `task:pretrain-moe-frontier`. Distinct from Polar Switch / EnergyCal. Does not replace Muon2.
+- **Gotcha (when and why Muon wins vs SGD)**: `paper:muon-wins` (`arXiv:2611.41906`). Operator-norm smoothness / nuclear-norm stationarity: Muon \(\Theta(m)\)–\(\Theta(m^2)\) vs SGD when noise is spectrally concentrated; CNN isotropic gap vanishes. Complements `paper:muon-structured-noise`. Does not retarget Muon2.
+- **Gotcha (selective embedding weight decay)**: `paper:selective-weight-decay` (`arXiv:2611.40743`). Table-exempt WD plus decayed gains: relative-step and raw-row mismatches. Decaying the table costs 0.04–0.06 nats on small nets. Complements `paper:massive-activation-lifecycle`. Does not retarget Muon2 or OLMo-3.
 - **Optional grouped Hyper-Connections (not this optimizer default)**: `method:ghc` (`arXiv:2611.31350`). Grouped residual read/write. 430M dense val loss 2.0161 vs IHC 2.0351 / Pre-Norm 2.0713; +35% train efficiency vs Pre-Norm. 13BA0.6B MoE 1.6775 / 43.96 vs IHC 1.6901 / 42.59. No public code. Mention on `task:pretrain-moe-frontier`. Distinct from mHC / SimpleHC / TPHC / cmHC. Does not replace Muon2 or DeepSeek-V4.
 - **Related principal-random subspace Muon (not this optimizer default)**: `method:dram` (`arXiv:2611.28595`) on `task:full-param-memory-efficient-pretrain`. Rank reallocation \((k-1,1)\to(0,k)\). 17.9–20.7% peak mem vs Full-Muon. No public code. Does not replace Muon2 or SCALE.
 - **Optional contracted Hyper-Connections (not this optimizer default)**: `method:cmhc` (`arXiv:2611.27193`). \(\tilde{P}=\lambda P+(1-\lambda)11^{\top}/n\), \(\lambda=0.97\), \(K=2\). OpenWebText vs mHC-lite −0.0073/−0.0024/−0.0045 S/M/L. 6B-MoE −0.002 vs mHC at 71.5k. Code Newiz430/cmHC. Mention on `task:pretrain-moe-frontier`. Does not replace Muon2, mHC, SimpleHC, or TPHC.

@@ -145,6 +145,8 @@ do_not_use_for:
     use_instead: "paper:muon-ns-bias"
 last_reviewed: '2026-11-23'
 papers:
+  - paper:muon-wins
+  - paper:selective-weight-decay
   - paper:cmhc
   - paper:optimizer-kl-distill
   - paper:muon-temporary-wd

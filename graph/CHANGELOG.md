@@ -6,6 +6,51 @@ rewrite history. Format: [docs/ingestion-guide.md](../docs/ingestion-guide.md) �
 
 ---
 
+### 2026-12-01 — weekday SOTA sweep (FPD, Sampler Replay, TSC, Delta-OPD, Muon-LoGo, LookAheadOPD, TRA, PrefixOPD; notes Muon-wins, Selective-WD)
+- Eight active plug-ins plus two paper-only notes. No current_sota retarget (Muon2 / CISPO / OPD / Open-MOPD / SAPO / SAO / CANOPY / DRACO / SCALE / Quartet-II / AQLoRA-Q / Iris / Uno / OraRL / omp2 / RecreationWorld / Claude computer-use / Miles / mini-SWE-agent / DiffusionOPSD / Self-OPD / CodeMidas / BPCO / GradCodeS / VISTA / OLMo-3 / Mamba-2 / lr-matters-lora / SemiCat / Cross-Tokenizer OPD / J-Zero / NeoHorse-1 / ACE / TTPO / SAS / Vision-RL2 / Sparse-BitNet / A2D / CorrGRPO / DARA / TRACE / TRIAGE / RLT / VeriGate / u-OPSD / MAGIC / Representation Guidance / Repeated-Token Worth / PACE / OPSA / ES-reasoning / ELR / SMELT / ScaleQ-1.58).
+- Window: 2026-12-01 Librarian weekday sweep after merged PR 76 (watermark 2611.37942 ingest / listing considered 2611.37942, ebd00e3, 2511 nodes / 10200 edges). Covers Monday 30 Nov 2026 evening through Tuesday 01 Dec 2026 arXiv cs.LG/cs.CL/cs.AI after 2611.37942 plus any 2612.* (none) plus HF Daily 2026-11-30 leftovers / 2026-12-01. Tuesday dump IDs 2611.37952–2611.41910. Highest ingested paper this sweep is Muon Wins 2611.41906. Listing considered moves to 2611.41910. Distinct slug `fork-preference-distillation` from BranchOPD / SAKI / RouteOPD. Distinct `sampler-replay` from TRACE / TRIAGE / Gumbel Substitution / DLC / RSC. Distinct `tsc-grpo` from NGU / ThinkPrior / AdaRoll / FADE / C-GRPO / DataFlex-RL. Distinct `progress-aware-opd` from PivotOPD / CARE-OPD / State-OPD / LookAheadOPD. Distinct `muon-logo` from Polar Switch / EnergyCal. Distinct `lookaheadopd` from Delta-OPD. Distinct `teacher-reversal-alignment` from VISTA / NSD / Steer-Teacher. Distinct `prefixopd` from DiffusionOPSD / Self-OPD.
+- SKIP (considered, not ingested): Advantage Matching 2611.38931 (no headline numbers); RAR^2 2611.39795; FRONTIERSD 2611.40408; LiT 2611.41224; EnvOpt 2611.41901; Sleep-Time Training; SwaFlow; RiRoPE WIP; SelfQuant; ZenMargin; TALA; Manifold Pretraining; WaveDistill; MoLo; TransHarness; SpecZip; Youtu-VL 2.0; GuaVAE; Arbora; honor LoopTitan 2611.34821 already a note; honor PR 76 SKIP list (SkillACE, SpecZip, CED-MoE / RScale serving). HF Daily 2026-11-30 leftovers already ingested as PocketRL / Ternix / G-Skill / privileged-OPD-RAG. No 2612.* IDs.
+
+### 2026-12-01 — ingest method:fork-preference-distillation (active on task:student-distillation; does not supersede method:opd / method:branchopd / method:saki / method:routeopd)
+- Added paper:fork-preference-distillation, method:fork-preference-distillation, recipe:fork-preference-distillation (`code_status: none`, `repo_url: none found`).
+- Status active (`sota_for: []`). Soft-label Bradley-Terry at specialist/foil forks on sampled-token OPD. Qwen3-1.7B vs 4B/8B teachers +3.0 / +8.4 vs vanilla OPD; Qwen3-4B +4.6; stable 240 vs vanilla ~180.
+
+### 2026-12-01 — ingest method:sampler-replay (active on task:fp4-rl-train-rollout-alignment; does not supersede method:trace / method:triage / method:gumbel-substitution / method:dlc / method:rsc)
+- Added paper:sampler-replay, method:sampler-replay, recipe:sampler-replay (`code_status: none`, `repo_url: none found`). Mentions on task:math-code-rl-dense / task:agentic-async-rl.
+- Status active (`sota_for: []`). Train the sampler by replaying hidden states, logits, and routing; Score Centering is the logits-only special case.
+
+### 2026-12-01 — ingest method:tsc-grpo (active on task:math-code-rl-dense; does not supersede method:cispo / method:ngu / method:thinkprior / method:adaroll-grpo / method:fade / method:c-grpo)
+- Added paper:tsc-grpo, method:tsc-grpo, recipe:tsc-grpo (`code_status: none`, `repo_url: none found`).
+- Status active (`sota_for: []`). Thompson-sampled GRPO prompt curriculum. ~32% more accuracy gain; 55–96% fewer zero-variance groups; DAPO ~2× rollouts; code +28%; 63% of uniform rollouts.
+
+### 2026-12-01 — ingest method:progress-aware-opd (active on task:student-distillation; does not supersede method:opd / method:pivotopd / method:care-opd / method:state-opd / method:lookaheadopd)
+- Added paper:progress-aware-opd, method:progress-aware-opd, recipe:progress-aware-opd (`code_status: none`, supplementary only). Mention on task:outcome-only-long-horizon-agent-rl.
+- Status active (`sota_for: []`). Answer-readiness FKL/RKL switch. Qwen3.5-4B OmniGAIA 40.8%→45.4%; budget exhaustion 15.3%→9.8% (rel −35.9%).
+
+### 2026-12-01 — ingest method:muon-logo (active on task:llm-pretraining-optimization; does not supersede method:muon2 / method:polar-switch / method:energycal)
+- Added paper:muon-logo, method:muon-logo, recipe:muon-logo (`code_status: released`, shenjiarun/Megatron-LM/tree/adaptivemuon). Mention on task:pretrain-moe-frontier.
+- Status active (`sota_for: []`). Local orthogonalization with on-demand global corrections. 0.4B MoE val loss within 0.5% of Full Muon; 65.0% less full-ortho comm.
+
+### 2026-12-01 — ingest method:lookaheadopd (active on task:outcome-only-long-horizon-agent-rl; does not supersede method:opd / method:canopy / method:progress-aware-opd / method:pivotopd)
+- Added paper:lookaheadopd, method:lookaheadopd, recipe:lookaheadopd (`code_status: none`, `repo_url: none found`). Mention on task:student-distillation.
+- Status active (`sota_for: []`). Short-horizon progress at teacher/student env-action disagreements. 4B student > 30B teacher on ALFWorld / ScienceWorld / WebShop.
+
+### 2026-12-01 — ingest method:teacher-reversal-alignment (active on task:privileged-teacher-opsd; does not supersede method:vista / method:nsd / method:steer-teacher / method:opd)
+- Added paper:teacher-reversal-alignment, method:teacher-reversal-alignment, recipe:teacher-reversal-alignment (`code_status: released`, qiangqiang-he/thinking-switches). Mention on task:student-distillation.
+- Status active (`sota_for: []`). Reverse a gold-solution privileged teacher. Qwen3-1.7B/4B/8B mean Avg@16 53.3 / 74.7 / 76.4 vs OPSD 36.7 / 51.7 / 62.2; 21/21 wins.
+
+### 2026-12-01 — ingest method:prefixopd (active on task:posttrain-diffusion; does not supersede method:diffusion-opsd / method:self-opd)
+- Added paper:prefixopd, method:prefixopd, recipe:prefixopd (`code_status: none`, project worldbench.github.io/Rethinking-OPD-DM/).
+- Status active (`sota_for: []`). Prefix-sparse diffusion OPD; skip 81.8% of editing forwards. −44.5% active time; T2I +3.7%; eight-route +9.3%; equal-compute up to +17.4%.
+
+### 2026-12-01 — ingest paper:muon-wins (gotcha on method:muon2; does not retarget that first hop)
+- Added paper:muon-wins. Redirect on task:llm-pretraining-optimization. Linked from method:muon2.
+- Operator/nuclear-norm model: Muon Θ(m)–Θ(m²) vs SGD when noise is spectrally concentrated; CNN isotropic gap vanishes. Complements paper:muon-structured-noise.
+
+### 2026-12-01 — ingest paper:selective-weight-decay (gotcha on method:muon2; does not retarget Muon2 or OLMo-3)
+- Added paper:selective-weight-decay. Redirect on task:llm-pretraining-optimization. Linked from method:muon2.
+- Table-exempt WD plus decayed gains: relative-step and raw-row mismatches. Decaying the table costs 0.04–0.06 nats on small nets. Complements paper:massive-activation-lifecycle.
+
 ### 2026-11-30 — weekday SOTA sweep (Repair Witnesses, PocketRL, SERF, Ternix, MOPA, G-Skill; notes OPSD-incorrect-PI, endogenous-forgetting-RL, privileged-OPD-RAG, TreeOPSD-replication)
 - Six active plug-ins plus four paper-only notes. No current_sota retarget (Muon2 / CISPO / OPD / Open-MOPD / SAPO / SAO / CANOPY / DRACO / SCALE / Quartet-II / AQLoRA-Q / Iris / Uno / OraRL / omp2 / RecreationWorld / Claude computer-use / Miles / mini-SWE-agent / DiffusionOPSD / Self-OPD / CodeMidas / BPCO / GradCodeS / VISTA / OLMo-3 / Mamba-2 / lr-matters-lora / SemiCat / Cross-Tokenizer OPD / J-Zero / NeoHorse-1 / ACE / TTPO / SAS / Vision-RL2 / Sparse-BitNet / A2D / CorrGRPO / DARA / TRACE / TRIAGE / RLT / VeriGate / u-OPSD / MAGIC / Representation Guidance / Repeated-Token Worth / PACE / OPSA / ES-reasoning / ELR / SMELT / ScaleQ-1.58).
 - Window: 2026-11-30 Librarian weekday sweep after merged PR 75 (watermark 2611.34923 ingest / listing considered 2611.34938, af812ee, 2489 nodes / 10076 edges). Covers Friday 27 Nov 2026 evening through Monday 30 Nov 2026 arXiv cs.LG/cs.CL/cs.AI after 2611.34938 plus any 2612.* (none) plus HF Daily 2026-11-27 leftovers / 2026-11-28 (empty) / 2026-11-29 / 2026-11-30. Monday dump starts 2611.34954. Highest ingested paper this sweep is PocketRL 2611.37942. Listing considered moves to 2611.37942. Distinct slug `repair-witnesses` from VeriGate / SPLICE / GRAFT / PICO / projected-distillation / SRD. Distinct `pocketrl` from SCALE / LoGRA. Distinct `serf` from DiffusionOPSD / Self-OPD / MEND / iTDM / eDMD. Distinct `ternix` from ScaleQ-1.58 / Sparse-BitNet. Distinct `mopa` from OPD / OPDVR / VOPD / DiffGate / CORD (paper γOPD is not the library 83.4% bake-off). Distinct `g-skill` from ACE / Code2Skill / MDSkill / CANOPY.
