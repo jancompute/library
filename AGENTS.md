@@ -208,6 +208,7 @@ task:pixel-diffusion-pretrain -> method:representation-guidance (2610.12978, 202
   when continuous diffusion language model pretrain (not pixel DiT) -> task:continuous-diffusion-lm-pretrain
   when recycle an AR post-training weight delta onto a converted dLLM -> task:diffusion-lm-ar-delta-recycle
 task:posttrain-diffusion -> method:diffusion-opsd (2611.30986, 2026-08-27) + method:self-opd (2611.30986, 2026-08-28)
+  when prefix-sparse diffusion OPD / step-1 prefix editing rollouts (PrefixOPD; not DiffusionOPSD default / not Self-OPD) -> method:prefixopd
   when simple endpoint reward finetuning / re-noise endpoints then regress velocity (SERF; not DiffusionOPSD default) -> method:serf
   when instantaneous trajectory distribution matching for diffusion RL (iTDM; not DiffusionOPSD default) -> method:itdm
   when endpoint-only fake-score DMD for few-step distill (eDMD; not DiffusionOPSD default) -> method:edmd
@@ -350,6 +351,7 @@ task:agent-continual-learning -> method:aclarena (2611.34703, 2026-09-23)
   when quota MixRL + tri-buffer sampling for agentic skill add (Maco-RL; not LoRA experts) -> method:maco-rl
   when SFT forgets less at lower LR and batch (Tune for Retention) -> paper:tune-for-retention
 task:agentic-async-rl -> method:sao (2611.34703, 2026-08-26)
+  when train the sampler not the trainer / replay hidden states logits routing (Sampler Replay; not async stragglers / not TRACE) -> method:sampler-replay
   when all-fail GRPO splice salvage (SPLICE; not async stragglers) -> method:splice
   when quota MixRL + tri-buffer sampling for agentic skill add (Maco-RL; not async stragglers) -> method:maco-rl
   when shared-Gumbel sampler/trainer token substitution (Gumbel Substitution; not async stragglers) -> method:gumbel-substitution
@@ -457,6 +459,7 @@ task:direct-preference-alignment -> method:olmo-3 (2611.34579, 2026-08-26)
   when DPO hyperparameter landscape and transfer across scale -> paper:dpo-hp-landscape
 task:distill-reasoner-verifier -> method:opdvr (2608.24696, 2026-08-27)
 task:fp4-rl-train-rollout-alignment -> method:trace (2611.27375, 2026-10-07) + method:triage (2611.27375, 2026-10-07)
+  when train the sampler not the trainer / replay hidden states logits routing (Sampler Replay; not TRACE/TRIAGE default / not Gumbel) -> method:sampler-replay
   when shared-Gumbel sampler/trainer token substitution (Gumbel Substitution; not TRACE/TRIAGE default) -> method:gumbel-substitution
   when stochastic rounding on FP32→BF16 RLVR shadow (BF16+SR; not TRACE/TRIAGE default) -> method:bf16-sr
   when symmetric residual-corrected FP4 MoE RL (MoeResQ; not TRACE/TRIAGE default) -> method:moeresq
@@ -493,6 +496,8 @@ task:label-free-reasoner-posttrain -> method:u-opsd (2611.20691, 2026-08-28)
 task:label-free-test-time-reasoner -> method:ttpo (2608.27448, 2026-08-28)
   when multiple-solution test-time RL that breaks the frequency conflict (MS-TTRL) -> method:ms-ttrl
 task:math-code-rl-dense -> method:cispo (2611.27227, 2026-08-26)
+  when Thompson-sampled GRPO prompt curriculum / zero-variance groups (TSC; not NGU / not ThinkPrior / not Pass@1 CISPO) -> method:tsc-grpo
+  when train the sampler not the trainer / replay hidden states logits routing (Sampler Replay; not TRACE / not Gumbel / not Pass@1 CISPO) -> method:sampler-replay
   when nearest-verified-program SFT on failed GRPO rollouts (Repair Witnesses; not Pass@1 CISPO / not PICO / not GRAFT) -> method:repair-witnesses
   when activation-fitted QR projection for 24GB RLVR (PocketRL / ActGRA; not Pass@1 CISPO / not SCALE) -> method:pocketrl
   when three-signal fusion of verifier + teacher discrepancy + teacher adaptation (MOPA; not Pass@1 CISPO / not OPDVR) -> method:mopa
@@ -654,6 +659,8 @@ task:olympiad-math-posttrain -> method:nemotron-imo-gold (2609.10712, 2026-09-11
   when general chat / instruct SFT -> task:instruct-sft-alignment
   when choosing the Nemotron 3 Ultra / frontier MoE architecture -> task:pretrain-moe-frontier
 task:outcome-only-long-horizon-agent-rl -> method:canopy (2611.34777, 2026-09-04)
+  when short-horizon lookahead at teacher-student action disagreements (LookAheadOPD; not CANOPY coverage / not Delta-OPD) -> method:lookaheadopd
+  when progress-aware FKL/RKL from answer-readiness (Delta-OPD; not CANOPY coverage / not LookAheadOPD) -> method:progress-aware-opd
   when graph-grounded skill evolution without extra LLM generation (G-Skill; not CANOPY coverage / not ACE playbook) -> method:g-skill
   when preregistered TreeOPSD replication / posterior vs clipped TreePO -> paper:treeopsd-replication
   when all-fail GRPO splice salvage (SPLICE; not GRAFT / not Harness-S / not CANOPY coverage) -> method:splice
@@ -735,6 +742,7 @@ task:passk-reasoning-coverage -> method:es-reasoning (2610.39295, 2026-08-31)
   when routed off-mode GRPO diversity (ROAM-GRPO; not ES-reasoning) -> method:roam-grpo
   when pass@1 vs pass@k no-free-lunch under RLVR -> paper:rlvr-no-free-lunch
 task:privileged-teacher-opsd -> method:vista (2611.19925, 2026-08-31)
+  when privileged teachers as thinking switches / reverse alignment (TRA; not VISTA / not NSD / not Steer-Teacher) -> method:teacher-reversal-alignment
   when OPSD does not require verified privileged info / incorrect expert traces still help -> paper:opsd-incorrect-pi
   when more informed RAG teachers, less reliable OPD (gold evidence vs answer-only) -> paper:privileged-opd-rag
   when termination-aware OPSD / stop-continue plus repetition unlikelihood (TA-OPSD) -> method:ta-opsd
@@ -777,6 +785,10 @@ task:privileged-teacher-opsd -> method:vista (2611.19925, 2026-08-31)
 task:reasoning-rl-alignment -> method:cispo (2611.27227, 2026-08-26) + method:sapo (2511.20347, 2026-08-26)
   when NO-THINK-mode GRPO gains that reactivate THINK-mode behavior -> paper:thinking-leakage
 task:student-distillation -> method:opd (2611.34756, 2026-08-26) + method:open-mopd (2611.34397, 2026-08-28)
+  when sampled-token OPD at decision forks + Bradley-Terry (FPD; not BranchOPD / not SAKI / not RouteOPD) -> method:fork-preference-distillation
+  when progress-aware FKL/RKL from answer-readiness (Delta-OPD; not PivotOPD / not LookAheadOPD) -> method:progress-aware-opd
+  when short-horizon lookahead at teacher-student action disagreements (LookAheadOPD; not Delta-OPD) -> method:lookaheadopd
+  when privileged teachers as thinking switches / reverse alignment (TRA; not VISTA / not NSD) -> method:teacher-reversal-alignment
   when three-signal fusion of verifier + teacher discrepancy + teacher adaptation (MOPA; not Open-MOPD default / not OPDVR) -> method:mopa
   when more informed RAG teachers, less reliable OPD (gold evidence vs answer-only) -> paper:privileged-opd-rag
   when uniform merge then short full-vocab reverse-KL MOPD (Uni-MOPD; not Open-MOPD default / not BaC-MOPD) -> method:uni-mopd
@@ -1019,7 +1031,10 @@ task:linear-time-sequence-modeling -> method:mamba-2 (2611.34051, 2024-05)
   when post-train sparse attention on a dense Transformer under a fixed budget -> task:posttrain-attention-sparsification
   when checkpoint + recent-input buffer for hybrid SSM decode (ReplaySSM) -> method:replayssm
   when symmetric GDN-2 erase / decay-regulated residual write (Stable GDN-2; not Mamba-2 from scratch / not GGA-PW / not PACE) -> method:stable-gdn-2
-task:llm-pretraining-optimization -> method:muon2 (2611.27193, 2026-08-26)
+task:llm-pretraining-optimization -> method:muon2 (2611.41906, 2026-08-26)
+  when local ortho + on-demand global (Muon-LoGo; not Muon2 / not Polar Switch / not EnergyCal) -> method:muon-logo
+  when when and why Muon wins vs SGD / operator-nuclear norms / spectral noise concentration -> paper:muon-wins
+  when embedding table exempt from weight decay / table-gain mismatches -> paper:selective-weight-decay
   when grouped Hyper-Connection residual read/write (GHC; not cmHC / not SimpleHC / not TPHC) -> method:ghc
   when principal-random subspace Muon with linear rank reallocation (DRAM; not Muon2 / not SCALE subspace) -> method:dram
   when contract mHC permutation bases toward the Birkhoff barycenter (cmHC; not SimpleHC / not mHC default) -> method:cmhc
@@ -1092,7 +1107,7 @@ task:open-data-recipe -> method:olmo-3 (2611.34579, 2026-08-26)
   when zero-natural-data self-play pretraining (generator proposes UTM programs) -> task:zero-natural-data-self-play-pretrain
   when chronological pretraining knowledge / specialists that need fewer update steps -> method:specialists-learn-faster
   when text/vision/audio MoE mixing laws rather than the open text mix -> method:multimodal-data-mixtures
-task:pretrain-dense-7b -> method:muon2 (2611.27193, 2026-08-26)
+task:pretrain-dense-7b -> method:muon2 (2611.41906, 2026-08-26)
   when shared n-gram tables with layer-wise rescale (Chorus; not the 7B optimizer) -> method:chorus
   when Canon layers / local token mixing at 8B (not the 7B optimizer) -> method:canon-layers
   when HiSA hidden-dimension RoPE QK sparsity from scratch (not the 7B optimizer) -> method:hisa-rope
@@ -1107,6 +1122,7 @@ task:pretrain-dense-7b -> method:muon2 (2611.27193, 2026-08-26)
   when Muon-style norm-aware update for embedding tables (1->2) and LM head (2->inf) instead of AdamW -> method:muonio
   when one-step prefix-augmented OPD for continued pretrain (PA1-OPD) -> method:pa1-opd
 task:pretrain-moe-frontier -> method:deepseek-v4 (2611.05804, 2026-08-26) + method:kimi-k3 (2607.24653, 2026-08-26)
+  when local ortho + on-demand global (Muon-LoGo; not V4 / not Muon2 / not EnergyCal) -> method:muon-logo
   when grouped Hyper-Connection residual read/write (GHC; not V4 / not cmHC / not TPHC) -> method:ghc
   when contract mHC permutation bases toward the Birkhoff barycenter (cmHC; not V4 / mHC default) -> method:cmhc
   when TP-grouped Hyper-Connections (TPHC; not V4 / mHC default) -> method:tphc
@@ -2199,6 +2215,26 @@ task:rl-video-mllm -> method:orarl (2608.20492, 2026-08-27)
 
 730. **TreeOPSD replication** (claim note, no new method): `paper:treeopsd-replication` (`arXiv:2611.35156`) on `task:outcome-only-long-horizon-agent-rl`. vs unclipped TreePO QA +3.76 [+2.81,+4.76], BC+ +3.45 with seed CIs including 0; posterior 1.05%<2%. vs clipped TreePO BC+ +0.08 [−1.24,+1.41]. Does **not** retarget CANOPY.
 
+731. **FPD**: **Fork Preference Distillation** (`method:fork-preference-distillation`, `arXiv:2611.39843`) on `task:student-distillation`. Active plug-in. Soft-label Bradley-Terry at specialist/foil forks on sampled-token OPD. Qwen3-1.7B vs 4B/8B teachers +3.0 / +8.4 vs vanilla OPD; Qwen3-4B +4.6; stable 240 vs vanilla ~180. Distinct from BranchOPD / SAKI / RouteOPD. No public code. Does **not** replace OPD.
+
+732. **Sampler Replay**: **Sampler Replay** (`method:sampler-replay`, `arXiv:2611.41862`) on `task:fp4-rl-train-rollout-alignment`. Active plug-in. Train the sampler by replaying hidden states, logits, and routing; Score Centering is the logits-only special case. Mentions on `task:math-code-rl-dense` / `task:agentic-async-rl`. Distinct from TRACE / TRIAGE / Gumbel Substitution / DLC / RSC. No public code. Does **not** replace TRACE / TRIAGE.
+
+733. **TSC**: **Thompson-Sampled Curriculum** (`method:tsc-grpo`, `arXiv:2611.39369`) on `task:math-code-rl-dense`. Active plug-in. Before-generation prediction of which prompts will have varied rewards. ~32% more accuracy gain; 55–96% fewer zero-variance groups; DAPO ~2× rollouts; code +28%; 63% of uniform rollouts. Distinct from NGU / ThinkPrior / AdaRoll / FADE / C-GRPO / DataFlex-RL. No public code. Does **not** replace CISPO.
+
+734. **Delta-OPD**: **Progress-Aware OPD** (`method:progress-aware-opd`, `arXiv:2611.40952`) on `task:student-distillation`. Active plug-in. Answer-readiness FKL/RKL switch. Qwen3.5-4B OmniGAIA 40.8%→45.4%; budget exhaustion 15.3%→9.8% (rel −35.9%). Mention on `task:outcome-only-long-horizon-agent-rl`. Distinct from PivotOPD / CARE-OPD / State-OPD / LookAheadOPD. Supplementary code only. Does **not** replace OPD or CANOPY.
+
+735. **Muon-LoGo**: **Muon-LoGo** (`method:muon-logo`, `arXiv:2611.39929`, EACL 2027 Findings) on `task:llm-pretraining-optimization`. Active plug-in. Local orthogonalization with on-demand global corrections. 0.4B MoE val loss within 0.5% of Full Muon; 65.0% less full-ortho comm. Code shenjiarun/Megatron-LM/tree/adaptivemuon. Mention on `task:pretrain-moe-frontier`. Distinct from Polar Switch / EnergyCal. Does **not** replace Muon2.
+
+736. **LookAheadOPD**: **LookAheadOPD** (`method:lookaheadopd`, `arXiv:2611.38242`) on `task:outcome-only-long-horizon-agent-rl`. Active plug-in. Short-horizon progress at teacher/student env-action disagreements. 4B student > 30B teacher on ALFWorld / ScienceWorld / WebShop. Mention on `task:student-distillation`. Distinct from Delta-OPD / PivotOPD / CARE-OPD / State-OPD. No public code. Does **not** replace CANOPY or OPD.
+
+737. **TRA**: **Teacher Reversal Alignment** (`method:teacher-reversal-alignment`, `arXiv:2611.38946`) on `task:privileged-teacher-opsd`. Active plug-in. Reverse a gold-solution privileged teacher. Qwen3-1.7B/4B/8B mean Avg@16 53.3 / 74.7 / 76.4 vs OPSD 36.7 / 51.7 / 62.2; AIME24 41.0 / 67.1 / 73.8; 21/21 wins. Code qiangqiang-he/thinking-switches. Mention on `task:student-distillation`. Distinct from VISTA / NSD / Steer-Teacher. Does **not** replace VISTA.
+
+738. **PrefixOPD**: **PrefixOPD** (`method:prefixopd`, `arXiv:2611.39838`) on `task:posttrain-diffusion`. Active plug-in. Prefix-sparse diffusion OPD; skip 81.8% of editing forwards. −44.5% active time; T2I +3.7%; eight-route +9.3%; equal-compute up to +17.4%. Project worldbench.github.io/Rethinking-OPD-DM/. Distinct from DiffusionOPSD / Self-OPD. No GitHub. Does **not** replace DiffusionOPSD or Self-OPD.
+
+739. **When and why Muon wins** (claim note, no new method): `paper:muon-wins` (`arXiv:2611.41906`) on `task:llm-pretraining-optimization`. Operator/nuclear-norm model: Muon Θ(m)–Θ(m²) vs SGD when noise is spectrally concentrated; CNN isotropic gap vanishes. Complements `paper:muon-structured-noise`. Does **not** retarget Muon2.
+
+740. **Selective weight decay** (claim note, no new method): `paper:selective-weight-decay` (`arXiv:2611.40743`) on `task:llm-pretraining-optimization`. Table-exempt WD plus decayed gains: relative-step and raw-row mismatches. Decaying the table costs 0.04–0.06 nats on small nets. Complements `paper:massive-activation-lifecycle`. Does **not** retarget Muon2 or OLMo-3.
+
 
 ---
 
@@ -2931,6 +2967,16 @@ The knowledge graph encodes the following explicit supersession relationships:
 - `paper:endogenous-forgetting-rl` (2611.35529) is an on-policy RL forgetting gotcha. Distinct from TAR. It does not retarget `cispo`.
 - `paper:privileged-opd-rag` (2611.36826) is a gold-evidence OPD gotcha. It does not retarget `opd` or `vista`.
 - `paper:treeopsd-replication` (2611.35156) is a preregistered TreeOPSD replication. It does not retarget `canopy`.
+- `fork-preference-distillation` (2611.39843) is an active sampled-token fork BT OPD plug-in. Distinct from BranchOPD / SAKI / RouteOPD. It does not supersede `opd`.
+- `sampler-replay` (2611.41862) is an active sampler-gradient replay plug-in. Distinct from TRACE / TRIAGE / Gumbel / DLC / RSC. It does not supersede `trace` or `triage`.
+- `tsc-grpo` (2611.39369) is an active Thompson-sampled GRPO curriculum plug-in. Distinct from NGU / ThinkPrior / AdaRoll / FADE / C-GRPO. It does not supersede `cispo`.
+- `progress-aware-opd` (2611.40952) is an active answer-readiness FKL/RKL OPD plug-in. Distinct from PivotOPD / CARE-OPD / State-OPD / LookAheadOPD. It does not supersede `opd` or `canopy`.
+- `muon-logo` (2611.39929) is an active local-plus-on-demand-global Muon plug-in. Distinct from Polar Switch / EnergyCal. It does not supersede `muon2`.
+- `lookaheadopd` (2611.38242) is an active env-action lookahead OPD plug-in. Distinct from Delta-OPD. It does not supersede `canopy` or `opd`.
+- `teacher-reversal-alignment` (2611.38946) is an active privileged-teacher reversal plug-in. Distinct from VISTA / NSD / Steer-Teacher. It does not supersede `vista`.
+- `prefixopd` (2611.39838) is an active prefix-sparse diffusion OPD plug-in. Distinct from DiffusionOPSD / Self-OPD. It does not supersede `diffusion-opsd` or `self-opd`.
+- `paper:muon-wins` (2611.41906) is a Muon-vs-SGD complexity gotcha. Complements `paper:muon-structured-noise`. It does not retarget `muon2`.
+- `paper:selective-weight-decay` (2611.40743) is an embedding-table WD mismatch gotcha. Complements `paper:massive-activation-lifecycle`. It does not retarget `muon2` or `olmo-3`.
 
 
 ---

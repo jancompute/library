@@ -443,6 +443,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when flow-model RL via proximal velocity matching (~100 updates vs Flow-GRPO ~4k) → `method:mend`
   - do not use when signed advantages + Lagrange velocity-drift budget for flow RL (SIFR) → `method:sifr`
 - **Redirects**:
+  - when prefix-sparse diffusion OPD / step-1 prefix editing rollouts (PrefixOPD; not DiffusionOPSD default / not Self-OPD) → `method:prefixopd`
   - when simple endpoint reward finetuning / re-noise endpoints then regress velocity (SERF; not DiffusionOPSD default) → `method:serf`
   - when instantaneous trajectory distribution matching for diffusion RL (iTDM; not DiffusionOPSD default) → `method:itdm`
   - when endpoint-only fake-score DMD for few-step distill (eDMD; not DiffusionOPSD default) → `method:edmd`
@@ -772,6 +773,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when structural credit split for tool-call vs natural-language-summary tokens, not async stragglers → `task:tool-agent-segment-credit`
   - do not use when CEM-style critic-free RFT from replay when group rollouts are impractical (stateful sandboxes) → `method:ftw`
 - **Redirects**:
+  - when train the sampler not the trainer / replay hidden states logits routing (Sampler Replay; not async stragglers / not TRACE) → `method:sampler-replay`
   - when all-fail GRPO splice salvage (SPLICE; not async stragglers) → `method:splice`
   - when quota MixRL + tri-buffer sampling for agentic skill add (Maco-RL; not async stragglers) → `method:maco-rl`
   - when shared-Gumbel sampler/trainer token substitution (Gumbel Substitution; not async stragglers) → `method:gumbel-substitution`
@@ -981,6 +983,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when rollout-guided QAT that caches mantissa/scale, not direction-aware rebalance → `method:trace`
   - do not use when dense Pass@1 math/code RLVR loss → `method:cispo`
 - **Redirects**:
+  - when train the sampler not the trainer / replay hidden states logits routing (Sampler Replay; not TRACE/TRIAGE default / not Gumbel) → `method:sampler-replay`
   - when shared-Gumbel sampler/trainer token substitution (Gumbel Substitution; not TRACE/TRIAGE default) → `method:gumbel-substitution`
   - when stochastic rounding on FP32→BF16 RLVR shadow (BF16+SR; not TRACE/TRIAGE default) → `method:bf16-sr`
   - when symmetric residual-corrected FP4 MoE RL (MoeResQ; not TRACE/TRIAGE default) → `method:moeresq`
@@ -1128,6 +1131,8 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when on-policy parameter update direction SFT (OPSFT), not Pass@1 RLVR → `method:opsft`
   - do not use when adaptive ground-truth rationale scaffolding for sparse-reward RLVR → `method:rgpo`
 - **Redirects**:
+  - when Thompson-sampled GRPO prompt curriculum / zero-variance groups (TSC; not NGU / not ThinkPrior / not Pass@1 CISPO) → `method:tsc-grpo`
+  - when train the sampler not the trainer / replay hidden states logits routing (Sampler Replay; not TRACE / not Gumbel / not Pass@1 CISPO) → `method:sampler-replay`
   - when nearest-verified-program SFT on failed GRPO rollouts (Repair Witnesses; not Pass@1 CISPO / not PICO / not GRAFT) → `method:repair-witnesses`
   - when activation-fitted QR projection for 24GB RLVR (PocketRL / ActGRA; not Pass@1 CISPO / not SCALE) → `method:pocketrl`
   - when three-signal fusion of verifier + teacher discrepancy + teacher adaptation (MOPA; not Pass@1 CISPO / not OPDVR) → `method:mopa`
@@ -1424,6 +1429,8 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when learning rubric rewards for rubric-based RL (vacuous credit) → `method:metarubric`
   - do not use when per-state shrinkage of step-level advantage for agentic RL (GiGPO-style groups) → `method:adastep`
 - **Redirects**:
+  - when short-horizon lookahead at teacher-student action disagreements (LookAheadOPD; not CANOPY coverage / not Delta-OPD) → `method:lookaheadopd`
+  - when progress-aware FKL/RKL from answer-readiness (Delta-OPD; not CANOPY coverage / not LookAheadOPD) → `method:progress-aware-opd`
   - when graph-grounded skill evolution without extra LLM generation (G-Skill; not CANOPY coverage / not ACE playbook) → `method:g-skill`
   - when preregistered TreeOPSD replication / posterior vs clipped TreePO → `paper:treeopsd-replication`
   - when all-fail GRPO splice salvage (SPLICE; not GRAFT / not Harness-S / not CANOPY coverage) → `method:splice`
@@ -1543,6 +1550,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when privileged-context content (demo vs feedback vs rephrase) as OPSD drift, not a trainer → `method:privileged-context-drift`
   - do not use when teachable prefixes + recoverability verification against Teacher Drift (TOPSD) → `method:topsd`
 - **Redirects**:
+  - when privileged teachers as thinking switches / reverse alignment (TRA; not VISTA / not NSD / not Steer-Teacher) → `method:teacher-reversal-alignment`
   - when OPSD does not require verified privileged info / incorrect expert traces still help → `paper:opsd-incorrect-pi`
   - when more informed RAG teachers, less reliable OPD (gold evidence vs answer-only) → `paper:privileged-opd-rag`
   - when termination-aware OPSD / stop-continue plus repetition unlikelihood (TA-OPSD) → `method:ta-opsd`
@@ -1778,6 +1786,10 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when representation-level (hidden-state) multi-teacher OPD → `method:latent-mopd`
   - do not use when parameter-prior MOPD (experts as trainable mixing coefficients; P2-MOPD) → `method:p2-mopd`
 - **Redirects**:
+  - when sampled-token OPD at decision forks + Bradley-Terry (FPD; not BranchOPD / not SAKI / not RouteOPD) → `method:fork-preference-distillation`
+  - when progress-aware FKL/RKL from answer-readiness (Delta-OPD; not PivotOPD / not LookAheadOPD) → `method:progress-aware-opd`
+  - when short-horizon lookahead at teacher-student action disagreements (LookAheadOPD; not Delta-OPD) → `method:lookaheadopd`
+  - when privileged teachers as thinking switches / reverse alignment (TRA; not VISTA / not NSD) → `method:teacher-reversal-alignment`
   - when three-signal fusion of verifier + teacher discrepancy + teacher adaptation (MOPA; not Open-MOPD default / not OPDVR) → `method:mopa`
   - when more informed RAG teachers, less reliable OPD (gold evidence vs answer-only) → `paper:privileged-opd-rag`
   - when uniform merge then short full-vocab reverse-KL MOPD (Uni-MOPD; not Open-MOPD default / not BaC-MOPD) → `method:uni-mopd`
@@ -2156,7 +2168,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - when symmetric GDN-2 erase / decay-regulated residual write (Stable GDN-2; not Mamba-2 from scratch / not GGA-PW / not PACE) → `method:stable-gdn-2`
 
 ### task:llm-pretraining-optimization — Large Language Model Pretraining Optimization
-- **SOTA**: `method:muon2` `2611.27193` (as_of 2026-08-26) — Moonlight 7B Pretraining / FineWeb: ~2x token efficiency vs AdamW
+- **SOTA**: `method:muon2` `2611.41906` (as_of 2026-08-26) — Moonlight 7B Pretraining / FineWeb: ~2x token efficiency vs AdamW
   - do not use when contract mHC permutation bases toward the Birkhoff barycenter (cmHC; not SimpleHC / not mHC default) → `method:cmhc`
   - do not use when shared n-gram tables with layer-wise rescale (Chorus; not Muon2) → `method:chorus`
   - do not use when Canon layers / local token mixing (not Muon2) → `method:canon-layers`
@@ -2202,6 +2214,9 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when history-adaptive spectral clipping of AdamW gradients (CAST-SSC) → `method:cast-ssc`
   - do not use when finite Newton-Schulz plus epsilon loses spectral max-margin → `paper:muon-ns-bias`
 - **Redirects**:
+  - when local ortho + on-demand global (Muon-LoGo; not Muon2 / not Polar Switch / not EnergyCal) → `method:muon-logo`
+  - when when and why Muon wins vs SGD / operator-nuclear norms / spectral noise concentration → `paper:muon-wins`
+  - when embedding table exempt from weight decay / table-gain mismatches → `paper:selective-weight-decay`
   - when grouped Hyper-Connection residual read/write (GHC; not cmHC / not SimpleHC / not TPHC) → `method:ghc`
   - when principal-random subspace Muon with linear rank reallocation (DRAM; not Muon2 / not SCALE subspace) → `method:dram`
   - when contract mHC permutation bases toward the Birkhoff barycenter (cmHC; not SimpleHC / not mHC default) → `method:cmhc`
@@ -2295,7 +2310,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - when text/vision/audio MoE mixing laws rather than the open text mix → `method:multimodal-data-mixtures`
 
 ### task:pretrain-dense-7b — Pretrain Dense ~7B Language Model from Scratch
-- **SOTA**: `method:muon2` `2611.27193` (as_of 2026-08-26) — Moonlight Scaling Laws / FineWeb Token Mix: ~2x token efficiency vs AdamW
+- **SOTA**: `method:muon2` `2611.41906` (as_of 2026-08-26) — Moonlight Scaling Laws / FineWeb Token Mix: ~2x token efficiency vs AdamW
   - do not use when contract mHC permutation bases toward the Birkhoff barycenter (cmHC; not SimpleHC / not mHC default) → `method:cmhc`
   - do not use when shared n-gram tables with layer-wise rescale (Chorus; not Muon2) → `method:chorus`
   - do not use when Canon layers / local token mixing (not Muon2) → `method:canon-layers`
@@ -2364,6 +2379,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when training-free MoE expert prune by routing entropy (SPARE) → `method:spare-moe`
 - **SOTA**: `method:kimi-k3` `2607.24653` (as_of 2026-08-26) — Frontier MoE Benchmarks & Long-Context Throughput: Frontier Co-Default SOTA
 - **Redirects**:
+  - when local ortho + on-demand global (Muon-LoGo; not V4 / not Muon2 / not EnergyCal) → `method:muon-logo`
   - when grouped Hyper-Connection residual read/write (GHC; not V4 / not cmHC / not TPHC) → `method:ghc`
   - when contract mHC permutation bases toward the Birkhoff barycenter (cmHC; not V4 / mHC default) → `method:cmhc`
   - when TP-grouped Hyper-Connections (TPHC; not V4 / mHC default) → `method:tphc`

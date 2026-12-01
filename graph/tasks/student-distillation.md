@@ -5,6 +5,14 @@ title: "Small Local Student Distillation from Strong Teacher"
 domain: "post-training"
 summary: "Distilling reasoning and conversational capabilities from multi-hundred-billion parameter frontier teachers into small local student models."
 redirects:
+  - when: "sampled-token OPD at decision forks + Bradley-Terry (FPD; not BranchOPD / not SAKI / not RouteOPD)"
+    to: "method:fork-preference-distillation"
+  - when: "progress-aware FKL/RKL from answer-readiness (Delta-OPD; not PivotOPD / not LookAheadOPD)"
+    to: "method:progress-aware-opd"
+  - when: "short-horizon lookahead at teacher-student action disagreements (LookAheadOPD; not Delta-OPD)"
+    to: "method:lookaheadopd"
+  - when: "privileged teachers as thinking switches / reverse alignment (TRA; not VISTA / not NSD)"
+    to: "method:teacher-reversal-alignment"
   - when: "three-signal fusion of verifier + teacher discrepancy + teacher adaptation (MOPA; not Open-MOPD default / not OPDVR)"
     to: "method:mopa"
   - when: "more informed RAG teachers, less reliable OPD (gold evidence vs answer-only)"
@@ -289,6 +297,10 @@ current_sota:
     value: "83.4% headroom recovery in a single deployable student"
     notes: "Open-MOPD (2608.19098) fixes multi-teacher imbalance with token-share balancing and gap-aware dynamic budgeting."
 methods:
+  - method:fork-preference-distillation
+  - method:progress-aware-opd
+  - method:lookaheadopd
+  - method:teacher-reversal-alignment
   - method:mopa
   - method:uni-mopd
   - method:care-opd
@@ -429,7 +441,7 @@ methods:
   - method:lmopd
   - method:latent-mopd
   - method:rp-opd
-last_reviewed: '2026-11-30'
+last_reviewed: '2026-12-01'
 tags:
   - post-training
   - distillation
@@ -444,6 +456,10 @@ Training small local students (1B–8B) from large teacher models (70B–405B) w
 
 ## SOTA Recommendation (as of 2026-09-09)
 
+- **Optional fork BT sampled-token OPD (not this matching default)**: `method:fork-preference-distillation` (`arXiv:2611.39843`). Soft-label Bradley-Terry at specialist/foil forks even when neither token is sampled. Qwen3-1.7B vs 4B/8B teachers +3.0 / +8.4 seven-bench avg vs vanilla OPD; Qwen3-4B three-domain +4.6, stable 240 updates vs vanilla degenerates ~180. Distinct from BranchOPD / SAKI / RouteOPD. No public code. Does not replace OPD.
+- **Optional progress-aware FKL/RKL OPD (not this matching default)**: `method:progress-aware-opd` (`arXiv:2611.40952`). Answer-readiness switch; reverse KL on progressing steps, forward KL on low-progress. Qwen3.5-4B OmniGAIA 40.8%→45.4%; budget exhaustion 15.3%→9.8% (rel −35.9%). Mention on `task:outcome-only-long-horizon-agent-rl`. Distinct from PivotOPD / CARE-OPD / State-OPD / LookAheadOPD. Supplementary code only. Does not replace OPD or CANOPY.
+- **Related env-action lookahead OPD (not this matching default)**: `method:lookaheadopd` (`arXiv:2611.38242`) on `task:outcome-only-long-horizon-agent-rl`. Short-horizon progress at teacher/student action disagreements. 4B student > 30B teacher. Distinct from Delta-OPD. No public code. Does not replace OPD or CANOPY.
+- **Related privileged-teacher reversal (not this matching default)**: `method:teacher-reversal-alignment` (`arXiv:2611.38946`) on `task:privileged-teacher-opsd`. Drive the student away from a gold-solution teacher. Qwen3-4B mean Avg@16 74.7 vs OPSD 51.7. Code qiangqiang-he/thinking-switches. Distinct from VISTA / NSD. Does not replace OPD or VISTA.
 - **Optional three-signal fusion (not this matching default)**: `method:mopa` (`arXiv:2611.37385`). Verifier + discrepancy + teacher-adaptation; Bayesian posterior mean. 79.9% of tokens with three nonzero signals conflict. Qwen3-4B teacher-norm avg 104.06 vs γOPD +1.60; 1.7B 78.62; multi-teacher TotalAvg 105.76 vs γOPD +1.38; vs STAPO +6.76 accuracy. Paper γOPD / Open-MOPD is not the library 83.4% bake-off. Mention on `task:math-code-rl-dense`. Distinct from OPDVR / DiffGate / CORD / VOPD. No public code. Does not replace OPD or Open-MOPD.
 - **Gotcha (more informed RAG teachers, less reliable OPD)**: `paper:privileged-opd-rag` (`arXiv:2611.36826`). Gold evidence vs answer-only: HotpotQA F1 −2.05, MuSiQue −2.72, 2Wiki +0.13. Matching scored sequence contracts 93.8–99.3% of the SFT–OPD gradient-coherence gap. Mention on `task:privileged-teacher-opsd`. No public code. Does not retarget OPD or VISTA.
 - **Optional uniform-merge then short MOPD (not this matching default)**: `method:uni-mopd` (`arXiv:2611.34397`). Uniform merge of same-base specialists already matches 200 MOPD updates on the base; short full-vocab reverse-KL then outperforms Open-MOPD at 3.3× wall-clock vs released Open-MOPD code. Paper Open-MOPD is not the library 83.4% bake-off. Checkpoints AmberHeart/Uni-MOPD; train framework announced. Distinct from BaC-MOPD / training-free OPD. Does not replace Open-MOPD or OPD.

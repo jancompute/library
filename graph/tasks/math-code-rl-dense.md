@@ -19,6 +19,10 @@ out_of_scope:
   - "Cancellation-aware off-policy sequence masking (CARM)"
   - "MCMC projection sampling then ordinary SFT (Sampling SFT)"
 redirects:
+  - when: "Thompson-sampled GRPO prompt curriculum / zero-variance groups (TSC; not NGU / not ThinkPrior / not Pass@1 CISPO)"
+    to: "method:tsc-grpo"
+  - when: "train the sampler not the trainer / replay hidden states logits routing (Sampler Replay; not TRACE / not Gumbel / not Pass@1 CISPO)"
+    to: "method:sampler-replay"
   - when: "nearest-verified-program SFT on failed GRPO rollouts (Repair Witnesses; not Pass@1 CISPO / not PICO / not GRAFT)"
     to: "method:repair-witnesses"
   - when: "activation-fitted QR projection for 24GB RLVR (PocketRL / ActGRA; not Pass@1 CISPO / not SCALE)"
@@ -237,6 +241,8 @@ current_sota:
     value: "Default SOTA for Dense RL"
     notes: "CISPO via MiniMax-M1 (2506.13585) + ScaleRL (2510.13786)."
 methods:
+  - method:tsc-grpo
+  - method:sampler-replay
   - method:repair-witnesses
   - method:pocketrl
   - method:mopa
@@ -345,7 +351,7 @@ methods:
   - method:mesh-learning
   - method:opsft
   - method:rgpo
-last_reviewed: '2026-11-30'
+last_reviewed: '2026-12-01'
 tags:
   - post-training
   - reasoning
@@ -361,6 +367,8 @@ Training dense language models to generate long chains of thought (CoT) and veri
 
 ## SOTA Recommendation (as of 2026-09-09)
 
+- **Optional Thompson-sampled GRPO curriculum (not Pass@1 CISPO)**: `method:tsc-grpo` (`arXiv:2611.39369`). Before-generation prediction of which prompts will have varied rewards. ~32% more accuracy gain; 55–96% fewer zero-variance groups; DAPO ~2× rollouts. Code +28%; 63% of uniform rollouts to best held-out. Distinct from NGU / ThinkPrior / AdaRoll / FADE / C-GRPO / DataFlex-RL. No public code. Does not replace CISPO.
+- **Related sampler-gradient replay (not Pass@1 CISPO)**: `method:sampler-replay` (`arXiv:2611.41862`) on `task:fp4-rl-train-rollout-alignment`. Train the sampler; Score Centering is logits-only special case. No public code. Does not replace CISPO or TRACE / TRIAGE.
 - **Optional nearest-verified-program SFT on failed GRPO rollouts (not Pass@1 CISPO)**: `method:repair-witnesses` (`arXiv:2611.35651`). Teacher-free bank of nearest verified programs. HumanEval+ T=0.2 73.2–82.2% vs GRPO 37.1–58.2 points below; 19/19 wins. Qwen3-14B Hanoi-Hard 93.6% in 230 calls vs GRPO 68.3% at 1600; 6.5× GPU. Mention on `task:all-zero-verifier-groups`. Distinct from VeriGate / SPLICE / GRAFT / PICO / projected-distillation / SRD. No public code. Does not replace CISPO.
 - **Related 24GB RLVR memory stack (not Pass@1 CISPO)**: `method:pocketrl` (`arXiv:2611.37942`) on `task:full-param-memory-efficient-pretrain`. ActGRA rank 128 retains 45% vs LoGRA random 7%. 7B 113→18 GiB. MATH-500 79.9±0.6 vs LoGRA 77.6±0.4. Code dualverse-ai/pocketrl. Does not replace CISPO or SCALE.
 - **Related three-signal OPD fusion (not Pass@1 CISPO)**: `method:mopa` (`arXiv:2611.37385`) on `task:student-distillation`. vs STAPO RLVR +6.76 accuracy at 4B. 79.9% of three-signal tokens conflict. No public code. Does not replace CISPO or OPD.
