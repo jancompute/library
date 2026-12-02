@@ -11,6 +11,8 @@ out_of_scope:
   - "Unlabeled existing math problems (u-OPSD)"
   - "Test-time unlabeled adaptation (TTPO)"
 redirects:
+  - when: "zero-data on-policy self-evolution / synthesizer GRPO plus privileged OPSD of self-written hints (OPSE; not J-Zero default)"
+    to: "method:opse"
   - when: "adaptive task refresh for zero-data multimodal RSI (A-RSI)"
     to: "method:a-rsi"
   - when: "on-policy self-training from self-generated QA pairs (no external teacher or labeled set)"
@@ -33,6 +35,7 @@ current_sota:
     value: "Verifiable 54.38 / 58.55; unverifiable 20.81 / 23.41"
     notes: "J-Zero (2608.26582) vs R-Zero 49.64/54.99 and 12.66/15.54, G-Zero 47.41/53.07 and 10.89/15.31, base 44.91/50.67 and 9.58/13.23. Stated average gains +4.2 verifiable and +8.0 unverifiable."
 methods:
+  - method:opse
   - method:a-rsi
   - method:op-self-training
   - method:longzero
@@ -42,7 +45,7 @@ methods:
   - method:cispo
   - method:self-play-pretraining
   - method:synth
-last_reviewed: '2026-10-30'
+last_reviewed: '2026-12-02'
 tags:
   - post-training
   - self-evolution
@@ -62,6 +65,7 @@ Improve a language model with zero external training tasks or labels. A Challeng
 - **Evaluation Pitfalls**: Do not confuse with unlabeled post-training on an existing problem corpus (`task:label-free-reasoner-posttrain` / `method:u-opsd`) or test-time adaptation (`task:label-free-test-time-reasoner` / `method:ttpo`). Those start from given prompts; this task generates the curriculum from scratch.
 
 ## SOTA Recommendation (as of 2026-08-31)
+- **Optional synthesizer GRPO plus hinted OPSD (not this Challenger-Solver-Judge default)**: `method:opse` (`arXiv:2612.00577`). Synthesizer writes problem+hint; reward is hint-induced FKL only if majority answer is preserved and vote share rises. One round +1.5–3.3 pts vs ≤0.7 R-Zero/G-Zero and ≤0.3 OPSD/GRPO on DeepMath. Qwen3-4B 55.7%→59.0% (1 round)→62.6% (3 rounds). Code GasolSun36/OPSE. Mention on `task:privileged-teacher-opsd`. Distinct from J-Zero / VISTA / OPSA. Does not replace J-Zero.
 - **Primary Method**: **J-Zero** (`method:j-zero`, `paper:j-zero` `arXiv:2608.26582`) for Challenger–Solver–Judge co-evolution from zero data.
 - **Not This Task**: `method:u-opsd` remains the unlabeled existing-math-problems default; `method:ttpo` remains test-time; `method:cispo` / `method:sapo` / `method:sao` remain labeled and agentic RL defaults.
 - **Not this task (pretrain from zero natural text)**: `method:self-play-pretraining` (`arXiv:2609.30063`) on `task:zero-natural-data-self-play-pretrain`. UTM generator + byte NTP from random init. Does not retarget J-Zero.

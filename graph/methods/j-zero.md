@@ -8,6 +8,9 @@ sota_for:
   - task:data-free-self-evolution
 supersedes: []
 do_not_use_for:
+  - when: 'zero-data on-policy self-evolution / synthesizer GRPO plus privileged OPSD of self-written hints (OPSE; not J-Zero default)'
+    reason: 'J-Zero remains Challenger-Solver-Judge; OPSE is synthesizer GRPO plus hinted OPSD'
+    use_instead: method:opse
   - when: 'adaptive task refresh for zero-data multimodal RSI (A-RSI)'
     reason: 'J-Zero remains Challenger-Solver-Judge; A-RSI refreshes a multimodal task pool'
     use_instead: method:a-rsi
@@ -18,6 +21,7 @@ do_not_use_for:
     reason: "J-Zero remains Challenger-Solver-Judge; LongZero is long-context RLVR on model-proposed verifiable tasks"
     use_instead: "method:longzero"
 papers:
+  - paper:opse
   - paper:j-zero
 recipes:
   - recipe:j-zero

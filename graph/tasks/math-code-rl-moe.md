@@ -5,6 +5,8 @@ title: "Mathematical and Code RL Reasoning (MoE Policies)"
 domain: "post-training"
 summary: "Reinforcement learning for large-scale sparse Mixture-of-Experts (MoE) reasoning models."
 redirects:
+  - when: "sequence-level score centering / optional-stopping mean-one running ratio (SeqSC; not SAPO default / not RSC)"
+    to: "method:seqsc"
   - when: "two-stage OT baseline + budget-neutral token credit (TACE; not SAPO default)"
     to: "method:tace"
   - when: "exact-KL prefix importance-ratio clipping (EPIC)"
@@ -29,6 +31,7 @@ current_sota:
     value: "Default SOTA for MoE/VL RL"
     notes: "SAPO (2511.20347); GSPO only if Qwen3.5-Omni Talker."
 methods:
+  - method:seqsc
   - method:tace
   - method:epic
   - method:moevolve
@@ -43,7 +46,7 @@ methods:
   - method:cis-rl
   - method:carm
   - method:hierarchical-moe-routing-control
-last_reviewed: '2026-10-30'
+last_reviewed: '2026-12-02'
 tags:
   - post-training
   - reasoning
@@ -57,6 +60,7 @@ tags:
 Training sparse Mixture-of-Experts policies with reinforcement learning where dynamic expert routing introduces variance in token-level importance weights.
 
 ## SOTA Recommendation (as of 2026-08-26)
+- **Optional sequence-level score centering (not SAPO default)**: `method:seqsc` (`arXiv:2612.02448`) on `task:fp4-rl-train-rollout-alignment`. Optional stopping on a mean-one running ratio. +14.6 / +12.7 / +6.6 vs token-level SC for Seq-TIS / GSPO / TOPR. Distinct from RSC / Grace / TRACE. No public code. Does not replace SAPO.
 - **Primary Method**: **SAPO** (`method:sapo`, 2511.20347, ms-swift `loss_type=sapo`).
 - **Omni / Talker**: **GSPO** (`method:gspo`) only if training Qwen3.5-Omni Talker (`paper:qwen35-omni`).
 - **Optional router soft-anchor**: `method:rpb` (`arXiv:2609.08115`). Active MoE post-train routing candidate. Does not replace SAPO.

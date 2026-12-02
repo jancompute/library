@@ -7,6 +7,9 @@ status: active
 sota_for: []
 supersedes: []
 do_not_use_for:
+  - when: 'sequence-level score centering / optional-stopping mean-one running ratio (SeqSC; not RSC)'
+    reason: 'RSC is reverse-KL token-level score centering; SeqSC is sequence-level optional-stopping centering'
+    use_instead: method:seqsc
   - when: 'variable environment latency / async stragglers'
     reason: 'SAO remains the async algorithm; RSC is reverse-KL score centering on off-policy IS, not straggler replay'
     use_instead: method:sao
@@ -21,8 +24,9 @@ do_not_use_for:
     use_instead: method:canopy
 assumptions:
   - 'Stale / off-policy token IS where score centering alone still drifts. Paper: Qwen3-4B-Base agentic; sampler refresh R=64. GitHub BiEchi/rsc size 0 as of 2026-11-18. Distinct from paper:score-centering-pg (does not supersede that note).'
-last_reviewed: '2026-11-18'
+last_reviewed: '2026-12-02'
 papers:
+- paper:seqsc
 - paper:rsc
 recipes:
 - recipe:rsc

@@ -19,6 +19,8 @@ out_of_scope:
   - "Cancellation-aware off-policy sequence masking (CARM)"
   - "MCMC projection sampling then ordinary SFT (Sampling SFT)"
 redirects:
+  - when: "sequence-level score centering / optional-stopping mean-one running ratio (SeqSC; not Pass@1 CISPO / not RSC)"
+    to: "method:seqsc"
   - when: "Thompson-sampled GRPO prompt curriculum / zero-variance groups (TSC; not NGU / not ThinkPrior / not Pass@1 CISPO)"
     to: "method:tsc-grpo"
   - when: "train the sampler not the trainer / replay hidden states logits routing (Sampler Replay; not TRACE / not Gumbel / not Pass@1 CISPO)"
@@ -241,6 +243,7 @@ current_sota:
     value: "Default SOTA for Dense RL"
     notes: "CISPO via MiniMax-M1 (2506.13585) + ScaleRL (2510.13786)."
 methods:
+  - method:seqsc
   - method:tsc-grpo
   - method:sampler-replay
   - method:repair-witnesses
@@ -351,7 +354,7 @@ methods:
   - method:mesh-learning
   - method:opsft
   - method:rgpo
-last_reviewed: '2026-12-01'
+last_reviewed: '2026-12-02'
 tags:
   - post-training
   - reasoning
@@ -367,6 +370,7 @@ Training dense language models to generate long chains of thought (CoT) and veri
 
 ## SOTA Recommendation (as of 2026-09-09)
 
+- **Related sequence-level score centering (not Pass@1 CISPO)**: `method:seqsc` (`arXiv:2612.02448`) on `task:fp4-rl-train-rollout-alignment`. Optional stopping on a mean-one running ratio. +14.6 / +12.7 / +6.6 vs token-level SC for Seq-TIS / GSPO / TOPR. Distinct from RSC / Grace / TRACE. No public code. Does not replace CISPO.
 - **Optional Thompson-sampled GRPO curriculum (not Pass@1 CISPO)**: `method:tsc-grpo` (`arXiv:2611.39369`). Before-generation prediction of which prompts will have varied rewards. ~32% more accuracy gain; 55–96% fewer zero-variance groups; DAPO ~2× rollouts. Code +28%; 63% of uniform rollouts to best held-out. Distinct from NGU / ThinkPrior / AdaRoll / FADE / C-GRPO / DataFlex-RL. No public code. Does not replace CISPO.
 - **Related sampler-gradient replay (not Pass@1 CISPO)**: `method:sampler-replay` (`arXiv:2611.41862`) on `task:fp4-rl-train-rollout-alignment`. Train the sampler; Score Centering is logits-only special case. No public code. Does not replace CISPO or TRACE / TRIAGE.
 - **Optional nearest-verified-program SFT on failed GRPO rollouts (not Pass@1 CISPO)**: `method:repair-witnesses` (`arXiv:2611.35651`). Teacher-free bank of nearest verified programs. HumanEval+ T=0.2 73.2–82.2% vs GRPO 37.1–58.2 points below; 19/19 wins. Qwen3-14B Hanoi-Hard 93.6% in 230 calls vs GRPO 68.3% at 1600; 6.5× GPU. Mention on `task:all-zero-verifier-groups`. Distinct from VeriGate / SPLICE / GRAFT / PICO / projected-distillation / SRD. No public code. Does not replace CISPO.

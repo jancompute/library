@@ -12,6 +12,9 @@ supersedes:
   - method:olmo-2-curriculum
   - method:tulu3-rlvr
 do_not_use_for:
+  - when: 'LLM+spec HTML→train text then distilled GC-Cascade (Generative Curation; not the open mix)'
+    reason: 'OLMo-3 remains the open mix default; Generative Curation is LLM+spec HTML filtering then a distilled cascade'
+    use_instead: method:generative-curation
   - when: 'assistant-turn replay during factual FT (InstructReplay; not DCO / not OLMo-3 default)'
     reason: 'OLMo-3 remains the open instruct stack; InstructReplay matches frozen M0 on saved assistant turns during factual FT'
     use_instead: method:instructreplay
@@ -61,6 +64,7 @@ do_not_use_for:
     reason: "OLMo-3 remains the open instruct stack; OnePO is RL-only domain adaptation"
     use_instead: "method:onepo"
 papers:
+  - paper:generative-curation
   - paper:tune-for-retention
   - paper:instructreplay
   - paper:sycophancy-from-sft
@@ -83,7 +87,7 @@ claims:
     date: "2026-08-26"
     verified: true
     notes: "Dolma-3 multi-trillion token open mix + Dolci curated SFT and verifiable reward alignment."
-last_reviewed: '2026-11-27'
+last_reviewed: '2026-12-02'
 tags:
   - pretraining
   - open-data

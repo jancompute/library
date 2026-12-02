@@ -9,6 +9,12 @@ sota_for:
 supersedes:
   - method:on-policy-distillation
 do_not_use_for:
+  - when: 'adaptive OPD / prefix replay of teacher histories (AdaOPD; not CARE-OPD student-prefix replay)'
+    reason: 'OPD remains live reverse-KL matching; AdaOPD samples teacher histories with adaptive q_a'
+    use_instead: method:adaopd
+  - when: 'time-reversal OPD for Video-LLMs (TROD; not text OPD default)'
+    reason: 'OPD remains text matching; TROD pulls on matching order and pushes on reverse for Video-LLMs'
+    use_instead: method:trod
   - when: 'prefix-replay OPD (CARE-OPD; not SWE-OPD / not CARE-PO)'
     reason: 'OPD remains live reverse-KL matching; CARE-OPD replays student prefixes into a teacher then gates by confidence'
     use_instead: method:care-opd
@@ -270,8 +276,10 @@ do_not_use_for:
   - when: "rubric-privileged OPD warm start before rubric-based RL"
     reason: "OPD remains matching distillation; RP-OPD is a rubric-privileged warm start then rubric RL"
     use_instead: "method:rp-opd"
-last_reviewed: '2026-11-23'
+last_reviewed: '2026-12-02'
 papers:
+  - paper:adaopd
+  - paper:trod
   - paper:care-opd
   - paper:uni-mopd
   - paper:cot-proxy

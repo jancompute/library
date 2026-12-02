@@ -7,6 +7,9 @@ status: active
 sota_for: []
 supersedes: []
 do_not_use_for:
+- when: 'on-policy endpoint-distillation of remaining velocity (VaRL; not SERF endpoint re-noise)'
+  reason: 'SERF re-noises endpoints then regresses velocity; VaRL distills remaining trajectory from frozen full rollouts'
+  use_instead: method:varl
 - when: 'aligning text-to-image diffusion or flow models with rewards (DiffusionOPSD default)'
   reason: 'DiffusionOPSD remains the first hop; SERF is endpoint re-noise then velocity regression'
   use_instead: method:diffusion-opsd
@@ -18,8 +21,9 @@ do_not_use_for:
   use_instead: method:mend
 assumptions:
 - 'SD3.5-M LoRA, PickScore / HPSv2.1, ~3 GPU hours. As few as 5 ODE steps per training rollout. Code francescoshox/simple-endpoint-reward-finetuning as of 2026-11-30.'
-last_reviewed: '2026-11-30'
+last_reviewed: '2026-12-02'
 papers:
+- paper:varl
 - paper:serf
 recipes:
 - recipe:serf

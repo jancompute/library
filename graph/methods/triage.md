@@ -7,6 +7,12 @@ status: active
 sota_for: []
 supersedes: []
 do_not_use_for:
+  - when: 'refresh vs reweight for lag vs engine discrepancy / leak from top-K logp (Grace; not TRACE/TRIAGE default / not DLC)'
+    reason: 'TRIAGE remains NVFP4 dual-active; Grace is refresh vs reweight on leak from top-K logp'
+    use_instead: method:grace
+  - when: 'sequence-level score centering / optional-stopping mean-one running ratio (SeqSC; not TRACE/TRIAGE default / not RSC)'
+    reason: 'TRIAGE remains NVFP4 dual-active; SeqSC is sequence-level centering of IS weights'
+    use_instead: method:seqsc
   - when: 'shared-Gumbel sampler/trainer token substitution (Gumbel Substitution; not TRACE/TRIAGE default)'
     reason: 'TRIAGE remains NVFP4 dual-active with trusted engines; Gumbel substitution removes untrusted-sampler drift without q(y)'
     use_instead: method:gumbel-substitution
@@ -31,8 +37,10 @@ do_not_use_for:
 assumptions:
   - "Native NVFP4 RL. Paper: Qwen3-4B / 30B-A3B; >34500 GPU-h B300."
   - "No official GitHub as of 2026-10-07."
-last_reviewed: "2026-11-23"
+last_reviewed: "2026-12-02"
 papers:
+  - paper:grace
+  - paper:seqsc
   - paper:gumbel-substitution
   - paper:triage
 recipes:

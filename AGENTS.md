@@ -111,7 +111,8 @@ task:long-context-prompt-offload -> method:rlm (2611.31258, 2025-12)
   when long tool/web/SWE trajectory with folding -> task:long-horizon-tool-agent
   when post-train sparse attention / context ranking under a fixed budget -> task:posttrain-attention-sparsification
   when trained self-call + range-read harness (8K window matching a 1M native model on long docs) -> method:tacm
-task:long-horizon-tool-agent -> method:foldgrpo (2611.31258, 2025-10)
+task:long-horizon-tool-agent -> method:foldgrpo (2611.41420, 2025-10)
+  when deferred summarization + suffix-compatibility local reward (SuffiCE; not FoldGRPO folding / not RECAP) -> method:suffice
   when behavior-distortion compaction RL (RECAP; not FoldGRPO folding / not RLM) -> method:recap
   when dumped corpus much larger than the window -> task:long-context-prompt-offload
   when SWE harness without folding -> task:software-engineering-agent-harness
@@ -207,7 +208,8 @@ task:pixel-diffusion-pretrain -> method:representation-guidance (2610.12978, 202
   when aligning text-to-image diffusion or flow models with rewards -> task:posttrain-diffusion
   when continuous diffusion language model pretrain (not pixel DiT) -> task:continuous-diffusion-lm-pretrain
   when recycle an AR post-training weight delta onto a converted dLLM -> task:diffusion-lm-ar-delta-recycle
-task:posttrain-diffusion -> method:diffusion-opsd (2611.30986, 2026-08-27) + method:self-opd (2611.30986, 2026-08-28)
+task:posttrain-diffusion -> method:diffusion-opsd (2611.40610, 2026-08-27) + method:self-opd (2611.40610, 2026-08-28)
+  when on-policy endpoint-distillation of remaining velocity from frozen full rollouts (VaRL; not DiffusionOPSD default / not SERF) -> method:varl
   when prefix-sparse diffusion OPD / step-1 prefix editing rollouts (PrefixOPD; not DiffusionOPSD default / not Self-OPD) -> method:prefixopd
   when simple endpoint reward finetuning / re-noise endpoints then regress velocity (SERF; not DiffusionOPSD default) -> method:serf
   when instantaneous trajectory distribution matching for diffusion RL (iTDM; not DiffusionOPSD default) -> method:itdm
@@ -350,7 +352,10 @@ task:agent-continual-learning -> method:aclarena (2611.34703, 2026-09-23)
   when chronological pretraining knowledge / specialists that need fewer update steps -> method:specialists-learn-faster
   when quota MixRL + tri-buffer sampling for agentic skill add (Maco-RL; not LoRA experts) -> method:maco-rl
   when SFT forgets less at lower LR and batch (Tune for Retention) -> paper:tune-for-retention
-task:agentic-async-rl -> method:sao (2611.34703, 2026-08-26)
+task:agentic-async-rl -> method:sao (2612.02058, 2026-08-26)
+  when refresh vs reweight for lag vs engine discrepancy / leak from top-K logp (Grace; not async stragglers / not TRACE / not DLC) -> method:grace
+  when original Gradient-Aware Scheduling coupling / record behavior logp then clip (GAS replication; not a method) -> paper:gradient-aware-scheduling
+  when sequence-level score centering / optional-stopping mean-one running ratio (SeqSC; not async stragglers / not RSC) -> method:seqsc
   when train the sampler not the trainer / replay hidden states logits routing (Sampler Replay; not async stragglers / not TRACE) -> method:sampler-replay
   when all-fail GRPO splice salvage (SPLICE; not async stragglers) -> method:splice
   when quota MixRL + tri-buffer sampling for agentic skill add (Maco-RL; not async stragglers) -> method:maco-rl
@@ -445,7 +450,8 @@ task:cross-tokenizer-opd -> method:cross-tokenizer-opd (2611.21020, 2026-10-07)
   when same-tokenizer single-teacher matching distillation -> task:student-distillation
   when privileged same-size gold teacher OPSD -> task:privileged-teacher-opsd
   when OPD used for safety alignment / backdoor transfer risk -> paper:opd-safety-backdoor
-task:data-free-self-evolution -> method:j-zero (2608.26582, 2026-08-31)
+task:data-free-self-evolution -> method:j-zero (2612.00577, 2026-08-31)
+  when zero-data on-policy self-evolution / synthesizer GRPO plus privileged OPSD of self-written hints (OPSE; not J-Zero default) -> method:opse
   when adaptive task refresh for zero-data multimodal RSI (A-RSI) -> method:a-rsi
   when on-policy self-training from self-generated QA pairs (no external teacher or labeled set) -> method:op-self-training
   when zero-data long-context RL from self-proposed tasks (LongZero) -> method:longzero
@@ -453,12 +459,14 @@ task:data-free-self-evolution -> method:j-zero (2608.26582, 2026-08-31)
   when seed-grounded synthetic single-stage pretraining from Wikipedia/Wikibooks seeds -> task:synthetic-single-stage-pretrain
   when unlabeled existing math problems with majority-vote pseudo-solutions -> task:label-free-reasoner-posttrain
   when test-time adaptation on unlabeled queries -> task:label-free-test-time-reasoner
-task:direct-preference-alignment -> method:olmo-3 (2611.34579, 2026-08-26)
+task:direct-preference-alignment -> method:olmo-3 (2612.02061, 2026-08-26)
   when single-pair delta-learning generator bias in DPO -> paper:delta-learning-limits
   when preference-optimization vocabulary collapse from common-mode hidden offsets (ECHO) -> paper:echo-vocab-collapse
   when DPO hyperparameter landscape and transfer across scale -> paper:dpo-hp-landscape
 task:distill-reasoner-verifier -> method:opdvr (2608.24696, 2026-08-27)
-task:fp4-rl-train-rollout-alignment -> method:trace (2611.27375, 2026-10-07) + method:triage (2611.27375, 2026-10-07)
+task:fp4-rl-train-rollout-alignment -> method:trace (2612.02058, 2026-10-07) + method:triage (2612.02058, 2026-10-07)
+  when refresh vs reweight for lag vs engine discrepancy / leak from top-K logp (Grace; not TRACE/TRIAGE default / not DLC) -> method:grace
+  when sequence-level score centering / optional-stopping mean-one running ratio (SeqSC; not TRACE/TRIAGE default / not RSC) -> method:seqsc
   when train the sampler not the trainer / replay hidden states logits routing (Sampler Replay; not TRACE/TRIAGE default / not Gumbel) -> method:sampler-replay
   when shared-Gumbel sampler/trainer token substitution (Gumbel Substitution; not TRACE/TRIAGE default) -> method:gumbel-substitution
   when stochastic rounding on FP32→BF16 RLVR shadow (BF16+SR; not TRACE/TRIAGE default) -> method:bf16-sr
@@ -474,7 +482,7 @@ task:fp4-rl-train-rollout-alignment -> method:trace (2611.27375, 2026-10-07) + m
   when MoE/VL RLVR loss rather than FP4 train–rollout alignment -> task:math-code-rl-moe
   when production post-train stack rather than FP4 RL numerics -> task:frontier-rl-posttrain-stack
   when INT4 KV-cache async RLVR rollouts with INT8 sink/recent protection (not NVFP4 train–rollout mismatch) -> method:kv4-rl
-task:instruct-sft-alignment -> method:olmo-3 (2611.34579, 2026-08-26) + method:nemotron-cascade-2 (2603.19220, 2026-08-26)
+task:instruct-sft-alignment -> method:olmo-3 (2612.02061, 2026-08-26) + method:nemotron-cascade-2 (2603.19220, 2026-08-26)
   when assistant-turn replay during factual FT (InstructReplay; not DCO / not OLMo-3 default) -> method:instructreplay
   when LoRA-probe SFT data selection (SFTProbe) -> method:sftprobe
   when steering-vector residual-stream hook in SFT/distill (SV-Training) -> method:sv-training
@@ -495,7 +503,8 @@ task:label-free-reasoner-posttrain -> method:u-opsd (2611.20691, 2026-08-28)
   when majority-vote unsupervised RLVR collapse from cross-task coupling -> paper:unsupervised-rlvr-collapse
 task:label-free-test-time-reasoner -> method:ttpo (2608.27448, 2026-08-28)
   when multiple-solution test-time RL that breaks the frequency conflict (MS-TTRL) -> method:ms-ttrl
-task:math-code-rl-dense -> method:cispo (2611.27227, 2026-08-26)
+task:math-code-rl-dense -> method:cispo (2612.02448, 2026-08-26)
+  when sequence-level score centering / optional-stopping mean-one running ratio (SeqSC; not Pass@1 CISPO / not RSC) -> method:seqsc
   when Thompson-sampled GRPO prompt curriculum / zero-variance groups (TSC; not NGU / not ThinkPrior / not Pass@1 CISPO) -> method:tsc-grpo
   when train the sampler not the trainer / replay hidden states logits routing (Sampler Replay; not TRACE / not Gumbel / not Pass@1 CISPO) -> method:sampler-replay
   when nearest-verified-program SFT on failed GRPO rollouts (Repair Witnesses; not Pass@1 CISPO / not PICO / not GRAFT) -> method:repair-witnesses
@@ -603,7 +612,8 @@ task:math-code-rl-dense -> method:cispo (2611.27227, 2026-08-26)
   when routed off-mode GRPO diversity (ROAM-GRPO; not Pass@1 CISPO) -> method:roam-grpo
   when single-rollout token credit via causal vs hindsight JSD (HP-RLVR) -> method:hp-rlvr
   when scale RLVR EMA beta with eta so eta/(1-beta) stays in a safe regime -> method:rlvr-momentum
-task:math-code-rl-moe -> method:sapo (2511.20347, 2026-08-26)
+task:math-code-rl-moe -> method:sapo (2612.02448, 2026-08-26)
+  when sequence-level score centering / optional-stopping mean-one running ratio (SeqSC; not SAPO default / not RSC) -> method:seqsc
   when two-stage OT baseline + budget-neutral token credit (TACE; not SAPO default) -> method:tace
   when exact-KL prefix importance-ratio clipping (EPIC) -> method:epic
   when MoE bidirectional high-k then distill-back OPD (MoEvolve) -> method:moevolve
@@ -658,7 +668,9 @@ task:olympiad-math-posttrain -> method:nemotron-imo-gold (2609.10712, 2026-09-11
   when single-turn math/code Pass@1 RLVR -> task:math-code-rl-dense
   when general chat / instruct SFT -> task:instruct-sft-alignment
   when choosing the Nemotron 3 Ultra / frontier MoE architecture -> task:pretrain-moe-frontier
-task:outcome-only-long-horizon-agent-rl -> method:canopy (2611.34777, 2026-09-04)
+task:outcome-only-long-horizon-agent-rl -> method:canopy (2612.00078, 2026-09-04)
+  when adaptive OPD for multi-turn agents / prefix replay of teacher histories (AdaOPD; not CANOPY coverage / not CARE-OPD) -> method:adaopd
+  when deferred summarization + suffix-compatibility local reward (SuffiCE; not CANOPY coverage / not FoldGRPO / not RECAP) -> method:suffice
   when short-horizon lookahead at teacher-student action disagreements (LookAheadOPD; not CANOPY coverage / not Delta-OPD) -> method:lookaheadopd
   when progress-aware FKL/RKL from answer-readiness (Delta-OPD; not CANOPY coverage / not LookAheadOPD) -> method:progress-aware-opd
   when graph-grounded skill evolution without extra LLM generation (G-Skill; not CANOPY coverage / not ACE playbook) -> method:g-skill
@@ -741,7 +753,9 @@ task:passk-reasoning-coverage -> method:es-reasoning (2610.39295, 2026-08-31)
   when group-dependent coverage rewards / Team-GRPO (not ES-reasoning) -> method:team-grpo
   when routed off-mode GRPO diversity (ROAM-GRPO; not ES-reasoning) -> method:roam-grpo
   when pass@1 vs pass@k no-free-lunch under RLVR -> paper:rlvr-no-free-lunch
-task:privileged-teacher-opsd -> method:vista (2611.19925, 2026-08-31)
+task:privileged-teacher-opsd -> method:vista (2612.00577, 2026-08-31)
+  when zero-data on-policy self-evolution / synthesizer GRPO plus privileged OPSD of self-written hints (OPSE; not VISTA / not J-Zero default) -> method:opse
+  when time-reversal OPD for Video-LLMs (TROD; not gold-solution VISTA / not PhysOPSD / not OraRL) -> method:trod
   when privileged teachers as thinking switches / reverse alignment (TRA; not VISTA / not NSD / not Steer-Teacher) -> method:teacher-reversal-alignment
   when OPSD does not require verified privileged info / incorrect expert traces still help -> paper:opsd-incorrect-pi
   when more informed RAG teachers, less reliable OPD (gold evidence vs answer-only) -> paper:privileged-opd-rag
@@ -782,9 +796,11 @@ task:privileged-teacher-opsd -> method:vista (2611.19925, 2026-08-31)
   when hidden-state privileged OPSD after GRPO (PR-OPD / invisible advantage) -> method:pr-opd
   when system-prompt verbal regularization of a privileged teacher (VRSD) -> method:vrsd
   when self-distillation OOD: SDPO/OPSD gains largely do not transfer -> paper:self-distillation-ood
-task:reasoning-rl-alignment -> method:cispo (2611.27227, 2026-08-26) + method:sapo (2511.20347, 2026-08-26)
+task:reasoning-rl-alignment -> method:cispo (2612.02448, 2026-08-26) + method:sapo (2612.02448, 2026-08-26)
   when NO-THINK-mode GRPO gains that reactivate THINK-mode behavior -> paper:thinking-leakage
-task:student-distillation -> method:opd (2611.34756, 2026-08-26) + method:open-mopd (2611.34397, 2026-08-28)
+task:student-distillation -> method:opd (2612.00078, 2026-08-26) + method:open-mopd (2611.34397, 2026-08-28)
+  when adaptive OPD for multi-turn agents / prefix replay of teacher histories (AdaOPD; not CARE-OPD / not ReOPD) -> method:adaopd
+  when time-reversal OPD for Video-LLMs (TROD; not OraRL / not PhysOPSD) -> method:trod
   when sampled-token OPD at decision forks + Bradley-Terry (FPD; not BranchOPD / not SAKI / not RouteOPD) -> method:fork-preference-distillation
   when progress-aware FKL/RKL from answer-readiness (Delta-OPD; not PivotOPD / not LookAheadOPD) -> method:progress-aware-opd
   when short-horizon lookahead at teacher-student action disagreements (LookAheadOPD; not Delta-OPD) -> method:lookaheadopd
@@ -1098,7 +1114,8 @@ task:llm-pretraining-optimization -> method:muon2 (2611.41906, 2026-08-26)
   when nested width-elastic supernet at ~widest-subnet cost with μP-style HP transfer -> method:shell-elastic
   when history-adaptive spectral clipping of AdamW gradients (CAST-SSC; not CAST OPD) -> method:cast-ssc
   when finite Newton-Schulz plus epsilon loses Muon spectral max-margin -> paper:muon-ns-bias
-task:open-data-recipe -> method:olmo-3 (2611.34579, 2026-08-26)
+task:open-data-recipe -> method:olmo-3 (2612.02061, 2026-08-26)
+  when LLM+spec HTML→train text then distilled FastText/transformer/BERT cascade (GC-LLM / GC-Cascade / Atlantic-CC; not OLMo-3 default) -> method:generative-curation
   when domain inductive biases still matter in foundation pretraining mixes -> paper:domain-inductive-biases
   when synthetic rewrite scaling under compute and data constraints -> paper:synthetic-rewrite-laws
   when unique-token epoch / repetition geometry under a finite pretrain corpus (not the open mix) -> task:data-constrained-pretrain
@@ -1224,7 +1241,8 @@ task:train-moe-nvl72 -> method:mixture-of-kittens (2026-08-26)
 task:learned-video-compression -> method:dcvc-uf (2606.04410, 2026-08-26) + method:mlvc (2606.28027, 2026-08-26)
 task:neural-video-deploy -> method:mlvc (2606.28027, 2026-08-26)
 task:neural-video-gpu -> method:dcvc-uf (2606.04410, 2026-08-26)
-task:rl-video-mllm -> method:orarl (2608.20492, 2026-08-27)
+task:rl-video-mllm -> method:orarl (2612.01875, 2026-08-27)
+  when time-reversal OPD for Video-LLMs (TROD; not OraRL annotation-as-rollout / not PhysOPSD) -> method:trod
   when latent reward landing field from cross-modal geometry (Gaze-RL; not OraRL annotation-as-rollout) -> method:gaze-rl
   when turn-level GRPO remaining-return + turn-mean loss for streaming video (TurnWise) -> method:turnwise
   when multi-frame video GRPO / complementary frame sets (FrameGRPO) -> method:framegrpo
@@ -2235,6 +2253,24 @@ task:rl-video-mllm -> method:orarl (2608.20492, 2026-08-27)
 
 740. **Selective weight decay** (claim note, no new method): `paper:selective-weight-decay` (`arXiv:2611.40743`) on `task:llm-pretraining-optimization`. Table-exempt WD plus decayed gains: relative-step and raw-row mismatches. Decaying the table costs 0.04–0.06 nats on small nets. Complements `paper:massive-activation-lifecycle`. Does **not** retarget Muon2 or OLMo-3.
 
+741. **AdaOPD**: **AdaOPD** (`method:adaopd`, `arXiv:2612.00078`) on `task:student-distillation`. Active plug-in. Adaptive prefix replay of teacher histories. Qwen3-30B-A3B-Instruct → Qwen3-8B 100 updates 58.7 vs ReOPD 57.4 vs published online OPD 56.5. Mention on `task:outcome-only-long-horizon-agent-rl`. Distinct from CARE-OPD / ReOPD (not a library node). Code announced. Does **not** replace OPD or CANOPY.
+
+742. **OPSE**: **OPSE** (`method:opse`, `arXiv:2612.00577`) on `task:data-free-self-evolution`. Active plug-in. Synthesizer GRPO plus privileged OPSD of self-written hints. One round +1.5–3.3 pts vs ≤0.7 R-Zero/G-Zero and ≤0.3 OPSD/GRPO on DeepMath. Qwen3-4B 55.7%→59.0% (1 round)→62.6% (3 rounds). Code GasolSun36/OPSE. Mention on `task:privileged-teacher-opsd`. Distinct from J-Zero / VISTA / OPSA. Does **not** replace J-Zero.
+
+743. **TROD**: **TROD** (`method:trod`, `arXiv:2612.01875`) on `task:rl-video-mllm`. Active plug-in. Time-reversal OPD; pull on matching order, push on reverse. Qwen2.5-VL-7B avg 47.8→51.7; SFT+TROD 52.5; ArrowRL 52.1→54.5. Mentions on `task:student-distillation` / `task:privileged-teacher-opsd`. Distinct from OraRL / PhysOPSD / OPD. No public code. Does **not** replace OraRL.
+
+744. **Grace**: **Grace** (`method:grace`, `arXiv:2612.02058`) on `task:fp4-rl-train-rollout-alignment`. Active plug-in. Refresh vs reweight for lag vs engine discrepancy via leak from top-K logp. Highest accuracy in 9/9 settings; 7–9× fewer refreshes vs on-policy under stale sampler; +up to 4.4 pts vs SC+TIS under NVFP4. Mention on `task:agentic-async-rl`. Distinct from TRACE / TRIAGE / DLC / RSC / Sampler Replay / Gumbel. No public code. Does **not** replace TRACE / TRIAGE.
+
+745. **Generative Curation**: **Generative Curation** (`method:generative-curation`, `arXiv:2612.02061`) on `task:open-data-recipe`. Active plug-in. LLM+spec HTML→train text then distilled GC-Cascade. 13.5× tokens vs DCLM, 1.3× vs Nemotron-CC; up to 12.9% lower bpb; GC-Cascade 94.6% filter agreement. Code marin-community/generative-curation. Distinct from OLMo-3 / SYNTH. Does **not** replace OLMo-3.
+
+746. **SuffiCE**: **SuffiCE** (`method:suffice`, `arXiv:2611.41420`) on `task:long-horizon-tool-agent`. Active plug-in. Deferred summarization plus suffix-compatibility local reward. Qwen3-4B / Qwen2.5-7B-Instruct ALFWorld 87.6%/97.1%, WebShop 84.4%/89.0%, SciWorld 79.6%/85.1%; vs GRPO+compaction +2.6 to +7.3 pp. Code xxyQwQ/SuffiCE. Mention on `task:outcome-only-long-horizon-agent-rl`. Distinct from RECAP / FoldGRPO / MEMENTO. Does **not** replace FoldGRPO.
+
+747. **VaRL**: **VaRL** (`method:varl`, `arXiv:2611.40610`) on `task:posttrain-diffusion`. Active plug-in. On-policy endpoint-distillation of remaining velocity from frozen full rollouts. FLUX.1-dev 0.4229 HPSv2.1 and 78.58 GenEval; Wanx-T2V-14B 20-step aesthetic/motion GSB 44.33%/33.33% over pretrained. Distinct from DiffusionOPSD / Self-OPD / SERF / iTDM / PrefixOPD. No public code. Does **not** replace DiffusionOPSD or Self-OPD.
+
+748. **SeqSC**: **SeqSC** (`method:seqsc`, `arXiv:2612.02448`) on `task:fp4-rl-train-rollout-alignment`. Active plug-in. Sequence-level score centering via optional stopping on a mean-one running ratio. Fifteen mismatch settings vs SC +14.6 Seq-TIS / +12.7 GSPO / +6.6 TOPR. TOPR+SeqSC highest overall 73.4%. Mentions on `task:math-code-rl-moe` / `task:math-code-rl-dense` / `task:agentic-async-rl`. Distinct from token-level SC / RSC / Grace / TRACE. No public code. Does **not** replace TRACE / TRIAGE, SAPO, CISPO, or RSC. Does **not** supersede `paper:score-centering-pg`.
+
+749. **Gradient-Aware Scheduling** (claim note, no new method): `paper:gradient-aware-scheduling` (`arXiv:2612.00091`) on `task:agentic-async-rl`. Original coupling fails; record behavior logp, clip, keep data. 348 runs. Unfiltered async matches sync, 1.9× faster. Not a library method. Does **not** retarget SAO.
+
 
 ---
 
@@ -2977,6 +3013,15 @@ The knowledge graph encodes the following explicit supersession relationships:
 - `prefixopd` (2611.39838) is an active prefix-sparse diffusion OPD plug-in. Distinct from DiffusionOPSD / Self-OPD. It does not supersede `diffusion-opsd` or `self-opd`.
 - `paper:muon-wins` (2611.41906) is a Muon-vs-SGD complexity gotcha. Complements `paper:muon-structured-noise`. It does not retarget `muon2`.
 - `paper:selective-weight-decay` (2611.40743) is an embedding-table WD mismatch gotcha. Complements `paper:massive-activation-lifecycle`. It does not retarget `muon2` or `olmo-3`.
+- `adaopd` (2612.00078) is an active adaptive prefix-replay OPD plug-in. Distinct from CARE-OPD / ReOPD (not a library node). It does not supersede `opd` or `canopy`.
+- `opse` (2612.00577) is an active synthesizer-GRPO plus hinted OPSD plug-in. Distinct from J-Zero / VISTA / OPSA. It does not supersede `j-zero`.
+- `trod` (2612.01875) is an active time-reversal Video-LLM OPD plug-in. Distinct from OraRL / PhysOPSD / OPD. It does not supersede `orarl`.
+- `grace` (2612.02058) is an active refresh-vs-reweight mismatch plug-in. Distinct from TRACE / TRIAGE / DLC / RSC / Sampler Replay / Gumbel. It does not supersede `trace` or `triage`.
+- `generative-curation` (2612.02061) is an active LLM+spec HTML curation plug-in. Distinct from OLMo-3 / SYNTH. It does not supersede `olmo-3`.
+- `suffice` (2611.41420) is an active suffix-compatibility compaction-reward plug-in. Distinct from RECAP / FoldGRPO / MEMENTO. It does not supersede `foldgrpo`.
+- `varl` (2611.40610) is an active endpoint remaining-velocity distill plug-in. Distinct from DiffusionOPSD / Self-OPD / SERF / iTDM / PrefixOPD. It does not supersede `diffusion-opsd` or `self-opd`.
+- `seqsc` (2612.02448) is an active sequence-level score-centering plug-in. Distinct from token-level SC / RSC / Grace / TRACE. It does not supersede `trace`, `triage`, `sapo`, `cispo`, `rsc`, or `paper:score-centering-pg`.
+- `paper:gradient-aware-scheduling` (2612.00091) is an async GAS coupling gotcha. It does not retarget `sao`.
 
 
 ---

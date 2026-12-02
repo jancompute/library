@@ -9,6 +9,9 @@ sota_for:
 supersedes:
   - method:gspo
 do_not_use_for:
+  - when: "sequence-level score centering / optional-stopping mean-one running ratio (SeqSC; not SAPO default / not RSC)"
+    reason: "SAPO remains MoE/VL default; SeqSC is sequence-level centering of IS weights"
+    use_instead: "method:seqsc"
   - when: "exact-KL prefix importance-ratio clipping (EPIC)"
     reason: "SAPO remains MoE/VL default; EPIC is prefix reverse-KL clipping"
     use_instead: "method:epic"
@@ -19,10 +22,12 @@ do_not_use_for:
     reason: "SAPO remains the MoE/VL optimizer; CIS-RL caps the train–infer mismatch ratio"
     use_instead: "method:cis-rl"
 papers:
+  - paper:seqsc
   - paper:sapo
   - paper:moevolve
 recipes:
   - recipe:sapo
+last_reviewed: '2026-12-02'
 claims:
   - benchmark: "Qwen MoE / VL Reasoning & MATH-500"
     metric: "pass@1 accuracy & MoE routing stability"

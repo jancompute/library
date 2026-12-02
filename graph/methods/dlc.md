@@ -7,6 +7,12 @@ status: active
 sota_for: []
 supersedes: []
 do_not_use_for:
+- when: 'refresh vs reweight for lag vs engine discrepancy / leak from top-K logp (Grace; not DLC)'
+  reason: 'DLC splits numerical discrepancy from policy lag via IS; Grace uses leak Λ_C from top-K logp'
+  use_instead: method:grace
+- when: 'sequence-level score centering / optional-stopping mean-one running ratio (SeqSC; not DLC)'
+  reason: 'DLC splits discrepancy from lag; SeqSC is sequence-level centering of IS weights'
+  use_instead: method:seqsc
 - when: 'shared-Gumbel sampler/trainer token substitution (Gumbel Substitution; not TRACE/TRIAGE default)'
   reason: 'DLC splits numerical discrepancy from policy lag on trusted logp; Gumbel substitution does not need q(y)'
   use_instead: method:gumbel-substitution
@@ -18,8 +24,10 @@ do_not_use_for:
   use_instead: method:fair-cast
 assumptions:
 - 'Disaggregated sampler/trainer RL. Official code Skylanding/Training-Inference-Mismatch.'
-last_reviewed: '2026-11-23'
+last_reviewed: '2026-12-02'
 papers:
+- paper:grace
+- paper:seqsc
 - paper:gumbel-substitution
 - paper:dlc
 recipes:

@@ -8,6 +8,9 @@ sota_for:
   - task:posttrain-diffusion
 supersedes: []
 do_not_use_for:
+  - when: 'on-policy endpoint-distillation of remaining velocity (VaRL; not DiffusionOPSD default)'
+    reason: 'DiffusionOPSD remains on-policy self-distill; VaRL distills remaining trajectory from frozen full rollouts'
+    use_instead: method:varl
   - when: 'instantaneous trajectory distribution matching for diffusion RL (iTDM; not DiffusionOPSD default)'
     reason: 'DiffusionOPSD remains on-policy self-distill; iTDM is instantaneous TDM that restores baseline invariance under CFG / off-policy rollouts'
     use_instead: method:itdm
@@ -42,6 +45,7 @@ do_not_use_for:
     reason: "DiffusionOPSD remains image-policy OPSD; SIFR is signed-advantage flow RL"
     use_instead: "method:sifr"
 papers:
+  - paper:varl
   - paper:itdm
   - paper:diffusion-rl-is-steering
   - paper:physopsd
@@ -59,7 +63,7 @@ claims:
     date: "2026-08-27"
     verified: true
     notes: "Translates image-level reward gradients into bounded positive/negative clean-output targets for intermediate denoising queries."
-last_reviewed: '2026-11-20'
+last_reviewed: '2026-12-02'
 tags:
   - diffusion
   - post-training

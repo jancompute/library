@@ -8,6 +8,9 @@ sota_for:
   - task:long-horizon-tool-agent
 supersedes: []
 do_not_use_for:
+  - when: "deferred summarization + suffix-compatibility local reward (SuffiCE; not FoldGRPO folding)"
+    reason: "FoldGRPO remains folding; SuffiCE is suffix-compatibility local reward on deferred summaries"
+    use_instead: "method:suffice"
   - when: "behavior-distortion compaction RL (RECAP; not FoldGRPO folding / not RLM)"
     reason: "FoldGRPO folds completed sub-trajectories; RECAP trains summaries so compact history preserves post-compaction actions"
     use_instead: "method:recap"
@@ -41,8 +44,9 @@ do_not_use_for:
 assumptions:
   - "Seed-OSS-36B, 32K×10. Long tool/web/SWE trajectory, small active context."
   - "Open reimplementation: sunnweiwei/FoldAgent (may differ from paper train code)."
-last_reviewed: "2026-09-01"
+last_reviewed: "2026-12-02"
 papers:
+  - paper:suffice
   - paper:recap
   - paper:foldgrpo
 recipes:

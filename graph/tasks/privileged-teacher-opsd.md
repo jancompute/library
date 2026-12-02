@@ -5,6 +5,10 @@ title: "Privileged-Teacher On-Policy Self-Distillation"
 domain: "post-training"
 summary: "On-policy self-distillation where a same-size teacher is privileged with a gold reference solution and a deterministic outcome verifier, rather than a larger frozen teacher model."
 redirects:
+  - when: "zero-data on-policy self-evolution / synthesizer GRPO plus privileged OPSD of self-written hints (OPSE; not VISTA / not J-Zero default)"
+    to: "method:opse"
+  - when: "time-reversal OPD for Video-LLMs (TROD; not gold-solution VISTA / not PhysOPSD / not OraRL)"
+    to: "method:trod"
   - when: "privileged teachers as thinking switches / reverse alignment (TRA; not VISTA / not NSD / not Steer-Teacher)"
     to: "method:teacher-reversal-alignment"
   - when: "OPSD does not require verified privileged info / incorrect expert traces still help"
@@ -93,6 +97,8 @@ current_sota:
     value: "VISTA 44.0 / 64.3 / 66.9 vs OPSD 43.4 / 63.6 / 64.8 vs GRPO 37.7 / 62.7 / 64.0"
     notes: "VISTA (2608.28306) keeps the OPSD student update and adapts the privileged teacher on verified rollouts at top-k teacher-first KL positions."
 methods:
+  - method:opse
+  - method:trod
   - method:teacher-reversal-alignment
   - method:ta-opsd
   - method:visalloc
@@ -137,7 +143,7 @@ methods:
   - method:sampling-sft
   - method:air-opd
   - method:rc-opd
-last_reviewed: '2026-12-01'
+last_reviewed: '2026-12-02'
 tags:
   - post-training
   - distillation
@@ -158,6 +164,8 @@ Train a problem-only student on its own rollouts using dense token-level targets
 
 ## SOTA Recommendation (as of 2026-09-08)
 
+- **Related zero-data synthesizer GRPO plus hinted OPSD (not this gold-solution default)**: `method:opse` (`arXiv:2612.00577`) on `task:data-free-self-evolution`. Synthesizer writes problem+hint; privileged OPSD of self-written hints. Qwen3-4B 55.7%→59.0% (1 round)→62.6% (3 rounds). Code GasolSun36/OPSE. Distinct from J-Zero / VISTA. Does not replace VISTA or J-Zero.
+- **Related time-reversal Video-LLM OPD (not this gold-solution default)**: `method:trod` (`arXiv:2612.01875`) on `task:rl-video-mllm`. Pull on matching order, push on reverse. Qwen2.5-VL-7B 47.8→51.7. Distinct from PhysOPSD / OraRL. No public code. Does not replace VISTA or OraRL.
 - **Optional privileged-teacher reversal (not this gold-solution default)**: `method:teacher-reversal-alignment` (`arXiv:2611.38946`). Gold-solution teachers suppress reasoning; reverse target \(r \propto p(p/q)^n\). Qwen3-1.7B/4B/8B mean Avg@16 53.3 / 74.7 / 76.4 vs OPSD 36.7 / 51.7 / 62.2; AIME24 41.0 / 67.1 / 73.8; 21/21 wins. Irrelevant solutions still help. Instruct teaching 1.7B: privilege 53.6%→51.2%. Code qiangqiang-he/thinking-switches. Complements `paper:opsd-incorrect-pi`. Mention on `task:student-distillation`. Distinct from VISTA / NSD / Steer-Teacher. Does not replace VISTA.
 - **Gotcha (OPSD does not require correct privileged info)**: `paper:opsd-incorrect-pi` (`arXiv:2611.35936`). Qwen3-4B + Qwen3.6-35B-A3B expert: OPSD +1.95 text avg for both correct and incorrect expert traces; SFT on correct −5.65; B×E✓ OPSD +11.8 vs SFT +5.3. VL incorrect +2.98 vs correct +3.69. Complements privileged-context-drift. No public code. Does not retarget VISTA.
 - **Gotcha (more informed RAG teachers, less reliable OPD)**: `paper:privileged-opd-rag` (`arXiv:2611.36826`). Gold evidence vs answer-only: HotpotQA F1 −2.05, MuSiQue −2.72. Matching scored sequence contracts 93.8–99.3% of the SFT–OPD gradient-coherence gap. Mention on `task:student-distillation`. No public code. Does not retarget VISTA or OPD.

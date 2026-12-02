@@ -8,6 +8,12 @@ sota_for:
   - task:privileged-teacher-opsd
 supersedes: []
 do_not_use_for:
+  - when: 'zero-data on-policy self-evolution / synthesizer GRPO plus privileged OPSD of self-written hints (OPSE; not gold-solution VISTA)'
+    reason: 'VISTA remains gold-solution OPSD; OPSE is zero-data synthesizer GRPO plus hinted OPSD'
+    use_instead: method:opse
+  - when: 'time-reversal OPD for Video-LLMs (TROD; not gold-solution VISTA)'
+    reason: 'VISTA remains text-math gold-solution OPSD; TROD is time-reversal Video-LLM OPD'
+    use_instead: method:trod
   - when: 'termination-aware OPSD / stop-continue plus repetition unlikelihood (TA-OPSD)'
     reason: 'VISTA remains gold-solution OPSD; TA-OPSD adds stop/continue plus repetition unlikelihood'
     use_instead: method:ta-opsd
@@ -92,8 +98,10 @@ do_not_use_for:
   - when: "teachable prefixes + recoverability verification against Teacher Drift (TOPSD)"
     reason: "VISTA remains gold-solution privileged OPSD; TOPSD gates prefixes when the teacher follows student errors"
     use_instead: "method:topsd"
-last_reviewed: '2026-11-20'
+last_reviewed: '2026-12-02'
 papers:
+  - paper:opse
+  - paper:trod
   - paper:ta-opsd
   - paper:b-opsd
   - paper:bopd

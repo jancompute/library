@@ -208,7 +208,8 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 
 ### task:long-horizon-tool-agent — Long-Horizon Tool Agent
 - **Scope**: Many sequential tool steps whose history must be folded. Not dumped-prompt offload and not the SWE harness without folding.
-- **SOTA**: `method:foldgrpo` `2611.31258` (as_of 2025-10) — BrowseComp-Plus / SWE-Bench Verified, Seed-OSS-36B 32K×10: BrowseComp-Plus 0.620 vs ReAct 327K+GRPO 0.540 vs ReAct 32K 0.286; SWE-Bench Verified 0.580 vs ReAct 327K+GRPO 0.574; GPT-5 ReAct 0.793 / 0.718 still ahead
+- **SOTA**: `method:foldgrpo` `2611.41420` (as_of 2025-10) — BrowseComp-Plus / SWE-Bench Verified, Seed-OSS-36B 32K×10: BrowseComp-Plus 0.620 vs ReAct 327K+GRPO 0.540 vs ReAct 32K 0.286; SWE-Bench Verified 0.580 vs ReAct 327K+GRPO 0.574; GPT-5 ReAct 0.793 / 0.718 still ahead
+  - do not use when deferred summarization + suffix-compatibility local reward (SuffiCE; not FoldGRPO folding) → `method:suffice`
   - do not use when behavior-distortion compaction RL (RECAP; not FoldGRPO folding / not RLM) → `method:recap`
   - do not use when dumped corpus ≫ window → `method:rlm`
   - do not use when SWE harness without folding → `method:mini-swe-agent`
@@ -220,6 +221,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when diagnose which multi-turn tool calls are trainable (nested sampling / contextual bandit) → `method:critical-state-rl`
   - do not use when structural credit split for tool-call vs natural-language-summary tokens (not folding) → `task:tool-agent-segment-credit`
 - **Redirects**:
+  - when deferred summarization + suffix-compatibility local reward (SuffiCE; not FoldGRPO folding / not RECAP) → `method:suffice`
   - when behavior-distortion compaction RL (RECAP; not FoldGRPO folding / not RLM) → `method:recap`
   - when dumped corpus much larger than the window → `task:long-context-prompt-offload`
   - when SWE harness without folding → `task:software-engineering-agent-harness`
@@ -424,7 +426,8 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 - **Out of scope**: Text-to-image / flow reward alignment (DiffusionOPSD / Self-OPD); Continuous diffusion language model pretrain (SemiCat); Discrete dLLM AR-delta recycle (A2D); Video reward models / RGPO (RewardVerse)
 
 ### task:posttrain-diffusion — Diffusion Post-Training and Reward Alignment
-- **SOTA**: `method:diffusion-opsd` `2611.30986` (as_of 2026-08-27) — SD 3.5-M / Z-Image-Turbo (10 Evaluators): Best in 19/20 reward-matched settings; 40-63% GPU-hr reduction
+- **SOTA**: `method:diffusion-opsd` `2611.40610` (as_of 2026-08-27) — SD 3.5-M / Z-Image-Turbo (10 Evaluators): Best in 19/20 reward-matched settings; 40-63% GPU-hr reduction
+  - do not use when on-policy endpoint-distillation of remaining velocity (VaRL; not DiffusionOPSD default) → `method:varl`
   - do not use when instantaneous trajectory distribution matching for diffusion RL (iTDM; not DiffusionOPSD default) → `method:itdm`
   - do not use when endpoint-only fake-score DMD for few-step distill (eDMD; not DiffusionOPSD default) → `method:edmd`
   - do not use when code-as-privilege video OPSD (PhysOPSD; not DiffusionOPSD default) → `method:physopsd`
@@ -436,13 +439,15 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when distributional regularization for diffusion/flow reward FT (DFR) → `method:dfr`
   - do not use when flow-model RL via proximal velocity matching (~100 updates vs Flow-GRPO ~4k) → `method:mend`
   - do not use when signed advantages + Lagrange velocity-drift budget for flow RL (SIFR) → `method:sifr`
-- **SOTA**: `method:self-opd` `2611.30986` (as_of 2026-08-28) — Flow Matching Visual Alignment (Single & Mixed Reward Benchmarks): Outperforms Flow-GRPO, Flow-OPD, and DiffusionNFT without external task-specific teachers
+- **SOTA**: `method:self-opd` `2611.40610` (as_of 2026-08-28) — Flow Matching Visual Alignment (Single & Mixed Reward Benchmarks): Outperforms Flow-GRPO, Flow-OPD, and DiffusionNFT without external task-specific teachers
+  - do not use when on-policy endpoint-distillation of remaining velocity (VaRL; not DiffusionOPSD default) → `method:varl`
   - do not use when instantaneous trajectory distribution matching for diffusion RL (iTDM; not DiffusionOPSD default) → `method:itdm`
   - do not use when few-step average-velocity diffusion RL (FewStepRL; not DiffusionOPSD default) → `method:fewsteprl`
   - do not use when few-step shadow-posterior RL (Shadow Posterior Matching; not Self-OPD default) → `method:shadow-posterior-matching`
   - do not use when flow-model RL via proximal velocity matching (~100 updates vs Flow-GRPO ~4k) → `method:mend`
   - do not use when signed advantages + Lagrange velocity-drift budget for flow RL (SIFR) → `method:sifr`
 - **Redirects**:
+  - when on-policy endpoint-distillation of remaining velocity from frozen full rollouts (VaRL; not DiffusionOPSD default / not SERF) → `method:varl`
   - when prefix-sparse diffusion OPD / step-1 prefix editing rollouts (PrefixOPD; not DiffusionOPSD default / not Self-OPD) → `method:prefixopd`
   - when simple endpoint reward finetuning / re-noise endpoints then regress velocity (SERF; not DiffusionOPSD default) → `method:serf`
   - when instantaneous trajectory distribution matching for diffusion RL (iTDM; not DiffusionOPSD default) → `method:itdm`
@@ -739,7 +744,10 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 
 ### task:agentic-async-rl — Agentic Asynchronous Reinforcement Learning
 - **Scope**: Training a tool-use / sandbox policy with asynchronous RL. Not choosing a software-engineering harness.
-- **SOTA**: `method:sao` `2611.34703` (as_of 2026-08-26) — Agentic Tool-Use & Multi-Turn Sandbox Benchmarks: Default SOTA for agentic async RL
+- **SOTA**: `method:sao` `2612.02058` (as_of 2026-08-26) — Agentic Tool-Use & Multi-Turn Sandbox Benchmarks: Default SOTA for agentic async RL
+  - do not use when refresh vs reweight for lag vs engine discrepancy / leak from top-K logp (Grace; not async stragglers / not TRACE / not DLC) → `method:grace`
+  - do not use when original Gradient-Aware Scheduling coupling / record behavior logp then clip (GAS replication; not a method) → `paper:gradient-aware-scheduling`
+  - do not use when sequence-level score centering / optional-stopping mean-one running ratio (SeqSC; not async stragglers / not RSC) → `method:seqsc`
   - do not use when all-fail GRPO splice salvage (SPLICE; not async stragglers) → `method:splice`
   - do not use when quota MixRL + tri-buffer sampling for agentic skill add (Maco-RL; not async stragglers) → `method:maco-rl`
   - do not use when shared-Gumbel sampler/trainer token substitution (Gumbel Substitution; not async stragglers) → `method:gumbel-substitution`
@@ -773,6 +781,9 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when structural credit split for tool-call vs natural-language-summary tokens, not async stragglers → `task:tool-agent-segment-credit`
   - do not use when CEM-style critic-free RFT from replay when group rollouts are impractical (stateful sandboxes) → `method:ftw`
 - **Redirects**:
+  - when refresh vs reweight for lag vs engine discrepancy / leak from top-K logp (Grace; not async stragglers / not TRACE / not DLC) → `method:grace`
+  - when original Gradient-Aware Scheduling coupling / record behavior logp then clip (GAS replication; not a method) → `paper:gradient-aware-scheduling`
+  - when sequence-level score centering / optional-stopping mean-one running ratio (SeqSC; not async stragglers / not RSC) → `method:seqsc`
   - when train the sampler not the trainer / replay hidden states logits routing (Sampler Replay; not async stragglers / not TRACE) → `method:sampler-replay`
   - when all-fail GRPO splice salvage (SPLICE; not async stragglers) → `method:splice`
   - when quota MixRL + tri-buffer sampling for agentic skill add (Maco-RL; not async stragglers) → `method:maco-rl`
@@ -922,11 +933,13 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 
 ### task:data-free-self-evolution — Data-Free Self-Evolution across Verifiable and Unverifiable Domains
 - **Scope**: Post-train Challenger–Solver–Judge co-evolution from a pretrained chat/base checkpoint with zero external tasks. First hop is J-Zero. Not pretrain-from-scratch.
-- **SOTA**: `method:j-zero` `2608.26582` (as_of 2026-08-31) — Verifiable overall avg and unverifiable overall avg (Qwen3-4B-Base / Qwen3-8B-Base): Verifiable 54.38 / 58.55; unverifiable 20.81 / 23.41
+- **SOTA**: `method:j-zero` `2612.00577` (as_of 2026-08-31) — Verifiable overall avg and unverifiable overall avg (Qwen3-4B-Base / Qwen3-8B-Base): Verifiable 54.38 / 58.55; unverifiable 20.81 / 23.41
+  - do not use when zero-data on-policy self-evolution / synthesizer GRPO plus privileged OPSD of self-written hints (OPSE; not J-Zero default) → `method:opse`
   - do not use when adaptive task refresh for zero-data multimodal RSI (A-RSI) → `method:a-rsi`
   - do not use when on-policy self-training from self-generated QA pairs (no external teacher or labeled set) → `method:op-self-training`
   - do not use when zero-data long-context RL from self-proposed tasks (LongZero) → `method:longzero`
 - **Redirects**:
+  - when zero-data on-policy self-evolution / synthesizer GRPO plus privileged OPSD of self-written hints (OPSE; not J-Zero default) → `method:opse`
   - when adaptive task refresh for zero-data multimodal RSI (A-RSI) → `method:a-rsi`
   - when on-policy self-training from self-generated QA pairs (no external teacher or labeled set) → `method:op-self-training`
   - when zero-data long-context RL from self-proposed tasks (LongZero) → `method:longzero`
@@ -937,7 +950,8 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 - **Out of scope**: Zero-natural-data self-play pretraining from random init (UTM programs / byte NTP); Seed-grounded synthetic pretraining from Wikipedia/Wikibooks (SYNTH); Unlabeled existing math problems (u-OPSD); Test-time unlabeled adaptation (TTPO)
 
 ### task:direct-preference-alignment — Direct Preference Alignment & Offline Post-Training
-- **SOTA**: `method:olmo-3` `2611.34579` (as_of 2026-08-26) — AlpacaEval 2 / Arena-Hard: OLMo-3 Dolci Open Stack
+- **SOTA**: `method:olmo-3` `2612.02061` (as_of 2026-08-26) — AlpacaEval 2 / Arena-Hard: OLMo-3 Dolci Open Stack
+  - do not use when LLM+spec HTML→train text then distilled GC-Cascade (Generative Curation; not the open mix) → `method:generative-curation`
   - do not use when assistant-turn replay during factual FT (InstructReplay; not DCO / not OLMo-3 default) → `method:instructreplay`
   - do not use when sycophancy is established at SFT not DPO (Don't Blame The Preferences) → `paper:sycophancy-from-sft`
   - do not use when SFT forgets less at lower LR and batch (Tune for Retention) → `paper:tune-for-retention`
@@ -964,7 +978,9 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 
 ### task:fp4-rl-train-rollout-alignment — FP4 RL Train–Rollout Quantization Alignment
 - **Scope**: Low-precision RL train–rollout mismatch. Dual-active first hops are TRACE (rollout-guided QAT that caches mantissa/scale) and TRIAGE (direction-aware mismatch stabilization). Not native FP4 pretrain from scratch, not the Pass@1 loss, not the production RL engine.
-- **SOTA**: `method:trace` `2611.27375` (as_of 2026-10-07) — Qwen3.5-35B-A3B / 122B-A10B / Qwen3.8-Flash-Next FP4 RL: up to 5.4× rollout speedup
+- **SOTA**: `method:trace` `2612.02058` (as_of 2026-10-07) — Qwen3.5-35B-A3B / 122B-A10B / Qwen3.8-Flash-Next FP4 RL: up to 5.4× rollout speedup
+  - do not use when refresh vs reweight for lag vs engine discrepancy / leak from top-K logp (Grace; not TRACE/TRIAGE default / not DLC) → `method:grace`
+  - do not use when sequence-level score centering / optional-stopping mean-one running ratio (SeqSC; not TRACE/TRIAGE default / not RSC) → `method:seqsc`
   - do not use when shared-Gumbel sampler/trainer token substitution (Gumbel Substitution; not TRACE/TRIAGE default) → `method:gumbel-substitution`
   - do not use when symmetric residual-corrected FP4 MoE RL (MoeResQ) → `method:moeresq`
   - do not use when discrepancy-lag correction of sampler/trainer mismatch (DLC) → `method:dlc`
@@ -974,7 +990,9 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when native FP4 forward/backward hardware training from scratch → `method:quartet-ii`
   - do not use when direction-aware NVFP4 mismatch rebalance rather than rollout-guided QAT → `method:triage`
   - do not use when dense Pass@1 math/code RLVR loss → `method:cispo`
-- **SOTA**: `method:triage` `2611.27375` (as_of 2026-10-07) — Qwen3-4B / Qwen3-30B-A3B native NVFP4 RL, >34500 GPU-h B300: up to 2.3×
+- **SOTA**: `method:triage` `2612.02058` (as_of 2026-10-07) — Qwen3-4B / Qwen3-30B-A3B native NVFP4 RL, >34500 GPU-h B300: up to 2.3×
+  - do not use when refresh vs reweight for lag vs engine discrepancy / leak from top-K logp (Grace; not TRACE/TRIAGE default / not DLC) → `method:grace`
+  - do not use when sequence-level score centering / optional-stopping mean-one running ratio (SeqSC; not TRACE/TRIAGE default / not RSC) → `method:seqsc`
   - do not use when shared-Gumbel sampler/trainer token substitution (Gumbel Substitution; not TRACE/TRIAGE default) → `method:gumbel-substitution`
   - do not use when discrepancy-lag correction of sampler/trainer mismatch (DLC) → `method:dlc`
   - do not use when unbiased fp32 to bf16 export of the served copy (Fair Cast) → `method:fair-cast`
@@ -983,6 +1001,8 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when rollout-guided QAT that caches mantissa/scale, not direction-aware rebalance → `method:trace`
   - do not use when dense Pass@1 math/code RLVR loss → `method:cispo`
 - **Redirects**:
+  - when refresh vs reweight for lag vs engine discrepancy / leak from top-K logp (Grace; not TRACE/TRIAGE default / not DLC) → `method:grace`
+  - when sequence-level score centering / optional-stopping mean-one running ratio (SeqSC; not TRACE/TRIAGE default / not RSC) → `method:seqsc`
   - when train the sampler not the trainer / replay hidden states logits routing (Sampler Replay; not TRACE/TRIAGE default / not Gumbel) → `method:sampler-replay`
   - when shared-Gumbel sampler/trainer token substitution (Gumbel Substitution; not TRACE/TRIAGE default) → `method:gumbel-substitution`
   - when stochastic rounding on FP32→BF16 RLVR shadow (BF16+SR; not TRACE/TRIAGE default) → `method:bf16-sr`
@@ -1001,7 +1021,8 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 - **Out of scope**: Native FP4 forward/backward hardware training from scratch (Quartet-II / MXFP4); Dense math/code Pass@1 RLVR loss (CISPO); MoE/VL RLVR algorithm (SAPO); Frontier RL post-train engine (Miles); W4A4 PTQ noise law (KBBQ)
 
 ### task:instruct-sft-alignment — Chat / Instruct SFT & General Alignment
-- **SOTA**: `method:olmo-3` `2611.34579` (as_of 2026-08-26) — AlpacaEval 2 / Arena-Hard / IFEval: Open SOTA Stack
+- **SOTA**: `method:olmo-3` `2612.02061` (as_of 2026-08-26) — AlpacaEval 2 / Arena-Hard / IFEval: Open SOTA Stack
+  - do not use when LLM+spec HTML→train text then distilled GC-Cascade (Generative Curation; not the open mix) → `method:generative-curation`
   - do not use when assistant-turn replay during factual FT (InstructReplay; not DCO / not OLMo-3 default) → `method:instructreplay`
   - do not use when sycophancy is established at SFT not DPO (Don't Blame The Preferences) → `paper:sycophancy-from-sft`
   - do not use when SFT forgets less at lower LR and batch (Tune for Retention) → `paper:tune-for-retention`
@@ -1055,7 +1076,8 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 
 ### task:math-code-rl-dense — Mathematical and Code RL Reasoning (Dense Policies)
 - **Scope**: Single-turn (or short-CoT) dense math/code RLVR with a programmatic verifier. Pass@1 default is CISPO.
-- **SOTA**: `method:cispo` `2611.27227` (as_of 2026-08-26) — MATH-500 / AIME 2024 / LiveCodeBench: Default SOTA for Dense RL
+- **SOTA**: `method:cispo` `2612.02448` (as_of 2026-08-26) — MATH-500 / AIME 2024 / LiveCodeBench: Default SOTA for Dense RL
+  - do not use when sequence-level score centering / optional-stopping mean-one running ratio (SeqSC; not Pass@1 CISPO / not RSC) → `method:seqsc`
   - do not use when entropy-rank token keep-mask on DAPO/GRPO (CreditFilter; not GMTS |E·ω|) → `method:creditfilter`
   - do not use when LoRA RLVR rank collapse / structure over scale (not rsLoRA + LR sweep / not CISPO default) → `paper:lora-rlvr-rank-collapse`
   - do not use when critic-free single-rollout async RL (FlashREINFORCE; not Pass@1 CISPO) → `method:flashreinforce`
@@ -1131,6 +1153,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when on-policy parameter update direction SFT (OPSFT), not Pass@1 RLVR → `method:opsft`
   - do not use when adaptive ground-truth rationale scaffolding for sparse-reward RLVR → `method:rgpo`
 - **Redirects**:
+  - when sequence-level score centering / optional-stopping mean-one running ratio (SeqSC; not Pass@1 CISPO / not RSC) → `method:seqsc`
   - when Thompson-sampled GRPO prompt curriculum / zero-variance groups (TSC; not NGU / not ThinkPrior / not Pass@1 CISPO) → `method:tsc-grpo`
   - when train the sampler not the trainer / replay hidden states logits routing (Sampler Replay; not TRACE / not Gumbel / not Pass@1 CISPO) → `method:sampler-replay`
   - when nearest-verified-program SFT on failed GRPO rollouts (Repair Witnesses; not Pass@1 CISPO / not PICO / not GRAFT) → `method:repair-witnesses`
@@ -1241,11 +1264,13 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 - **Out of scope**: Long-horizon interactive agents judged only at episode end (CANOPY / DRACO); Async tool-latency RL (SAO); Live-web multi-hop search-agent training (Iris); Pass@K / coverage / no-backward (ES-reasoning / DATPO); Olympiad NL proofs / IMO TTC (Nemotron IMO Gold); Multimodal VL prompt scaffolding / online EPS curriculum (not dense text Pass@1); Multi-stage agent capability stacking / continual learning (ACLArena); Structural tool vs summary credit under GRPO (SLCA-GRPO); MoE train–infer engine mismatch IS (CIS-RL); Multi-reward GRPO aggregation (CorrGRPO / DARA); Cancellation-aware off-policy sequence masking (CARM); MCMC projection sampling then ordinary SFT (Sampling SFT)
 
 ### task:math-code-rl-moe — Mathematical and Code RL Reasoning (MoE Policies)
-- **SOTA**: `method:sapo` `2511.20347` (as_of 2026-08-26) — Qwen3 MoE / MATH-500 MoE RL: Default SOTA for MoE/VL RL
+- **SOTA**: `method:sapo` `2612.02448` (as_of 2026-08-26) — Qwen3 MoE / MATH-500 MoE RL: Default SOTA for MoE/VL RL
+  - do not use when sequence-level score centering / optional-stopping mean-one running ratio (SeqSC; not SAPO default / not RSC) → `method:seqsc`
   - do not use when exact-KL prefix importance-ratio clipping (EPIC) → `method:epic`
   - do not use when MoE bidirectional high-k then distill-back OPD (MoEvolve) → `method:moevolve`
   - do not use when MoE/VL RLVR train–infer engine mismatch (calibrated IS on log-odds displacement, not SAPO default) → `method:cis-rl`
 - **Redirects**:
+  - when sequence-level score centering / optional-stopping mean-one running ratio (SeqSC; not SAPO default / not RSC) → `method:seqsc`
   - when two-stage OT baseline + budget-neutral token credit (TACE; not SAPO default) → `method:tace`
   - when exact-KL prefix importance-ratio clipping (EPIC) → `method:epic`
   - when MoE bidirectional high-k then distill-back OPD (MoEvolve) → `method:moevolve`
@@ -1376,7 +1401,9 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 
 ### task:outcome-only-long-horizon-agent-rl — Outcome-Only Long-Horizon Agent RL
 - **Scope**: Policy training for multi-turn agents judged only at episode end, where the failure modes are signal starvation (all-success / all-fail groups) and policy drift on a small revisited task pool. Includes the outcome-blind rubric variant when no programmatic checker exists.
-- **SOTA**: `method:canopy` `2611.34777` (as_of 2026-09-04) — AppWorld Test-Normal / Test-Challenge TGC, Qwen3-14B (Feb 2026 leaderboard): 86.9 / 67.6
+- **SOTA**: `method:canopy` `2612.00078` (as_of 2026-09-04) — AppWorld Test-Normal / Test-Challenge TGC, Qwen3-14B (Feb 2026 leaderboard): 86.9 / 67.6
+  - do not use when adaptive OPD / prefix replay of teacher histories (AdaOPD; not CANOPY coverage / not CARE-OPD) → `method:adaopd`
+  - do not use when deferred summarization + suffix-compatibility local reward (SuffiCE; not CANOPY coverage) → `method:suffice`
   - do not use when all-fail GRPO splice salvage (SPLICE; not GRAFT / not Harness-S / not CANOPY coverage) → `method:splice`
   - do not use when prefix-replay OPD (CARE-OPD; not CANOPY coverage / not CARE-PO) → `method:care-opd`
   - do not use when RL with verifiable beliefs / simulator posterior commit-vs-continue (RLVB; not CANOPY coverage) → `method:rlvb`
@@ -1429,6 +1456,8 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when learning rubric rewards for rubric-based RL (vacuous credit) → `method:metarubric`
   - do not use when per-state shrinkage of step-level advantage for agentic RL (GiGPO-style groups) → `method:adastep`
 - **Redirects**:
+  - when adaptive OPD for multi-turn agents / prefix replay of teacher histories (AdaOPD; not CANOPY coverage / not CARE-OPD) → `method:adaopd`
+  - when deferred summarization + suffix-compatibility local reward (SuffiCE; not CANOPY coverage / not FoldGRPO / not RECAP) → `method:suffice`
   - when short-horizon lookahead at teacher-student action disagreements (LookAheadOPD; not CANOPY coverage / not Delta-OPD) → `method:lookaheadopd`
   - when progress-aware FKL/RKL from answer-readiness (Delta-OPD; not CANOPY coverage / not LookAheadOPD) → `method:progress-aware-opd`
   - when graph-grounded skill evolution without extra LLM generation (G-Skill; not CANOPY coverage / not ACE playbook) → `method:g-skill`
@@ -1520,7 +1549,9 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - when pass@1 vs pass@k no-free-lunch under RLVR → `paper:rlvr-no-free-lunch`
 
 ### task:privileged-teacher-opsd — Privileged-Teacher On-Policy Self-Distillation
-- **SOTA**: `method:vista` `2611.19925` (as_of 2026-08-31) — AIME24 / AIME25 / HMMT25 Avg@12 (Qwen3-1.7B/4B/8B instruct): VISTA 44.0 / 64.3 / 66.9 vs OPSD 43.4 / 63.6 / 64.8 vs GRPO 37.7 / 62.7 / 64.0
+- **SOTA**: `method:vista` `2612.00577` (as_of 2026-08-31) — AIME24 / AIME25 / HMMT25 Avg@12 (Qwen3-1.7B/4B/8B instruct): VISTA 44.0 / 64.3 / 66.9 vs OPSD 43.4 / 63.6 / 64.8 vs GRPO 37.7 / 62.7 / 64.0
+  - do not use when zero-data on-policy self-evolution / synthesizer GRPO plus privileged OPSD of self-written hints (OPSE; not gold-solution VISTA) → `method:opse`
+  - do not use when time-reversal OPD for Video-LLMs (TROD; not gold-solution VISTA) → `method:trod`
   - do not use when termination-aware OPSD / stop-continue plus repetition unlikelihood (TA-OPSD) → `method:ta-opsd`
   - do not use when MLLM crop-filter privileged OPSD (VisAlloc; not gold-solution VISTA) → `method:visalloc`
   - do not use when OPSD without GT via self-generated problem briefs (B-OPSD; not bootstrapped BOPD) → `method:b-opsd`
@@ -1550,6 +1581,8 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when privileged-context content (demo vs feedback vs rephrase) as OPSD drift, not a trainer → `method:privileged-context-drift`
   - do not use when teachable prefixes + recoverability verification against Teacher Drift (TOPSD) → `method:topsd`
 - **Redirects**:
+  - when zero-data on-policy self-evolution / synthesizer GRPO plus privileged OPSD of self-written hints (OPSE; not VISTA / not J-Zero default) → `method:opse`
+  - when time-reversal OPD for Video-LLMs (TROD; not gold-solution VISTA / not PhysOPSD / not OraRL) → `method:trod`
   - when privileged teachers as thinking switches / reverse alignment (TRA; not VISTA / not NSD / not Steer-Teacher) → `method:teacher-reversal-alignment`
   - when OPSD does not require verified privileged info / incorrect expert traces still help → `paper:opsd-incorrect-pi`
   - when more informed RAG teachers, less reliable OPD (gold evidence vs answer-only) → `paper:privileged-opd-rag`
@@ -1592,7 +1625,8 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - when self-distillation OOD: SDPO/OPSD gains largely do not transfer → `paper:self-distillation-ood`
 
 ### task:reasoning-rl-alignment — Reinforcement Learning & Reasoning Post-Training
-- **SOTA**: `method:cispo` `2611.27227` (as_of 2026-08-26) — AIME 2024 / MATH-500: SOTA for Dense Long-CoT
+- **SOTA**: `method:cispo` `2612.02448` (as_of 2026-08-26) — AIME 2024 / MATH-500: SOTA for Dense Long-CoT
+  - do not use when sequence-level score centering / optional-stopping mean-one running ratio (SeqSC; not Pass@1 CISPO / not RSC) → `method:seqsc`
   - do not use when entropy-rank token keep-mask on DAPO/GRPO (CreditFilter; not GMTS |E·ω|) → `method:creditfilter`
   - do not use when LoRA RLVR rank collapse / structure over scale (not rsLoRA + LR sweep / not CISPO default) → `paper:lora-rlvr-rank-collapse`
   - do not use when critic-free single-rollout async RL (FlashREINFORCE; not Pass@1 CISPO) → `method:flashreinforce`
@@ -1667,7 +1701,8 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when catastrophic strategy collapse in RLVR (coach prompting + strategy-balancing heads) → `method:mesh-learning`
   - do not use when on-policy parameter update direction SFT (OPSFT), not Pass@1 RLVR → `method:opsft`
   - do not use when adaptive ground-truth rationale scaffolding for sparse-reward RLVR → `method:rgpo`
-- **SOTA**: `method:sapo` `2511.20347` (as_of 2026-08-26) — Qwen MoE / VL Reasoning: SOTA for MoE/VL RL
+- **SOTA**: `method:sapo` `2612.02448` (as_of 2026-08-26) — Qwen MoE / VL Reasoning: SOTA for MoE/VL RL
+  - do not use when sequence-level score centering / optional-stopping mean-one running ratio (SeqSC; not SAPO default / not RSC) → `method:seqsc`
   - do not use when exact-KL prefix importance-ratio clipping (EPIC) → `method:epic`
   - do not use when MoE bidirectional high-k then distill-back OPD (MoEvolve) → `method:moevolve`
   - do not use when MoE/VL RLVR train–infer engine mismatch (calibrated IS on log-odds displacement, not SAPO default) → `method:cis-rl`
@@ -1675,7 +1710,9 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - when NO-THINK-mode GRPO gains that reactivate THINK-mode behavior → `paper:thinking-leakage`
 
 ### task:student-distillation — Small Local Student Distillation from Strong Teacher
-- **SOTA**: `method:opd` `2611.34756` (as_of 2026-08-26) — GSM8k / HumanEval / MT-Bench Student Evaluation: Default SOTA for single-teacher student distillation
+- **SOTA**: `method:opd` `2612.00078` (as_of 2026-08-26) — GSM8k / HumanEval / MT-Bench Student Evaluation: Default SOTA for single-teacher student distillation
+  - do not use when adaptive OPD / prefix replay of teacher histories (AdaOPD; not CARE-OPD student-prefix replay) → `method:adaopd`
+  - do not use when time-reversal OPD for Video-LLMs (TROD; not text OPD default) → `method:trod`
   - do not use when prefix-replay OPD (CARE-OPD; not SWE-OPD / not CARE-PO) → `method:care-opd`
   - do not use when uniform merge then short full-vocab reverse-KL MOPD (Uni-MOPD; not Open-MOPD default / not BaC-MOPD) → `method:uni-mopd`
   - do not use when action-only distill with empty think block / CoT-proxies (CoT-Proxy; not ActionOPD / not Muted Distillation) → `method:cot-proxy`
@@ -1786,6 +1823,8 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when representation-level (hidden-state) multi-teacher OPD → `method:latent-mopd`
   - do not use when parameter-prior MOPD (experts as trainable mixing coefficients; P2-MOPD) → `method:p2-mopd`
 - **Redirects**:
+  - when adaptive OPD for multi-turn agents / prefix replay of teacher histories (AdaOPD; not CARE-OPD / not ReOPD) → `method:adaopd`
+  - when time-reversal OPD for Video-LLMs (TROD; not OraRL / not PhysOPSD) → `method:trod`
   - when sampled-token OPD at decision forks + Bradley-Terry (FPD; not BranchOPD / not SAKI / not RouteOPD) → `method:fork-preference-distillation`
   - when progress-aware FKL/RKL from answer-readiness (Delta-OPD; not PivotOPD / not LookAheadOPD) → `method:progress-aware-opd`
   - when short-horizon lookahead at teacher-student action disagreements (LookAheadOPD; not Delta-OPD) → `method:lookaheadopd`
@@ -2282,7 +2321,8 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - when finite Newton-Schulz plus epsilon loses Muon spectral max-margin → `paper:muon-ns-bias`
 
 ### task:open-data-recipe — Open Foundation Data Recipe & Pretraining Mix
-- **SOTA**: `method:olmo-3` `2611.34579` (as_of 2026-08-26) — Dolma-3 Open Token Mix: Default SOTA open data recipe
+- **SOTA**: `method:olmo-3` `2612.02061` (as_of 2026-08-26) — Dolma-3 Open Token Mix: Default SOTA open data recipe
+  - do not use when LLM+spec HTML→train text then distilled GC-Cascade (Generative Curation; not the open mix) → `method:generative-curation`
   - do not use when assistant-turn replay during factual FT (InstructReplay; not DCO / not OLMo-3 default) → `method:instructreplay`
   - do not use when sycophancy is established at SFT not DPO (Don't Blame The Preferences) → `paper:sycophancy-from-sft`
   - do not use when SFT forgets less at lower LR and batch (Tune for Retention) → `paper:tune-for-retention`
@@ -2300,6 +2340,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when unique-token epoch / repetition geometry under a finite pretrain corpus → `task:data-constrained-pretrain`
   - do not use when SFT-free RL-only domain adaptation from a base model → `method:onepo`
 - **Redirects**:
+  - when LLM+spec HTML→train text then distilled FastText/transformer/BERT cascade (GC-LLM / GC-Cascade / Atlantic-CC; not OLMo-3 default) → `method:generative-curation`
   - when domain inductive biases still matter in foundation pretraining mixes → `paper:domain-inductive-biases`
   - when synthetic rewrite scaling under compute and data constraints → `paper:synthetic-rewrite-laws`
   - when unique-token epoch / repetition geometry under a finite pretrain corpus (not the open mix) → `task:data-constrained-pretrain`
@@ -2604,11 +2645,13 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 
 ### task:rl-video-mllm — Reinforcement Learning for Video Multimodal LLMs
 - **Scope**: Video MLLM RL for temporal grounding, tracking, segmentation, and video QA, especially annotation-as-rollout without costly CoT.
-- **SOTA**: `method:orarl` `2608.20492` (as_of 2026-08-27) — TimeLens / GOT-10k / RefCOCO / MeViS / VSI-Bench: Video-ORA-9B achieves 66.0 mIoU, 78.2 AO, 73.1 VSI-Bench at 2.2x SFT step time
+- **SOTA**: `method:orarl` `2612.01875` (as_of 2026-08-27) — TimeLens / GOT-10k / RefCOCO / MeViS / VSI-Bench: Video-ORA-9B achieves 66.0 mIoU, 78.2 AO, 73.1 VSI-Bench at 2.2x SFT step time
+  - do not use when time-reversal OPD for Video-LLMs (TROD; not annotation-as-rollout) → `method:trod`
   - do not use when turn-level GRPO remaining-return + turn-mean loss for streaming video (TurnWise) → `method:turnwise`
   - do not use when multi-frame video GRPO / complementary frame sets (FrameGRPO) → `method:framegrpo`
   - do not use when dense/sparse paired-view video RL with grounding + reliability-gated reference reward → `method:saver`
 - **Redirects**:
+  - when time-reversal OPD for Video-LLMs (TROD; not OraRL annotation-as-rollout / not PhysOPSD) → `method:trod`
   - when latent reward landing field from cross-modal geometry (Gaze-RL; not OraRL annotation-as-rollout) → `method:gaze-rl`
   - when turn-level GRPO remaining-return + turn-mean loss for streaming video (TurnWise) → `method:turnwise`
   - when multi-frame video GRPO / complementary frame sets (FrameGRPO) → `method:framegrpo`
