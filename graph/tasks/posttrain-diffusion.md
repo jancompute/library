@@ -18,6 +18,7 @@ current_sota:
     value: "Outperforms Flow-GRPO, Flow-OPD, and DiffusionNFT without external task-specific teachers"
     notes: "Self-OPD (2608.26872) provides teacher-free per-step pull-push distillation for flow matching multi-objective alignment."
 methods:
+  - method:varl
   - method:prefixopd
   - method:serf
   - method:itdm
@@ -43,6 +44,8 @@ methods:
   - method:rewardverse
   - method:a2d
 redirects:
+  - when: "on-policy endpoint-distillation of remaining velocity from frozen full rollouts (VaRL; not DiffusionOPSD default / not SERF)"
+    to: "method:varl"
   - when: "prefix-sparse diffusion OPD / step-1 prefix editing rollouts (PrefixOPD; not DiffusionOPSD default / not Self-OPD)"
     to: "method:prefixopd"
   - when: "simple endpoint reward finetuning / re-noise endpoints then regress velocity (SERF; not DiffusionOPSD default)"
@@ -89,7 +92,7 @@ redirects:
     to: "method:forkgrpo"
   - when: "signed advantages + Lagrange velocity-drift budget for flow RL (SIFR)"
     to: "method:sifr"
-last_reviewed: '2026-12-01'
+last_reviewed: '2026-12-02'
 tags:
   - diffusion
   - post-training
@@ -103,6 +106,7 @@ tags:
 Aligning generative diffusion and flow models with downstream reward functions (aesthetic quality, text-image alignment, human preference ratings). Endpoint rewards create a structural mismatch because feedback is only observed on decoded final images, while the model operates across multi-step denoising trajectories.
 
 ## SOTA Recommendation (as of 2026-09-14)
+- **Optional on-policy endpoint-distillation of remaining velocity (not this first hop)**: `method:varl` (`arXiv:2611.40610`). Frozen full rollouts teach remaining trajectory; policy update through one local denoising step. FLUX.1-dev 0.4229 HPSv2.1 and 78.58 GenEval. Distinct from DiffusionOPSD / Self-OPD / SERF / iTDM / PrefixOPD. No public code. Does not replace DiffusionOPSD or Self-OPD.
 - **Optional prefix-sparse diffusion OPD (not this first hop)**: `method:prefixopd` (`arXiv:2611.39838`). Low-noise generation queries plus step-1 prefix editing; skips 81.8% of editing forwards. −44.5% active train time; T2I +3.7%; eight-route editing +9.3%; diagnostic +15.5%; equal-compute up to +17.4%. Project worldbench.github.io/Rethinking-OPD-DM/. Distinct from DiffusionOPSD / Self-OPD. No GitHub. Does not replace DiffusionOPSD or Self-OPD.
 - **Optional simple endpoint reward finetuning (not this first hop)**: `method:serf` (`arXiv:2611.36026`). Re-noise endpoints then regress velocity toward reference plus reward gradient. No BTT. ~3 GPU hours; ~13× faster than Adjoint Matching. GenEval 67.37% after HPSv2.1 vs base 63.34%. Code francescoshox/simple-endpoint-reward-finetuning. Distinct from DiffusionOPSD / Self-OPD / MEND / iTDM / eDMD. Does not replace DiffusionOPSD or Self-OPD.
 - **Optional instantaneous TDM diffusion RL (not this first hop)**: `method:itdm` (`arXiv:2611.30986`). Auxiliary denoiser restores baseline invariance under CFG / off-policy. GenEval2 ~3× faster, scales to 0.87; FLUX.3 5.6B. Code Luo-Yihong/iTDM. HF Daily leftover. Distinct from MEND / DiffusionART. Does not replace DiffusionOPSD or Self-OPD.

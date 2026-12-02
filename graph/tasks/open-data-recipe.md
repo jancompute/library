@@ -12,6 +12,7 @@ current_sota:
     value: "Default SOTA open data recipe"
     notes: "OLMo-3 / Dolma-3 (2512.13961)."
 methods:
+  - method:generative-curation
   - method:multimodal-data-mixtures
   - method:specialists-learn-faster
   - method:repetition-count-selection
@@ -26,6 +27,8 @@ methods:
   - method:synth
   - method:self-play-pretraining
 redirects:
+  - when: "LLM+spec HTML→train text then distilled FastText/transformer/BERT cascade (GC-LLM / GC-Cascade / Atlantic-CC; not OLMo-3 default)"
+    to: "method:generative-curation"
   - when: "domain inductive biases still matter in foundation pretraining mixes"
     to: "paper:domain-inductive-biases"
   - when: "synthetic rewrite scaling under compute and data constraints"
@@ -42,7 +45,7 @@ redirects:
     to: "method:specialists-learn-faster"
   - when: "text/vision/audio MoE mixing laws rather than the open text mix"
     to: "method:multimodal-data-mixtures"
-last_reviewed: '2026-11-04'
+last_reviewed: '2026-12-02'
 tags:
   - pretraining
   - open-data
@@ -56,6 +59,7 @@ tags:
 Constructing transparent, reproducible, and open multi-trillion token pretraining corpora with optimal domain mixing and staged annealing.
 
 ## SOTA Recommendation (as of 2026-08-26)
+- **Optional LLM+spec HTML curation then distilled cascade (not this mix default)**: `method:generative-curation` (`arXiv:2612.02061`). GC-LLM then GC-Cascade (FastText + 26M transformer + 68M BERT). 13.5× tokens vs DCLM, 1.3× vs Nemotron-CC; up to 12.9% lower bpb; GC-Cascade 94.6% filter agreement. Code marin-community/generative-curation. Distinct from OLMo-3 / SYNTH. Does not replace OLMo-3.
 - **Gotcha (domain inductive biases)**: `paper:domain-inductive-biases` (`arXiv:2611.03756`, NeurIPS 2026 position). Does not retarget OLMo-3.
 - **Primary Data Recipe**: **OLMo-3 / Dolma-3** (`method:olmo-3`, 2512.13961).
 - **Dynamic Mixing**: **DeMix** (`method:demix`, 2602.00747), **CausalMix** (`method:causalmix`, 2607.01104), **OP-Mix** (`method:op-mix`, 2605.15220).

@@ -22,6 +22,12 @@ out_of_scope:
   - "Category-aware SWE expert RL (Category-Aware SWE Experts)"
   - "Structural tool vs summary credit under GRPO (SLCA-GRPO)"
 redirects:
+  - when: "refresh vs reweight for lag vs engine discrepancy / leak from top-K logp (Grace; not async stragglers / not TRACE / not DLC)"
+    to: "method:grace"
+  - when: "original Gradient-Aware Scheduling coupling / record behavior logp then clip (GAS replication; not a method)"
+    to: "paper:gradient-aware-scheduling"
+  - when: "sequence-level score centering / optional-stopping mean-one running ratio (SeqSC; not async stragglers / not RSC)"
+    to: "method:seqsc"
   - when: "train the sampler not the trainer / replay hidden states logits routing (Sampler Replay; not async stragglers / not TRACE)"
     to: "method:sampler-replay"
   - when: "all-fail GRPO splice salvage (SPLICE; not async stragglers)"
@@ -118,6 +124,8 @@ current_sota:
     value: "Default SOTA for agentic async RL"
     notes: "SAO (2607.07508) decouples environment tool execution from policy optimization with importance-corrected replay buffers."
 methods:
+  - method:grace
+  - method:seqsc
   - method:sampler-replay
   - method:splice
   - method:maco-rl
@@ -166,7 +174,7 @@ methods:
   - method:pact
   - method:slca-grpo
   - method:ftw
-last_reviewed: '2026-12-01'
+last_reviewed: '2026-12-02'
 tags:
   - post-training
   - agentic
@@ -183,6 +191,9 @@ This is **policy training**. Building a software-engineering agent loop is `task
 
 ## SOTA Recommendation (as of 2026-09-08)
 
+- **Related refresh-vs-reweight leak (not this async default)**: `method:grace` (`arXiv:2612.02058`) on `task:fp4-rl-train-rollout-alignment`. Center every step; refresh when lag leak exceeds budget; truncate when engine discrepancy grows. Highest in 9/9; 7–9× fewer refreshes; +up to 4.4 pts vs SC+TIS. Distinct from TRACE / TRIAGE / DLC / Sampler Replay. No public code. Does not replace SAO or TRACE / TRIAGE.
+- **Gotcha (original GAS coupling fails)**: `paper:gradient-aware-scheduling` (`arXiv:2612.00091`). Record behavior logp, clip, keep data. Unfiltered async matches sync, 1.9× faster. Original coupling is not a library method. No public code. Does not retarget SAO.
+- **Related sequence-level score centering (not this async default)**: `method:seqsc` (`arXiv:2612.02448`) on `task:fp4-rl-train-rollout-alignment`. Optional stopping on a mean-one running ratio. Distinct from RSC / Grace / TRACE. No public code. Does not replace SAO.
 - **Related sampler replay (not this async default)**: `method:sampler-replay` (`arXiv:2611.41862`) on `task:fp4-rl-train-rollout-alignment`. Train the sampler; Score Centering is logits-only special case. No public code. Does not replace SAO or TRACE / TRIAGE.
 - **Related all-fail GRPO splice salvage (not this async default)**: `method:splice` (`arXiv:2611.34777`) on `task:outcome-only-long-horizon-agent-rl`. Frozen proposal splices bounded options. +2.8–9.8pp vs GRPO. No public code. Does not replace SAO or CANOPY.
 - **Optional quota MixRL skill-add (not this async default)**: `method:maco-rl` (`arXiv:2611.34703`). Tight/balanced/sparse tri-buffer plus 20/60/20 quotas. Qwen3.5-27B 43.6→54.2→60.1; Qwen3.8-27B MixRL overall 67.0 vs 61.4. No public code. Mention on `task:agent-continual-learning`. Does not replace SAO, ACLArena, or Category-Aware SWE Experts.

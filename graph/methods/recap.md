@@ -7,6 +7,9 @@ status: active
 sota_for: []
 supersedes: []
 do_not_use_for:
+  - when: 'deferred summarization + suffix-compatibility local reward (SuffiCE; not RECAP behavior-distortion)'
+    reason: 'RECAP trains summaries so compact history preserves post-compaction actions; SuffiCE is suffix-compatibility local reward'
+    use_instead: method:suffice
   - when: 'dumped corpus ≫ window'
     reason: 'RLM remains dumped-prompt offload; RECAP jointly trains compaction with a long-horizon agent policy'
     use_instead: method:rlm
@@ -21,8 +24,9 @@ do_not_use_for:
     use_instead: method:memento
 assumptions:
   - 'Qwen3.5-4B, thinking off, 32K working context, up to three compaction events, k=1 recent turn kept. VeRL async GRPO, group 8, lr 1e-6, 150 steps. λ=0.1 BrowseComp-Plus / 0.03 SWE. Code eth-medical-ai-lab/recap as of 2026-11-25.'
-last_reviewed: '2026-11-25'
+last_reviewed: '2026-12-02'
 papers:
+- paper:suffice
 - paper:recap
 recipes:
 - recipe:recap

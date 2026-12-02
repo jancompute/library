@@ -8,6 +8,9 @@ sota_for:
   - task:rl-video-mllm
 supersedes: []
 do_not_use_for:
+  - when: "time-reversal OPD for Video-LLMs (TROD; not annotation-as-rollout)"
+    reason: "OraRL remains annotation-as-rollout; TROD is time-reversal Video-LLM OPD"
+    use_instead: "method:trod"
   - when: "turn-level GRPO remaining-return + turn-mean loss for streaming video (TurnWise)"
     reason: "OraRL remains annotation-as-rollout; TurnWise is streaming wait/respond credit"
     use_instead: "method:turnwise"
@@ -18,6 +21,7 @@ do_not_use_for:
     reason: "OraRL remains annotation-as-rollout SOTA on this task; SAVER is a later plug-in on 1,250 Time-R1 examples"
     use_instead: "method:saver"
 papers:
+  - paper:trod
   - paper:orarl
 recipes:
   - recipe:orarl

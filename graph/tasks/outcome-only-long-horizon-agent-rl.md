@@ -15,6 +15,10 @@ out_of_scope:
   - "Data/env construction for coding-agent RL from source code (CodeMidas)"
   - "Multi-stage agent continual learning (ACLArena)"
 redirects:
+  - when: "adaptive OPD for multi-turn agents / prefix replay of teacher histories (AdaOPD; not CANOPY coverage / not CARE-OPD)"
+    to: "method:adaopd"
+  - when: "deferred summarization + suffix-compatibility local reward (SuffiCE; not CANOPY coverage / not FoldGRPO / not RECAP)"
+    to: "method:suffice"
   - when: "short-horizon lookahead at teacher-student action disagreements (LookAheadOPD; not CANOPY coverage / not Delta-OPD)"
     to: "method:lookaheadopd"
   - when: "progress-aware FKL/RKL from answer-readiness (Delta-OPD; not CANOPY coverage / not LookAheadOPD)"
@@ -179,6 +183,8 @@ current_sota:
     value: "86.9 / 67.6"
     notes: "CANOPY (2609.01245). Sparse outcome reward, n=32, KL-anchored on-policy. Does not replace SAO, FoldGRPO, CISPO, mini-swe-agent, or omp2-harness. DRACO is the outcome-blind rubric sibling, not a supersession."
 methods:
+  - method:adaopd
+  - method:suffice
   - method:lookaheadopd
   - method:progress-aware-opd
   - method:g-skill
@@ -255,7 +261,7 @@ methods:
   - method:scad
   - method:metarubric
   - method:hierarchical-moe-routing-control
-last_reviewed: '2026-12-01'
+last_reviewed: '2026-12-02'
 tags:
   - post-training
   - agentic
@@ -280,6 +286,8 @@ Two siblings share this task and are not substitutes:
 
 ## SOTA Recommendation (as of 2026-09-04)
 
+- **Related adaptive prefix-replay of teacher histories (not this coverage default)**: `method:adaopd` (`arXiv:2612.00078`) on `task:student-distillation`. Adaptive history sampling plus token-prefix weights. Qwen3-30B-A3B-Instruct → Qwen3-8B 58.7 vs ReOPD 57.4 vs published online OPD 56.5. Distinct from CARE-OPD. Code announced. Does not replace CANOPY or OPD.
+- **Related suffix-compatibility compaction reward (not this coverage default)**: `method:suffice` (`arXiv:2611.41420`) on `task:long-horizon-tool-agent`. Deferred summarization plus suffix-compatibility. Qwen3-4B / Qwen2.5-7B-Instruct ALFWorld 87.6%/97.1%. Distinct from RECAP / FoldGRPO. Code xxyQwQ/SuffiCE. Does not replace CANOPY or FoldGRPO.
 - **Optional env-action lookahead OPD (not this coverage default)**: `method:lookaheadopd` (`arXiv:2611.38242`). Short-horizon progress at teacher/student env-action disagreements. ALFWorld / ScienceWorld / WebShop; 4B student > 30B teacher. Mention on `task:student-distillation`. Distinct from Delta-OPD / PivotOPD / CARE-OPD / State-OPD. No public code. Does not replace CANOPY or OPD.
 - **Related progress-aware FKL/RKL OPD (not this coverage default)**: `method:progress-aware-opd` (`arXiv:2611.40952`) on `task:student-distillation`. OmniGAIA 40.8%→45.4%; budget exhaustion 15.3%→9.8%. Distinct from LookAheadOPD. Supplementary code only. Does not replace CANOPY or OPD.
 - **Optional graph-grounded skill evolution (not this coverage default)**: `method:g-skill` (`arXiv:2611.36935`). Persistent task graphs; Task / Step Skills via reverse BFS; no extra LLM generation. Qwen2.5-3B WebShop 62.8±3.4→89.4±2.0; Qwen3-4B ALFWorld 38.7→77.6 with GRPO. Code XMUDeepLIT/G-Skill. Mention on `task:agent-memory`. Distinct from ACE / Code2Skill / MDSkill. Does not replace CANOPY.

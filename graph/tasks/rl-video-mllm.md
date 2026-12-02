@@ -10,6 +10,8 @@ out_of_scope:
   - "Dense text Pass@1 RLVR"
   - "Region-level image perception RL (Vision-RL2)"
 redirects:
+  - when: "time-reversal OPD for Video-LLMs (TROD; not OraRL annotation-as-rollout / not PhysOPSD)"
+    to: "method:trod"
   - when: "latent reward landing field from cross-modal geometry (Gaze-RL; not OraRL annotation-as-rollout)"
     to: "method:gaze-rl"
   - when: "turn-level GRPO remaining-return + turn-mean loss for streaming video (TurnWise)"
@@ -30,6 +32,7 @@ current_sota:
     value: "Video-ORA-9B achieves 66.0 mIoU, 78.2 AO, 73.1 VSI-Bench at 2.2x SFT step time"
     notes: "OraRL (2608.20492) decouples oracle baseline to prevent advantage inversion and applies sign-balanced pruning."
 methods:
+  - method:trod
   - method:gaze-rl
   - method:turnwise
   - method:framegrpo
@@ -39,7 +42,7 @@ methods:
   - method:grpo
   - method:eps-prompt-scaffolding
   - method:vision-rl2
-last_reviewed: '2026-11-18'
+last_reviewed: '2026-12-02'
 tags:
   - video-mllm
   - multimodal-rl
@@ -53,6 +56,7 @@ tags:
 Post-training multimodal large language models for fine-grained video perception (temporal grounding, object tracking, spatial segmentation, long-form video QA) is severely sample-starved under standard on-policy group RL. Rollouts rarely generate exact bounding coordinates or timestamps, while chain-of-thought (CoT) expands token length and training latency without proportional precision gains.
 
 ## SOTA Recommendation (as of 2026-08-27)
+- **Optional time-reversal Video-LLM OPD (not this annotation-as-rollout hop)**: `method:trod` (`arXiv:2612.01875`). Pull toward the teacher on matching order, push on reverse. Qwen2.5-VL-7B avg 47.8→51.7; SFT+TROD 52.5; ArrowRL 52.1→54.5. Distinct from OraRL / PhysOPSD / OPD. No public code. Mentions on `task:student-distillation` / `task:privileged-teacher-opsd`. Does not replace OraRL.
 - **Primary Method**: **OraRL** (`method:orarl`, `paper:orarl` `arXiv:2608.20492`) for annotation-as-rollout with decoupled advantage estimation and sign-balanced pruning.
 - **Related latent reward landing field (not this annotation-as-rollout hop)**: `method:gaze-rl` (`arXiv:2611.22438`) on `task:mllm-finegrained-perception-rl`. Mean-one field on a GRPO host. Qwen2.5-VL-7B Geometry3K 47.9 vs GRPO 39.6. Code lixuan27/Gaze-RL-main. Does not replace OraRL.
 - **Not This Task**: general image/multimodal reasoning RL prompt curriculum is `method:eps-prompt-scaffolding` on `task:mllm-rl-prompt-curriculum`. Region-level image perception RL is `method:vision-rl2` on `task:mllm-finegrained-perception-rl`. OraRL is unchanged.

@@ -10,6 +10,15 @@ supersedes:
   - method:grpo
   - method:dr-grpo
 do_not_use_for:
+  - when: 'refresh vs reweight for lag vs engine discrepancy / leak from top-K logp (Grace; not async stragglers / not TRACE / not DLC)'
+    reason: 'SAO remains async straggler replay; Grace is refresh vs reweight on leak from top-K logp'
+    use_instead: method:grace
+  - when: 'original Gradient-Aware Scheduling coupling / record behavior logp then clip (GAS replication; not a method)'
+    reason: 'Gotcha: original coupling fails; record behavior logp, clip, keep data. Does not retarget SAO'
+    use_instead: paper:gradient-aware-scheduling
+  - when: 'sequence-level score centering / optional-stopping mean-one running ratio (SeqSC; not async stragglers / not RSC)'
+    reason: 'SAO remains async straggler replay; SeqSC is sequence-level centering of IS weights'
+    use_instead: method:seqsc
   - when: 'all-fail GRPO splice salvage (SPLICE; not async stragglers)'
     reason: 'SAO remains async straggler replay; SPLICE splices frozen-proposal options at a branch point'
     use_instead: method:splice
@@ -106,8 +115,11 @@ do_not_use_for:
   - when: "CEM-style critic-free RFT from replay when group rollouts are impractical (stateful sandboxes)"
     reason: "SAO remains async straggler replay; FTW is CEM-style ordinal filter on replay when GRPO groups cannot be reconstructed"
     use_instead: "method:ftw"
-last_reviewed: '2026-11-27'
+last_reviewed: '2026-12-02'
 papers:
+  - paper:grace
+  - paper:gradient-aware-scheduling
+  - paper:seqsc
   - paper:maco-rl
   - paper:splice
   - paper:gumbel-substitution

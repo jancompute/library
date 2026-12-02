@@ -8,6 +8,9 @@ sota_for:
   - task:posttrain-diffusion
 supersedes: []
 do_not_use_for:
+  - when: "on-policy endpoint-distillation of remaining velocity (VaRL; not DiffusionOPSD default)"
+    reason: "Self-OPD remains teacher-free flow matching; VaRL distills remaining trajectory from frozen full rollouts"
+    use_instead: "method:varl"
   - when: "instantaneous trajectory distribution matching for diffusion RL (iTDM; not DiffusionOPSD default)"
     reason: "Self-OPD remains teacher-free flow matching; iTDM is instantaneous TDM that restores baseline invariance under CFG / off-policy"
     use_instead: "method:itdm"
@@ -24,6 +27,7 @@ do_not_use_for:
     reason: "Self-OPD remains teacher-free flow matching; SIFR is signed-advantage flow RL"
     use_instead: "method:sifr"
 papers:
+  - paper:varl
   - paper:itdm
   - paper:fewsteprl
   - paper:sifr
@@ -39,7 +43,7 @@ claims:
     date: "2026-08-28"
     verified: true
     notes: "Stochastic SDE branching vs deterministic self-reference baseline; all-branch pull-push velocity loss with reward-level multi-objective fusion."
-last_reviewed: '2026-11-20'
+last_reviewed: '2026-12-02'
 tags:
   - diffusion
   - flow-matching

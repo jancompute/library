@@ -7,6 +7,9 @@ status: active
 sota_for: []
 supersedes: []
 do_not_use_for:
+- when: 'refresh vs reweight for lag vs engine discrepancy / leak from top-K logp (Grace; not Sampler Replay)'
+  reason: 'Sampler Replay trains the sampler via replay; Grace refreshes or reweights the trainer from leak'
+  use_instead: method:grace
 - when: 'FP4 RL train-side vs rollout-side quantization mismatch (TRACE / TRIAGE default)'
   reason: 'TRACE/TRIAGE remain that first hop; Sampler Replay trains the sampler via replay, not QAT or direction-aware clip'
   use_instead: method:trace
@@ -24,8 +27,9 @@ do_not_use_for:
   use_instead: method:cispo
 assumptions:
 - 'RLVR host with a distinct sampler. Replays hidden states, logits, and routing in the trainer forward. Score centering is logits-only special case. No public GitHub as of 2026-12-01.'
-last_reviewed: '2026-12-01'
+last_reviewed: '2026-12-02'
 papers:
+- paper:grace
 - paper:sampler-replay
 recipes:
 - recipe:sampler-replay

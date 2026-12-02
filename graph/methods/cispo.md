@@ -10,6 +10,9 @@ sota_for:
 supersedes:
   - method:dapo
 do_not_use_for:
+  - when: 'sequence-level score centering / optional-stopping mean-one running ratio (SeqSC; not Pass@1 CISPO / not RSC)'
+    reason: 'CISPO remains Pass@1; SeqSC is sequence-level centering of IS weights'
+    use_instead: method:seqsc
   - when: 'entropy-rank token keep-mask on DAPO/GRPO (CreditFilter; not GMTS |E·ω|)'
     reason: 'CISPO remains Pass@1; CreditFilter is a DAPO-host within-response entropy-rank window'
     use_instead: method:creditfilter
@@ -232,8 +235,9 @@ do_not_use_for:
   - when: "adaptive ground-truth rationale scaffolding for sparse-reward RLVR"
     reason: "CISPO remains Pass@1; RGPO scaffolds GT rationales"
     use_instead: "method:rgpo"
-last_reviewed: '2026-11-23'
+last_reviewed: '2026-12-02'
 papers:
+  - paper:seqsc
   - paper:creditfilter
   - paper:lora-rlvr-rank-collapse
   - paper:budget-internalization
