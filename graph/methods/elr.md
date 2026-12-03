@@ -7,6 +7,9 @@ status: active
 sota_for: []
 supersedes: []
 do_not_use_for:
+- when: 'gated RMS-rescaled feedback + two-stream multiplexing / depth+token superposition (Recurloop; not mixed-depth ELR)'
+  reason: 'ELR remains mixed-depth elastic recurrence; Recurloop is gated RMS-rescaled feedback plus two-stream multiplexing'
+  use_instead: method:recurloop
 - when: 'KV-as-memory looping / U-MoLT encoder-decoder readout (MoLT; not mixed-depth ELR)'
   reason: 'ELR remains mixed-depth elastic recurrence; MoLT is KV-as-memory CED readout'
   use_instead: method:molt
@@ -45,7 +48,7 @@ assumptions:
 - Looped LM (dense 4B or MoE 30B-A3B in the paper). Mixed loop counts per optimizer
   update. Can convert a pretrained unlooped checkpoint late.
 - No public code as of 2026-10-13.
-last_reviewed: '2026-11-16'
+last_reviewed: '2026-12-03'
 papers:
 - paper:molt
 - paper:gated-loop-moe

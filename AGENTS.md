@@ -26,6 +26,7 @@ task:agent-communication -> method:mcp (2602.11988, 2026-07)
   when building the SWE loop rather than the tool protocol -> task:software-engineering-agent-harness
   when wanting a multi-agent crew as the communication layer -> task:multi-agent-orchestration
 task:agent-harness-runtime -> method:omp2-harness (2610.27889, 2026-09-02)
+  when recursive policy-harness evolution of a memory manager (MemRSI; not the production kernel) -> method:memrsi
   when learnable Compression+Steering over typed State during GRPO (ModHarness-RL; not the production kernel) -> method:modharness-rl
   when sibling-harness rescue of all-fail GRPO groups (Harness-S; not the production kernel) -> method:harness-s
   when online KEEP/EVOLVE meta-skill for harness RSI (Meta2; not the production kernel) -> method:meta2
@@ -56,6 +57,7 @@ task:agent-harness-runtime -> method:omp2-harness (2610.27889, 2026-09-02)
   when harness curriculum as a non-stationary bandit over failure-pattern arms -> method:activesaddler
   when recurrent textual harness for agentic continual learning (not the production kernel) -> method:reharness
 task:agent-memory -> method:ace (2611.16409, 2025-10)
+  when recursive policy-harness evolution of a memory manager (MemRSI; not write-time playbook) -> method:memrsi
   when graph-grounded skill evolution (G-Skill; not write-time playbook) -> method:g-skill
   when Experience-Handoff RL of ACE actor/reflector/curator (ACE-RL; not write-time playbook) -> method:acerl
   when multimodal horizontal expansion + vertical evidence composition (HiVe-Mem; not write-time playbook) -> method:hive-mem
@@ -171,6 +173,7 @@ task:continuous-control-world-model -> method:efficienttdmpc (2605.16692, 2026-0
   when structure-aware numerical stabilization for half-precision PPO (control, not LLM) -> method:ppo-fp16
   when continual RL of a frozen robot policy via world-model imagination rehearsal (D2R) -> method:d2r
 task:visuomotor-servo-control -> method:td-mpc2 (2310.16828, 2026-08-26)
+  when robot-use LLM RL / tree-structured curriculum + staged context annealing (Neso; not TD-MPC2 servo / not RecreationWorld GUI+code) -> method:neso
 task:continuous-diffusion-lm-pretrain -> method:semicat (2610.17590, 2026-10-13)
   when GRPO unmask/retain/remask policy on a frozen dLLM (ReMaRL; not continuous pretrain) -> method:remar
   when temporal self-conditioning inside a frozen masked dLLM (TDLM; not continuous pretrain) -> method:tdlm
@@ -209,6 +212,7 @@ task:pixel-diffusion-pretrain -> method:representation-guidance (2610.12978, 202
   when continuous diffusion language model pretrain (not pixel DiT) -> task:continuous-diffusion-lm-pretrain
   when recycle an AR post-training weight delta onto a converted dLLM -> task:diffusion-lm-ar-delta-recycle
 task:posttrain-diffusion -> method:diffusion-opsd (2611.40610, 2026-08-27) + method:self-opd (2611.40610, 2026-08-28)
+  when online few-step diffusion RL via positive/negative distribution matching (DiffusionPOND; not FewStepRL host port / not DiffusionOPSD default) -> method:diffusionpond
   when on-policy endpoint-distillation of remaining velocity from frozen full rollouts (VaRL; not DiffusionOPSD default / not SERF) -> method:varl
   when prefix-sparse diffusion OPD / step-1 prefix editing rollouts (PrefixOPD; not DiffusionOPSD default / not Self-OPD) -> method:prefixopd
   when simple endpoint reward finetuning / re-noise endpoints then regress velocity (SERF; not DiffusionOPSD default) -> method:serf
@@ -424,6 +428,7 @@ task:all-zero-verifier-groups -> method:verigate (2611.34777, 2026-08-26)
   when escaping the RLVR zero-advantage trap with recursive calibrated problem synthesis -> method:magicbeanstalk
   when outcome-only RL inducing process supervision / generative PRMs (TIPS) -> method:tips
 task:coding-agent-rl-environment-construction -> method:codemidas (2609.22068, 2026-09-21)
+  when forward+reverse env factory from real repos (ProgramGen; not CodeMidas source-only / not ProgramGym from-scratch) -> method:programgen
   when tool-centric env synthesis from MCP traces (ToolSpace; not the source-code env factory) -> method:toolspace
   when history-guided SWE trajectory collection (SWE-Trail; not the env factory) -> method:swe-trail
   when controllable synthetic tool-use env scaling (SynthAPI) -> method:synthapi
@@ -669,6 +674,7 @@ task:olympiad-math-posttrain -> method:nemotron-imo-gold (2609.10712, 2026-09-11
   when general chat / instruct SFT -> task:instruct-sft-alignment
   when choosing the Nemotron 3 Ultra / frontier MoE architecture -> task:pretrain-moe-frontier
 task:outcome-only-long-horizon-agent-rl -> method:canopy (2612.00078, 2026-09-04)
+  when robot-use LLM RL / tree-structured curriculum + staged context annealing (Neso; not CANOPY coverage / not TD-MPC2) -> method:neso
   when adaptive OPD for multi-turn agents / prefix replay of teacher histories (AdaOPD; not CANOPY coverage / not CARE-OPD) -> method:adaopd
   when deferred summarization + suffix-compatibility local reward (SuffiCE; not CANOPY coverage / not FoldGRPO / not RECAP) -> method:suffice
   when short-horizon lookahead at teacher-student action disagreements (LookAheadOPD; not CANOPY coverage / not Delta-OPD) -> method:lookaheadopd
@@ -799,6 +805,7 @@ task:privileged-teacher-opsd -> method:vista (2612.00577, 2026-08-31)
 task:reasoning-rl-alignment -> method:cispo (2612.02448, 2026-08-26) + method:sapo (2612.02448, 2026-08-26)
   when NO-THINK-mode GRPO gains that reactivate THINK-mode behavior -> paper:thinking-leakage
 task:student-distillation -> method:opd (2612.00078, 2026-08-26) + method:open-mopd (2611.34397, 2026-08-28)
+  when style-gap adaptive OPD/SFT mix for medical VLMs (AdaOPD-style; not prefix-replay AdaOPD) -> method:adaopd-style-gap
   when adaptive OPD for multi-turn agents / prefix replay of teacher histories (AdaOPD; not CARE-OPD / not ReOPD) -> method:adaopd
   when time-reversal OPD for Video-LLMs (TROD; not OraRL / not PhysOPSD) -> method:trod
   when sampled-token OPD at decision forks + Bradley-Terry (FPD; not BranchOPD / not SAKI / not RouteOPD) -> method:fork-preference-distillation
@@ -972,6 +979,7 @@ task:tool-agent-segment-credit -> method:slca-grpo (2609.29050, 2026-09-25)
   when per-state shrinkage of step-level advantage for agentic RL (GiGPO-style groups) -> method:adastep
   when hindsight-guided tree exploration and turn-level credit (not tool vs summary split) -> method:treehca
 task:web-search-agent-rl -> method:iris (2611.12125, 2026-09-08)
+  when simulated search env co-design from document collections (DR-Anything; not Iris live-web SFT-RL climbing) -> method:dr-anything
   when evidence-only document potential credit (ECA; not Iris SFT-RL climbing) -> method:eca
   when AI-designed RLVR scaffolds / AutoScaffold (not Iris SFT-RL climbing) -> method:autoscaffold
   when controllable tool-call efficiency / anchored reference budget (CARE-PO) -> method:care-po
@@ -1016,6 +1024,7 @@ task:dense-to-moe-upcycling -> method:maskerade (2610.19232, 2026-10-07)
   when static sparse upcycling via token-indexed embedding residuals (not routed mask experts) -> method:staple
   when heterogeneous per-layer expert utilization on a converted dense FFN -> method:spectral-moe
 task:elastic-depth-looped-lm -> method:elr (2611.34923, 2026-10-13)
+  when gated RMS-rescaled feedback + two-stream multiplexing / depth+token superposition (Recurloop; not mixed-depth ELR) -> method:recurloop
   when KV-as-memory looping / U-MoLT encoder-decoder readout (MoLT; not mixed-depth ELR) -> method:molt
   when gated Core looped MoE plus extra experts (Gated-Loop MoE; not mixed-depth ELR) -> method:gated-loop-moe
   when convert the student to cross-token recurrence during OPD (Recurrent Student OPD; not mixed-depth ELR / not Concertina) -> method:recurrent-student-opd
@@ -1161,6 +1170,7 @@ task:pretrain-moe-frontier -> method:deepseek-v4 (2611.05804, 2026-08-26) + meth
   when olympiad-style natural-language proofs / IMO TTC rather than architecture -> task:olympiad-math-posttrain
   when text/vision/audio mixing laws on a multimodal MoE (not the architecture template) -> method:multimodal-data-mixtures
 task:recurrent-encoder-decoder-lm -> method:recurrent-looped-transformer (2611.34923, 2026-09-12)
+  when gated RMS-rescaled feedback + two-stream multiplexing / depth+token superposition (Recurloop; not CED all-token recurrence) -> method:recurloop
   when KV-as-memory looping / U-MoLT encoder-decoder readout (MoLT) -> method:molt
   when exact hybrid logp for deferred looped-transformer RL (ScaleRLT) -> method:scalerlt
   when LSTM-style looped transformer with shared KV cache -> method:lstm-looped-kv
@@ -2271,6 +2281,20 @@ task:rl-video-mllm -> method:orarl (2612.01875, 2026-08-27)
 
 749. **Gradient-Aware Scheduling** (claim note, no new method): `paper:gradient-aware-scheduling` (`arXiv:2612.00091`) on `task:agentic-async-rl`. Original coupling fails; record behavior logp, clip, keep data. 348 runs. Unfiltered async matches sync, 1.9× faster. Not a library method. Does **not** retarget SAO.
 
+750. **DiffusionPOND**: **DiffusionPOND** (`method:diffusionpond`, `arXiv:2612.03900`) on `task:posttrain-diffusion`. Active plug-in. Online few-step diffusion RL via positive/negative distribution matching. SD3.5-M-Turbo NFE=4 leads 6/7; Wan2.1 1.3B VBench 84.25; 14B Gemini-judged +20.1% / +10.9%. Code Tencent-TEXCH/DiffusionPOND. Distinct from FewStepRL / DiffusionOPSD / Self-OPD / SERF / VaRL / PrefixOPD / SPM. Does **not** replace DiffusionOPSD or Self-OPD.
+
+751. **AdaOPD-Style**: **AdaOPD-Style** (`method:adaopd-style-gap`, `arXiv:2612.02892`) on `task:student-distillation`. Active plug-in. Style-gap OPD/SFT mix for medical VLMs. MIMIC-CXR 1/RadCliQ 0.931 vs OPD 0.726. Distinct slug from prefix-replay `method:adaopd` (`arXiv:2612.00078`). Code announced JornyWan/AdaOPD. Does **not** replace OPD or AdaOPD.
+
+752. **Neso**: **Neso** (`method:neso`, `arXiv:2612.02557`) on `task:outcome-only-long-horizon-agent-rl`. Active plug-in. Robot-use LLM RL with tree-structured curriculum and staged context annealing. LIBERO-Spatial 27B 0.2%→70.6% / 4B 71.6%. Mention on `task:visuomotor-servo-control`. Distinct from CANOPY / TD-MPC2 / RecreationWorld. No public code. Does **not** replace CANOPY or TD-MPC2.
+
+753. **DR-Anything**: **DR-Anything** (`method:dr-anything`, `arXiv:2612.02821`) on `task:web-search-agent-rl`. Active plug-in. Simulated search env co-design from document collections. Ten-bench avg 49.3 vs 39.6; BrowseComp 44.6%. Code allenai/dr-tulu2. Distinct from Iris. Iris-pro BrowseComp 88.6 is a different size/protocol. Does **not** replace Iris.
+
+754. **ProgramGen**: **ProgramGen** (`method:programgen`, `arXiv:2612.03336`) on `task:coding-agent-rl-environment-construction`. Active plug-in. Forward+reverse env factory from real repos. Qwen3.8-27B NL2Repo 39.3→46.6 / ProgramBench 48.0→61.0 / DeepSWE 41.6→60.2 / TB 2.1 60.7→70.8 / SWE-bench Pro V2 Hard 76.5→84.3. Distinct from CodeMidas / ProgramGym / TerminalHorizon. Code announced. Does **not** replace CodeMidas.
+
+755. **MemRSI**: **MemRSI** (`method:memrsi`, `arXiv:2611.36706`) on `task:agent-memory`. Active plug-in. Recursive policy-harness evolution of a memory manager. +8.6 judge; transfer up to +11.3. Mention on `task:agent-harness-runtime`. Distinct from ACE / ACE-RL / RRSI / AIDE2 / Meta2. No public code. HF Daily leftover. Does **not** replace ACE.
+
+756. **Recurloop**: **Recurloop** (`method:recurloop`, `arXiv:2612.03907`) on `task:elastic-depth-looped-lm`. Active plug-in. Gated RMS-rescaled feedback plus two-stream multiplexing. Up to 2.39× FLOP efficiency (2.0× without data repetition). Code zgcagi/Recurloop. Mention on `task:recurrent-encoder-decoder-lm`. Distinct from ELR / SMELT / Loopback / RLT / MoLT / Gated-Loop MoE. Does **not** replace ELR.
+
 
 ---
 
@@ -3022,6 +3046,13 @@ The knowledge graph encodes the following explicit supersession relationships:
 - `varl` (2611.40610) is an active endpoint remaining-velocity distill plug-in. Distinct from DiffusionOPSD / Self-OPD / SERF / iTDM / PrefixOPD. It does not supersede `diffusion-opsd` or `self-opd`.
 - `seqsc` (2612.02448) is an active sequence-level score-centering plug-in. Distinct from token-level SC / RSC / Grace / TRACE. It does not supersede `trace`, `triage`, `sapo`, `cispo`, `rsc`, or `paper:score-centering-pg`.
 - `paper:gradient-aware-scheduling` (2612.00091) is an async GAS coupling gotcha. It does not retarget `sao`.
+- `diffusionpond` (2612.03900) is an active online few-step positive/negative matching plug-in. Distinct from FewStepRL / DiffusionOPSD / Self-OPD / SERF / VaRL / PrefixOPD / SPM. It does not supersede `diffusion-opsd` or `self-opd`.
+- `adaopd-style-gap` (2612.02892) is an active medical-VLM style-gap OPD/SFT mix. Distinct slug from prefix-replay `adaopd` (2612.00078). It does not supersede `opd` or `adaopd`.
+- `neso` (2612.02557) is an active robot-use LLM RL plug-in. Distinct from CANOPY / TD-MPC2 / RecreationWorld. It does not supersede `canopy` or `td-mpc2`.
+- `dr-anything` (2612.02821) is an active simulated search-env plug-in. Distinct from Iris live-web SFT-RL climbing. It does not supersede `iris`.
+- `programgen` (2612.03336) is an active forward+reverse coding-env factory. Distinct from CodeMidas / ProgramGym / TerminalHorizon. It does not supersede `codemidas`.
+- `memrsi` (2611.36706) is an active memory-manager policy-harness RSI plug-in. Distinct from ACE / ACE-RL / RRSI / AIDE2 / Meta2. It does not supersede `ace` or `omp2-harness`.
+- `recurloop` (2612.03907) is an active gated RMS-rescaled looped-LM plug-in. Distinct from ELR / SMELT / Loopback / RLT / MoLT / Gated-Loop MoE. It does not supersede `elr`.
 
 
 ---

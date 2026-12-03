@@ -46,6 +46,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when recursive self-rewrite of a research-agent harness (accepted rewrite is the next incumbent) → `method:aide2`
   - do not use when harness curriculum as a non-stationary bandit over failure-pattern arms → `method:activesaddler`
 - **Redirects**:
+  - when recursive policy-harness evolution of a memory manager (MemRSI; not the production kernel) → `method:memrsi`
   - when learnable Compression+Steering over typed State during GRPO (ModHarness-RL; not the production kernel) → `method:modharness-rl`
   - when sibling-harness rescue of all-fail GRPO groups (Harness-S; not the production kernel) → `method:harness-s`
   - when online KEEP/EVOLVE meta-skill for harness RSI (Meta2; not the production kernel) → `method:meta2`
@@ -80,6 +81,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 ### task:agent-memory — Agent Memory
 - **Scope**: How an agent stores and updates strategies across tasks. Not dumped-prompt RLM and not a SWE loop.
 - **SOTA**: `method:ace` `2611.16409` (as_of 2025-10) — AppWorld, DeepSeek-V3.1: ACE 59.4 vs ReAct 42.4 (+17); vs GEPA latency −82%
+  - do not use when recursive policy-harness evolution of a memory manager (MemRSI; not write-time playbook) → `method:memrsi`
   - do not use when Experience-Handoff RL of ACE actor/reflector/curator (ACE-RL; not write-time playbook) → `method:acerl`
   - do not use when multimodal horizontal expansion + vertical evidence composition (HiVe-Mem; not write-time playbook) → `method:hive-mem`
   - do not use when history cleaning after a wrong write / completed-action rewrite → `paper:history-cleaning-hurts`
@@ -97,6 +99,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when System-One control plane for memory ops (typing, routing, budget, traversal) → `method:jev-mem`
   - do not use when read-time curation of raw trajectories (not write-time playbook) → `method:jitmem`
 - **Redirects**:
+  - when recursive policy-harness evolution of a memory manager (MemRSI; not write-time playbook) → `method:memrsi`
   - when graph-grounded skill evolution (G-Skill; not write-time playbook) → `method:g-skill`
   - when Experience-Handoff RL of ACE actor/reflector/curator (ACE-RL; not write-time playbook) → `method:acerl`
   - when multimodal horizontal expansion + vertical evidence composition (HiVe-Mem; not write-time playbook) → `method:hive-mem`
@@ -350,6 +353,8 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 
 ### task:visuomotor-servo-control — Visuomotor Servo Control & Robotic Policy Learning
 - **SOTA**: `method:td-mpc2` `2310.16828` (as_of 2026-08-26) — Robomimic / DMControl / Continuous Manipulation: 94.2
+- **Redirects**:
+  - when robot-use LLM RL / tree-structured curriculum + staged context annealing (Neso; not TD-MPC2 servo / not RecreationWorld GUI+code) → `method:neso`
 
 ## diffusion
 
@@ -447,6 +452,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when flow-model RL via proximal velocity matching (~100 updates vs Flow-GRPO ~4k) → `method:mend`
   - do not use when signed advantages + Lagrange velocity-drift budget for flow RL (SIFR) → `method:sifr`
 - **Redirects**:
+  - when online few-step diffusion RL via positive/negative distribution matching (DiffusionPOND; not FewStepRL host port / not DiffusionOPSD default) → `method:diffusionpond`
   - when on-policy endpoint-distillation of remaining velocity from frozen full rollouts (VaRL; not DiffusionOPSD default / not SERF) → `method:varl`
   - when prefix-sparse diffusion OPD / step-1 prefix editing rollouts (PrefixOPD; not DiffusionOPSD default / not Self-OPD) → `method:prefixopd`
   - when simple endpoint reward finetuning / re-noise endpoints then regress velocity (SERF; not DiffusionOPSD default) → `method:serf`
@@ -892,7 +898,9 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when category see-saw on heterogeneous SWE RL (already-executable tasks) → `task:swe-agent-category-expert-rl`
   - do not use when mechanism-first stateful tool envs (not OSS source) → `task:mechanism-grounded-agentic-rl-env`
   - do not use when long-horizon terminal-agent data engine / pre-completed work detection → `method:terminalhorizon`
+  - do not use when forward+reverse env factory from real repos (ProgramGen; not source-only) → `method:programgen`
 - **Redirects**:
+  - when forward+reverse env factory from real repos (ProgramGen; not CodeMidas source-only / not ProgramGym from-scratch) → `method:programgen`
   - when tool-centric env synthesis from MCP traces (ToolSpace; not the source-code env factory) → `method:toolspace`
   - when history-guided SWE trajectory collection (SWE-Trail; not the env factory) → `method:swe-trail`
   - when controllable synthetic tool-use env scaling (SynthAPI) → `method:synthapi`
@@ -1456,6 +1464,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when learning rubric rewards for rubric-based RL (vacuous credit) → `method:metarubric`
   - do not use when per-state shrinkage of step-level advantage for agentic RL (GiGPO-style groups) → `method:adastep`
 - **Redirects**:
+  - when robot-use LLM RL / tree-structured curriculum + staged context annealing (Neso; not CANOPY coverage / not TD-MPC2) → `method:neso`
   - when adaptive OPD for multi-turn agents / prefix replay of teacher histories (AdaOPD; not CANOPY coverage / not CARE-OPD) → `method:adaopd`
   - when deferred summarization + suffix-compatibility local reward (SuffiCE; not CANOPY coverage / not FoldGRPO / not RECAP) → `method:suffice`
   - when short-horizon lookahead at teacher-student action disagreements (LookAheadOPD; not CANOPY coverage / not Delta-OPD) → `method:lookaheadopd`
@@ -1823,6 +1832,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when representation-level (hidden-state) multi-teacher OPD → `method:latent-mopd`
   - do not use when parameter-prior MOPD (experts as trainable mixing coefficients; P2-MOPD) → `method:p2-mopd`
 - **Redirects**:
+  - when style-gap adaptive OPD/SFT mix for medical VLMs (AdaOPD-style; not prefix-replay AdaOPD) → `method:adaopd-style-gap`
   - when adaptive OPD for multi-turn agents / prefix replay of teacher histories (AdaOPD; not CARE-OPD / not ReOPD) → `method:adaopd`
   - when time-reversal OPD for Video-LLMs (TROD; not OraRL / not PhysOPSD) → `method:trod`
   - when sampled-token OPD at decision forks + Bradley-Terry (FPD; not BranchOPD / not SAKI / not RouteOPD) → `method:fork-preference-distillation`
@@ -2041,6 +2051,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 ### task:web-search-agent-rl — Web Search Agent Training
 - **Scope**: Policy training for ReAct search agents (search/scrape against the live web) with synthetic multi-hop tasks, trajectory/turn filtering, in-cluster judge/summarizer, and iterative SFT-RL climbing.
 - **SOTA**: `method:iris` `2611.12125` (as_of 2026-09-08) — BrowseComp / BrowseComp-ZH / DeepSearchQA / HLE-text, discard-all CM, open-source same-size: Iris-mini 82.2/84.8/86.9/52.3; Iris-pro 88.6/85.1/92.9/56.4
+  - do not use when simulated search env co-design from document collections (DR-Anything; not Iris live-web SFT-RL climbing) → `method:dr-anything`
   - do not use when evidence-only document potential credit (ECA; not Iris SFT-RL climbing) → `method:eca`
   - do not use when controllable tool-call efficiency / anchored reference budget (CARE-PO) → `method:care-po`
   - do not use when FALCA deep-search agent RL (propose-falsify hierarchical credit) → `method:falca`
@@ -2052,6 +2063,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when the problem is folding a long tool trajectory into a small active context → `method:foldgrpo`
   - do not use when single-turn math/code Pass@1 RLVR → `method:cispo`
 - **Redirects**:
+  - when simulated search env co-design from document collections (DR-Anything; not Iris live-web SFT-RL climbing) → `method:dr-anything`
   - when evidence-only document potential credit (ECA; not Iris SFT-RL climbing) → `method:eca`
   - when AI-designed RLVR scaffolds / AutoScaffold (not Iris SFT-RL climbing) → `method:autoscaffold`
   - when controllable tool-call efficiency / anchored reference budget (CARE-PO) → `method:care-po`
@@ -2141,6 +2153,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 ### task:elastic-depth-looped-lm — Elastic-Depth Looped Language Models
 - **Scope**: Elastic / mixed-depth looped LM training (gated state update, mixed loop counts per optimizer step, loop-index/budget conditioning, late mixed-depth conversion). First hop is ELR. Not Huginn-style fixed-point looping, not compute-matched MoE layer looping, not CED all-token recurrence.
 - **SOTA**: `method:elr` `2611.34923` (as_of 2026-10-13) — 4B dense / 30B-A3B MoE 10-task avg vs matched unlooped baseline: 4B −0.52 / +7.25; 30B-A3B +1.04 / +4.75
+  - do not use when gated RMS-rescaled feedback + two-stream multiplexing / depth+token superposition (Recurloop; not mixed-depth ELR) → `method:recurloop`
   - do not use when KV-as-memory looping / U-MoLT encoder-decoder readout (MoLT; not mixed-depth ELR) → `method:molt`
   - do not use when gated Core looped MoE plus extra experts (Gated-Loop MoE; not mixed-depth ELR) → `method:gated-loop-moe`
   - do not use when residual looped pretrain / Loopback Transformer (not mixed-depth ELR) → `method:loopback-transformer`
@@ -2153,6 +2166,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when compute-matched MoE looping of middle layers (FLOPs/params/KV matched) → `method:smelt`
   - do not use when experimental CED all-token recurrence with no measured results → `method:recurrent-looped-transformer`
 - **Redirects**:
+  - when gated RMS-rescaled feedback + two-stream multiplexing / depth+token superposition (Recurloop; not mixed-depth ELR) → `method:recurloop`
   - when KV-as-memory looping / U-MoLT encoder-decoder readout (MoLT; not mixed-depth ELR) → `method:molt`
   - when gated Core looped MoE plus extra experts (Gated-Loop MoE; not mixed-depth ELR) → `method:gated-loop-moe`
   - when convert the student to cross-token recurrence during OPD (Recurrent Student OPD; not mixed-depth ELR / not Concertina) → `method:recurrent-student-opd`
@@ -2459,6 +2473,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when GitHub issue to patch / SWE harness → `method:mini-swe-agent`
   - do not use when compute-matched looped MoE (middle layers twice) → `method:smelt`
 - **Redirects**:
+  - when gated RMS-rescaled feedback + two-stream multiplexing / depth+token superposition (Recurloop; not CED all-token recurrence) → `method:recurloop`
   - when KV-as-memory looping / U-MoLT encoder-decoder readout (MoLT) → `method:molt`
   - when exact hybrid logp for deferred looped-transformer RL (ScaleRLT) → `method:scalerlt`
   - when LSTM-style looped transformer with shared KV cache → `method:lstm-looped-kv`

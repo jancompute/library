@@ -7,6 +7,9 @@ status: active
 sota_for: []
 supersedes: []
 do_not_use_for:
+- when: 'style-gap adaptive OPD/SFT mix for medical VLMs (AdaOPD-style; not prefix-replay AdaOPD)'
+  reason: 'This AdaOPD is prefix replay of teacher histories (arXiv:2612.00078); AdaOPD-Style mixes OPD and SFT from a medical-VLM language-style gap (arXiv:2612.02892)'
+  use_instead: method:adaopd-style-gap
 - when: 'same-tokenizer single-teacher matching distillation'
   reason: 'OPD remains the matching default; AdaOPD is adaptive prefix replay of teacher histories'
   use_instead: method:opd
@@ -18,7 +21,7 @@ do_not_use_for:
   use_instead: method:canopy
 assumptions:
 - 'Teacher GRPO replay pool. Adaptive history sampling plus token-prefix weights. Distinct from CARE-OPD / ReOPD (ReOPD is not a library node). Code announced as of 2026-12-02.'
-last_reviewed: '2026-12-02'
+last_reviewed: '2026-12-03'
 papers:
 - paper:adaopd
 recipes:

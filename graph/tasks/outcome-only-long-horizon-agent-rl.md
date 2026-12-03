@@ -15,6 +15,8 @@ out_of_scope:
   - "Data/env construction for coding-agent RL from source code (CodeMidas)"
   - "Multi-stage agent continual learning (ACLArena)"
 redirects:
+  - when: "robot-use LLM RL / tree-structured curriculum + staged context annealing (Neso; not CANOPY coverage / not TD-MPC2)"
+    to: "method:neso"
   - when: "adaptive OPD for multi-turn agents / prefix replay of teacher histories (AdaOPD; not CANOPY coverage / not CARE-OPD)"
     to: "method:adaopd"
   - when: "deferred summarization + suffix-compatibility local reward (SuffiCE; not CANOPY coverage / not FoldGRPO / not RECAP)"
@@ -183,6 +185,7 @@ current_sota:
     value: "86.9 / 67.6"
     notes: "CANOPY (2609.01245). Sparse outcome reward, n=32, KL-anchored on-policy. Does not replace SAO, FoldGRPO, CISPO, mini-swe-agent, or omp2-harness. DRACO is the outcome-blind rubric sibling, not a supersession."
 methods:
+  - method:neso
   - method:adaopd
   - method:suffice
   - method:lookaheadopd
@@ -261,7 +264,7 @@ methods:
   - method:scad
   - method:metarubric
   - method:hierarchical-moe-routing-control
-last_reviewed: '2026-12-02'
+last_reviewed: '2026-12-03'
 tags:
   - post-training
   - agentic
@@ -286,6 +289,7 @@ Two siblings share this task and are not substitutes:
 
 ## SOTA Recommendation (as of 2026-09-04)
 
+- **Optional robot-use LLM RL (not this coverage default)**: `method:neso` (`arXiv:2612.02557`). Tree-structured curriculum, verifiable progress, staged context annealing; distill 27B RL into 4B then refine. LIBERO-Spatial 27B 0.2%→70.6%, 4B 71.6%. Mention on `task:visuomotor-servo-control`. Distinct from CANOPY / TD-MPC2 / RecreationWorld. No public code. Does not replace CANOPY or TD-MPC2.
 - **Related adaptive prefix-replay of teacher histories (not this coverage default)**: `method:adaopd` (`arXiv:2612.00078`) on `task:student-distillation`. Adaptive history sampling plus token-prefix weights. Qwen3-30B-A3B-Instruct → Qwen3-8B 58.7 vs ReOPD 57.4 vs published online OPD 56.5. Distinct from CARE-OPD. Code announced. Does not replace CANOPY or OPD.
 - **Related suffix-compatibility compaction reward (not this coverage default)**: `method:suffice` (`arXiv:2611.41420`) on `task:long-horizon-tool-agent`. Deferred summarization plus suffix-compatibility. Qwen3-4B / Qwen2.5-7B-Instruct ALFWorld 87.6%/97.1%. Distinct from RECAP / FoldGRPO. Code xxyQwQ/SuffiCE. Does not replace CANOPY or FoldGRPO.
 - **Optional env-action lookahead OPD (not this coverage default)**: `method:lookaheadopd` (`arXiv:2611.38242`). Short-horizon progress at teacher/student env-action disagreements. ALFWorld / ScienceWorld / WebShop; 4B student > 30B teacher. Mention on `task:student-distillation`. Distinct from Delta-OPD / PivotOPD / CARE-OPD / State-OPD. No public code. Does not replace CANOPY or OPD.

@@ -16,6 +16,8 @@ out_of_scope:
   - "Recursive self-rewrite of a research-agent harness (AIDE2)"
   - "Harness curriculum as a non-stationary bandit over failure-pattern arms (ActiveSaddler)"
 redirects:
+  - when: "recursive policy-harness evolution of a memory manager (MemRSI; not the production kernel)"
+    to: "method:memrsi"
   - when: "learnable Compression+Steering over typed State during GRPO (ModHarness-RL; not the production kernel)"
     to: "method:modharness-rl"
   - when: "sibling-harness rescue of all-fail GRPO groups (Harness-S; not the production kernel)"
@@ -74,7 +76,7 @@ redirects:
     to: "method:activesaddler"
   - when: "recurrent textual harness for agentic continual learning (not the production kernel)"
     to: "method:reharness"
-last_reviewed: '2026-11-16'
+last_reviewed: '2026-12-03'
 current_sota:
   - method: method:omp2-harness
     as_of: "2026-09-02"
@@ -83,6 +85,7 @@ current_sota:
     value: "2 correct of 78 Pi examples (60 stateless, 17 stateful); journal covering message tree only ⇒ rewind/fork/resume lie"
     notes: "Self-reported blog architecture, not a SWE-bench number. Does not replace mini-SWE-agent, CCA, OpenHands, SAO, FoldGRPO, RLM, MAGIC, CISPO, Muon2, MCP, or ACE."
 methods:
+  - method:memrsi
   - method:modharness-rl
   - method:harness-s
   - method:harnessflow
@@ -131,6 +134,7 @@ This is **not** the SWE-bench start/eval loop. Issue → patch / locked mini har
 
 ## SOTA Landscape
 
+- **Optional recursive policy-harness evolution of a memory manager (not this kernel)**: `method:memrsi` (`arXiv:2611.36706`) on `task:agent-memory`. SFT then SC-GRPO; keep a revision only when memory utility rises. +8.6 judge; transfer up to +11.3. Distinct from ACE / RRSI / AIDE2 / Meta2. No public code. Does not replace omp2.
 - **Optional learnable Compression+Steering GRPO (not this kernel)**: `method:modharness-rl` (`arXiv:2611.18533`). Typed State blocks; Steering only for persistent failures. CodeSearch +14–24% vs a fixed harness, +5–12% vs strongest alternative. No public code. Does not replace omp2, HarnessRL, or Self-HPO.
 - **Optional online KEEP/EVOLVE meta-skill (not this kernel)**: `method:meta2` (`arXiv:2611.05139`). TB2.1 81.00% / DeepSWE 1.1 44.44% GPT-5.6-Terra. No public code. Does not replace omp2.
 - **Optional sibling-harness rescue (not this kernel)**: `method:harness-s` (`arXiv:2611.04277`). Frozen sibling pool during policy GRPO; rescue all-fail groups; transfer under $H_0$. Qwen3.5-4B AppWorld Pass@3 / Avg@3 $67.56\pm1.87$ / $56.87\pm1.47$ vs GRPO $60.31$ / $48.98$. Code DeepExperience/Harness-S. Distinct from HarnessFlow / CoHARL / GRAFT / Harness-Zero. Mention on `task:outcome-only-long-horizon-agent-rl`. Does not replace omp2.

@@ -7,6 +7,9 @@ status: active
 sota_for: []
 supersedes: []
 do_not_use_for:
+- when: 'online few-step diffusion RL via positive/negative distribution matching (DiffusionPOND; not remaining-velocity distill)'
+  reason: 'VaRL distills remaining velocity from frozen full rollouts; DiffusionPOND has no teacher trajectory'
+  use_instead: method:diffusionpond
 - when: 'aligning text-to-image diffusion or flow models with rewards (DiffusionOPSD default)'
   reason: 'DiffusionOPSD remains that first hop; VaRL is endpoint-distillation of remaining velocity from frozen full rollouts'
   use_instead: method:diffusion-opsd
@@ -21,7 +24,7 @@ do_not_use_for:
   use_instead: method:itdm
 assumptions:
 - 'Frozen full rollouts, student remaining velocity, one local denoising step. Distinct from DiffusionOPSD / Self-OPD / SERF / iTDM / PrefixOPD. No public GitHub as of 2026-12-02.'
-last_reviewed: '2026-12-02'
+last_reviewed: '2026-12-03'
 papers:
 - paper:varl
 recipes:

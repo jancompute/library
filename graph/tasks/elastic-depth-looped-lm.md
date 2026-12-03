@@ -15,6 +15,8 @@ out_of_scope:
 - Recurrent CED all-token recurrence (RLT)
 - Standard dense ~7B NTP optimizer (Muon2)
 redirects:
+- when: gated RMS-rescaled feedback + two-stream multiplexing / depth+token superposition (Recurloop; not mixed-depth ELR)
+  to: method:recurloop
 - when: KV-as-memory looping / U-MoLT encoder-decoder readout (MoLT; not mixed-depth ELR)
   to: method:molt
 - when: gated Core looped MoE plus extra experts (Gated-Loop MoE; not mixed-depth ELR)
@@ -53,6 +55,7 @@ current_sota:
   notes: ELR (2610.12582). Method status active. Listed here as first hop; method
     sota_for stays empty. Does not replace Looped Models Done Right or SMELT.
 methods:
+- method:recurloop
 - method:molt
 - method:gated-loop-moe
 - method:recurrent-student-opd
@@ -66,7 +69,7 @@ methods:
 - method:looped-models-done-right
 - method:smelt
 - method:recurrent-looped-transformer
-last_reviewed: '2026-11-26'
+last_reviewed: '2026-12-03'
 tags:
 - pretraining
 - looped-lm
@@ -86,6 +89,7 @@ This is **not** Huginn-style fixed-point looping and not SMELT's compute-matched
 - **Evaluation Pitfalls**: Do not cite SMELT FLOP-savings or Huginn KV-sharing as ELR results. One-loop 4B dense can sit slightly below the unlooped baseline.
 
 ## SOTA Recommendation (as of 2026-10-13)
+- **Optional gated RMS-rescaled feedback + two-stream multiplexing (not this first hop)**: `method:recurloop` (`arXiv:2612.03907`). Depth+token superposition. Up to 2.39× FLOP efficiency (2.0× without data repetition); 1.64×–1.85× H100; 1.3B beats Qwen3.5-2B-Base on ten-task mean and all four math/coding benches. Code zgcagi/Recurloop. Mention on `task:recurrent-encoder-decoder-lm`. Distinct from ELR / SMELT / Loopback / RLT / MoLT / Gated-Loop MoE. Does not replace ELR.
 - **Related KV-as-memory looping (not this first hop)**: `method:molt` (`arXiv:2611.34923`) on `task:recurrent-encoder-decoder-lm`. U-MoLT 1.7× val CE token efficiency at 700M vs OLMo3. Code hustvl/MoLT. Does not replace ELR.
 - **Related gated Core looped MoE (not this first hop)**: `method:gated-loop-moe` (`arXiv:2611.34276`) on `task:compute-matched-moe-looped-pretrain`. 69B MLA +1.16pp / 51B KDA +2.29pp after 1T. GitHub announced. Does not replace ELR.
 - **Related recurrent student OPD (not this first hop)**: `method:recurrent-student-opd` (`arXiv:2611.28603`) on `task:student-distillation`. Cross-token recurrence during OPD, not mixed-depth looping. No public code. Does not replace ELR.
