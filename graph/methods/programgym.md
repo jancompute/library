@@ -7,6 +7,9 @@ status: active
 sota_for: []
 supersedes: []
 do_not_use_for:
+- when: 'forward+reverse env factory from real repos (ProgramGen; not from-scratch)'
+  reason: 'ProgramGym is from-scratch reproduction; ProgramGen starts from real repositories'
+  use_instead: method:programgen
 - when: data/env construction for coding-agent RL from source code (issue-free factory then GRPO)
   reason: CodeMidas starts from implemented OSS; ProgramGym is from-scratch program reproduction
   use_instead: method:codemidas
@@ -17,7 +20,7 @@ assumptions:
 - 'From-scratch program reproduction with black-box tests. Paper: 1,648 envs in C/C++/Go/Rust; ProgramBench;
   Qwen3.8-27B.'
 - 'Release promised (`code_status: announced`). No public URL as of 2026-10-12.'
-last_reviewed: '2026-10-12'
+last_reviewed: '2026-12-03'
 papers:
 - paper:programgym
 recipes:

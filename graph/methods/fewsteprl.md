@@ -7,6 +7,9 @@ status: active
 sota_for: []
 supersedes: []
 do_not_use_for:
+- when: 'online few-step diffusion RL via positive/negative distribution matching (DiffusionPOND; not host port)'
+  reason: 'FewStepRL ports existing RL hosts onto average-velocity few-step models; DiffusionPOND is online matching of positive vs negative rollouts'
+  use_instead: method:diffusionpond
 - when: 'endpoint-only fake-score DMD for few-step distill (eDMD)'
   reason: 'FewStepRL ports RL hosts onto average-velocity few-step models; eDMD is endpoint DMD distillation'
   use_instead: method:edmd
@@ -18,7 +21,7 @@ do_not_use_for:
   use_instead: method:shadow-posterior-matching
 assumptions:
 - 'A few-step average-velocity diffusion/flow checkpoint. Paper adapts FlowGRPO / AWM / DiffusionNFT / DiffusionOPSD / ReFL. No public code as of 2026-11-10. HF Daily leftover below watermark 2611.09634, ingested 2026-11-10. arXiv 2611.08240.'
-last_reviewed: '2026-11-20'
+last_reviewed: '2026-12-03'
 papers:
 - paper:fewsteprl
 recipes:

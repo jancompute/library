@@ -43,11 +43,14 @@ do_not_use_for:
   - when: "long-horizon terminal-agent data engine / pre-completed work detection"
     reason: "CodeMidas is source-code env construction; TerminalHorizon rebuilds terminal envs and stages expansion"
     use_instead: "method:terminalhorizon"
+  - when: "forward+reverse env factory from real repos (ProgramGen; not source-only)"
+    reason: "CodeMidas remains the source-code-only env factory; ProgramGen is forward spec-to-repo plus reverse black-box tests"
+    use_instead: "method:programgen"
 assumptions:
   - "Source code is the only task-specific input. Agents explore implemented functionality, write behavioral specs, build execution-grounded tests, then filter."
   - "Paper trains MiMo-V2.5 with GRPO, binary execution rewards, batch 32, 32 rollouts per task, on 5,545 tasks / 3,185 repos / 23 languages."
   - "Project page https://mimo.xiaomi.com/rl/ is a live MiMo RL dashboard as of 2026-09-21. No public GitHub found."
-last_reviewed: "2026-09-24"
+last_reviewed: "2026-12-03"
 papers:
   - paper:codemidas
 recipes:

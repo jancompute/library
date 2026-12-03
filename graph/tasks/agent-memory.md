@@ -11,6 +11,8 @@ out_of_scope:
   - "Dumped 10M-token prompt"
   - "System-One control plane for conversational memory ops (Jev-Mem)"
 redirects:
+  - when: "recursive policy-harness evolution of a memory manager (MemRSI; not write-time playbook)"
+    to: "method:memrsi"
   - when: "graph-grounded skill evolution (G-Skill; not write-time playbook)"
     to: "method:g-skill"
   - when: "Experience-Handoff RL of ACE actor/reflector/curator (ACE-RL; not write-time playbook)"
@@ -45,7 +47,7 @@ redirects:
     to: "method:jitmem"
   - when: "recurrent textual harness that backward-revises retrieved reflections (not write-time playbook)"
     to: "method:reharness"
-last_reviewed: '2026-11-30'
+last_reviewed: '2026-12-03'
 current_sota:
   - method: method:ace
     as_of: "2025-10"
@@ -54,6 +56,7 @@ current_sota:
     value: "ACE 59.4 vs ReAct 42.4 (+17); vs GEPA latency −82%"
     notes: "Incremental bullets. Without feedback ACE/DC can degrade. Dynamic Cheatsheet collapse 18282 tok @66.7 → 122 tok @57.1."
 methods:
+  - method:memrsi
   - method:g-skill
   - method:acerl
   - method:hive-mem
@@ -85,6 +88,7 @@ Agents need memory that accumulates strategies without collapsing under rewrite.
 - DMR for MemGPT. Sleep-time compute as a persona-agent complement.
 
 ## SOTA Landscape
+- **Active (recursive policy-harness evolution of a memory manager, not this playbook default)**: `method:memrsi` (`arXiv:2611.36706`). SFT then SC-GRPO; keep a revision only when memory utility rises. +8.6 judge; transfer up to +11.3 on 7 unseen settings. Mention on `task:agent-harness-runtime`. Distinct from ACE / ACE-RL / RRSI / AIDE2 / Meta2. No public code. HF Daily leftover. Does not replace ACE.
 - **Active (graph-grounded skill evolution, not this playbook default)**: `method:g-skill` (`arXiv:2611.36935`) on `task:outcome-only-long-horizon-agent-rl`. Persistent graphs; reverse-BFS Task / Step Skills; no extra LLM generation. Qwen2.5-3B WebShop 62.8±3.4→89.4±2.0; Qwen3-4B ALFWorld 38.7→77.6. Code XMUDeepLIT/G-Skill. Distinct from ACE / Code2Skill / MDSkill. Does not replace ACE.
 - **Active (Experience-Handoff RL, not this playbook default)**: `method:acerl` (`arXiv:2611.16409`). Freeze ACE; co-optimize actor/reflector/curator; reward handoff by a downstream actor. Qwen3-4B-Instruct RSI@3 AppWorld 0.667 vs GRPO-in-harness 0.60; MiniSWEBench 0.340 vs 0.26. No public code. Mention on `task:outcome-only-long-horizon-agent-rl`. Does not replace ACE or CANOPY.
 - **Active (multimodal expansion + composition, not this playbook default)**: `method:hive-mem` (`arXiv:2611.12872`). Horizontal expansion + vertical evidence + trainable selector. ~90% token cut (0.658M vs 7.812M); Qwen3-VL-4B F1/LJ 32.32/57.96. Code ViktorAxelsen/HiVe-Mem. Distinct from `method:hive-synth`. Does not replace ACE.

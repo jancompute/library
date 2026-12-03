@@ -6,6 +6,39 @@ rewrite history. Format: [docs/ingestion-guide.md](../docs/ingestion-guide.md) �
 
 ---
 
+### 2026-12-03 — weekday SOTA sweep (DiffusionPOND, AdaOPD-Style, Neso, DR-Anything, ProgramGen, MemRSI, Recurloop)
+- Seven active plug-ins. No current_sota retarget (Muon2 / CISPO / OPD / Open-MOPD / SAPO / SAO / CANOPY / DRACO / SCALE / Quartet-II / AQLoRA-Q / Iris / Uno / OraRL / omp2 / RecreationWorld / Claude computer-use / Miles / mini-SWE-agent / DiffusionOPSD / Self-OPD / CodeMidas / BPCO / GradCodeS / VISTA / OLMo-3 / Mamba-2 / lr-matters-lora / SemiCat / Cross-Tokenizer OPD / J-Zero / NeoHorse-1 / ACE / TTPO / SAS / Vision-RL2 / Sparse-BitNet / A2D / CorrGRPO / DARA / TRACE / TRIAGE / RLT / VeriGate / u-OPSD / MAGIC / Representation Guidance / Repeated-Token Worth / PACE / OPSA / ES-reasoning / ELR / SMELT / ScaleQ-1.58 / FoldGRPO).
+- Window: 2026-12-03 Librarian weekday sweep after merged PR 78 (watermark 2612.02448 ingest / listing considered 2612.02456, 0dacf1a, 2562 nodes / 10536 edges). Covers Wednesday 02 Dec 2026 evening through Thursday 03 Dec 2026 arXiv cs.LG/cs.CL/cs.AI after 2612.02456 plus HF Daily 2026-12-02 leftovers / 2026-12-03. Highest ingested paper this sweep is Recurloop 2612.03907. Listing considered moves to 2612.04361. Distinct slug `adaopd-style-gap` from prefix-replay `adaopd` (2612.00078). Distinct `diffusionpond` from FewStepRL / DiffusionOPSD / Self-OPD / SERF / VaRL / PrefixOPD / SPM. Distinct `neso` from CANOPY / TD-MPC2 / RecreationWorld. Distinct `dr-anything` from Iris. Distinct `programgen` from CodeMidas / ProgramGym / TerminalHorizon. Distinct `memrsi` from ACE / ACE-RL / RRSI / AIDE2 / Meta2. Distinct `recurloop` from ELR / SMELT / Loopback / RLT / MoLT / Gated-Loop MoE.
+- SKIP (considered, not ingested): MobileLLM-R2 2611.39870; KEEP 2611.36547; WASP 2611.30134; LoopD 2612.03418; DLA 2612.02990; Born Attention 2612.02459; Self-Context 2612.01681; PaRDi 2612.03638; Target-Entropy DPO 2612.03195; Jacobian Steering 2612.02867; KPG 2612.03626; RCD 2612.03091; ReAgent 2612.02795; EgoCo 2612.04361. HF Daily 2026-12-02 leftovers OPSE / VaRL / SuffiCE already ingested; EnvOpt / EvalOpt / Freehand / Diff4Diff / Endogenous Forgetting / OpenEmbed / MLLM-as-an-Annotator skipped. Honor MemRSI 2611.36706 as HF leftover this sweep.
+
+### 2026-12-03 — ingest method:diffusionpond (active on task:posttrain-diffusion; does not supersede method:diffusion-opsd / method:self-opd / method:fewsteprl)
+- Added paper:diffusionpond, method:diffusionpond, recipe:diffusionpond (`code_status: released`, Tencent-TEXCH/DiffusionPOND).
+- Status active (`sota_for: []`). Online few-step diffusion RL via positive/negative distribution matching. SD3.5-M-Turbo NFE=4 leads 6/7; Wan2.1 1.3B VBench 84.25; 14B Gemini-judged +20.1% / +10.9%. Distinct from FewStepRL / DiffusionOPSD / Self-OPD / SERF / VaRL / PrefixOPD / SPM.
+
+### 2026-12-03 — ingest method:adaopd-style-gap (active on task:student-distillation; does not supersede method:opd / method:adaopd)
+- Added paper:adaopd-style-gap, method:adaopd-style-gap, recipe:adaopd-style-gap (`code_status: announced`, JornyWan/AdaOPD).
+- Status active (`sota_for: []`). Style-gap adaptive OPD/SFT mix for medical VLMs. MIMIC-CXR 1/RadCliQ 0.931 vs OPD 0.726. Distinct slug from prefix-replay AdaOPD 2612.00078.
+
+### 2026-12-03 — ingest method:neso (active on task:outcome-only-long-horizon-agent-rl; does not supersede method:canopy / method:td-mpc2 / method:recreationworld)
+- Added paper:neso, method:neso, recipe:neso (`code_status: none`, `repo_url: none found`). Mention on task:visuomotor-servo-control.
+- Status active (`sota_for: []`). Robot-use LLM RL with tree-structured curriculum and staged context annealing. LIBERO-Spatial 27B 0.2%→70.6% / 4B 71.6%. Distinct from CANOPY / TD-MPC2 / RecreationWorld.
+
+### 2026-12-03 — ingest method:dr-anything (active on task:web-search-agent-rl; does not supersede method:iris)
+- Added paper:dr-anything, method:dr-anything, recipe:dr-anything (`code_status: released`, allenai/dr-tulu2).
+- Status active (`sota_for: []`). Simulated search env co-design from document collections. Ten-bench avg 49.3 vs 39.6; BrowseComp 44.6%. Distinct from Iris live-web SFT-RL climbing. Iris-pro BrowseComp 88.6 is a different size/protocol.
+
+### 2026-12-03 — ingest method:programgen (active on task:coding-agent-rl-environment-construction; does not supersede method:codemidas / method:programgym)
+- Added paper:programgen, method:programgen, recipe:programgen (`code_status: announced`, `repo_url: none found`).
+- Status active (`sota_for: []`). Forward+reverse env factory from real repos. Qwen3.8-27B NL2Repo 39.3→46.6 / ProgramBench 48.0→61.0 / DeepSWE 41.6→60.2 / TB 2.1 60.7→70.8 / SWE-bench Pro V2 Hard 76.5→84.3. Distinct from CodeMidas / ProgramGym / TerminalHorizon.
+
+### 2026-12-03 — ingest method:memrsi (active on task:agent-memory; does not supersede method:ace / method:omp2-harness)
+- Added paper:memrsi, method:memrsi, recipe:memrsi (`code_status: none`, `repo_url: none found`). Mention on task:agent-harness-runtime.
+- Status active (`sota_for: []`). Recursive policy-harness evolution of a memory manager. +8.6 judge; transfer up to +11.3. Distinct from ACE / ACE-RL / RRSI / AIDE2 / Meta2. HF Daily leftover 2611.36706.
+
+### 2026-12-03 — ingest method:recurloop (active on task:elastic-depth-looped-lm; does not supersede method:elr / method:recurrent-looped-transformer)
+- Added paper:recurloop, method:recurloop, recipe:recurloop (`code_status: released`, zgcagi/Recurloop). Mention on task:recurrent-encoder-decoder-lm.
+- Status active (`sota_for: []`). Gated RMS-rescaled feedback plus two-stream multiplexing / depth+token superposition. Up to 2.39× FLOP efficiency (2.0× without data repetition). Distinct from ELR / SMELT / Loopback / RLT / MoLT / Gated-Loop MoE.
+
 ### 2026-12-02 — weekday SOTA sweep (AdaOPD, OPSE, TROD, Grace, Generative Curation, SuffiCE, VaRL, SeqSC; note Gradient-Aware Scheduling)
 - Eight active plug-ins plus one paper-only note. No current_sota retarget (Muon2 / CISPO / OPD / Open-MOPD / SAPO / SAO / CANOPY / DRACO / SCALE / Quartet-II / AQLoRA-Q / Iris / Uno / OraRL / omp2 / RecreationWorld / Claude computer-use / Miles / mini-SWE-agent / DiffusionOPSD / Self-OPD / CodeMidas / BPCO / GradCodeS / VISTA / OLMo-3 / Mamba-2 / lr-matters-lora / SemiCat / Cross-Tokenizer OPD / J-Zero / NeoHorse-1 / ACE / TTPO / SAS / Vision-RL2 / Sparse-BitNet / A2D / CorrGRPO / DARA / TRACE / TRIAGE / RLT / VeriGate / u-OPSD / MAGIC / Representation Guidance / Repeated-Token Worth / PACE / OPSA / ES-reasoning / ELR / SMELT / ScaleQ-1.58 / FoldGRPO).
 - Window: 2026-12-02 Librarian weekday sweep after merged PR 77 (watermark 2611.41906 ingest / listing considered 2611.41910, 6ff3ece, 2537 nodes / 10348 edges). Covers Tuesday 01 Dec 2026 evening through Wednesday 02 Dec 2026 arXiv cs.LG/cs.CL/cs.AI after 2611.41910 plus 2612.* plus HF Daily 2026-12-01 leftovers / 2026-12-02. Wednesday dump starts 2612.00002. Highest ingested paper this sweep is SeqSC 2612.02448. Listing considered moves to 2612.02456. Distinct slug `adaopd` from CARE-OPD / ReOPD (ReOPD is not a library node). Distinct `opse` from J-Zero / VISTA / OPSA. Distinct `trod` from OraRL / PhysOPSD / OPD / CV-OPD. Distinct `grace` from TRACE / TRIAGE / DLC / RSC / Sampler Replay / Gumbel / Fair Cast. Distinct `generative-curation` from OLMo-3 / SYNTH. Distinct `suffice` from RECAP / FoldGRPO / MEMENTO / TACM / Mosaic. Distinct `varl` from DiffusionOPSD / Self-OPD / SERF / iTDM / PrefixOPD. Distinct `seqsc` from token-level SC / RSC / Grace / TRACE.

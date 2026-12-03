@@ -5,6 +5,8 @@ title: "Small Local Student Distillation from Strong Teacher"
 domain: "post-training"
 summary: "Distilling reasoning and conversational capabilities from multi-hundred-billion parameter frontier teachers into small local student models."
 redirects:
+  - when: "style-gap adaptive OPD/SFT mix for medical VLMs (AdaOPD-style; not prefix-replay AdaOPD)"
+    to: "method:adaopd-style-gap"
   - when: "adaptive OPD for multi-turn agents / prefix replay of teacher histories (AdaOPD; not CARE-OPD / not ReOPD)"
     to: "method:adaopd"
   - when: "time-reversal OPD for Video-LLMs (TROD; not OraRL / not PhysOPSD)"
@@ -301,6 +303,7 @@ current_sota:
     value: "83.4% headroom recovery in a single deployable student"
     notes: "Open-MOPD (2608.19098) fixes multi-teacher imbalance with token-share balancing and gap-aware dynamic budgeting."
 methods:
+  - method:adaopd-style-gap
   - method:adaopd
   - method:trod
   - method:fork-preference-distillation
@@ -447,7 +450,7 @@ methods:
   - method:lmopd
   - method:latent-mopd
   - method:rp-opd
-last_reviewed: '2026-12-02'
+last_reviewed: '2026-12-03'
 tags:
   - post-training
   - distillation
@@ -462,6 +465,7 @@ Training small local students (1B–8B) from large teacher models (70B–405B) w
 
 ## SOTA Recommendation (as of 2026-09-09)
 
+- **Optional style-gap OPD/SFT mix for medical VLMs (not this matching default; not prefix-replay AdaOPD)**: `method:adaopd-style-gap` (`arXiv:2612.02892`). Language-style gap 3.05 nats/token; vanilla OPD collapses. MIMIC-CXR 1/RadCliQ 0.931 vs OPD 0.726. Distinct slug from `method:adaopd` (`arXiv:2612.00078`). Code announced JornyWan/AdaOPD. Does not replace OPD or prefix-replay AdaOPD.
 - **Optional adaptive prefix-replay of teacher histories (not this matching default)**: `method:adaopd` (`arXiv:2612.00078`). Adaptive history sampling plus token-prefix weights. Qwen3-30B-A3B-Instruct → Qwen3-8B 100 updates 58.7 vs ReOPD 57.4 vs published online OPD 56.5. Distinct from CARE-OPD / ReOPD (not a library node). Code announced. Mention on `task:outcome-only-long-horizon-agent-rl`. Does not replace OPD or CANOPY.
 - **Related time-reversal Video-LLM OPD (not this matching default)**: `method:trod` (`arXiv:2612.01875`) on `task:rl-video-mllm`. Pull on matching order, push on reverse. Qwen2.5-VL-7B 47.8→51.7; ArrowRL+TROD 54.5. Distinct from OraRL / PhysOPSD. No public code. Does not replace OPD or OraRL.
 - **Optional fork BT sampled-token OPD (not this matching default)**: `method:fork-preference-distillation` (`arXiv:2611.39843`). Soft-label Bradley-Terry at specialist/foil forks even when neither token is sampled. Qwen3-1.7B vs 4B/8B teachers +3.0 / +8.4 seven-bench avg vs vanilla OPD; Qwen3-4B three-domain +4.6, stable 240 updates vs vanilla degenerates ~180. Distinct from BranchOPD / SAKI / RouteOPD. No public code. Does not replace OPD.
