@@ -155,6 +155,7 @@ task:1bit-extreme-quantization -> method:sparse-bitnet (2611.11223, 2026-08-26)
   when error-diffusion residual buffers for binary-weight on-device training -> method:error-diffusion
   when Ising / Sigma-Delta sampling for binary-ternary on-edge training -> method:sigma-delta-sampler
 task:fp4-hardware-training -> method:quartet-ii (2611.16426, 2026-08-26) + method:mxfp4-mi355x (2605.09825, 2026-08-26)
+  when hardware-legal FP4 PTQ codes/scales (CHALICE; not native FP4 training / not DualQuant / not ResCom / not SoScale) -> method:chalice
   when Hessian-aware hierarchical FP4 scale-code search (SoScale; not native FP4 training) -> method:soscale
   when nGPT looped 4B NVFP4 recipe (Dory; not Quartet-II default) -> method:dory
   when MXFP8/NVFP4 Blackwell attention train kernels (FLAMIA; not Quartet-II default) -> method:flamia
@@ -241,6 +242,7 @@ task:4bit-peft-quantization -> method:aqlora-q (2608.23816, 2026-08-26) + method
   when forward-only block-spectral phone specialists (FuRA-S; not AQLoRA-Q default) -> method:fura-s
   when NVFP4 data-flow LoRA on Blackwell consumer GPUs (PACT; not Actor-then-Critic) -> method:pact-nvfp4-lora
 task:diffusion-augmented-ar -> method:uno (2610.31819, 2026-09-08)
+  when acceptance-aligned diffusion streaming / in-model speculative RLVR (DStreamer; not Uno default / not S3R) -> method:dstreamer
   when KL-recovery MTP gradient / Soft-MTP (not serving) -> method:soft-mtp
   when branch-parallel OPD for speculative drafters (SpecOPD; not serving) -> method:specopd
   when multi-draft OPD for parallel diffusion drafters (MDraft) -> method:mdraft
@@ -305,6 +307,7 @@ task:lora-quality-tuning -> method:lr-matters-lora (2611.27148, 2026-08-26)
   when dynamic tangent LoRA branch via residual-gradient SVD (not rsLoRA + LR sweep) -> method:dt-lora
   when two-stage residual-gradient complementary LoRA (ReGRA) -> method:regra
 task:lora-skill-composition -> method:read-lora (2609.31600, 2026-09-28)
+  when streaming LoRA expert discovery / metadata-free (SLED-LoRA; not READ composition) -> method:sled-lora
   when single-adapter quality LoRA / rsLoRA + LR sweep rather than stacking adapters -> task:lora-quality-tuning
   when memory must fit a 4-bit PEFT stack -> task:4bit-peft-quantization
   when instruct FT under a behavioral-drift budget / layer-selective freeze of instruct models rather than LoRA composition -> task:instruct-sft-alignment
@@ -343,6 +346,7 @@ task:training-data-attribution -> method:magic (2504.16430, 2026-09-01)
   when output-layer-gradient data selection for SFT/RL (cheaper LESS/GradAlign features) -> method:lesser
 task:agent-continual-learning -> method:aclarena (2611.34703, 2026-09-23)
   when gate-projection binary-mask deletion (Deletion Tuning; not LoRA experts) -> method:deletion-tuning
+  when streaming LoRA expert discovery / metadata-free (SLED-LoRA; not ACLArena / not READ) -> method:sled-lora
   when file-based coding-agent memory via async OPD (CAMP-II; not LoRA experts) -> method:camp-ii
   when nested sparsity for scalable pretraining and continual learning (NESTOR) -> method:nestor
   when off-policy merging / donor-checkpoint grafting instead of OPSD for continual learning -> method:off-policy-grafting
@@ -358,6 +362,8 @@ task:agent-continual-learning -> method:aclarena (2611.34703, 2026-09-23)
   when SFT forgets less at lower LR and batch (Tune for Retention) -> paper:tune-for-retention
 task:agentic-async-rl -> method:sao (2612.02058, 2026-08-26)
   when refresh vs reweight for lag vs engine discrepancy / leak from top-K logp (Grace; not async stragglers / not TRACE / not DLC) -> method:grace
+  when observation-masked GRPO / veil latest-obs update (VeilGRPO; not async stragglers / not CANOPY coverage) -> method:veilgrpo
+  when adaptive env-pool / academic-compute terminal RL (TMin; not async stragglers / not CodeMidas factory) -> method:tmin
   when original Gradient-Aware Scheduling coupling / record behavior logp then clip (GAS replication; not a method) -> paper:gradient-aware-scheduling
   when sequence-level score centering / optional-stopping mean-one running ratio (SeqSC; not async stragglers / not RSC) -> method:seqsc
   when train the sampler not the trainer / replay hidden states logits routing (Sampler Replay; not async stragglers / not TRACE) -> method:sampler-replay
@@ -429,6 +435,7 @@ task:all-zero-verifier-groups -> method:verigate (2611.34777, 2026-08-26)
   when outcome-only RL inducing process supervision / generative PRMs (TIPS) -> method:tips
 task:coding-agent-rl-environment-construction -> method:codemidas (2609.22068, 2026-09-21)
   when forward+reverse env factory from real repos (ProgramGen; not CodeMidas source-only / not ProgramGym from-scratch) -> method:programgen
+  when adaptive env-pool / academic-compute terminal RL (TMin; not CodeMidas factory / not T1 / not TerminalHorizon) -> method:tmin
   when tool-centric env synthesis from MCP traces (ToolSpace; not the source-code env factory) -> method:toolspace
   when history-guided SWE trajectory collection (SWE-Trail; not the env factory) -> method:swe-trail
   when controllable synthetic tool-use env scaling (SynthAPI) -> method:synthapi
@@ -498,6 +505,7 @@ task:instruct-sft-alignment -> method:olmo-3 (2612.02061, 2026-08-26) + method:n
   when SFT forgets less at lower LR and batch (Tune for Retention) -> paper:tune-for-retention
   when post-training tunes a pretrained cue-routing circuit (sycophancy heads) -> paper:posttrain-cue-routing
   when agentic automated SFT data research (proportion / prune / repair / replace / synthesize) -> method:autosft
+  when symbolically generated deduction mix (Lead into Gold; not OLMo-3 / not AutoSFT) -> method:lead-into-gold
   when skill-conditioned teacher rollouts then SFT (AutoMaster / Skill-FT; not AutoSFT mix research) -> method:automaster
   when SFT-free RL-only domain adaptation from a base model (OnePO / HuatuoGPT-3) -> method:onepo
   when in-language (L2) reasoning SFT rather than general instruct -> task:multilingual-l2-reasoning-sft
@@ -675,6 +683,8 @@ task:olympiad-math-posttrain -> method:nemotron-imo-gold (2609.10712, 2026-09-11
   when choosing the Nemotron 3 Ultra / frontier MoE architecture -> task:pretrain-moe-frontier
 task:outcome-only-long-horizon-agent-rl -> method:canopy (2612.00078, 2026-09-04)
   when robot-use LLM RL / tree-structured curriculum + staged context annealing (Neso; not CANOPY coverage / not TD-MPC2) -> method:neso
+  when observation-masked GRPO / veil latest-obs update (VeilGRPO; not CANOPY coverage / not RECAP / not SuffiCE) -> method:veilgrpo
+  when adaptive env-pool / academic-compute terminal RL (TMin; not CANOPY coverage / not CodeMidas factory) -> method:tmin
   when adaptive OPD for multi-turn agents / prefix replay of teacher histories (AdaOPD; not CANOPY coverage / not CARE-OPD) -> method:adaopd
   when deferred summarization + suffix-compatibility local reward (SuffiCE; not CANOPY coverage / not FoldGRPO / not RECAP) -> method:suffice
   when short-horizon lookahead at teacher-student action disagreements (LookAheadOPD; not CANOPY coverage / not Delta-OPD) -> method:lookaheadopd
@@ -761,6 +771,7 @@ task:passk-reasoning-coverage -> method:es-reasoning (2610.39295, 2026-08-31)
   when pass@1 vs pass@k no-free-lunch under RLVR -> paper:rlvr-no-free-lunch
 task:privileged-teacher-opsd -> method:vista (2612.00577, 2026-08-31)
   when zero-data on-policy self-evolution / synthesizer GRPO plus privileged OPSD of self-written hints (OPSE; not VISTA / not J-Zero default) -> method:opse
+  when training-free residual-stream offset after privileged OPSD (OPSD Recentering; not VISTA / not NSD / not Steer-Teacher / not TRA) -> method:opsd-recentering
   when time-reversal OPD for Video-LLMs (TROD; not gold-solution VISTA / not PhysOPSD / not OraRL) -> method:trod
   when privileged teachers as thinking switches / reverse alignment (TRA; not VISTA / not NSD / not Steer-Teacher) -> method:teacher-reversal-alignment
   when OPSD does not require verified privileged info / incorrect expert traces still help -> paper:opsd-incorrect-pi
@@ -1125,6 +1136,7 @@ task:llm-pretraining-optimization -> method:muon2 (2611.41906, 2026-08-26)
   when finite Newton-Schulz plus epsilon loses Muon spectral max-margin -> paper:muon-ns-bias
 task:open-data-recipe -> method:olmo-3 (2612.02061, 2026-08-26)
   when LLM+spec HTML→train text then distilled FastText/transformer/BERT cascade (GC-LLM / GC-Cascade / Atlantic-CC; not OLMo-3 default) -> method:generative-curation
+  when symbolically generated deduction mix (Lead into Gold; not OLMo-3 / not SYNTH / not AutoSFT) -> method:lead-into-gold
   when domain inductive biases still matter in foundation pretraining mixes -> paper:domain-inductive-biases
   when synthetic rewrite scaling under compute and data constraints -> paper:synthetic-rewrite-laws
   when unique-token epoch / repetition geometry under a finite pretrain corpus (not the open mix) -> task:data-constrained-pretrain
@@ -1208,6 +1220,7 @@ task:operator-weather -> method:fourcastnet-3 (2507.12144, 2026-08-28)
 task:snn-sequence-modeling -> method:longspike (2606.12895, 2026-08-26)
 task:spiking-neural-networks-training -> method:longspike (2606.12895, 2026-08-26) + method:a2sg (2606.11236, 2026-08-26)
 task:frontier-rl-posttrain-stack -> method:miles (2611.09207, 2026-09-09)
+  when acceptance-aligned diffusion streaming / in-model speculative RLVR (DStreamer; not Miles / not Uno / not S3R / not NgramRL) -> method:dstreamer
   when colocated on-policy GPU reclaim (TIDE; not Miles / not ThunderSyncRL) -> method:tide
   when LoRA sync via compressed gradient + local optimizer replay (HiLo/Spar; not NeMo-DCR delta ship) -> method:hilo-lora-sync
   when stochastic rounding on FP32→BF16 RLVR shadow (BF16+SR; not the production engine) -> method:bf16-sr
@@ -2295,6 +2308,20 @@ task:rl-video-mllm -> method:orarl (2612.01875, 2026-08-27)
 
 756. **Recurloop**: **Recurloop** (`method:recurloop`, `arXiv:2612.03907`) on `task:elastic-depth-looped-lm`. Active plug-in. Gated RMS-rescaled feedback plus two-stream multiplexing. Up to 2.39× FLOP efficiency (2.0× without data repetition). Code zgcagi/Recurloop. Mention on `task:recurrent-encoder-decoder-lm`. Distinct from ELR / SMELT / Loopback / RLT / MoLT / Gated-Loop MoE. Does **not** replace ELR.
 
+757. **DStreamer**: **DStreamer** (`method:dstreamer`, `arXiv:2612.04814`) on `task:frontier-rl-posttrain-stack`. Active plug-in. Acceptance-aligned diffusion streaming with no separate draft KV. Up to 3.8× serving; DStreamer++ 1.93–2.15× E2E RLVR on Qwen3-4B/8B/14B 8×H100. Code apple-aiml-research/ml-dStreamer. Mention on `task:diffusion-augmented-ar`. Distinct from Uno / S3R / NgramRL / SpecOPD. Does **not** replace Miles or Uno.
+
+758. **TMin**: **TMin** (`method:tmin`, `arXiv:2612.04874`) on `task:coding-agent-rl-environment-construction`. Active plug-in. ZPD env-pool rotation plus dense process rewards for academic-compute terminal RL. TMin-4B 100-step AVG 47.6 vs TMax-4B 48.4 (~20× cheaper); TB-Lite 31.4→44.9 vs TMax 46.3. Mentions on `task:outcome-only-long-horizon-agent-rl` / `task:agentic-async-rl`. Distinct from CodeMidas / T1 / ReTerm / TerminalHorizon. TMax is not a library node. Code joykirat18/Tmin. Does **not** replace CodeMidas.
+
+759. **VeilGRPO**: **VeilGRPO** (`method:veilgrpo`, `arXiv:2612.05497`) on `task:outcome-only-long-horizon-agent-rl`. Active plug-in. Observation-masked GRPO: full-context sample, mask tool observations at the update. WebShop latest-obs 4.60%→43.87%; ALFWorld latest-step 16.42%→63.43%. Mention on `task:agentic-async-rl`. Distinct from CANOPY / SAO / RECAP / SuffiCE / FoldGRPO. No public code. Does **not** replace CANOPY.
+
+760. **CHALICE**: **CHALICE** (`method:chalice`, `arXiv:2612.04850`) on `task:fp4-hardware-training`. Active plug-in. Hardware-legal MXFP4/NVFP4 PTQ of codes and scales. Leads Avg in 4/10 blocks including both Qwen3.5-9B; WikiText-2 RTN 9.283→8.805. Distinct from Quartet-II / DualQuant / ResCom / SoScale. No public code. Does **not** replace Quartet-II.
+
+761. **OPSD Recentering**: **OPSD Recentering** (`method:opsd-recentering`, `arXiv:2612.04920`) on `task:privileged-teacher-opsd`. Active plug-in. Training-free residual-stream offset after privileged OPSD on thinking models. Recovers full-budget accuracy; retains 58–95% of OPSD short-budget gain; hallucination −56–75%. Distinct from VISTA / NSD / Steer-Teacher / TRA. No public code. Does **not** replace VISTA.
+
+762. **SLED-LoRA**: **SLED-LoRA** (`method:sled-lora`, `arXiv:2612.05200`) on `task:agent-continual-learning`. Active plug-in. Metadata-free Residual-MDL expert discovery plus Block-Transition Dirichlet Without-Replacement. +1.40pp avg vs AnySSR under B3T2; Qwen3-4B 62.98% vs 61.66%. Mention on `task:lora-skill-composition`. Distinct from ACLArena / READ. AnySSR is not a library node. Code ManFenn/SLED-LoRA. Does **not** replace ACLArena.
+
+763. **Lead into Gold**: **Lead into Gold** (`method:lead-into-gold`, `arXiv:2612.04365`) on `task:open-data-recipe`. Active plug-in. Symbolically generated deduction mix replacing 5–25% of a fixed-size instruct mix. ProofWriter up to +16 / FOLIO +6 / BBH multi-step +7 / GPQA-quant +13; 13-bench avg +7.1. Mention on `task:instruct-sft-alignment`. Distinct from OLMo-3 / SYNTH / AutoSFT / Generative Curation. No public code. Does **not** replace OLMo-3.
+
 
 ---
 
@@ -3053,6 +3080,13 @@ The knowledge graph encodes the following explicit supersession relationships:
 - `programgen` (2612.03336) is an active forward+reverse coding-env factory. Distinct from CodeMidas / ProgramGym / TerminalHorizon. It does not supersede `codemidas`.
 - `memrsi` (2611.36706) is an active memory-manager policy-harness RSI plug-in. Distinct from ACE / ACE-RL / RRSI / AIDE2 / Meta2. It does not supersede `ace` or `omp2-harness`.
 - `recurloop` (2612.03907) is an active gated RMS-rescaled looped-LM plug-in. Distinct from ELR / SMELT / Loopback / RLT / MoLT / Gated-Loop MoE. It does not supersede `elr`.
+- `dstreamer` (2612.04814) is an active acceptance-aligned diffusion-streaming plug-in. Distinct from Uno / S3R / NgramRL / SpecOPD. It does not supersede `miles` or `uno`.
+- `tmin` (2612.04874) is an active ZPD env-pool terminal-RL plug-in. Distinct from CodeMidas / T1 / ReTerm / TerminalHorizon. TMax is not a library node. It does not supersede `codemidas`.
+- `veilgrpo` (2612.05497) is an active observation-masked GRPO plug-in. Distinct from CANOPY / SAO / RECAP / SuffiCE / FoldGRPO. It does not supersede `canopy` or `sao`.
+- `chalice` (2612.04850) is an active hardware-legal FP4 PTQ plug-in. Distinct from Quartet-II / DualQuant / ResCom / SoScale. It does not supersede `quartet-ii`.
+- `opsd-recentering` (2612.04920) is an active training-free residual-stream offset after privileged OPSD. Distinct from VISTA / NSD / Steer-Teacher / TRA. It does not supersede `vista`.
+- `sled-lora` (2612.05200) is an active metadata-free streaming LoRA expert-discovery plug-in. Distinct from ACLArena / READ. AnySSR is not a library node. It does not supersede `aclarena` or `read-lora`.
+- `lead-into-gold` (2612.04365) is an active symbolically generated deduction-mix plug-in. Distinct from OLMo-3 / SYNTH / AutoSFT / Generative Curation. It does not supersede `olmo-3`.
 
 
 ---

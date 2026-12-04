@@ -18,6 +18,7 @@ current_sota:
     value: "Industrial SOTA Alt"
     notes: "Nemotron-Cascade-2 (2603.19220) for industrial multi-stage SFT."
 methods:
+  - method:lead-into-gold
   - method:instructreplay
   - method:sftprobe
   - method:sv-training
@@ -59,6 +60,8 @@ redirects:
     to: "paper:posttrain-cue-routing"
   - when: "agentic automated SFT data research (proportion / prune / repair / replace / synthesize)"
     to: "method:autosft"
+  - when: "symbolically generated deduction mix (Lead into Gold; not OLMo-3 / not AutoSFT)"
+    to: "method:lead-into-gold"
   - when: "skill-conditioned teacher rollouts then SFT (AutoMaster / Skill-FT; not AutoSFT mix research)"
     to: "method:automaster"
   - when: "SFT-free RL-only domain adaptation from a base model (OnePO / HuatuoGPT-3)"
@@ -69,7 +72,7 @@ redirects:
     to: "task:parameter-efficient-fine-tuning"
   - when: "on-policy parameter update direction SFT (OPSFT)"
     to: "method:opsft"
-last_reviewed: '2026-11-27'
+last_reviewed: '2026-12-04'
 tags:
   - post-training
   - instruct
@@ -85,6 +88,7 @@ Transforming base pre-trained models into safe, capable, instruction-following c
 
 ## SOTA Recommendation (as of 2026-09-11)
 
+- **Optional symbolically generated deduction mix (not this instruct default)**: `method:lead-into-gold` (`arXiv:2612.04365`) on `task:open-data-recipe`. Replace 5–25% of a fixed-size mix; ProofWriter up to +16. Distinct from OLMo-3 / AutoSFT / SYNTH. No public code. Does not replace OLMo-3.
 - **Optional assistant-turn replay during factual FT (not this instruct default)**: `method:instructreplay` (`arXiv:2611.32918`). Frozen M0 assistant turns. General-bench decline 28.1→2.4 vs standard FT −35 pts (SmolLM3-3B IFEval 71%→9%). Code xiaofengShi/InstructReplay. Does not replace OLMo-3 or DCO.
 - **Optional SFT data probe**: `method:sftprobe` (`arXiv:2611.00554`, NeurIPS 2026). 5k matches 89k OpenThoughts-Math; 7.5k +2.5%. Project bigml-cs-ucla.github.io/SFTProbe-page/. Does not replace OLMo-3.
 - **Primary Open Stack**: **OLMo-3 Dolci** (`method:olmo-3`, 2512.13961).

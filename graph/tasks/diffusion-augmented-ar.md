@@ -13,6 +13,8 @@ out_of_scope:
   - "Speculative draft co-train inside long-context RL (Online Draft Co-Training / NeMo RL)"
   - "Input-heavy agentic / KV-compressed CED MoE serving (DeepSeek-V4.1-Flash)"
 redirects:
+  - when: "acceptance-aligned diffusion streaming / in-model speculative RLVR (DStreamer; not Uno default / not S3R)"
+    to: "method:dstreamer"
   - when: "KL-recovery MTP gradient / Soft-MTP (not serving)"
     to: "method:soft-mtp"
   - when: "branch-parallel OPD for speculative drafters (SpecOPD; not serving)"
@@ -49,6 +51,7 @@ current_sota:
     value: "SWE-Verified 68.4 vs DiffusionGemma 18.7; system 5255 tok/s vs 1136 / 1197; Uno Qwen 1.6× vs base AR at max batch"
     notes: "Uno (2609.04010). Does not replace DiffusionOPSD/Self-OPD, Muon2, or CISPO."
 methods:
+  - method:dstreamer
   - method:specopd
   - method:soft-mtp
   - method:mdraft
@@ -57,7 +60,7 @@ methods:
   - method:echo-mtp
   - method:uno
   - method:online-draft-cotrain
-last_reviewed: '2026-11-05'
+last_reviewed: '2026-12-04'
 tags:
   - efficiency
   - inference
@@ -76,6 +79,7 @@ AR next-token prediction is sequential. Speculative decoding needs a separate dr
 - **Evaluation Pitfalls**: Do not mix batch-1 per-request tok/s with system throughput. Do not treat d-LLM quality as interchangeable with lossless AR. Do not mix this shelf with image-policy post-train.
 
 ## SOTA Recommendation (as of 2026-09-08)
+- **Optional acceptance-aligned diffusion streaming (not this Uno default)**: `method:dstreamer` (`arXiv:2612.04814`) on `task:frontier-rl-posttrain-stack`. In-model speculative adapter, no separate draft KV. Up to 3.8× serving; DStreamer++ 1.93–2.15× E2E RLVR. Distinct from Uno / S3R / NgramRL / SpecOPD. Code apple-aiml-research/ml-dStreamer. Does not replace Uno.
 - **Primary Method**: **Uno** (`method:uno`, `paper:uno` `arXiv:2609.04010`) Diffusion Distillation + $\Psi$-Spec. Code: ifm-ai/uno.
 - **Optional branch-parallel drafter OPD**: `method:specopd` (`arXiv:2611.02846`). +41.45% mean AL; 16.09× supervised-token throughput vs sequential OPD; 3.56× vs AR. Distinct from MDraft. No SpecOPD repo. Does not replace Uno.
 - **Not This Task**: `method:diffusion-opsd` / `method:self-opd` remain image/flow post-train; `method:canvasanneal` is discrete-dLM curriculum RL on that image/flow task, not this AR serving hop; `method:muon2` remains the 7B optimizer; `method:cispo` remains Pass@1 RLVR.
