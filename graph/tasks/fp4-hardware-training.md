@@ -5,6 +5,8 @@ title: "Native FP4 Hardware Training"
 domain: "compression"
 summary: "End-to-end 4-bit floating-point forward and backward pass training on modern GPU accelerators."
 redirects:
+  - when: "hardware-legal FP4 PTQ codes/scales (CHALICE; not native FP4 training / not DualQuant / not ResCom / not SoScale)"
+    to: "method:chalice"
   - when: "Hessian-aware hierarchical FP4 scale-code search (SoScale; not native FP4 training)"
     to: "method:soscale"
   - when: "nGPT looped 4B NVFP4 recipe (Dory; not Quartet-II default)"
@@ -43,6 +45,7 @@ current_sota:
     value: "Co-Default SOTA for microscaling FP4"
     notes: "MXFP4 (2605.09825)."
 methods:
+  - method:chalice
   - method:soscale
   - method:dory
   - method:flamia
@@ -60,7 +63,7 @@ methods:
   - method:kbbq
   - method:trace
   - method:triage
-last_reviewed: '2026-11-13'
+last_reviewed: '2026-12-04'
 tags:
   - compression
   - quantization
@@ -72,6 +75,7 @@ tags:
 
 ## SOTA Recommendation (as of 2026-08-26)
 
+- **Optional hardware-legal FP4 PTQ codes/scales (not this training default)**: `method:chalice` (`arXiv:2612.04850`). Leads Avg in 4/10 blocks including both Qwen3.5-9B; WikiText-2 RTN 9.283→8.805. Distinct from Quartet-II / DualQuant / ResCom / SoScale. No public code. Does not replace Quartet-II.
 - **Optional Hessian-aware FP4 scale search (not this training default)**: `method:soscale` (`arXiv:2611.16426`). Qwen3-14B W4A4 retains 97.17%/99.20%/99.40% of BF16 avg under MXFP4/NVFP4/HiF4. Distinct from DualQuant / ResCom. No public code. Does not replace Quartet-II.
 - **Optional nGPT looped 4B NVFP4 recipe (not this hardware default)**: `method:dory` (`arXiv:2611.03998`) on `task:elastic-depth-looped-lm`. 4.5T of 6T tokens in NVFP4. Does not replace Quartet-II.
 - **Optional Blackwell attention kernels**: `method:flamia` (`arXiv:2611.03344`). 1.10–1.40× B200 / 1.06–1.42× B300. Code yandex-research/flamia-blackwell-attention. Does not replace Quartet-II.

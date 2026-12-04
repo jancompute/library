@@ -15,6 +15,8 @@ out_of_scope:
 redirects:
   - when: "gate-projection binary-mask deletion (Deletion Tuning; not LoRA experts)"
     to: "method:deletion-tuning"
+  - when: "streaming LoRA expert discovery / metadata-free (SLED-LoRA; not ACLArena / not READ)"
+    to: "method:sled-lora"
   - when: "file-based coding-agent memory via async OPD (CAMP-II; not LoRA experts)"
     to: "method:camp-ii"
   - when: "nested sparsity for scalable pretraining and continual learning (NESTOR)"
@@ -49,6 +51,7 @@ current_sota:
     value: "MLE AIME26 21.04, NQ 49.7, Retail 32.9, IF-Eval 85.0 vs Seq-Final 10.21 / 33.5 / 29.6 / 84.8"
     notes: "ACLArena (2609.23989). Active first hop. Method status active (not sota). Does not replace CISPO / SAO / CANOPY / Miles / mini-SWE-agent."
 methods:
+  - method:sled-lora
   - method:deletion-tuning
   - method:camp-ii
   - method:nestor
@@ -65,7 +68,7 @@ methods:
   - method:mini-swe-agent
   - method:opd
   - method:open-mopd
-last_reviewed: '2026-11-27'
+last_reviewed: '2026-12-04'
 tags:
   - post-training
   - agentic
@@ -85,6 +88,7 @@ This is **not** Pass@1 math, not async stragglers, not AppWorld TGC, not the fro
 - **Evaluation Pitfalls**: Do not treat Seq-Final as the method. Do not retarget CISPO, CANOPY, SAO, Miles, or mini-SWE-agent. Do not treat MMOPD numbers as an Open-MOPD supersession.
 
 ## SOTA Recommendation (as of 2026-09-23)
+- **Optional streaming LoRA expert discovery (not this first hop)**: `method:sled-lora` (`arXiv:2612.05200`). Residual-MDL plus Block-Transition Dirichlet Without-Replacement. +1.40pp avg vs AnySSR under B3T2; Qwen3-4B 62.98% vs 61.66%. Distinct from ACLArena / READ. Code ManFenn/SLED-LoRA. Mention on `task:lora-skill-composition`. Does not replace ACLArena.
 - **Related gate-projection deletion (not this first hop)**: `method:deletion-tuning` (`arXiv:2611.10866`) on `task:lora-quality-tuning`. Prior-task drop $0$ vs FFT/LoRA up to $5.4$. Code agentic-learning-ai-lab/deleting-weights. Does not replace ACLArena.
 - **Related file-memory OPD (not this first hop)**: `method:camp-ii` (`arXiv:2611.14009`) on `task:agent-memory`. File-as-memory via async OPD, not LoRA experts. Does not replace ACLArena.
 - **Primary Method (this task only)**: **ACLArena** (`method:aclarena`, `paper:aclarena` `arXiv:2609.23989`). Status `active`. Listed here as first hop; method `sota_for` stays empty. Offline replay of high-quality trajectories plus routed LoRA experts specialized via RL.

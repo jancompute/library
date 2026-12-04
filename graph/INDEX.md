@@ -323,6 +323,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when MXFP4 MoE LLM train recipe that closes the gap to BF16 (ALTO) → `method:alto-mxfp4`
   - do not use when MXFP4 MoE LLM train recipe that closes the gap to BF16 (ALTO) → `method:alto-mxfp4`
 - **Redirects**:
+  - when hardware-legal FP4 PTQ codes/scales (CHALICE; not native FP4 training / not DualQuant / not ResCom / not SoScale) → `method:chalice`
   - when Hessian-aware hierarchical FP4 scale-code search (SoScale; not native FP4 training) → `method:soscale`
   - when nGPT looped 4B NVFP4 recipe (Dory; not Quartet-II default) → `method:dory`
   - when MXFP8/NVFP4 Blackwell attention train kernels (FLAMIA; not Quartet-II default) → `method:flamia`
@@ -506,6 +507,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when choosing the ~7B dense pretrain optimizer → `method:muon2`
   - do not use when Pass@1 labeled math/code RLVR → `method:cispo`
 - **Redirects**:
+  - when acceptance-aligned diffusion streaming / in-model speculative RLVR (DStreamer; not Uno default / not S3R) → `method:dstreamer`
   - when KL-recovery MTP gradient / Soft-MTP (not serving) → `method:soft-mtp`
   - when branch-parallel OPD for speculative drafters (SpecOPD; not serving) → `method:specopd`
   - when multi-draft OPD for parallel diffusion drafters (MDraft) → `method:mdraft`
@@ -624,6 +626,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when instruct FT under a behavioral-drift budget / layer-selective freeze → `method:dco`
   - do not use when RLVR-stable rank-normalized LoRA A → `method:nora`
 - **Redirects**:
+  - when streaming LoRA expert discovery / metadata-free (SLED-LoRA; not READ composition) → `method:sled-lora`
   - when single-adapter quality LoRA / rsLoRA + LR sweep rather than stacking adapters → `task:lora-quality-tuning`
   - when memory must fit a 4-bit PEFT stack → `task:4bit-peft-quantization`
   - when instruct FT under a behavioral-drift budget / layer-selective freeze of instruct models rather than LoRA composition → `task:instruct-sft-alignment`
@@ -733,6 +736,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when SFT forgets less at lower LR and batch (Tune for Retention) → `paper:tune-for-retention`
 - **Redirects**:
   - when gate-projection binary-mask deletion (Deletion Tuning; not LoRA experts) → `method:deletion-tuning`
+  - when streaming LoRA expert discovery / metadata-free (SLED-LoRA; not ACLArena / not READ) → `method:sled-lora`
   - when file-based coding-agent memory via async OPD (CAMP-II; not LoRA experts) → `method:camp-ii`
   - when nested sparsity for scalable pretraining and continual learning (NESTOR) → `method:nestor`
   - when off-policy merging / donor-checkpoint grafting instead of OPSD for continual learning → `method:off-policy-grafting`
@@ -788,6 +792,8 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when CEM-style critic-free RFT from replay when group rollouts are impractical (stateful sandboxes) → `method:ftw`
 - **Redirects**:
   - when refresh vs reweight for lag vs engine discrepancy / leak from top-K logp (Grace; not async stragglers / not TRACE / not DLC) → `method:grace`
+  - when observation-masked GRPO / veil latest-obs update (VeilGRPO; not async stragglers / not CANOPY coverage) → `method:veilgrpo`
+  - when adaptive env-pool / academic-compute terminal RL (TMin; not async stragglers / not CodeMidas factory) → `method:tmin`
   - when original Gradient-Aware Scheduling coupling / record behavior logp then clip (GAS replication; not a method) → `paper:gradient-aware-scheduling`
   - when sequence-level score centering / optional-stopping mean-one running ratio (SeqSC; not async stragglers / not RSC) → `method:seqsc`
   - when train the sampler not the trainer / replay hidden states logits routing (Sampler Replay; not async stragglers / not TRACE) → `method:sampler-replay`
@@ -901,6 +907,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when forward+reverse env factory from real repos (ProgramGen; not source-only) → `method:programgen`
 - **Redirects**:
   - when forward+reverse env factory from real repos (ProgramGen; not CodeMidas source-only / not ProgramGym from-scratch) → `method:programgen`
+  - when adaptive env-pool / academic-compute terminal RL (TMin; not CodeMidas factory / not T1 / not TerminalHorizon) → `method:tmin`
   - when tool-centric env synthesis from MCP traces (ToolSpace; not the source-code env factory) → `method:toolspace`
   - when history-guided SWE trajectory collection (SWE-Trail; not the env factory) → `method:swe-trail`
   - when controllable synthetic tool-use env scaling (SynthAPI) → `method:synthapi`
@@ -1059,6 +1066,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - when SFT forgets less at lower LR and batch (Tune for Retention) → `paper:tune-for-retention`
   - when post-training tunes a pretrained cue-routing circuit (sycophancy heads) → `paper:posttrain-cue-routing`
   - when agentic automated SFT data research (proportion / prune / repair / replace / synthesize) → `method:autosft`
+  - when symbolically generated deduction mix (Lead into Gold; not OLMo-3 / not AutoSFT) → `method:lead-into-gold`
   - when skill-conditioned teacher rollouts then SFT (AutoMaster / Skill-FT; not AutoSFT mix research) → `method:automaster`
   - when SFT-free RL-only domain adaptation from a base model (OnePO / HuatuoGPT-3) → `method:onepo`
   - when in-language (L2) reasoning SFT rather than general instruct → `task:multilingual-l2-reasoning-sft`
@@ -1465,6 +1473,8 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when per-state shrinkage of step-level advantage for agentic RL (GiGPO-style groups) → `method:adastep`
 - **Redirects**:
   - when robot-use LLM RL / tree-structured curriculum + staged context annealing (Neso; not CANOPY coverage / not TD-MPC2) → `method:neso`
+  - when observation-masked GRPO / veil latest-obs update (VeilGRPO; not CANOPY coverage / not RECAP / not SuffiCE) → `method:veilgrpo`
+  - when adaptive env-pool / academic-compute terminal RL (TMin; not CANOPY coverage / not CodeMidas factory) → `method:tmin`
   - when adaptive OPD for multi-turn agents / prefix replay of teacher histories (AdaOPD; not CANOPY coverage / not CARE-OPD) → `method:adaopd`
   - when deferred summarization + suffix-compatibility local reward (SuffiCE; not CANOPY coverage / not FoldGRPO / not RECAP) → `method:suffice`
   - when short-horizon lookahead at teacher-student action disagreements (LookAheadOPD; not CANOPY coverage / not Delta-OPD) → `method:lookaheadopd`
@@ -1591,6 +1601,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when teachable prefixes + recoverability verification against Teacher Drift (TOPSD) → `method:topsd`
 - **Redirects**:
   - when zero-data on-policy self-evolution / synthesizer GRPO plus privileged OPSD of self-written hints (OPSE; not VISTA / not J-Zero default) → `method:opse`
+  - when training-free residual-stream offset after privileged OPSD (OPSD Recentering; not VISTA / not NSD / not Steer-Teacher / not TRA) → `method:opsd-recentering`
   - when time-reversal OPD for Video-LLMs (TROD; not gold-solution VISTA / not PhysOPSD / not OraRL) → `method:trod`
   - when privileged teachers as thinking switches / reverse alignment (TRA; not VISTA / not NSD / not Steer-Teacher) → `method:teacher-reversal-alignment`
   - when OPSD does not require verified privileged info / incorrect expert traces still help → `paper:opsd-incorrect-pi`
@@ -2355,6 +2366,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when SFT-free RL-only domain adaptation from a base model → `method:onepo`
 - **Redirects**:
   - when LLM+spec HTML→train text then distilled FastText/transformer/BERT cascade (GC-LLM / GC-Cascade / Atlantic-CC; not OLMo-3 default) → `method:generative-curation`
+  - when symbolically generated deduction mix (Lead into Gold; not OLMo-3 / not SYNTH / not AutoSFT) → `method:lead-into-gold`
   - when domain inductive biases still matter in foundation pretraining mixes → `paper:domain-inductive-biases`
   - when synthetic rewrite scaling under compute and data constraints → `paper:synthetic-rewrite-laws`
   - when unique-token epoch / repetition geometry under a finite pretrain corpus (not the open mix) → `task:data-constrained-pretrain`
@@ -2582,6 +2594,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when cancellation-aware off-policy response mask (absolute token log-ratios) → `method:carm`
   - do not use when graph IR + runtime for RLM PPO/GRPO pipelines (RPEG; not the production engine) → `method:rpeg`
 - **Redirects**:
+  - when acceptance-aligned diffusion streaming / in-model speculative RLVR (DStreamer; not Miles / not Uno / not S3R / not NgramRL) → `method:dstreamer`
   - when colocated on-policy GPU reclaim (TIDE; not Miles / not ThunderSyncRL) → `method:tide`
   - when LoRA sync via compressed gradient + local optimizer replay (HiLo/Spar; not NeMo-DCR delta ship) → `method:hilo-lora-sync`
   - when stochastic rounding on FP32→BF16 RLVR shadow (BF16+SR; not the production engine) → `method:bf16-sr`

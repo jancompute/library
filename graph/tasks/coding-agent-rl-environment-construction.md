@@ -17,6 +17,8 @@ out_of_scope:
 redirects:
   - when: "forward+reverse env factory from real repos (ProgramGen; not CodeMidas source-only / not ProgramGym from-scratch)"
     to: "method:programgen"
+  - when: "adaptive env-pool / academic-compute terminal RL (TMin; not CodeMidas factory / not T1 / not TerminalHorizon)"
+    to: "method:tmin"
   - when: "tool-centric env synthesis from MCP traces (ToolSpace; not the source-code env factory)"
     to: "method:toolspace"
   - when: "history-guided SWE trajectory collection (SWE-Trail; not the env factory)"
@@ -61,6 +63,7 @@ current_sota:
     value: "DeepSWE 10.0→21.7; ProgramBench AS 4.5→21.5; TB v2.1 +8.5pp (63.7→72.2)"
     notes: "CodeMidas (2609.22068). Active env factory. Method status active (not sota). Does not replace CANOPY / SAO / Miles / mini-SWE-agent."
 methods:
+  - method:tmin
   - method:programgen
   - method:toolspace
   - method:swe-trail
@@ -81,7 +84,7 @@ methods:
   - method:miles
   - method:category-aware-swe-experts
   - method:vhd-play
-last_reviewed: '2026-12-03'
+last_reviewed: '2026-12-04'
 tags:
   - post-training
   - agentic
@@ -103,6 +106,7 @@ This is **not** the SWE loop, not AppWorld coverage, and not an async trainer.
 
 ## SOTA Recommendation (as of 2026-09-21)
 
+- **Optional academic-compute terminal RL / ZPD env-pool rotation (not this source-code factory)**: `method:tmin` (`arXiv:2612.04874`). TMin-4B 100-step AVG 47.6 vs TMax-4B 48.4 (~20× cheaper); TB-Lite 31.4→44.9 vs TMax 46.3. Distinct from CodeMidas / T1 / ReTerm / TerminalHorizon. Code joykirat18/Tmin. Mentions on `task:outcome-only-long-horizon-agent-rl` / `task:agentic-async-rl`. Does not replace CodeMidas.
 - **Optional forward+reverse env factory from real repos (not this source-code factory)**: `method:programgen` (`arXiv:2612.03336`). Spec→repo with hidden tests plus black-box tests without source. Qwen3.8-27B NL2Repo 39.3→46.6 / ProgramBench 48.0→61.0 / DeepSWE 41.6→60.2 / TB 2.1 60.7→70.8 / SWE-bench Pro V2 Hard 76.5→84.3. Distinct from CodeMidas / ProgramGym / TerminalHorizon. Code announced. Does not replace CodeMidas.
 - **Optional MCP-trace tool envs (not this source-code factory)**: `method:toolspace` (`arXiv:2611.05036`). Qwen3.6-35B-A3B 23.0→41.0 (43.2 RL); GLM-5.2 44.6→56.6. Code dongguanting/ToolSpace. Does not replace CodeMidas.
 - **Optional history-guided trajectory collection**: `method:swe-trail` (`arXiv:2611.02074`). 124B +2.33 / +1.60 pp vs independent sampling on SWE-bench Multilingual / Pro. No public code. Does not replace CodeMidas.

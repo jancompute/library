@@ -12,6 +12,7 @@ current_sota:
     value: "Default SOTA open data recipe"
     notes: "OLMo-3 / Dolma-3 (2512.13961)."
 methods:
+  - method:lead-into-gold
   - method:generative-curation
   - method:multimodal-data-mixtures
   - method:specialists-learn-faster
@@ -29,6 +30,8 @@ methods:
 redirects:
   - when: "LLM+spec HTML→train text then distilled FastText/transformer/BERT cascade (GC-LLM / GC-Cascade / Atlantic-CC; not OLMo-3 default)"
     to: "method:generative-curation"
+  - when: "symbolically generated deduction mix (Lead into Gold; not OLMo-3 / not SYNTH / not AutoSFT)"
+    to: "method:lead-into-gold"
   - when: "domain inductive biases still matter in foundation pretraining mixes"
     to: "paper:domain-inductive-biases"
   - when: "synthetic rewrite scaling under compute and data constraints"
@@ -45,7 +48,7 @@ redirects:
     to: "method:specialists-learn-faster"
   - when: "text/vision/audio MoE mixing laws rather than the open text mix"
     to: "method:multimodal-data-mixtures"
-last_reviewed: '2026-12-02'
+last_reviewed: '2026-12-04'
 tags:
   - pretraining
   - open-data
@@ -59,6 +62,7 @@ tags:
 Constructing transparent, reproducible, and open multi-trillion token pretraining corpora with optimal domain mixing and staged annealing.
 
 ## SOTA Recommendation (as of 2026-08-26)
+- **Optional symbolically generated deduction mix (not this mix default)**: `method:lead-into-gold` (`arXiv:2612.04365`). Replace 5–25% of a fixed-size instruct mix; ProofWriter up to +16 / FOLIO +6 / BBH multi-step +7 / GPQA-quant +13. Distinct from OLMo-3 / SYNTH / AutoSFT. No public code. Mention on `task:instruct-sft-alignment`. Does not replace OLMo-3.
 - **Optional LLM+spec HTML curation then distilled cascade (not this mix default)**: `method:generative-curation` (`arXiv:2612.02061`). GC-LLM then GC-Cascade (FastText + 26M transformer + 68M BERT). 13.5× tokens vs DCLM, 1.3× vs Nemotron-CC; up to 12.9% lower bpb; GC-Cascade 94.6% filter agreement. Code marin-community/generative-curation. Distinct from OLMo-3 / SYNTH. Does not replace OLMo-3.
 - **Gotcha (domain inductive biases)**: `paper:domain-inductive-biases` (`arXiv:2611.03756`, NeurIPS 2026 position). Does not retarget OLMo-3.
 - **Primary Data Recipe**: **OLMo-3 / Dolma-3** (`method:olmo-3`, 2512.13961).

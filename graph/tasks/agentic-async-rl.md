@@ -24,6 +24,10 @@ out_of_scope:
 redirects:
   - when: "refresh vs reweight for lag vs engine discrepancy / leak from top-K logp (Grace; not async stragglers / not TRACE / not DLC)"
     to: "method:grace"
+  - when: "observation-masked GRPO / veil latest-obs update (VeilGRPO; not async stragglers / not CANOPY coverage)"
+    to: "method:veilgrpo"
+  - when: "adaptive env-pool / academic-compute terminal RL (TMin; not async stragglers / not CodeMidas factory)"
+    to: "method:tmin"
   - when: "original Gradient-Aware Scheduling coupling / record behavior logp then clip (GAS replication; not a method)"
     to: "paper:gradient-aware-scheduling"
   - when: "sequence-level score centering / optional-stopping mean-one running ratio (SeqSC; not async stragglers / not RSC)"
@@ -124,6 +128,8 @@ current_sota:
     value: "Default SOTA for agentic async RL"
     notes: "SAO (2607.07508) decouples environment tool execution from policy optimization with importance-corrected replay buffers."
 methods:
+  - method:veilgrpo
+  - method:tmin
   - method:grace
   - method:seqsc
   - method:sampler-replay
@@ -174,7 +180,7 @@ methods:
   - method:pact
   - method:slca-grpo
   - method:ftw
-last_reviewed: '2026-12-02'
+last_reviewed: '2026-12-04'
 tags:
   - post-training
   - agentic
@@ -191,6 +197,8 @@ This is **policy training**. Building a software-engineering agent loop is `task
 
 ## SOTA Recommendation (as of 2026-09-08)
 
+- **Related observation-masked GRPO (not this async default)**: `method:veilgrpo` (`arXiv:2612.05497`) on `task:outcome-only-long-horizon-agent-rl`. Full-context sample, observation mask at the loss. WebShop 4.60%→43.87%; ALFWorld 16.42%→63.43%. Distinct from CANOPY / SAO / RECAP. No public code. Does not replace SAO.
+- **Related academic-compute terminal RL / ZPD env-pool rotation (not this async default)**: `method:tmin` (`arXiv:2612.04874`) on `task:coding-agent-rl-environment-construction`. TMin-4B AVG 47.6 vs TMax-4B 48.4. Distinct from CodeMidas / T1. Code joykirat18/Tmin. Does not replace SAO or CodeMidas.
 - **Related refresh-vs-reweight leak (not this async default)**: `method:grace` (`arXiv:2612.02058`) on `task:fp4-rl-train-rollout-alignment`. Center every step; refresh when lag leak exceeds budget; truncate when engine discrepancy grows. Highest in 9/9; 7–9× fewer refreshes; +up to 4.4 pts vs SC+TIS. Distinct from TRACE / TRIAGE / DLC / Sampler Replay. No public code. Does not replace SAO or TRACE / TRIAGE.
 - **Gotcha (original GAS coupling fails)**: `paper:gradient-aware-scheduling` (`arXiv:2612.00091`). Record behavior logp, clip, keep data. Unfiltered async matches sync, 1.9× faster. Original coupling is not a library method. No public code. Does not retarget SAO.
 - **Related sequence-level score centering (not this async default)**: `method:seqsc` (`arXiv:2612.02448`) on `task:fp4-rl-train-rollout-alignment`. Optional stopping on a mean-one running ratio. Distinct from RSC / Grace / TRACE. No public code. Does not replace SAO.

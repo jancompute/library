@@ -12,6 +12,8 @@ out_of_scope:
   - "RLVR-stable rank-normalized LoRA A (NoRA)"
   - "Fully low-bit checkpoints with no high-precision adapter (GradCodeS)"
 redirects:
+  - when: "streaming LoRA expert discovery / metadata-free (SLED-LoRA; not READ composition)"
+    to: "method:sled-lora"
   - when: "single-adapter quality LoRA / rsLoRA + LR sweep rather than stacking adapters"
     to: "task:lora-quality-tuning"
   - when: "memory must fit a 4-bit PEFT stack"
@@ -28,6 +30,7 @@ current_sota:
     value: "SuperGLUE 0.783 vs 0.605; Domain 0.887 vs 0.846; Qwen GLUE 0.838 vs 0.775; +0.073 (95% CI +0.047–+0.101)"
     notes: "READ (2609.31600). Method status active. Does not replace lr-matters-lora or AQLoRA-Q."
 methods:
+  - method:sled-lora
   - method:read-lora
   - method:lr-matters-lora
   - method:aqlora-q
@@ -35,7 +38,7 @@ methods:
   - method:iso-lora
   - method:anlr-lora
   - method:dco
-last_reviewed: "2026-09-28"
+last_reviewed: "2026-12-04"
 tags:
   - efficiency
   - peft
@@ -56,5 +59,6 @@ This is **not** single-adapter quality tuning, not 4-bit PEFT, and not drift-bud
 - **Evaluation Pitfalls**: Do not treat a 24GB LoRA quality number (`method:lr-matters-lora`) or a 4-bit PEFT speed number (`method:aqlora-q`) as this task. BBH is the paper's weak suite.
 
 ## SOTA Recommendation (as of 2026-09-28)
+- **Related streaming LoRA expert discovery (not this composition default)**: `method:sled-lora` (`arXiv:2612.05200`) on `task:agent-continual-learning`. Metadata-free Residual-MDL experts. Distinct from READ. Code ManFenn/SLED-LoRA. Does not replace READ.
 - **Primary Method (this task only)**: **READ** (`method:read-lora`, `paper:read-lora` `arXiv:2609.31600`). Status `active`. Listed here as first hop.
 - **Not This Task**: `method:lr-matters-lora` remains 24GB LoRA quality; `method:aqlora-q` remains 4-bit PEFT; `method:dco` remains drift-budget instruct FT; `method:nora` remains RLVR-stable LoRA A.

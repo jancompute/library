@@ -19,6 +19,8 @@ out_of_scope:
   - "MoE train–infer mismatch IS correction (CIS-RL)"
   - "Cancellation-aware off-policy sequence masking (CARM)"
 redirects:
+  - when: "acceptance-aligned diffusion streaming / in-model speculative RLVR (DStreamer; not Miles / not Uno / not S3R / not NgramRL)"
+    to: "method:dstreamer"
   - when: "colocated on-policy GPU reclaim (TIDE; not Miles / not ThunderSyncRL)"
     to: "method:tide"
   - when: "LoRA sync via compressed gradient + local optimizer replay (HiLo/Spar; not NeMo-DCR delta ship)"
@@ -77,6 +79,7 @@ current_sota:
     value: "263s median (first 30 steps); KL mean 0.0369; reward 0.438→0.556 (single run)"
     notes: "Miles v0.1 (2609.08368). Process/system SOTA for the frontier post-train engine. Does not replace Poolside factory, SAO, CISPO, Muon2, or mini-SWE-agent. Reward rise is a single-run observation."
 methods:
+  - method:dstreamer
   - method:tide
   - method:hilo-lora-sync
   - method:bf16-sr
@@ -103,7 +106,7 @@ methods:
   - method:lsd
   - method:carm
   - method:nemo-dcr
-last_reviewed: '2026-11-16'
+last_reviewed: '2026-12-04'
 tags:
   - systems
   - training-systems
@@ -122,6 +125,7 @@ Frontier post-training is a systems problem: multi-turn tool rollouts on trillio
 - **Evaluation Pitfalls**: Do not treat a single-run reward curve as a bake-off against SAO or CISPO. Do not retarget Poolside factory current_sota.
 
 ## SOTA Recommendation (as of 2026-09-09)
+- **Optional acceptance-aligned diffusion streaming for serving / RLVR (not this engine default)**: `method:dstreamer` (`arXiv:2612.04814`). Lossless in-model speculative adapter on the target KV. Up to 3.8× serving; DStreamer++ 1.93–2.15× E2E RLVR on Qwen3-4B/8B/14B 8×H100. Distinct from Uno / S3R / NgramRL / SpecOPD. Code apple-aiml-research/ml-dStreamer. Mention on `task:diffusion-augmented-ar`. Does not replace Miles or Uno.
 - **Optional colocated on-policy GPU reclaim (not this engine default)**: `method:tide` (`arXiv:2611.17924`). Reclaim finished rollout GPUs; migrate leftover; barrier only before the weight update. Up to 1.36× vs colocated; 77–97% of optimal. Distinct from `method:thundersyncrl`. No public code. Mention on `task:agentic-async-rl`. Does not replace Miles or SAO.
 - **Optional LoRA gradient-replay sync (not this engine default)**: `method:hilo-lora-sync` (`arXiv:2611.13306`). Compressed LoRA-factor gradients plus local optimizer replay. KK OPD Qwen3-1.7B pass@4 $81.6$ vs full sync $83.2$ at $1.6\%$ payload; up to $2.2\times$ E2E. Distinct from `method:hilo-rd` / `method:nemo-dcr`. No public code. Does not replace Miles.
 - **Related BF16 stochastic rounding (not this engine default)**: `method:bf16-sr` (`arXiv:2611.13545`) on `task:fp4-rl-train-rollout-alignment`. RLVR weight sticking under round-to-nearest BF16. Distinct from Fair Cast. Does not replace Miles.

@@ -6,6 +6,39 @@ rewrite history. Format: [docs/ingestion-guide.md](../docs/ingestion-guide.md) �
 
 ---
 
+### 2026-12-04 — weekday SOTA sweep (DStreamer, TMin, VeilGRPO, CHALICE, OPSD-Recentering, SLED-LoRA, Lead into Gold)
+- Seven active plug-ins. No current_sota retarget (Muon2 / CISPO / OPD / Open-MOPD / SAPO / SAO / CANOPY / DRACO / SCALE / Quartet-II / AQLoRA-Q / Iris / Uno / OraRL / omp2 / RecreationWorld / Claude computer-use / Miles / mini-SWE-agent / DiffusionOPSD / Self-OPD / CodeMidas / BPCO / GradCodeS / VISTA / OLMo-3 / Mamba-2 / lr-matters-lora / SemiCat / Cross-Tokenizer OPD / J-Zero / NeoHorse-1 / ACE / TTPO / SAS / Vision-RL2 / Sparse-BitNet / A2D / CorrGRPO / DARA / TRACE / TRIAGE / RLT / VeriGate / u-OPSD / MAGIC / Representation Guidance / Repeated-Token Worth / PACE / OPSA / ES-reasoning / ELR / SMELT / ScaleQ-1.58 / FoldGRPO / ACLArena / READ).
+- Window: 2026-12-04 Librarian weekday sweep after merged PR 79 (watermark 2612.03907 ingest / listing considered 2612.04361, c8f5912, 2583 nodes / 10645 edges). Covers Thursday 03 Dec 2026 evening through Friday 04 Dec 2026 arXiv cs.LG/cs.CL/cs.AI after 2612.04361 plus HF Daily 2026-12-03 leftovers / 2026-12-04. Highest ingested paper this sweep is VeilGRPO 2612.05497. Listing considered moves to 2612.06319. Distinct `dstreamer` from Uno / S3R / NgramRL / SpecOPD. Distinct `tmin` from CodeMidas / T1 / ReTerm / TerminalHorizon (TMax is not a library node). Distinct `veilgrpo` from CANOPY / SAO / RECAP / SuffiCE / FoldGRPO. Distinct `chalice` from Quartet-II / DualQuant / ResCom / SoScale. Distinct `opsd-recentering` from VISTA / NSD / Steer-Teacher / TRA. Distinct `sled-lora` from ACLArena / READ (AnySSR is not a library node). Distinct `lead-into-gold` from OLMo-3 / SYNTH / AutoSFT / Generative Curation.
+- SKIP (considered, not ingested): LOCAL 2612.04462; SKILLTIDE 2612.04441; Loop Deeper 2612.04683; Hybrid-Recast 2612.04818; EWC-IA3 2612.04849; Spancast 2612.05048; Placement Matters 2612.05180; BISCUIT 2612.05418; MORS 2612.04379; Grounded Policy Learning 2612.04357; CSPO 2608.01014v3; SENTINEL 2606.12908v2. Prior SKIP (EgoCo 2612.04361, KEEP, WASP, LoopD, DLA, Born Attention, Self-Context, PaRDi, Target-Entropy DPO, Jacobian Steering, KPG, RCD, ReAgent, MobileLLM-R2) stays skipped. HF Daily 2026-12-03 leftovers DiffusionPOND / Neso / MemRSI / Recurloop / DR-Anything already ingested. Honor DStreamer 2612.04814 as HF Daily leftover this sweep.
+
+### 2026-12-04 — ingest method:dstreamer (active on task:frontier-rl-posttrain-stack; does not supersede method:miles / method:uno / method:s3r)
+- Added paper:dstreamer, method:dstreamer, recipe:dstreamer (`code_status: released`, apple-aiml-research/ml-dStreamer). Mention on task:diffusion-augmented-ar.
+- Status active (`sota_for: []`). Acceptance-aligned diffusion streaming with no separate draft KV. Up to 3.8× serving; DStreamer++ 1.93–2.15× E2E RLVR on Qwen3-4B/8B/14B 8×H100. Distinct from Uno / S3R / NgramRL / SpecOPD.
+
+### 2026-12-04 — ingest method:tmin (active on task:coding-agent-rl-environment-construction; does not supersede method:codemidas / method:t1-terminal-rl / method:reterm)
+- Added paper:tmin, method:tmin, recipe:tmin (`code_status: released`, joykirat18/Tmin). Mentions on task:outcome-only-long-horizon-agent-rl / task:agentic-async-rl.
+- Status active (`sota_for: []`). ZPD env-pool rotation plus dense process rewards for academic-compute terminal RL. TMin-4B 100-step AVG 47.6 vs TMax-4B 48.4 (~20× cheaper); TB-Lite 31.4→44.9 vs TMax 46.3. TMax is not a library node.
+
+### 2026-12-04 — ingest method:veilgrpo (active on task:outcome-only-long-horizon-agent-rl; does not supersede method:canopy / method:sao / method:recap)
+- Added paper:veilgrpo, method:veilgrpo, recipe:veilgrpo (`code_status: none`, `repo_url: none found`). Mention on task:agentic-async-rl.
+- Status active (`sota_for: []`). Observation-masked GRPO: full-context sample, mask tool observations at the update. WebShop latest-obs 4.60%→43.87%; ALFWorld latest-step 16.42%→63.43%. Distinct from CANOPY / RECAP / SuffiCE / FoldGRPO.
+
+### 2026-12-04 — ingest method:chalice (active on task:fp4-hardware-training; does not supersede method:quartet-ii / method:dualquant / method:rescom / method:soscale)
+- Added paper:chalice, method:chalice, recipe:chalice (`code_status: none`, `repo_url: none found`).
+- Status active (`sota_for: []`). Hardware-legal MXFP4/NVFP4 PTQ of codes and scales. Leads Avg in 4/10 blocks including both Qwen3.5-9B; WikiText-2 RTN 9.283→8.805. Distinct from Quartet-II / DualQuant / ResCom / SoScale.
+
+### 2026-12-04 — ingest method:opsd-recentering (active on task:privileged-teacher-opsd; does not supersede method:vista / method:nsd / method:steer-teacher)
+- Added paper:opsd-recentering, method:opsd-recentering, recipe:opsd-recentering (`code_status: none`, `repo_url: none found`).
+- Status active (`sota_for: []`). Training-free residual-stream offset after privileged OPSD on thinking models. Recovers full-budget accuracy; retains 58–95% of OPSD short-budget gain; hallucination −56–75%. Distinct from VISTA / NSD / Steer-Teacher / TRA.
+
+### 2026-12-04 — ingest method:sled-lora (active on task:agent-continual-learning; does not supersede method:aclarena / method:read-lora)
+- Added paper:sled-lora, method:sled-lora, recipe:sled-lora (`code_status: released`, ManFenn/SLED-LoRA). Mention on task:lora-skill-composition.
+- Status active (`sota_for: []`). Metadata-free Residual-MDL expert discovery plus Block-Transition Dirichlet Without-Replacement. +1.40pp avg vs AnySSR under B3T2; Qwen3-4B 62.98% vs 61.66%. Distinct from ACLArena / READ. AnySSR is not a library node.
+
+### 2026-12-04 — ingest method:lead-into-gold (active on task:open-data-recipe; does not supersede method:olmo-3 / method:synth / method:autosft)
+- Added paper:lead-into-gold, method:lead-into-gold, recipe:lead-into-gold (`code_status: none`, `repo_url: none found`). Mention on task:instruct-sft-alignment.
+- Status active (`sota_for: []`). Symbolically generated deduction mix replacing 5–25% of a fixed-size instruct mix. ProofWriter up to +16 / FOLIO +6 / BBH multi-step +7 / GPQA-quant +13; 13-bench avg +7.1. Distinct from OLMo-3 / SYNTH / AutoSFT / Generative Curation.
+
 ### 2026-12-03 — weekday SOTA sweep (DiffusionPOND, AdaOPD-Style, Neso, DR-Anything, ProgramGen, MemRSI, Recurloop)
 - Seven active plug-ins. No current_sota retarget (Muon2 / CISPO / OPD / Open-MOPD / SAPO / SAO / CANOPY / DRACO / SCALE / Quartet-II / AQLoRA-Q / Iris / Uno / OraRL / omp2 / RecreationWorld / Claude computer-use / Miles / mini-SWE-agent / DiffusionOPSD / Self-OPD / CodeMidas / BPCO / GradCodeS / VISTA / OLMo-3 / Mamba-2 / lr-matters-lora / SemiCat / Cross-Tokenizer OPD / J-Zero / NeoHorse-1 / ACE / TTPO / SAS / Vision-RL2 / Sparse-BitNet / A2D / CorrGRPO / DARA / TRACE / TRIAGE / RLT / VeriGate / u-OPSD / MAGIC / Representation Guidance / Repeated-Token Worth / PACE / OPSA / ES-reasoning / ELR / SMELT / ScaleQ-1.58 / FoldGRPO).
 - Window: 2026-12-03 Librarian weekday sweep after merged PR 78 (watermark 2612.02448 ingest / listing considered 2612.02456, 0dacf1a, 2562 nodes / 10536 edges). Covers Wednesday 02 Dec 2026 evening through Thursday 03 Dec 2026 arXiv cs.LG/cs.CL/cs.AI after 2612.02456 plus HF Daily 2026-12-02 leftovers / 2026-12-03. Highest ingested paper this sweep is Recurloop 2612.03907. Listing considered moves to 2612.04361. Distinct slug `adaopd-style-gap` from prefix-replay `adaopd` (2612.00078). Distinct `diffusionpond` from FewStepRL / DiffusionOPSD / Self-OPD / SERF / VaRL / PrefixOPD / SPM. Distinct `neso` from CANOPY / TD-MPC2 / RecreationWorld. Distinct `dr-anything` from Iris. Distinct `programgen` from CodeMidas / ProgramGym / TerminalHorizon. Distinct `memrsi` from ACE / ACE-RL / RRSI / AIDE2 / Meta2. Distinct `recurloop` from ELR / SMELT / Loopback / RLT / MoLT / Gated-Loop MoE.
