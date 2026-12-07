@@ -1,7 +1,7 @@
 {
   "version": "1.0",
-  "node_count": 2604,
-  "edge_count": 10768,
+  "node_count": 2625,
+  "edge_count": 10887,
   "nodes": [
     {
       "id": "task:neural-video-gpu",
@@ -972,6 +972,10 @@
         ],
         "redirects": [
           {
+            "when": "MiniMax Sparse Attention 2 / MSA2 native sparse attn (not V4 / not SAS gated budget)",
+            "to": "method:minimax-sa2"
+          },
+          {
             "when": "local ortho + on-demand global (Muon-LoGo; not V4 / not Muon2 / not EnergyCal)",
             "to": "method:muon-logo"
           },
@@ -1075,6 +1079,7 @@
           }
         ],
         "methods": [
+          "method:minimax-sa2",
           "method:muon-logo",
           "method:ghc",
           "method:cmhc",
@@ -1107,7 +1112,7 @@
           "method:drmoet",
           "method:maskerade"
         ],
-        "last_reviewed": "2026-12-01",
+        "last_reviewed": "2026-12-07",
         "tags": [
           "pretraining",
           "moe",
@@ -4525,6 +4530,14 @@
         "summary": "Distilling reasoning and conversational capabilities from multi-hundred-billion parameter frontier teachers into small local student models.",
         "redirects": [
           {
+            "when": "K-way restricted FKL + windowed rollouts / lagged sync (DWC; not Flash-OPD / not SH-OPD / not Sparse Teacher Support / not ResOPD)",
+            "to": "method:dwc"
+          },
+          {
+            "when": "routing-preserving IS for MOPD (VISTA-MOPD; not gold-solution VISTA / not Open-MOPD default / not MOPD-Router)",
+            "to": "method:vista-mopd"
+          },
+          {
             "when": "style-gap adaptive OPD/SFT mix for medical VLMs (AdaOPD-style; not prefix-replay AdaOPD)",
             "to": "method:adaopd-style-gap"
           },
@@ -5112,6 +5125,8 @@
           }
         ],
         "methods": [
+          "method:dwc",
+          "method:vista-mopd",
           "method:adaopd-style-gap",
           "method:adaopd",
           "method:trod",
@@ -5260,7 +5275,7 @@
           "method:latent-mopd",
           "method:rp-opd"
         ],
-        "last_reviewed": "2026-12-03",
+        "last_reviewed": "2026-12-07",
         "tags": [
           "post-training",
           "distillation",
@@ -5567,6 +5582,14 @@
           "MCMC projection sampling then ordinary SFT (Sampling SFT)"
         ],
         "redirects": [
+          {
+            "when": "critical batch size / prompt vs rollout GRPO CBS (CBS-GRPO; not Pass@1 CISPO / not two-clocks)",
+            "to": "method:cbs-grpo"
+          },
+          {
+            "when": "competence-aware mixed-outcome selection + error-targeted intermediates (CASE; not MagicBeanStalk / not NGU / not Pass@1 CISPO)",
+            "to": "method:case"
+          },
           {
             "when": "sequence-level score centering / optional-stopping mean-one running ratio (SeqSC; not Pass@1 CISPO / not RSC)",
             "to": "method:seqsc"
@@ -6011,6 +6034,8 @@
           }
         ],
         "methods": [
+          "method:cbs-grpo",
+          "method:case",
           "method:seqsc",
           "method:tsc-grpo",
           "method:sampler-replay",
@@ -6123,7 +6148,7 @@
           "method:opsft",
           "method:rgpo"
         ],
-        "last_reviewed": "2026-12-02",
+        "last_reviewed": "2026-12-07",
         "tags": [
           "post-training",
           "reasoning",
@@ -7383,6 +7408,10 @@
         ],
         "redirects": [
           {
+            "when": "resolution-lifted policy optimization / shared completion-fiber potential (ReLPO; not ForkGRPO / not A2D / not JustOPD)",
+            "to": "method:relpo"
+          },
+          {
             "when": "insert/delete Levenshtein post-train on a masked dLLM (not lookahead-edit LED / not AR-delta recycle)",
             "to": "method:levenshtein-edit-dlm"
           },
@@ -7470,6 +7499,7 @@
           }
         ],
         "methods": [
+          "method:relpo",
           "method:levenshtein-edit-dlm",
           "method:remar",
           "method:sebo",
@@ -7490,7 +7520,7 @@
           "method:self-opd",
           "method:uno"
         ],
-        "last_reviewed": "2026-11-19",
+        "last_reviewed": "2026-12-07",
         "tags": [
           "diffusion",
           "post-training",
@@ -7574,6 +7604,10 @@
           "Multi-stage agent continual learning (ACLArena)"
         ],
         "redirects": [
+          {
+            "when": "reasoning-induced action lock-in / reconsideration marker (ReActOPSD; not CANOPY coverage / not ActionOPD / not PivotOPD)",
+            "to": "method:reactopsd"
+          },
           {
             "when": "robot-use LLM RL / tree-structured curriculum + staged context annealing (Neso; not CANOPY coverage / not TD-MPC2)",
             "to": "method:neso"
@@ -7918,6 +7952,7 @@
           }
         ],
         "methods": [
+          "method:reactopsd",
           "method:veilgrpo",
           "method:tmin",
           "method:neso",
@@ -8000,7 +8035,7 @@
           "method:metarubric",
           "method:hierarchical-moe-routing-control"
         ],
-        "last_reviewed": "2026-12-04",
+        "last_reviewed": "2026-12-07",
         "tags": [
           "post-training",
           "agentic",
@@ -8026,6 +8061,14 @@
         "domain": "post-training",
         "summary": "On-policy self-distillation where a same-size teacher is privileged with a gold reference solution and a deterministic outcome verifier, rather than a larger frozen teacher model.",
         "redirects": [
+          {
+            "when": "reasoning-induced action lock-in / reconsideration marker + action continuation (ReActOPSD; not VISTA / not ActionOPD / not PivotOPD)",
+            "to": "method:reactopsd"
+          },
+          {
+            "when": "routing-preserving IS for MOPD (VISTA-MOPD; not gold-solution VISTA)",
+            "to": "method:vista-mopd"
+          },
           {
             "when": "zero-data on-policy self-evolution / synthesizer GRPO plus privileged OPSD of self-written hints (OPSE; not VISTA / not J-Zero default)",
             "to": "method:opse"
@@ -8210,6 +8253,7 @@
           }
         ],
         "methods": [
+          "method:reactopsd",
           "method:opsd-recentering",
           "method:opse",
           "method:trod",
@@ -8258,7 +8302,7 @@
           "method:air-opd",
           "method:rc-opd"
         ],
-        "last_reviewed": "2026-12-04",
+        "last_reviewed": "2026-12-07",
         "tags": [
           "post-training",
           "distillation",
@@ -8883,6 +8927,10 @@
         ],
         "redirects": [
           {
+            "when": "MiniMax Sparse Attention 2 / shared-KV MQA + Index Branch + MagiSparse (not SAS gated budget / not OpenAttention / not INTRA)",
+            "to": "method:minimax-sa2"
+          },
+          {
             "when": "on-policy discrete hybrid layer selection (FlashMorph2; not SAS gated budget)",
             "to": "method:flashmorph2"
           },
@@ -8934,6 +8982,7 @@
           }
         ],
         "methods": [
+          "method:minimax-sa2",
           "method:flashmorph2",
           "method:hisa-rope",
           "method:intra",
@@ -8941,7 +8990,7 @@
           "method:lazyflash",
           "method:sas"
         ],
-        "last_reviewed": "2026-11-20",
+        "last_reviewed": "2026-12-07",
         "tags": [
           "efficiency",
           "sparse-attention",
@@ -16247,6 +16296,80 @@
       "body": "# COPD\n\n## Method Overview\nCommunicative On-Policy Distillation (COPD) lets a student consult a black-box teacher in open-ended natural language during task execution. Successful consultations become privileged references that supervise adviser-free student rollouts via on-policy self-distillation, jointly with task-reward RL.\n\n## When to Use\n- Distill a stronger teacher that exposes only text, not logits, into a long-horizon agent student.\n\n## When NOT to Use\nMatching distillation remains `method:opd`. Action-level no-logp OPD remains `method:actionopd`. Black-box step-query SFT remains `method:stepwise-querying`. Missing-logp self-teachers remain `method:bridged-self-distill`. File-as-memory OPD remains `method:camp-ii`. AppWorld coverage remains `method:canopy`.\n\n## Relation to Existing SOTA\nActive plug-in (`sota_for: []`) on `task:student-distillation`. Mention on `task:outcome-only-long-horizon-agent-rl`. Does **not** replace OPD or CANOPY.\n\n## Gotchas & Failure Modes\n- Distinct from cisnlp/COPSD (crosslingual).\n- Test is adviser-free; communication is a train-time privilege.\n- No public train code (`code_status: none`; project page only)."
     },
     {
+      "id": "method:vista-mopd",
+      "type": "method",
+      "title": "VISTA-MOPD",
+      "domain": null,
+      "status": "active",
+      "file_path": "graph/methods/vista-mopd.md",
+      "metadata": {
+        "id": "method:vista-mopd",
+        "type": "method",
+        "title": "VISTA-MOPD",
+        "category": "distillation",
+        "status": "active",
+        "sota_for": [],
+        "supersedes": [],
+        "do_not_use_for": [
+          {
+            "when": "privileged same-size gold teacher OPSD (VISTA; not routing-preserving MOPD)",
+            "reason": "Slug clash: method:vista is gold-solution OPSD (2608.28306); this VISTA is MOPD IS routing",
+            "use_instead": "method:vista"
+          },
+          {
+            "when": "choosing the multi-teacher distillation algorithm",
+            "reason": "Open-MOPD remains the 83.4% bake-off; VISTA-MOPD is a cheaper teacher-eval IS rewrite",
+            "use_instead": "method:open-mopd"
+          },
+          {
+            "when": "token-level ExpertAlign routing over unlabeled multi-teacher pools (MOPD-Router)",
+            "reason": "MOPD-Router trains a token router; VISTA-MOPD samples a subset of already-routed teachers",
+            "use_instead": "method:mopd-router"
+          },
+          {
+            "when": "DRO domain-mixture scheduling for multi-teacher OPD (RDS-MOPD)",
+            "reason": "RDS-MOPD schedules domain mix; VISTA-MOPD cuts teacher evals via IS",
+            "use_instead": "method:rds-mopd"
+          },
+          {
+            "when": "choosing the single-teacher distillation algorithm",
+            "reason": "OPD remains reverse-KL matching; VISTA-MOPD is multi-teacher IS",
+            "use_instead": "method:opd"
+          }
+        ],
+        "assumptions": [
+          "MUST NOT reuse slug vista. Distinct from method:vista / Open-MOPD / MOPD-Router / RDS-MOPD. No public GitHub as of 2026-12-07."
+        ],
+        "last_reviewed": "2026-12-07",
+        "papers": [
+          "paper:vista-mopd"
+        ],
+        "recipes": [
+          "recipe:vista-mopd"
+        ],
+        "claims": [
+          {
+            "benchmark": "Qwen2.5 multi-teacher OPD",
+            "metric": "exact-pool recovery vs teacher evals",
+            "value": "97.3% of exact-pool recovery at 1.50 vs 3 teacher evals",
+            "baseline": "Exact-pool MOPD",
+            "date": "2026-12-07",
+            "verified": true,
+            "evidence_level": "preprint",
+            "source_url": "https://arxiv.org/abs/2612.07534",
+            "notes": "MUST slug vista-mopd, not vista. Distinct from gold-solution VISTA / Open-MOPD / MOPD-Router / RDS-MOPD. No public code."
+          }
+        ],
+        "tags": [
+          "mopd",
+          "distillation",
+          "importance-sampling",
+          "active"
+        ]
+      },
+      "body": "# VISTA-MOPD\n\n## Method Overview\nVISTA-MOPD (arXiv:2612.07534) is **not** gold-solution VISTA (`method:vista`, 2608.28306). It is routing-preserving importance sampling for multi-teacher OPD: at each token, always evaluate the routed teacher and p randomly drawn auxiliaries. The number of teacher forwards is 1+p, independent of the teacher pool size K.\n\n## When to Use\n- Multi-teacher OPD when teacher-eval cost, not the matching objective, is the bottleneck.\n\n## When NOT to Use\nGold-solution privileged OPSD remains `method:vista`. Multi-teacher matching remains `method:open-mopd`. Token-level unlabeled routing remains `method:mopd-router`. DRO domain mix remains `method:rds-mopd`. Single-teacher matching remains `method:opd`.\n\n## Relation to Existing SOTA\nActive plug-in (`sota_for: []`) on `task:student-distillation`. Distinct from method:vista / Open-MOPD / MOPD-Router / RDS-MOPD. Does **not** replace Open-MOPD or VISTA.\n\n## Gotchas & Failure Modes\n- Never reuse slug `vista`. Paper Open-MOPD in this work is not the library 83.4% bake-off.\n- No public GitHub as of 2026-12-07."
+    },
+    {
       "id": "method:c-grpo",
       "type": "method",
       "title": "C-GRPO (Conformal Group Relative Policy Optimization)",
@@ -16621,6 +16744,11 @@
         "sota_for": [],
         "supersedes": [],
         "do_not_use_for": [
+          {
+            "when": "resolution-lifted policy optimization / shared completion-fiber potential (ReLPO; not ForkGRPO / not A2D)",
+            "reason": "A2D recycles an AR weight delta; ReLPO is RL on an AR–diffusion LM via a shared completion-fiber potential",
+            "use_instead": "method:relpo"
+          },
           {
             "when": "insert/delete Levenshtein post-train on a masked dLLM (not AR-delta recycle)",
             "reason": "A2D recycles an AR weight delta; Levenshtein Editing is insert/delete post-train on a dLLM",
@@ -18380,6 +18508,11 @@
         "supersedes": [],
         "do_not_use_for": [
           {
+            "when": "competence-aware mixed-outcome selection + error-targeted intermediates (CASE; not MagicBeanStalk / not NGU)",
+            "reason": "MagicBeanStalk synthesizes calibrated children from always-fail seeds; CASE keeps mixed-outcome groups and teacher-writes intermediates",
+            "use_instead": "method:case"
+          },
+          {
             "when": "single-turn dense math/code Pass@1 RLVR algorithm",
             "reason": "CISPO remains Pass@1; MagicBeanStalk synthesizes calibrated problems to escape zero-advantage groups",
             "use_instead": "method:cispo"
@@ -19918,6 +20051,75 @@
         ]
       },
       "body": "# SetGRPO\n\n## Method Overview\nSetGRPO builds a joint uncertainty set over GRPO training coefficients, maps candidates into the local update geometry, and risk-gates which group updates to keep so grader noise cannot reverse the group's direction.\n\n## When to Use\n- Rubric / grader RLVR where score jitter changes the whole group's GRPO coefficients, not just one reward margin.\n\n## When NOT to Use\nDefault on `task:multi-reward-rlvr` remains `method:corrgrpo`.\n\n## Relation to Existing SOTA\nActive plug-in (`sota_for: []`). Does **not** replace `method:corrgrpo`.\n\n## Gotchas & Failure Modes\n- Not a replacement for `method:corrgrpo`.\n- Paper claims are dated 2026-10-28; no locked-SOTA bake-off."
+    },
+    {
+      "id": "method:cbs-grpo",
+      "type": "method",
+      "title": "CBS-GRPO",
+      "domain": null,
+      "status": "active",
+      "file_path": "graph/methods/cbs-grpo.md",
+      "metadata": {
+        "id": "method:cbs-grpo",
+        "type": "method",
+        "title": "CBS-GRPO",
+        "category": "rl-alignment",
+        "status": "active",
+        "sota_for": [],
+        "supersedes": [],
+        "do_not_use_for": [
+          {
+            "when": "single-turn dense math/code Pass@1 RLVR (CISPO)",
+            "reason": "CISPO remains Pass@1; CBS-GRPO is a GRPO batch-scaling measurement, not a loss",
+            "use_instead": "method:cispo"
+          },
+          {
+            "when": "rollout batch size vs sqrt-LR rule; two clocks of progress vs failure",
+            "reason": "two-clocks-rlvr is a sqrt-LR vs batch clock gotcha; CBS-GRPO measures prompt vs rollout CBS",
+            "use_instead": "paper:two-clocks-rlvr"
+          },
+          {
+            "when": "adaptive sampling until ≥1 correct on math/code prompts (NGU)",
+            "reason": "NGU reallocates rollouts until a prompt has a success; CBS-GRPO scales B vs K",
+            "use_instead": "method:ngu"
+          },
+          {
+            "when": "RLVR cold-start silent-group prompt prior (ThinkPrior)",
+            "reason": "ThinkPrior is a zero-rollout Beta difficulty prior; CBS-GRPO is batch geometry",
+            "use_instead": "method:thinkprior"
+          }
+        ],
+        "assumptions": [
+          "On-policy GRPO on a dense math policy. Distinct from CISPO / two-clocks-rlvr / NGU / ThinkPrior. No public GitHub as of 2026-12-07."
+        ],
+        "last_reviewed": "2026-12-07",
+        "papers": [
+          "paper:cbs-grpo"
+        ],
+        "recipes": [
+          "recipe:cbs-grpo"
+        ],
+        "claims": [
+          {
+            "benchmark": "Qwen2.5-Math-1.5B-Instruct DAPO / AIME 1983–2024 steps to 50% mean@1",
+            "metric": "fitted CBS (prompts vs rollouts)",
+            "value": "B*≈3.6k prompts (N*≈58k seq); K*≈60 rollouts (N*≈7.7k seq)",
+            "baseline": "B=128, K=16 (157 steps); double-prompts 87 steps vs double-rollouts 125",
+            "date": "2026-12-07",
+            "verified": true,
+            "evidence_level": "preprint",
+            "source_url": "https://arxiv.org/abs/2612.07110",
+            "notes": "Scale prompts, not rollouts, below CBS. Fastest LR ~sqrt(B) along prompts. Distinct from CISPO / two-clocks-rlvr. No public code."
+          }
+        ],
+        "tags": [
+          "grpo",
+          "batch-size",
+          "rlvr",
+          "active"
+        ]
+      },
+      "body": "# CBS-GRPO\n\n## Method Overview\nCBS-GRPO measures the critical batch size for on-policy GRPO along two axes. Increasing the number of prompts reduces between-prompt and within-prompt gradient noise; increasing generations per prompt reduces only within-prompt noise. Below the CBS, steps-to-target scale approximately inversely with batch size.\n\n## When to Use\n- Choosing GRPO prompt vs rollout batch geometry, or how far to scale parallel GRPO compute.\n\n## When NOT to Use\nPass@1 remains `method:cispo`. Sqrt-LR vs batch clocks remain `paper:two-clocks-rlvr`. Adaptive sampling until a success remains `method:ngu`. Silent-group priors remain `method:thinkprior`.\n\n## Relation to Existing SOTA\nActive plug-in (`sota_for: []`) on `task:math-code-rl-dense`. Distinct from CISPO / two-clocks-rlvr / NGU / ThinkPrior. Does **not** replace CISPO.\n\n## Gotchas & Failure Modes\n- Do not treat CBS as a new RLVR loss. Scale prompts first; doubling K saturates earlier.\n- No public GitHub as of 2026-12-07."
     },
     {
       "id": "method:mxfp8-rl",
@@ -21517,6 +21719,16 @@
         "supersedes": [],
         "do_not_use_for": [
           {
+            "when": "routing-preserving IS for MOPD (VISTA-MOPD; not gold-solution VISTA)",
+            "reason": "MUST NOT reuse slug vista. This VISTA (2608.28306) is gold-solution OPSD; VISTA-MOPD (2612.07534) is routing-preserving MOPD IS",
+            "use_instead": "method:vista-mopd"
+          },
+          {
+            "when": "reasoning-induced action lock-in / reconsideration marker + action continuation (ReActOPSD; not gold-solution VISTA)",
+            "reason": "VISTA remains gold-solution OPSD; ReActOPSD conditions the teacher on a reconsideration marker plus the student action continuation",
+            "use_instead": "method:reactopsd"
+          },
+          {
             "when": "zero-data on-policy self-evolution / synthesizer GRPO plus privileged OPSD of self-written hints (OPSE; not gold-solution VISTA)",
             "reason": "VISTA remains gold-solution OPSD; OPSE is zero-data synthesizer GRPO plus hinted OPSD",
             "use_instead": "method:opse"
@@ -23054,6 +23266,11 @@
         "sota_for": [],
         "supersedes": [],
         "do_not_use_for": [
+          {
+            "when": "K-way restricted FKL + windowed rollouts / lagged sync (DWC; not Flash-OPD / not SH-OPD)",
+            "reason": "SH-OPD samples one shared horizon per batch; DWC windows every trajectory without waiting for completion",
+            "use_instead": "method:dwc"
+          },
           {
             "when": "same-tokenizer single-teacher matching distillation",
             "reason": "OPD remains matching; SH-OPD samples a shared rollout horizon per batch",
@@ -25502,6 +25719,16 @@
         ],
         "do_not_use_for": [
           {
+            "when": "critical batch size / prompt vs rollout GRPO CBS (CBS-GRPO; not Pass@1 CISPO / not two-clocks)",
+            "reason": "CISPO remains Pass@1; CBS-GRPO is a GRPO batch-scaling measurement, not a loss",
+            "use_instead": "method:cbs-grpo"
+          },
+          {
+            "when": "competence-aware mixed-outcome selection + error-targeted intermediates (CASE; not MagicBeanStalk / not NGU / not Pass@1 CISPO)",
+            "reason": "CISPO remains Pass@1; CASE is a competence-boundary data plug-in on GRPO",
+            "use_instead": "method:case"
+          },
+          {
             "when": "sequence-level score centering / optional-stopping mean-one running ratio (SeqSC; not Pass@1 CISPO / not RSC)",
             "reason": "CISPO remains Pass@1; SeqSC is sequence-level centering of IS weights",
             "use_instead": "method:seqsc"
@@ -26624,6 +26851,11 @@
         ],
         "supersedes": [],
         "do_not_use_for": [
+          {
+            "when": "reasoning-induced action lock-in / reconsideration marker (ReActOPSD; not CANOPY coverage)",
+            "reason": "CANOPY remains sparse-outcome coverage; ReActOPSD is privileged OPSD of action lock-in",
+            "use_instead": "method:reactopsd"
+          },
           {
             "when": "adaptive OPD / prefix replay of teacher histories (AdaOPD; not CANOPY coverage / not CARE-OPD)",
             "reason": "CANOPY remains sparse-outcome coverage; AdaOPD is adaptive teacher-history OPD",
@@ -28624,6 +28856,11 @@
         "sota_for": [],
         "supersedes": [],
         "do_not_use_for": [
+          {
+            "when": "resolution-lifted policy optimization / shared completion-fiber potential (ReLPO; not ForkGRPO / not A2D)",
+            "reason": "ForkGRPO forks GRPO rollouts; ReLPO lifts a shared critic over resolutions",
+            "use_instead": "method:relpo"
+          },
           {
             "when": "full-block unbiased ELBO for masked dLLM post-train (SEBO)",
             "reason": "ForkGRPO is GRPO-family dLLM RL; SEBO is an ELBO estimator",
@@ -33934,6 +34171,16 @@
         ],
         "do_not_use_for": [
           {
+            "when": "K-way restricted FKL + windowed rollouts / lagged sync (DWC; not Flash-OPD / not SH-OPD)",
+            "reason": "OPD remains reverse-KL matching; DWC is a throughput rewrite of OPD",
+            "use_instead": "method:dwc"
+          },
+          {
+            "when": "routing-preserving IS for MOPD (VISTA-MOPD; not gold-solution VISTA / not Open-MOPD default)",
+            "reason": "OPD remains single-teacher matching; VISTA-MOPD is cheaper multi-teacher IS. MUST NOT reuse slug vista",
+            "use_instead": "method:vista-mopd"
+          },
+          {
             "when": "adaptive OPD / prefix replay of teacher histories (AdaOPD; not CARE-OPD student-prefix replay)",
             "reason": "OPD remains live reverse-KL matching; AdaOPD samples teacher histories with adaptive q_a",
             "use_instead": "method:adaopd"
@@ -36182,6 +36429,11 @@
         "supersedes": [],
         "do_not_use_for": [
           {
+            "when": "routing-preserving IS for MOPD (VISTA-MOPD; not gold-solution VISTA / not Open-MOPD default / not MOPD-Router)",
+            "reason": "Open-MOPD remains the 83.4% bake-off; VISTA-MOPD is a cheaper teacher-eval IS rewrite. MUST NOT reuse slug vista",
+            "use_instead": "method:vista-mopd"
+          },
+          {
             "when": "uniform merge then short full-vocab reverse-KL MOPD (Uni-MOPD; not Open-MOPD default / not BaC-MOPD)",
             "reason": "Open-MOPD remains the 83.4% bake-off; Uni-MOPD is a merge-then-short-MOPD recipe; paper Open-MOPD is not that bake-off",
             "use_instead": "method:uni-mopd"
@@ -38071,6 +38323,80 @@
         ]
       },
       "body": "# CD-OPD\n\n## Method Overview\nCD-OPD (Contextual Digest for On-Policy Distillation) structures earlier teacher-guidance into a dependency-graph digest of required conditions and preceding reasoning, then continues the student. Online meta-reweighting compares digest-segment gradients to an independent-student task gradient. Collaboration Failure Rate measures takeover producing a wrong answer when both models were independently correct.\n\n## When to Use\n- Teacher-takeover OPD where independent student and teacher are both correct but the joined trajectory is not.\n\n## When NOT to Use\nDefault matching → `method:opd`.\n\n## Relation to Existing SOTA\nActive plug-in on `task:student-distillation` (`sota_for: []`). Does **not** replace OPD.\n\n## Gotchas & Failure Modes\n- Lengthening takeover does not monotonically cut CFR.\n- Digest construction is teacher-generated."
+    },
+    {
+      "id": "method:relpo",
+      "type": "method",
+      "title": "ReLPO",
+      "domain": null,
+      "status": "active",
+      "file_path": "graph/methods/relpo.md",
+      "metadata": {
+        "id": "method:relpo",
+        "type": "method",
+        "title": "ReLPO",
+        "category": "rl-alignment",
+        "status": "active",
+        "sota_for": [],
+        "supersedes": [],
+        "do_not_use_for": [
+          {
+            "when": "recycle an AR post-training weight delta onto a converted dLLM (A2D)",
+            "reason": "A2D recycles a weight delta; ReLPO is RL on an AR–diffusion LM via a shared completion-fiber potential",
+            "use_instead": "method:a2d"
+          },
+          {
+            "when": "dLLM RL that forks from high-entropy intermediate states (ForkGRPO)",
+            "reason": "ForkGRPO forks GRPO rollouts; ReLPO lifts a shared critic over resolutions",
+            "use_instead": "method:forkgrpo"
+          },
+          {
+            "when": "AR→discrete-dLLM on-policy distillation (JustOPD)",
+            "reason": "JustOPD distills AR logits; ReLPO is RL on the hybrid backbone",
+            "use_instead": "method:justopd"
+          },
+          {
+            "when": "curriculum RL for a discrete diffusion LM (canvas anneal)",
+            "reason": "CanvasAnneal is canvas curriculum; ReLPO is a resolution-lifted critic",
+            "use_instead": "method:canvasanneal"
+          },
+          {
+            "when": "GRPO unmask/retain/remask policy on a frozen dLLM (ReMaRL)",
+            "reason": "ReMaRL is a frozen-dLLM remask policy; ReLPO trains an AR–diffusion critic",
+            "use_instead": "method:remar"
+          }
+        ],
+        "assumptions": [
+          "An AR–diffusion LM with multiple resolutions / completion fibers. Distinct from ForkGRPO / CanvasAnneal / A2D / JustOPD / ReMaRL. No public GitHub as of 2026-12-07."
+        ],
+        "last_reviewed": "2026-12-07",
+        "papers": [
+          "paper:relpo"
+        ],
+        "recipes": [
+          "recipe:relpo"
+        ],
+        "claims": [
+          {
+            "benchmark": "Evo AR–diffusion backbone vs eight RL baselines",
+            "metric": "paper overall score",
+            "value": "52.5→59.7 vs strongest baseline 56.4; separate potentials 57.7; conventional critic 58.7",
+            "baseline": "Untrained Evo; eight RL baselines",
+            "date": "2026-12-07",
+            "verified": true,
+            "evidence_level": "preprint",
+            "source_url": "https://arxiv.org/abs/2612.06768",
+            "notes": "Improves every of six diffusion / AR–diffusion backbones. Distinct from ForkGRPO / A2D / JustOPD / CanvasAnneal / ReMaRL. No public code."
+          }
+        ],
+        "tags": [
+          "diffusion-lm",
+          "rl",
+          "grpo",
+          "active"
+        ]
+      },
+      "body": "# ReLPO\n\n## Method Overview\nReLPO (Resolution-Lifted Policy Optimization) trains AR–diffusion language models with one shared potential over completion fibers (RLOV) instead of a conventional token critic or separate per-resolution potentials.\n\n## When to Use\n- RL post-train of an AR–diffusion / multi-resolution language model.\n\n## When NOT to Use\nAR-delta recycle remains `method:a2d`. Entropy-fork dLLM RL remains `method:forkgrpo`. AR→dLLM OPD remains `method:justopd`. Canvas curriculum remains `method:canvasanneal`. Frozen remask GRPO remains `method:remar`.\n\n## Relation to Existing SOTA\nActive plug-in (`sota_for: []`) on `task:diffusion-lm-ar-delta-recycle`. Distinct from ForkGRPO / CanvasAnneal / A2D / JustOPD / ReMaRL. Does **not** replace A2D.\n\n## Gotchas & Failure Modes\n- Not image/flow RL and not dense AR CISPO.\n- No public GitHub as of 2026-12-07."
     },
     {
       "id": "method:longzero",
@@ -40496,6 +40822,85 @@
         ]
       },
       "body": "# FORK (Precision Objective)\n\n## Method Overview\nFORK scores each response unit for necessity and factual correctness so rubric RL does not maximize coverage by dumping extra, wrong, or unused content.\n\n## When to Use\n- Rubric-based RL where coverage rewards make answers longer and less preferred than the base model.\n\n## When NOT to Use\nChecker coverage remains `method:canopy`. Outcome-blind rubrics remain `method:draco`. Not `method:forkgrpo`.\n\n## Relation to Existing SOTA\nActive plug-in (`sota_for: []`). Does **not** replace `method:canopy` or `method:draco`. Distinct from `method:forkgrpo`.\n\n## Gotchas & Failure Modes\n- Name collision: not `method:forkgrpo`.\n- Not a replacement for `method:canopy` or `method:draco`.\n- Paper claims are preprint-dated 2026-10-27; no locked-SOTA bake-off."
+    },
+    {
+      "id": "method:minimax-sa2",
+      "type": "method",
+      "title": "MiniMax Sparse Attention 2",
+      "domain": null,
+      "status": "active",
+      "file_path": "graph/methods/minimax-sa2.md",
+      "metadata": {
+        "id": "method:minimax-sa2",
+        "type": "method",
+        "title": "MiniMax Sparse Attention 2",
+        "category": "architecture",
+        "status": "active",
+        "sota_for": [],
+        "supersedes": [],
+        "do_not_use_for": [
+          {
+            "when": "post-train gated sparse attention under a fixed budget (SAS)",
+            "reason": "SAS remains the gated post-train first hop; MSA2 is MiniMax-M4 native sparse attention with shared-KV MQA",
+            "use_instead": "method:sas"
+          },
+          {
+            "when": "sparse attention with a one-token tail proxy (OpenAttention)",
+            "reason": "OpenAttention keeps a 1-token unread-tail proxy; MSA2 is Index-Branch plus MagiSparse",
+            "use_instead": "method:openattention"
+          },
+          {
+            "when": "interleaved scatter/gather static sparse attention (INTRA)",
+            "reason": "INTRA is static scatter/gather; MSA2 is learned index plus lookahead",
+            "use_instead": "method:intra"
+          },
+          {
+            "when": "forward-dense backward-sparse attention for long-context fine-tuning (LazyFlash)",
+            "reason": "LazyFlash sparsifies the backward for FT; MSA2 is a native sparse kernel",
+            "use_instead": "method:lazyflash"
+          },
+          {
+            "when": "HiSA hidden-dimension RoPE QK sparsity from scratch (not SAS gated budget)",
+            "reason": "HiSA sparsifies RoPE QK from scratch; MSA2 is block-sparse MQA",
+            "use_instead": "method:hisa-rope"
+          },
+          {
+            "when": "choosing the frontier MoE architecture template",
+            "reason": "DeepSeek-V4 / Kimi-K3 remain the MoE pretrain co-default; MSA2 is sparse attention inside MiniMax-M4",
+            "use_instead": "method:deepseek-v4"
+          }
+        ],
+        "assumptions": [
+          "Native sparse attention in MiniMax-M4, not a post-train gate on a dense checkpoint. Distinct from SAS / OpenAttention / INTRA / LazyFlash / HiSA. Code: MiniMax-AI/MiniMax-M4 (`code_status: released`)."
+        ],
+        "last_reviewed": "2026-12-07",
+        "papers": [
+          "paper:minimax-sa2"
+        ],
+        "recipes": [
+          "recipe:minimax-sa2"
+        ],
+        "claims": [
+          {
+            "benchmark": "MiniMax-M4 vs MSA FP8 prefill/decode; MagiSparse KV comm",
+            "metric": "TFLOP/s / KV / communication",
+            "value": "4.48× / 8.00× TFLOP/s vs MSA; 4× KV vs M3; MagiSparse −68.7% KV comm (+77.2% remaining inter-node)",
+            "baseline": "MSA (MiniMax Sparse Attention 1) / MiniMax-M3",
+            "date": "2026-12-07",
+            "verified": true,
+            "evidence_level": "preprint",
+            "source_url": "https://arxiv.org/abs/2612.07395",
+            "notes": "Used in every MiniMax-M4 attention layer. Distinct from SAS / OpenAttention / INTRA / LazyFlash / HiSA. Does not replace SAS or DeepSeek-V4."
+          }
+        ],
+        "tags": [
+          "sparse-attention",
+          "architecture",
+          "kv-cache",
+          "active"
+        ]
+      },
+      "body": "# MiniMax Sparse Attention 2\n\n## Method Overview\nMSA2 is MiniMax-M4's native sparse attention: shared-KV MQA, an Index Branch that takes max-over-logits, two-layer lookahead for block selection, and MagiSparse for KV communication. It is not a post-train gate on a dense Transformer.\n\n## When to Use\n- Sparse attention inside a MiniMax-M4-style stack, or MagiSparse KV communication.\n\n## When NOT to Use\nGated post-train budget remains `method:sas`. Tail-proxy sparsity remains `method:openattention`. Static scatter/gather remains `method:intra`. Backward-sparse FT remains `method:lazyflash`. RoPE QK from scratch remains `method:hisa-rope`. Frontier MoE architecture remains `method:deepseek-v4`.\n\n## Relation to Existing SOTA\nActive plug-in (`sota_for: []`) on `task:posttrain-attention-sparsification` with a mention on `task:pretrain-moe-frontier`. Distinct from SAS / OpenAttention / INTRA / LazyFlash / HiSA. Does **not** replace SAS or DeepSeek-V4 / Kimi-K3.\n\n## Gotchas & Failure Modes\n- Do not treat MiniMax-M4 as a SAS bake-off. MSA2 is native, not a post-train selector.\n- Code: github.com/MiniMax-AI/MiniMax-M4 as of 2026-12-07."
     },
     {
       "id": "method:cv-opd",
@@ -45107,6 +45512,11 @@
         "supersedes": [],
         "do_not_use_for": [
           {
+            "when": "MiniMax Sparse Attention 2 / shared-KV MQA + Index Branch + MagiSparse (not SAS gated budget)",
+            "reason": "SAS remains gated post-train first hop; MSA2 is MiniMax-M4 native sparse attention",
+            "use_instead": "method:minimax-sa2"
+          },
+          {
             "when": "on-policy discrete hybrid layer selection (FlashMorph2; not SAS gated budget)",
             "reason": "SAS remains gated post-train first hop; FlashMorph2 selects which layers keep full attention",
             "use_instead": "method:flashmorph2"
@@ -45319,6 +45729,11 @@
         "sota_for": [],
         "supersedes": [],
         "do_not_use_for": [
+          {
+            "when": "MiniMax Sparse Attention 2 / shared-KV MQA + Index Branch + MagiSparse (not SAS gated budget)",
+            "reason": "OpenAttention keeps a 1-token unread-tail proxy; MSA2 is MiniMax-M4 native sparse attention",
+            "use_instead": "method:minimax-sa2"
+          },
           {
             "when": "the locked first hop on task:posttrain-attention-sparsification",
             "reason": "SAS remains the gated post-train first hop; OpenAttention keeps a 1-token proxy for the unread tail",
@@ -49792,6 +50207,80 @@
       "body": "# FlashMorph2\n\n## Method Overview\nFlashMorph2 selects which layers of a pretrained Transformer keep full attention under a K-layer budget by sampling discrete hybrid architectures end to end and jointly adapting weights under the recovery objective.\n\n## When to Use\n- Convert a dense pretrained LM to hybrid full+linear attention when FlashMorph's continuous teacher-forced gates mismatch deployed discrete hybrids.\n\n## When NOT to Use\nGated per-query sparse attention remains `method:sas`. From-scratch linear-time remains `method:mamba-2`. Production hybrid-from-scratch remains `method:qwen38-next`.\n\n## Relation to Existing SOTA\nActive plug-in (`sota_for: []`) on `task:posttrain-attention-sparsification`. Mention on `task:linear-time-sequence-modeling`. Does **not** replace SAS.\n\n## Gotchas & Failure Modes\n- Off-policy computation ablation drops RULER by 29.55 (all full-attn layers piled at the bottom).\n- No public v2 repo (`code_status: none`)."
     },
     {
+      "id": "method:dwc",
+      "type": "method",
+      "title": "DWC",
+      "domain": null,
+      "status": "active",
+      "file_path": "graph/methods/dwc.md",
+      "metadata": {
+        "id": "method:dwc",
+        "type": "method",
+        "title": "DWC",
+        "category": "distillation",
+        "status": "active",
+        "sota_for": [],
+        "supersedes": [],
+        "do_not_use_for": [
+          {
+            "when": "choosing the single-teacher distillation algorithm",
+            "reason": "OPD remains reverse-KL matching; DWC is a throughput rewrite of OPD (K-way FKL + windowed rollouts)",
+            "use_instead": "method:opd"
+          },
+          {
+            "when": "adaptive per-trajectory OPD rollout horizon via first-passage (Flash-OPD)",
+            "reason": "Flash-OPD stops full sequences early; DWC submits fixed windows without waiting for completion",
+            "use_instead": "method:flash-opd"
+          },
+          {
+            "when": "shared-batch stochastic horizons OPD (SH-OPD; not Flash-OPD first-passage)",
+            "reason": "SH-OPD samples one shared horizon per batch; DWC windows every trajectory",
+            "use_instead": "method:sh-opd"
+          },
+          {
+            "when": "forward-KL from teacher's highest-prob vocab fraction (Sparse Teacher Support; not reverse-KL OPD)",
+            "reason": "Sparse Teacher Support keeps a teacher-top-k support; DWC samples a student candidate set",
+            "use_instead": "method:sparse-teacher-support"
+          },
+          {
+            "when": "unbiased full-vocab reverse-KL under sparse Top-k / sampled-token OPD payloads (ResOPD)",
+            "reason": "ResOPD residualizes the tail of reverse-KL; DWC is restricted forward KL plus windowed rollouts",
+            "use_instead": "method:resopd"
+          }
+        ],
+        "assumptions": [
+          "White-box teacher OPD where student-sampled candidates can be scored. Distinct from Flash-OPD / SH-OPD / Sparse Teacher Support / ResOPD. Code: dwe-lab/DWC (`code_status: released`)."
+        ],
+        "last_reviewed": "2026-12-07",
+        "papers": [
+          "paper:dwc"
+        ],
+        "recipes": [
+          "recipe:dwc"
+        ],
+        "claims": [
+          {
+            "benchmark": "Qwen3-4B-Instruct-2507 → Qwen3-1.7B DAPO-Math, 1×H100",
+            "metric": "throughput / wall-clock / six-benchmark math avg",
+            "value": "+29.1% obs/GPU-s (3634 vs 2814); 1.61× (3.32 vs 5.36 h); 53.41%→55.02%",
+            "baseline": "Full OPD",
+            "date": "2026-12-07",
+            "verified": true,
+            "evidence_level": "preprint",
+            "source_url": "https://arxiv.org/abs/2612.07748",
+            "notes": "K-way FKL plus windowed rollouts. Distinct from Flash-OPD / SH-OPD / Sparse Teacher Support / ResOPD."
+          }
+        ],
+        "tags": [
+          "opd",
+          "distillation",
+          "throughput",
+          "active"
+        ]
+      },
+      "body": "# DWC\n\n## Method Overview\nDWC trains OPD without full-vocabulary projections and without waiting for complete rollouts. At each token it matches a restricted forward KL over K student-sampled candidates. Along the trajectory it submits fixed-length windows, trims long tails with stochastic stopping, reuses prefixes, and holds actor weights across a lagged sync interval.\n\n## When to Use\n- Single-H100 / throughput-bound OPD where full-vocab KL and completion latency dominate.\n\n## When NOT to Use\nSingle-teacher matching remains `method:opd`. First-passage horizons remain `method:flash-opd`. Shared-batch horizons remain `method:sh-opd`. Teacher-top-k FKL remains `method:sparse-teacher-support`. Sparse reverse-KL residuals remain `method:resopd`.\n\n## Relation to Existing SOTA\nActive plug-in (`sota_for: []`) on `task:student-distillation`. Distinct from Flash-OPD / SH-OPD / Sparse Teacher Support / ResOPD. Does **not** replace OPD.\n\n## Gotchas & Failure Modes\n- Restricted FKL is not reverse-KL OPD. Do not drop the windowed-rollout half of the recipe.\n- Code: github.com/dwe-lab/DWC as of 2026-12-07."
+    },
+    {
       "id": "method:roar",
       "type": "method",
       "title": "RoAR",
@@ -50592,6 +51081,11 @@
         "sota_for": [],
         "supersedes": [],
         "do_not_use_for": [
+          {
+            "when": "K-way restricted FKL + windowed rollouts / lagged sync (DWC; not Flash-OPD first-passage)",
+            "reason": "Flash-OPD stops full sequences early; DWC submits fixed windows without waiting for completion",
+            "use_instead": "method:dwc"
+          },
           {
             "when": "choosing the single-teacher distillation algorithm",
             "reason": "Flash-OPD shortens OPD rollouts; OPD remains the matching default",
@@ -63129,6 +63623,11 @@
         ],
         "do_not_use_for": [
           {
+            "when": "MiniMax Sparse Attention 2 / MSA2 native sparse attn (not V4 / not SAS gated budget)",
+            "reason": "DeepSeek-V4 remains the MoE pretrain template; MSA2 is sparse attention inside MiniMax-M4",
+            "use_instead": "method:minimax-sa2"
+          },
+          {
             "when": "inference deactivation must match train-time weight rule",
             "reason": "Gotcha on expert-deactivation PPL; does not retarget DeepSeek-V4",
             "use_instead": "paper:moe-expert-deactivation-weight-rule"
@@ -63910,6 +64409,75 @@
         ]
       },
       "body": "# CoHARL\n\n## Method Overview\nCoHARL co-evolves a shared policy and a population of executable harnesses. The policy learns from rollouts across the population; a proposer rewrites harness code from execution traces during training.\n\n## When to Use\n- You can edit the harness during policy RL and a single frozen harness (or one alternating rewrite) underfits the changing policy.\n\n## When NOT to Use\nDefault on `task:agent-harness-runtime` remains `method:omp2-harness`.\n\n## Relation to Existing SOTA\nActive plug-in (`sota_for: []`). Does **not** replace `method:omp2-harness`.\n\n## Gotchas & Failure Modes\n- Not a replacement for `method:omp2-harness`.\n- Paper claims are dated 2026-10-28; no locked-SOTA bake-off."
+    },
+    {
+      "id": "method:reactopsd",
+      "type": "method",
+      "title": "ReActOPSD",
+      "domain": null,
+      "status": "active",
+      "file_path": "graph/methods/reactopsd.md",
+      "metadata": {
+        "id": "method:reactopsd",
+        "type": "method",
+        "title": "ReActOPSD",
+        "category": "distillation",
+        "status": "active",
+        "sota_for": [],
+        "supersedes": [],
+        "do_not_use_for": [
+          {
+            "when": "privileged same-size gold teacher OPSD (VISTA)",
+            "reason": "VISTA remains gold-solution OPSD; ReActOPSD conditions the teacher on a reconsideration marker plus the student action continuation",
+            "use_instead": "method:vista"
+          },
+          {
+            "when": "action-level OPD without teacher token probabilities (ActionOPD)",
+            "reason": "ActionOPD is action-level matching without teacher logp; ReActOPSD is privileged OPSD against lock-in",
+            "use_instead": "method:actionopd"
+          },
+          {
+            "when": "multi-turn agent OPD at pivotal mistakes (PivotOPD)",
+            "reason": "PivotOPD is reverse-KL prevent plus forward-KL recover at early mistakes; ReActOPSD is reconsideration-conditioned OPSD",
+            "use_instead": "method:pivotopd"
+          },
+          {
+            "when": "outcome-only long-horizon agent RL (CANOPY coverage)",
+            "reason": "CANOPY remains sparse-outcome coverage; ReActOPSD is privileged OPSD of action lock-in",
+            "use_instead": "method:canopy"
+          }
+        ],
+        "assumptions": [
+          "A teacher that can be shown a reconsideration marker plus the student continuation. Distinct from VISTA / ActionOPD / PivotOPD. Project page only (`code_status: announced`)."
+        ],
+        "last_reviewed": "2026-12-07",
+        "papers": [
+          "paper:reactopsd"
+        ],
+        "recipes": [
+          "recipe:reactopsd"
+        ],
+        "claims": [
+          {
+            "benchmark": "Qwen2.5-1.5B / 3B ALFWorld vs GRPO+OPSD",
+            "metric": "success rate",
+            "value": "1.5B 90.71% (+20.71); 3B 84.29% (+12.14); unseen 83.58 vs 70.90; lock-in 53% vs 27%",
+            "baseline": "GRPO+OPSD",
+            "date": "2026-12-07",
+            "verified": true,
+            "evidence_level": "preprint",
+            "source_url": "https://arxiv.org/abs/2612.07712",
+            "notes": "WebShop 71.43%/70.71%; Search-QA 35.89%/40.44%; EmbodiedBench Nav 83.33%; GenEvolve 46.43→49.23. Distinct from VISTA / ActionOPD / PivotOPD. code_status: announced."
+          }
+        ],
+        "tags": [
+          "opsd",
+          "agentic",
+          "distillation",
+          "active"
+        ]
+      },
+      "body": "# ReActOPSD\n\n## Method Overview\nReActOPSD trains against reasoning-induced action lock-in. The teacher sees a reconsideration marker and the student's action continuation, so it can stay on-distribution after a wrong prefix. Training is Stage-1 SFT then Stage-2 GRPO+OPSD with local teacher hints.\n\n## When to Use\n- Multi-turn agent privileged OPSD where later tokens stay committed to an early wrong action.\n\n## When NOT to Use\nGold-solution OPSD remains `method:vista`. Action-level matching without teacher logp remains `method:actionopd`. Pivotal-mistake prevent/recover remains `method:pivotopd`. Sparse-outcome coverage remains `method:canopy`.\n\n## Relation to Existing SOTA\nActive plug-in (`sota_for: []`) on `task:privileged-teacher-opsd` with a mention on `task:outcome-only-long-horizon-agent-rl`. Distinct from VISTA / ActionOPD / PivotOPD. Does **not** replace VISTA or CANOPY.\n\n## Gotchas & Failure Modes\n- Project page only as of 2026-12-07 (`code_status: announced`). No train repo.\n- Do not confuse with ReAct prompting; this is an OPSD trainer."
     },
     {
       "id": "method:tante",
@@ -66111,6 +66679,75 @@
         ]
       },
       "body": "# Nemotron-3 Super Latent MoE\n\n## Method Overview\nNemotron-3 Super introduces Latent MoE routing, compressing token representations into low-rank latent vectors before dispatching across inter-node network fabrics, resolving all-to-all bandwidth bottlenecks.\n\n## When to Use\n- Pretraining MoE models on clusters with constrained inter-node interconnect bandwidth, complementing fused megakernel systems like **Mixture-of-Kittens** (`method:mixture-of-kittens`)."
+    },
+    {
+      "id": "method:case",
+      "type": "method",
+      "title": "CASE",
+      "domain": null,
+      "status": "active",
+      "file_path": "graph/methods/case.md",
+      "metadata": {
+        "id": "method:case",
+        "type": "method",
+        "title": "CASE",
+        "category": "rl-alignment",
+        "status": "active",
+        "sota_for": [],
+        "supersedes": [],
+        "do_not_use_for": [
+          {
+            "when": "single-turn dense math/code Pass@1 RLVR (CISPO)",
+            "reason": "CISPO remains Pass@1; CASE is a competence-boundary data plug-in on GRPO",
+            "use_instead": "method:cispo"
+          },
+          {
+            "when": "escaping the RLVR zero-advantage trap with recursive calibrated problem synthesis (MagicBeanStalk)",
+            "reason": "MagicBeanStalk synthesizes calibrated children from always-fail seeds; CASE keeps mixed-outcome groups and teacher-writes intermediates",
+            "use_instead": "method:magicbeanstalk"
+          },
+          {
+            "when": "adaptive sampling until ≥1 correct on math/code prompts (NGU)",
+            "reason": "NGU reallocates rollouts until a success; CASE rewrites the prompt set",
+            "use_instead": "method:ngu"
+          },
+          {
+            "when": "RLVR cold-start silent-group prompt prior (ThinkPrior)",
+            "reason": "ThinkPrior is a zero-rollout Beta prior; CASE is error-targeted generation after rollouts",
+            "use_instead": "method:thinkprior"
+          }
+        ],
+        "assumptions": [
+          "GRPO with an executable verifier plus a teacher that can write intermediate problems. Distinct from MagicBeanStalk / NGU / ThinkPrior. Code: ElaineZhao92/CASE (`code_status: released`)."
+        ],
+        "last_reviewed": "2026-12-07",
+        "papers": [
+          "paper:case"
+        ],
+        "recipes": [
+          "recipe:case"
+        ],
+        "claims": [
+          {
+            "benchmark": "Qwen-3.5-9B code/math/finance OOD",
+            "metric": "pass@1 vs base",
+            "value": "+7.69 pp OOD pass@1",
+            "baseline": "Untrained Qwen-3.5-9B",
+            "date": "2026-12-07",
+            "verified": true,
+            "evidence_level": "preprint",
+            "source_url": "https://arxiv.org/abs/2612.06757",
+            "notes": "Mixed-outcome selection plus teacher-generated verified intermediates. Distinct from MagicBeanStalk / NGU / ThinkPrior."
+          }
+        ],
+        "tags": [
+          "grpo",
+          "curriculum",
+          "rlvr",
+          "active"
+        ]
+      },
+      "body": "# CASE\n\n## Method Overview\nCASE (Competence-Aware Selection with Error-targeted generation) keeps mixed-outcome GRPO groups and, for all-fail prompts, uses a teacher to write verified intermediate problems on the competence boundary. The resulting mix is trained with GRPO and executable rewards.\n\n## When to Use\n- GRPO training where all-fail groups starve the update and you can query a teacher for easier verified intermediates.\n\n## When NOT to Use\nPass@1 remains `method:cispo`. Recursive calibrated children from always-fail seeds remain `method:magicbeanstalk`. Sampling until a success remains `method:ngu`. Zero-rollout difficulty priors remain `method:thinkprior`.\n\n## Relation to Existing SOTA\nActive plug-in (`sota_for: []`) on `task:math-code-rl-dense`. Distinct from MagicBeanStalk / NGU / ThinkPrior / Frontier-OPD. Does **not** replace CISPO.\n\n## Gotchas & Failure Modes\n- Requires a teacher that can write executable intermediates, not just a verifier.\n- Code: github.com/ElaineZhao92/CASE as of 2026-12-07."
     },
     {
       "id": "method:soft-mtp",
@@ -69999,6 +70636,44 @@
       "body": "# Breaking the Sorting Barrier for Directed Single-Source Shortest Paths\n\n## Abstract Summary\nThe paper gives a deterministic \\(O(m\\log^{2/3}n)\\)-time algorithm for single-source shortest paths on directed graphs with real non-negative edge weights in the comparison-addition model. This is the first result to break Dijkstra's \\(O(m+n\\log n)\\) bound on sparse graphs, showing Dijkstra is not optimal for SSSP when only distances (not the vertex order) are required. DMSY23 previously broke the bound with a randomized algorithm on undirected graphs; this result is also the first *deterministic* break of \\(O(m+n\\log n)\\) even on undirected graphs.\n\narXiv comments field: \"17 pages\". No venue is stated on the abs page.\n\n## Key Contributions\n1. **Directed sorting-barrier break**: deterministic \\(O(m\\log^{2/3}n)\\) SSSP on directed real non-negative instances (Theorem 1.1).\n2. **BMSSP + FindPivots**: divide-and-conquer bounded multi-source shortest path; \\(k\\) Bellman-Ford-like relaxations followed by pivot trees of size \\(\\geq k\\); parameters \\(k=\\lfloor\\log^{1/3}n\\rfloor\\), \\(t=\\lfloor\\log^{2/3}n\\rfloor\\).\n3. **Scope of the lower bound**: Dijkstra remains optimal if the algorithm must output the order of vertices by distances (Haeupler–Hladík–Rozhoň–Tarjan–Tětek, FOCS 2024). This paper computes distances, not that sort.\n\n## Empirical Highlights\n- The result is a worst-case comparison-addition *time bound*, not a wall-clock benchmark table.\n- Unofficial third-party implementations report that Dijkstra remains faster on typical \\(n\\) because of large constants, recursion, and auxiliary data structures.\n\n## Open Source Repository\n- Official author code: none found.\n- Unofficial third-party implementations (not author-maintained): `https://github.com/hparreao/BMSSP-Python`, `https://github.com/NicholasCartaxo/BMSSP-SSSP`."
     },
     {
+      "id": "paper:vista-mopd",
+      "type": "paper",
+      "title": "VISTA: Efficient Multi-Teacher On-Policy Distillation via Routing-Preserving Importance Sampling",
+      "domain": null,
+      "status": null,
+      "file_path": "graph/papers/vista-mopd.md",
+      "metadata": {
+        "id": "paper:vista-mopd",
+        "type": "paper",
+        "title": "VISTA: Efficient Multi-Teacher On-Policy Distillation via Routing-Preserving Importance Sampling",
+        "authors": [
+          "Lingyuan Liu",
+          "Mengxiang Zhang"
+        ],
+        "year": 2026,
+        "month": 12,
+        "arxiv_id": "2612.07534",
+        "url": "https://arxiv.org/abs/2612.07534",
+        "methods": [
+          "method:vista-mopd"
+        ],
+        "cites": [
+          "paper:opd",
+          "paper:open-mopd",
+          "paper:mopd-router",
+          "paper:rds-mopd",
+          "paper:vista"
+        ],
+        "tags": [
+          "mopd",
+          "distillation",
+          "importance-sampling",
+          "active"
+        ]
+      },
+      "body": "# VISTA-MOPD\n\n## Abstract Summary\nMUST NOT reuse slug `vista`. This VISTA is routing-preserving importance sampling for multi-teacher OPD (MOPD), not gold-solution privileged OPSD. Each step evaluates the routed teacher plus p auxiliary teachers (1+p evals independent of pool size K). Distinct from method:vista / Open-MOPD / MOPD-Router / RDS-MOPD.\n\n## Key Contributions\n1. Routing-preserving IS for MOPD: keep the routed teacher, sample p auxiliaries.\n2. Cost 1+p teacher evals, independent of K.\n3. Recovers most of the exact-pool MOPD gain at a fraction of evals.\n\n## Empirical Highlights\nQwen2.5: 97.3% of exact-pool recovery with 1.50 vs 3 teacher evals. No public GitHub (`code_status: none`).\n\n## Open Source Repository & Resources\n- Paper: `https://arxiv.org/abs/2612.07534`\n- Code: none found"
+    },
+    {
       "id": "paper:c-grpo",
       "type": "paper",
       "title": "C-GRPO: Conformal Group Relative Policy Optimization",
@@ -72646,6 +73321,47 @@
         ]
       },
       "body": "# Revisiting the 16x Pretraining Compute Gap\n\n## Abstract Summary\nCaution/evidence paper. Older ~16× DLM-vs-AR compute claims used ELBO / full-sequence protocols. Under exact likelihood in decoding order, block diffusion, and encoder-decoder (~1,700 models), the gap shrinks. Discrete MDM/BD3LM/E2D2 vs AR — not SemiCat continuous pretrain, but attached as a gotcha on that task and on AR-delta recycle. Does not retarget SemiCat or A2D.\n\n## Key Contributions\n1. Protocol gap: ELBO MDM 17.8× vs exact-likelihood DUEL 12.8×.\n2. Architecture shrinks further: E2D2 b=32/8/4 → 7.8× / 4.6× / 3.0×; BD3LM 32/16/8/4 → 9.6 / 7.8 / 5.9 / 4.1 DUEL.\n3. ~1,700-model sweep. Project guanghanwang.com/dlm-scaling.\n\n## Empirical Highlights\n- ELBO MDM 17.8×; DUEL 12.8×.\n- E2D2 b=32 7.8×, b=8 4.6×, b=4 3.0×.\n- BD3LM 32/16/8/4 = 9.6/7.8/5.9/4.1 DUEL.\n\n## Open Source Repository & Resources\n- Paper: `https://arxiv.org/abs/2610.17590`\n- Project: `https://guanghanwang.com/dlm-scaling`\n- Code: `none found` (`code_status: none`)."
+    },
+    {
+      "id": "paper:cbs-grpo",
+      "type": "paper",
+      "title": "Critical Batch Size for LLM Policy Optimization",
+      "domain": null,
+      "status": null,
+      "file_path": "graph/papers/cbs-grpo.md",
+      "metadata": {
+        "id": "paper:cbs-grpo",
+        "type": "paper",
+        "title": "Critical Batch Size for LLM Policy Optimization",
+        "authors": [
+          "Rachit Bansal",
+          "Clara Mohri",
+          "Natalie Abreu",
+          "David Alvarez-Melis",
+          "Sham Kakade"
+        ],
+        "year": 2026,
+        "month": 12,
+        "arxiv_id": "2612.07110",
+        "url": "https://arxiv.org/abs/2612.07110",
+        "methods": [
+          "method:cbs-grpo"
+        ],
+        "cites": [
+          "paper:minimax-m1",
+          "paper:scalerl",
+          "paper:two-clocks-rlvr",
+          "paper:ngu",
+          "paper:thinkprior"
+        ],
+        "tags": [
+          "grpo",
+          "batch-size",
+          "rlvr",
+          "active"
+        ]
+      },
+      "body": "# CBS-GRPO\n\n## Abstract Summary\nMeasures the critical batch size (CBS) for on-policy GRPO, decomposing gradient noise into between-prompt and within-prompt terms. Scaling the number of prompts reduces both; scaling rollouts per prompt reduces only the latter. Distinct from CISPO / two-clocks-rlvr / NGU / ThinkPrior.\n\n## Key Contributions\n1. Noise-scale CBS model for GRPO along prompt vs rollout axes.\n2. Empirically, prompt scaling stays inverse in steps-to-target to a larger batch than rollout scaling.\n3. Fastest LR grows as about sqrt(B) along prompts and is near-constant along rollouts.\n\n## Empirical Highlights\nQwen2.5-Math-1.5B-Instruct on DAPO, AIME 1983–2024 steps to 50% mean@1: fitted CBS B*≈3.6k prompts (N*≈58k sequences) vs K*≈60 rollouts (N*≈7.7k sequences). From B=128, K=16 (157 steps), doubling prompts → 87 steps; doubling rollouts → 125 steps. No public GitHub (`code_status: none`).\n\n## Open Source Repository & Resources\n- Paper: `https://arxiv.org/abs/2612.07110`\n- Code: none found"
     },
     {
       "id": "paper:massive-activation-lifecycle",
@@ -83152,6 +83868,50 @@
       "body": "# CD-OPD\n\n## Abstract Summary\nTeacher takeover can be wrong even when student and teacher are independently correct (Collaboration Failure Rate). CD-OPD inserts a teacher-generated contextual digest of required conditions and prior reasoning, then meta-reweights digest segments. +1.32 to +7.05 pp and CFR -27.4% to -56.4%.\n\n## Key Contributions\n1. Digest-structured takeover OPD plus online meta-reweighting.\n\n## Empirical Highlights\n- Lengthening takeover does not monotonically reduce CFR.\n\n## Open Source Repository & Resources\n- Paper: `https://arxiv.org/abs/2610.25359`\n- Code: `none found` (`code_status: none`)."
     },
     {
+      "id": "paper:relpo",
+      "type": "paper",
+      "title": "ReLPO: Resolution-Lifted Policy Optimization for Autoregressive–Diffusion Language Models",
+      "domain": null,
+      "status": null,
+      "file_path": "graph/papers/relpo.md",
+      "metadata": {
+        "id": "paper:relpo",
+        "type": "paper",
+        "title": "ReLPO: Resolution-Lifted Policy Optimization for Autoregressive–Diffusion Language Models",
+        "authors": [
+          "Junde Wu",
+          "Jiayuan Zhu",
+          "Minhao Hu",
+          "Weixiang Shen",
+          "Fenglin Liu",
+          "Jiazhen Pan",
+          "Qirong Ho",
+          "Min Xu"
+        ],
+        "year": 2026,
+        "month": 12,
+        "arxiv_id": "2612.06768",
+        "url": "https://arxiv.org/abs/2612.06768",
+        "methods": [
+          "method:relpo"
+        ],
+        "cites": [
+          "paper:a2d",
+          "paper:forkgrpo",
+          "paper:justopd",
+          "paper:canvasanneal",
+          "paper:remar"
+        ],
+        "tags": [
+          "diffusion-lm",
+          "rl",
+          "grpo",
+          "active"
+        ]
+      },
+      "body": "# ReLPO\n\n## Abstract Summary\nReLPO trains AR–diffusion language models with a resolution-lifted critic: one shared potential (RLOV) over completion fibers instead of a conventional token critic or separate per-resolution potentials. Distinct from ForkGRPO / CanvasAnneal / A2D / JustOPD / ReMaRL.\n\n## Key Contributions\n1. RLOV: one shared potential over completion fibers of an AR–diffusion LM.\n2. Improves every of six diffusion / AR–diffusion backbones in the paper.\n3. Beats eight RL baselines on the Evo backbone.\n\n## Empirical Highlights\nEvo backbone 52.5→59.7 vs strongest of eight RL baselines 56.4; separate potentials 57.7; conventional critic 58.7. No public GitHub (`code_status: none`).\n\n## Open Source Repository & Resources\n- Paper: `https://arxiv.org/abs/2612.06768`\n- Code: none found"
+    },
+    {
       "id": "paper:longzero",
       "type": "paper",
       "title": "LongZero: Enhancing Long-Context Reasoning in LLMs from Zero Data",
@@ -84727,6 +85487,65 @@
         ]
       },
       "body": "# Eat Your Precision: Precision Objective Mitigates Reward Hacking in Rubric-based RL\n\n## Abstract Summary\nRubric rewards that score coverage train recall, so RL answers get longer, noisier, and less preferred. FORK adds a precision objective: each response unit must be necessary and factually correct.\n\n## Key Contributions\n1. FORK as an active plug-in on task:outcome-only-long-horizon-agent-rl. Distinct from method:forkgrpo.\n\n## Empirical Highlights\nOutperforms coverage-only rubric RL and is Pareto-optimal on completeness vs precision. Does not retarget method:canopy or method:draco.\n\n## Open Source Repository & Resources\n- Paper: `https://arxiv.org/abs/2610.33512`\n- Code: `none found (`code_status: none`).`"
+    },
+    {
+      "id": "paper:minimax-sa2",
+      "type": "paper",
+      "title": "MiniMax Sparse Attention 2",
+      "domain": null,
+      "status": null,
+      "file_path": "graph/papers/minimax-sa2.md",
+      "metadata": {
+        "id": "paper:minimax-sa2",
+        "type": "paper",
+        "title": "MiniMax Sparse Attention 2",
+        "authors": [
+          "Xunhao Lai",
+          "Vito Zhang",
+          "Yufeng Yang",
+          "Weiqi Xu",
+          "Xiaoyu He",
+          "Xiaolong Li",
+          "Yanxi Wu",
+          "Haichao Zhu",
+          "Qingliang Zhang",
+          "Da Chen",
+          "Zihang Ma",
+          "Xingyi Han",
+          "Yulong Ao",
+          "Songquan Zhu",
+          "Jinkai Hu",
+          "Zhaowu Pan",
+          "Zekun Li",
+          "Jiayao Li",
+          "Ziyao Ren",
+          "Simin Xiong",
+          "Jingkai Zhou",
+          "Haohai Sun",
+          "Pengyu Zhao"
+        ],
+        "year": 2026,
+        "month": 12,
+        "arxiv_id": "2612.07395",
+        "url": "https://arxiv.org/abs/2612.07395",
+        "methods": [
+          "method:minimax-sa2"
+        ],
+        "cites": [
+          "paper:sas",
+          "paper:hisa-rope",
+          "paper:intra",
+          "paper:openattention",
+          "paper:deepseek-v4"
+        ],
+        "tags": [
+          "sparse-attention",
+          "architecture",
+          "kv-cache",
+          "active"
+        ]
+      },
+      "body": "# MiniMax Sparse Attention 2\n\n## Abstract Summary\nMiniMax Sparse Attention 2 (MSA2) is shared-KV MQA plus an Index Branch (max-over-logits) plus two-layer lookahead plus MagiSparse communication. It is the attention used in every MiniMax-M4 layer. Distinct from SAS / OpenAttention / INTRA / LazyFlash / HiSA.\n\n## Key Contributions\n1. Shared-KV MQA sparse attention with an Index Branch that pools over logits.\n2. Two-layer lookahead for block selection.\n3. MagiSparse cuts KV communication.\n\n## Empirical Highlights\nMiniMax-M4 uses MSA2 in every attention layer; 4× KV vs M3. 4.48× / 8.00× TFLOP/s vs MSA in FP8 prefill / decode. MagiSparse −68.7% KV communication (+77.2% remaining inter-node). Code: github.com/MiniMax-AI/MiniMax-M4 (`code_status: released`).\n\n## Open Source Repository & Resources\n- Paper: `https://arxiv.org/abs/2612.07395`\n- Code: `https://github.com/MiniMax-AI/MiniMax-M4`"
     },
     {
       "id": "paper:cv-opd",
@@ -90885,6 +91704,44 @@
         ]
       },
       "body": "# On-Policy Morphing into Hybrid Attention Models\n\n## Abstract Summary\nFlashMorph2 converts a pretrained Transformer into a hybrid full+linear attention model by selecting which layers keep full attention under a budget. It samples discrete hybrid architectures end to end (own hidden states) and jointly trains layer-selection scores with recovery weights, closing FlashMorph's off-policy mismatches. Vs FlashMorph: RULER +2.42 (63.26→65.68), LongBench +1.08 (29.86→30.94), recall +0.76. Layer selection 0.72–3.57 GPU-h for 0.6B–8B; 8.4–20.8× vs HALO, 560–854× vs KL-LS. Tight 6:1 GLA/GDN RULER 60.12 / 64.45 vs Uniform +10.65 / +7.86. No public v2 repo (`code_status: none`; v1 is LanDisen/FlashMorph). Does not retarget SAS or Mamba-2.\n\n## Key Contributions\n1. On-policy discrete hybrid forwards instead of continuous teacher-forced gates.\n2. Joint layer-score and weight adaptation under the recovery objective.\n3. Qwen3 0.6B–8B / 30B-A3B with GLA, GDN, Lightning Attention.\n\n## Empirical Highlights\nRULER 63.26→65.68; LongBench 29.86→30.94; 0.72–3.57 GPU-h selection. Ablation: drop on-policy computation −29.55 RULER.\n\n## Open Source Repository & Resources\n- Paper: `https://arxiv.org/abs/2611.24809`\n- Code: `none found` (`code_status: none`; FlashMorph v1 is LanDisen/FlashMorph)."
+    },
+    {
+      "id": "paper:dwc",
+      "type": "paper",
+      "title": "Distillation Without Completion: Decoupling On-Policy Distillation from Full Vocabularies and Full Rollouts",
+      "domain": null,
+      "status": null,
+      "file_path": "graph/papers/dwc.md",
+      "metadata": {
+        "id": "paper:dwc",
+        "type": "paper",
+        "title": "Distillation Without Completion: Decoupling On-Policy Distillation from Full Vocabularies and Full Rollouts",
+        "authors": [
+          "Yuyang Zhang",
+          "Yuxin Li"
+        ],
+        "year": 2026,
+        "month": 12,
+        "arxiv_id": "2612.07748",
+        "url": "https://arxiv.org/abs/2612.07748",
+        "methods": [
+          "method:dwc"
+        ],
+        "cites": [
+          "paper:opd",
+          "paper:flash-opd",
+          "paper:sh-opd",
+          "paper:sparse-teacher-support",
+          "paper:resopd"
+        ],
+        "tags": [
+          "opd",
+          "distillation",
+          "throughput",
+          "active"
+        ]
+      },
+      "body": "# DWC\n\n## Abstract Summary\nDistillation Without Completion (DWC) decouples OPD from full-vocabulary KL and from waiting for complete rollouts. It uses K-way restricted forward KL on student-sampled candidates plus windowed rollouts with lagged actor sync. Distinct from Flash-OPD / SH-OPD / Sparse Teacher Support / ResOPD.\n\n## Key Contributions\n1. K-way restricted FKL over student-sampled candidates instead of |V|-way projections.\n2. Windowed rollouts with stochastic boundary stopping and prefix reuse.\n3. Lagged actor sync with sync-boundary termination to keep KV caches.\n\n## Empirical Highlights\nQwen3-4B-Instruct-2507 → Qwen3-1.7B on 12,800 DAPO-Math prompts, 1×H100: +29.1% supervised token throughput (3,634 vs 2,814 obs/GPU-s), 1.61× wall-clock (3.32 vs 5.36 h), six-benchmark math average 53.41%→55.02%. Code: github.com/dwe-lab/DWC (`code_status: released`).\n\n## Open Source Repository & Resources\n- Paper: `https://arxiv.org/abs/2612.07748`\n- Code: `https://github.com/dwe-lab/DWC`"
     },
     {
       "id": "paper:roar",
@@ -100082,6 +100939,45 @@
       "body": "# CoHARL: Co-Evolving Agent Policies and Executable Harnesses with Reinforcement Learning\n\n## Abstract Summary\nFixing the harness while the policy learns, or searching a harness once, leaves the interface stale. CoHARL trains a shared policy on a population of executable harnesses and revises harness code from traces.\n\n## Key Contributions\n1. CoHARL as an active harness-population RL plug-in on task:agent-harness-runtime.\n\n## Empirical Highlights\nSWE-rebench 27.6% mean resolved (+6.4pp vs harness-only). Does not retarget method:omp2-harness or method:self-hpo.\n\n## Open Source Repository & Resources\n- Paper: `https://arxiv.org/abs/2610.36469`\n- Code: `none found (`code_status: none`).`"
     },
     {
+      "id": "paper:reactopsd",
+      "type": "paper",
+      "title": "When Teachers Follow Student Errors: ReActOPSD",
+      "domain": null,
+      "status": null,
+      "file_path": "graph/papers/reactopsd.md",
+      "metadata": {
+        "id": "paper:reactopsd",
+        "type": "paper",
+        "title": "When Teachers Follow Student Errors: ReActOPSD",
+        "authors": [
+          "Lei Ye",
+          "Hao Chen",
+          "Yichen Zhang",
+          "Yonggang Qi"
+        ],
+        "year": 2026,
+        "month": 12,
+        "arxiv_id": "2612.07712",
+        "url": "https://arxiv.org/abs/2612.07712",
+        "methods": [
+          "method:reactopsd"
+        ],
+        "cites": [
+          "paper:vista",
+          "paper:actionopd",
+          "paper:canopy",
+          "paper:pivotopd"
+        ],
+        "tags": [
+          "opsd",
+          "agentic",
+          "distillation",
+          "active"
+        ]
+      },
+      "body": "# ReActOPSD\n\n## Abstract Summary\nReActOPSD treats reasoning-induced action lock-in: once a student commits a wrong action, later tokens stay on that path. The teacher is given a reconsideration marker plus the student's action continuation, then Stage-1 SFT and Stage-2 GRPO+OPSD with local teacher hints. Distinct from VISTA / ActionOPD / PivotOPD.\n\n## Key Contributions\n1. Diagnoses action lock-in under an erroneous prefix.\n2. Reconsideration marker plus action-continuation teacher traces.\n3. Stage-1 SFT then Stage-2 GRPO+OPSD with local teacher hints.\n\n## Empirical Highlights\nQwen2.5-1.5B ALFWorld 90.71% (+20.71 vs GRPO+OPSD); 3B 84.29% (+12.14). WebShop 71.43% / 70.71%. Search-QA 35.89% / 40.44%. EmbodiedBench Nav 83.33%. GenEvolve KScore 46.43→49.23. Action correctness under an erroneous prefix 53% vs GRPO+OPSD 27%. Unseen ALFWorld 83.58 vs 70.90. Code: announced (leiye302.github.io/ReActOPSD-Project-Page/).\n\n## Open Source Repository & Resources\n- Paper: `https://arxiv.org/abs/2612.07712`\n- Project: `https://leiye302.github.io/ReActOPSD-Project-Page/`"
+    },
+    {
       "id": "paper:tante",
       "type": "paper",
       "title": "TANTE: Time-Adaptive Operator Learning via Neural Taylor Expansion",
@@ -101548,6 +102444,46 @@
         ]
       },
       "body": "# Nemotron-3 Super: Latent Mixture-of-Experts with Compressed Routing\n\n## Abstract Summary\nNemotron-3 Super introduces Latent MoE routing, projecting token representations into low-dimensional latent subspaces before routing, drastically reducing cross-node expert dispatch communication.\n\n## Key Contributions\n1. **Latent MoE Routing**: Compresses inter-GPU expert routing tokens into low-rank latent spaces.\n2. **Communication Reduction**: Cuts all-to-all expert communication bandwidth by up to 60%.\n\n## Open Source Repository\n- Implementation: `none found`"
+    },
+    {
+      "id": "paper:case",
+      "type": "paper",
+      "title": "CASE: Competence-Aware Selection with Error-targeted generation",
+      "domain": null,
+      "status": null,
+      "file_path": "graph/papers/case.md",
+      "metadata": {
+        "id": "paper:case",
+        "type": "paper",
+        "title": "CASE: Competence-Aware Selection with Error-targeted generation",
+        "authors": [
+          "Yilei Zhao",
+          "Wentao Zhang",
+          "Xuan Wang",
+          "Lei Xiao",
+          "Wei Yang Bryan Lim"
+        ],
+        "year": 2026,
+        "month": 12,
+        "arxiv_id": "2612.06757",
+        "url": "https://arxiv.org/abs/2612.06757",
+        "methods": [
+          "method:case"
+        ],
+        "cites": [
+          "paper:magicbeanstalk",
+          "paper:ngu",
+          "paper:thinkprior",
+          "paper:minimax-m1"
+        ],
+        "tags": [
+          "grpo",
+          "curriculum",
+          "rlvr",
+          "active"
+        ]
+      },
+      "body": "# CASE\n\n## Abstract Summary\nCASE keeps mixed-outcome GRPO groups and, for all-fail groups, asks a teacher to write verified intermediate problems that sit on the competence boundary. Training uses GRPO with executable rewards. Distinct from MagicBeanStalk / NGU / ThinkPrior / Frontier-OPD.\n\n## Key Contributions\n1. Mixed-outcome boundary selection instead of dropping all-fail or all-success groups.\n2. Teacher-generated verified intermediate problems from failed rollouts.\n3. GRPO on the resulting competence-aware mix.\n\n## Empirical Highlights\nQwen-3.5-9B +7.69 pp OOD pass@1 vs base on code/math/finance. Code: github.com/ElaineZhao92/CASE (`code_status: released`).\n\n## Open Source Repository & Resources\n- Paper: `https://arxiv.org/abs/2612.06757`\n- Code: `https://github.com/ElaineZhao92/CASE`"
     },
     {
       "id": "paper:soft-mtp",
@@ -103999,6 +104935,33 @@
       "body": "# COPD\n\n## Hardware & Environment Setup\n- Official: `none found`.\n- `code_status: none` as of 2026-11-19 (project https://liruiluo.github.io/communicative-opsd/). Student-initiated NL consult of a black-box teacher, then privileged OPSD on adviser-free rollouts plus task-reward RL.\n\n## Quickstart Implementation\n\n```python\nfrom __future__ import annotations\n\n\ndef copd_keep_consult(success: bool, consulted: bool) -> bool:\n    return success and consulted\n```\n\nDo not retarget locked SOTA from this recipe."
     },
     {
+      "id": "recipe:vista-mopd",
+      "type": "recipe",
+      "title": "VISTA-MOPD",
+      "domain": null,
+      "status": null,
+      "file_path": "graph/recipes/vista-mopd.md",
+      "metadata": {
+        "id": "recipe:vista-mopd",
+        "type": "recipe",
+        "title": "VISTA-MOPD",
+        "method": "method:vista-mopd",
+        "task": "task:student-distillation",
+        "target_hardware": "Paper: Qwen2.5 multi-teacher OPD",
+        "framework": "PyTorch",
+        "repo_url": "none found",
+        "code_status": "none",
+        "pip_dependencies": [
+          "torch>=2.5.0"
+        ],
+        "tags": [
+          "recipe",
+          "vista-mopd"
+        ]
+      },
+      "body": "# VISTA-MOPD\n\n## Hardware & Environment Setup\n- No public GitHub as of 2026-12-07.\n- `code_status: none`. MUST NOT reuse slug `vista`.\n\n## Quickstart Implementation\n\n```python\nfrom __future__ import annotations\n\nimport random\n\n\ndef sample_teachers(routed: int, pool: list[int], p: int) -> list[int]:\n    aux = [t for t in pool if t != routed]\n    k = min(p, len(aux))\n    return [routed, *random.sample(aux, k)]\n```\n\nDo not retarget locked SOTA from this recipe."
+    },
+    {
       "id": "recipe:c-grpo",
       "type": "recipe",
       "title": "C-GRPO",
@@ -105479,6 +106442,33 @@
         ]
       },
       "body": "# SetGRPO\n\n## Hardware & Environment Setup\n- Official: `none found`.\n- `code_status: none` as of 2026-10-28.\n\n## Quickstart Implementation\n\n```python\nfrom __future__ import annotations\n\ndef keep_update(risk, threshold):\n    return risk <= threshold\n```\n\nDo not retarget locked SOTA from this recipe."
+    },
+    {
+      "id": "recipe:cbs-grpo",
+      "type": "recipe",
+      "title": "CBS-GRPO",
+      "domain": null,
+      "status": null,
+      "file_path": "graph/recipes/cbs-grpo.md",
+      "metadata": {
+        "id": "recipe:cbs-grpo",
+        "type": "recipe",
+        "title": "CBS-GRPO",
+        "method": "method:cbs-grpo",
+        "task": "task:math-code-rl-dense",
+        "target_hardware": "Paper: Qwen2.5-Math-1.5B-Instruct GRPO on DAPO",
+        "framework": "PyTorch",
+        "repo_url": "none found",
+        "code_status": "none",
+        "pip_dependencies": [
+          "torch>=2.5.0"
+        ],
+        "tags": [
+          "recipe",
+          "cbs-grpo"
+        ]
+      },
+      "body": "# CBS-GRPO\n\n## Hardware & Environment Setup\n- No public GitHub as of 2026-12-07.\n- `code_status: none`.\n\n## Quickstart Implementation\n\n```python\nfrom __future__ import annotations\n\n\ndef prefer_prompt_axis(prompts: int, rollouts: int, prompt_cap: int = 3600, rollout_cap: int = 60) -> str:\n    if prompts < prompt_cap:\n        return \"scale_prompts\"\n    if rollouts < rollout_cap:\n        return \"scale_rollouts\"\n    return \"past_cbs\"\n```\n\nDo not retarget locked SOTA from this recipe."
     },
     {
       "id": "recipe:mxfp8-rl",
@@ -112207,6 +113197,33 @@
       "body": "# Contextual-digest takeover OPD\n\n## Hardware & Environment Setup\n- Official: `none found`.\n- `code_status: none` as of 2026-10-20.\n\n## Quickstart Implementation\n\n```python\nfrom __future__ import annotations\n\ndef collaboration_failure(student_ok: bool, teacher_ok: bool, takeover_ok: bool) -> bool:\n    return student_ok and teacher_ok and not takeover_ok\n```\n\nDo not retarget locked SOTA from this recipe."
     },
     {
+      "id": "recipe:relpo",
+      "type": "recipe",
+      "title": "ReLPO",
+      "domain": null,
+      "status": null,
+      "file_path": "graph/recipes/relpo.md",
+      "metadata": {
+        "id": "recipe:relpo",
+        "type": "recipe",
+        "title": "ReLPO",
+        "method": "method:relpo",
+        "task": "task:diffusion-lm-ar-delta-recycle",
+        "target_hardware": "Paper: AR–diffusion LM RL",
+        "framework": "PyTorch",
+        "repo_url": "none found",
+        "code_status": "none",
+        "pip_dependencies": [
+          "torch>=2.5.0"
+        ],
+        "tags": [
+          "recipe",
+          "relpo"
+        ]
+      },
+      "body": "# ReLPO\n\n## Hardware & Environment Setup\n- No public GitHub as of 2026-12-07.\n- `code_status: none`.\n\n## Quickstart Implementation\n\n```python\nfrom __future__ import annotations\n\nimport torch\n\n\ndef rlov_advantage(shared_v: torch.Tensor, returns: torch.Tensor) -> torch.Tensor:\n    return returns - shared_v.detach()\n```\n\nDo not retarget locked SOTA from this recipe."
+    },
+    {
       "id": "recipe:longzero",
       "type": "recipe",
       "title": "Self-proposed long-context RL tasks",
@@ -113112,6 +114129,33 @@
         ]
       },
       "body": "# FORK (Precision Objective)\n\n## Hardware & Environment Setup\n- Official: `none found`.\n- `code_status: none` as of 2026-10-27.\n\n## Quickstart Implementation\n\n```python\nfrom __future__ import annotations\n\ndef fork_reward(recall: float, precision: float, beta: float = 1.0) -> float:\n    if recall + precision <= 0:\n        return 0.0\n    b2 = beta * beta\n    return (1 + b2) * recall * precision / (b2 * recall + precision)\n```\n\nDo not retarget locked SOTA from this recipe."
+    },
+    {
+      "id": "recipe:minimax-sa2",
+      "type": "recipe",
+      "title": "MiniMax Sparse Attention 2",
+      "domain": null,
+      "status": null,
+      "file_path": "graph/recipes/minimax-sa2.md",
+      "metadata": {
+        "id": "recipe:minimax-sa2",
+        "type": "recipe",
+        "title": "MiniMax Sparse Attention 2",
+        "method": "method:minimax-sa2",
+        "task": "task:posttrain-attention-sparsification",
+        "target_hardware": "Paper: MiniMax-M4 FP8 prefill/decode",
+        "framework": "PyTorch",
+        "repo_url": "https://github.com/MiniMax-AI/MiniMax-M4",
+        "code_status": "released",
+        "pip_dependencies": [
+          "torch>=2.5.0"
+        ],
+        "tags": [
+          "recipe",
+          "minimax-sa2"
+        ]
+      },
+      "body": "# MiniMax Sparse Attention 2\n\n## Hardware & Environment Setup\n- Code: `https://github.com/MiniMax-AI/MiniMax-M4`.\n- `code_status: released`.\n\n## Quickstart Implementation\n\n```python\nfrom __future__ import annotations\n\n# MiniMax-M4 ships MSA2 in every attention layer. Use the official kernels;\n# do not swap SAS gates onto this stack.\n```\n\nDo not retarget locked SOTA from this recipe."
     },
     {
       "id": "recipe:cv-opd",
@@ -116696,6 +117740,33 @@
         ]
       },
       "body": "# FlashMorph2\n\n## Hardware & Environment Setup\n- Official: `none found`.\n- `code_status: none` as of 2026-11-19 (v1 is LanDisen/FlashMorph). Sample discrete hybrid masks, run end-to-end on self-generated hidden states, jointly train selection scores and recovery weights.\n\n## Quickstart Implementation\n\n```python\nfrom __future__ import annotations\n\nimport torch\n\n\ndef hybrid_mask(scores: torch.Tensor, k: int) -> torch.Tensor:\n    idx = torch.topk(scores, k).indices\n    mask = torch.zeros_like(scores)\n    mask[idx] = 1.0\n    return mask\n```\n\nDo not retarget locked SOTA from this recipe."
+    },
+    {
+      "id": "recipe:dwc",
+      "type": "recipe",
+      "title": "DWC",
+      "domain": null,
+      "status": null,
+      "file_path": "graph/recipes/dwc.md",
+      "metadata": {
+        "id": "recipe:dwc",
+        "type": "recipe",
+        "title": "DWC",
+        "method": "method:dwc",
+        "task": "task:student-distillation",
+        "target_hardware": "Paper: 1×H100, Qwen3-4B → Qwen3-1.7B",
+        "framework": "PyTorch",
+        "repo_url": "https://github.com/dwe-lab/DWC",
+        "code_status": "released",
+        "pip_dependencies": [
+          "torch>=2.5.0"
+        ],
+        "tags": [
+          "recipe",
+          "dwc"
+        ]
+      },
+      "body": "# DWC\n\n## Hardware & Environment Setup\n- Code: `https://github.com/dwe-lab/DWC`.\n- `code_status: released`.\n\n## Quickstart Implementation\n\n```python\nfrom __future__ import annotations\n\nimport torch\nimport torch.nn.functional as F\n\n\ndef kway_fkl(student_logits: torch.Tensor, teacher_logits: torch.Tensor) -> torch.Tensor:\n    p = F.softmax(student_logits, dim=-1)\n    q = F.softmax(teacher_logits, dim=-1)\n    return (p * (p.clamp_min(1e-8).log() - q.clamp_min(1e-8).log())).sum(dim=-1).mean()\n```\n\nDo not retarget locked SOTA from this recipe."
     },
     {
       "id": "recipe:roar",
@@ -122211,6 +123282,33 @@
       "body": "# CoHARL\n\n## Hardware & Environment Setup\n- Official: `none found`.\n- `code_status: none` as of 2026-10-28.\n\n## Quickstart Implementation\n\n```python\nfrom __future__ import annotations\n\ndef pick_harness(scores):\n    return max(range(len(scores)), key=lambda i: scores[i])\n```\n\nDo not retarget locked SOTA from this recipe."
     },
     {
+      "id": "recipe:reactopsd",
+      "type": "recipe",
+      "title": "ReActOPSD",
+      "domain": null,
+      "status": null,
+      "file_path": "graph/recipes/reactopsd.md",
+      "metadata": {
+        "id": "recipe:reactopsd",
+        "type": "recipe",
+        "title": "ReActOPSD",
+        "method": "method:reactopsd",
+        "task": "task:privileged-teacher-opsd",
+        "target_hardware": "Paper: Qwen2.5-1.5B / 3B agent OPSD",
+        "framework": "PyTorch",
+        "repo_url": "https://leiye302.github.io/ReActOPSD-Project-Page/",
+        "code_status": "announced",
+        "pip_dependencies": [
+          "torch>=2.5.0"
+        ],
+        "tags": [
+          "recipe",
+          "reactopsd"
+        ]
+      },
+      "body": "# ReActOPSD\n\n## Hardware & Environment Setup\n- Project: `https://leiye302.github.io/ReActOPSD-Project-Page/`.\n- `code_status: announced` (no train repo as of 2026-12-07).\n\n## Quickstart Implementation\n\n```python\nfrom __future__ import annotations\n\n\nRECONSIDER = \"<reconsider>\"\n\n\ndef teacher_prefix(student_action: str) -> str:\n    return f\"{RECONSIDER}\\n{student_action}\"\n```\n\nDo not retarget locked SOTA from this recipe."
+    },
+    {
       "id": "recipe:tante",
       "type": "recipe",
       "title": "TANTE (Time-Adaptive Neural Taylor Expansion) Recipe",
@@ -122962,6 +124060,33 @@
         ]
       },
       "body": "# Nemotron-3 Super Latent MoE Recipe\n\n```python\nimport torch\n\nprint(\"Nemotron-3 Super Latent MoE initialized\")\n```"
+    },
+    {
+      "id": "recipe:case",
+      "type": "recipe",
+      "title": "CASE",
+      "domain": null,
+      "status": null,
+      "file_path": "graph/recipes/case.md",
+      "metadata": {
+        "id": "recipe:case",
+        "type": "recipe",
+        "title": "CASE",
+        "method": "method:case",
+        "task": "task:math-code-rl-dense",
+        "target_hardware": "Paper: Qwen-3.5-9B GRPO",
+        "framework": "PyTorch",
+        "repo_url": "https://github.com/ElaineZhao92/CASE",
+        "code_status": "released",
+        "pip_dependencies": [
+          "torch>=2.5.0"
+        ],
+        "tags": [
+          "recipe",
+          "case"
+        ]
+      },
+      "body": "# CASE\n\n## Hardware & Environment Setup\n- Code: `https://github.com/ElaineZhao92/CASE`.\n- `code_status: released`.\n\n## Quickstart Implementation\n\n```python\nfrom __future__ import annotations\n\n\ndef keep_group(successes: int, group_size: int) -> str:\n    if 0 < successes < group_size:\n        return \"train\"\n    if successes == 0:\n        return \"teacher_intermediate\"\n    return \"skip_all_success\"\n```\n\nDo not retarget locked SOTA from this recipe."
     },
     {
       "id": "recipe:soft-mtp",
@@ -124566,6 +125691,18 @@
         "value": "Frontier Co-Default SOTA",
         "notes": "Kimi-K3 (2607.24653) architecture co-default with DeepSeek-V4."
       }
+    },
+    {
+      "source": "task:pretrain-moe-frontier",
+      "target": "method:minimax-sa2",
+      "relation": "addresses_task_method",
+      "properties": {}
+    },
+    {
+      "source": "method:minimax-sa2",
+      "target": "task:pretrain-moe-frontier",
+      "relation": "targets_task",
+      "properties": {}
     },
     {
       "source": "task:pretrain-moe-frontier",
@@ -131263,6 +132400,30 @@
     },
     {
       "source": "task:student-distillation",
+      "target": "method:dwc",
+      "relation": "addresses_task_method",
+      "properties": {}
+    },
+    {
+      "source": "method:dwc",
+      "target": "task:student-distillation",
+      "relation": "targets_task",
+      "properties": {}
+    },
+    {
+      "source": "task:student-distillation",
+      "target": "method:vista-mopd",
+      "relation": "addresses_task_method",
+      "properties": {}
+    },
+    {
+      "source": "method:vista-mopd",
+      "target": "task:student-distillation",
+      "relation": "targets_task",
+      "properties": {}
+    },
+    {
+      "source": "task:student-distillation",
       "target": "method:adaopd-style-gap",
       "relation": "addresses_task_method",
       "properties": {}
@@ -133706,6 +134867,30 @@
         "value": "Default SOTA for Dense RL",
         "notes": "CISPO via MiniMax-M1 (2506.13585) + ScaleRL (2510.13786)."
       }
+    },
+    {
+      "source": "task:math-code-rl-dense",
+      "target": "method:cbs-grpo",
+      "relation": "addresses_task_method",
+      "properties": {}
+    },
+    {
+      "source": "method:cbs-grpo",
+      "target": "task:math-code-rl-dense",
+      "relation": "targets_task",
+      "properties": {}
+    },
+    {
+      "source": "task:math-code-rl-dense",
+      "target": "method:case",
+      "relation": "addresses_task_method",
+      "properties": {}
+    },
+    {
+      "source": "method:case",
+      "target": "task:math-code-rl-dense",
+      "relation": "targets_task",
+      "properties": {}
     },
     {
       "source": "task:math-code-rl-dense",
@@ -137405,6 +138590,18 @@
     },
     {
       "source": "task:diffusion-lm-ar-delta-recycle",
+      "target": "method:relpo",
+      "relation": "addresses_task_method",
+      "properties": {}
+    },
+    {
+      "source": "method:relpo",
+      "target": "task:diffusion-lm-ar-delta-recycle",
+      "relation": "targets_task",
+      "properties": {}
+    },
+    {
+      "source": "task:diffusion-lm-ar-delta-recycle",
       "target": "method:levenshtein-edit-dlm",
       "relation": "addresses_task_method",
       "properties": {}
@@ -137778,6 +138975,18 @@
         "value": "86.9 / 67.6",
         "notes": "CANOPY (2609.01245). Sparse outcome reward, n=32, KL-anchored on-policy. Does not replace SAO, FoldGRPO, CISPO, mini-swe-agent, or omp2-harness. DRACO is the outcome-blind rubric sibling, not a supersession."
       }
+    },
+    {
+      "source": "task:outcome-only-long-horizon-agent-rl",
+      "target": "method:reactopsd",
+      "relation": "addresses_task_method",
+      "properties": {}
+    },
+    {
+      "source": "method:reactopsd",
+      "target": "task:outcome-only-long-horizon-agent-rl",
+      "relation": "targets_task",
+      "properties": {}
     },
     {
       "source": "task:outcome-only-long-horizon-agent-rl",
@@ -138776,6 +139985,18 @@
         "value": "VISTA 44.0 / 64.3 / 66.9 vs OPSD 43.4 / 63.6 / 64.8 vs GRPO 37.7 / 62.7 / 64.0",
         "notes": "VISTA (2608.28306) keeps the OPSD student update and adapts the privileged teacher on verified rollouts at top-k teacher-first KL positions."
       }
+    },
+    {
+      "source": "task:privileged-teacher-opsd",
+      "target": "method:reactopsd",
+      "relation": "addresses_task_method",
+      "properties": {}
+    },
+    {
+      "source": "method:reactopsd",
+      "target": "task:privileged-teacher-opsd",
+      "relation": "targets_task",
+      "properties": {}
     },
     {
       "source": "task:privileged-teacher-opsd",
@@ -140406,6 +141627,18 @@
         "value": "+6.0 to +7.7 MATH500; +10.6 to +15.5 GPQA-Diamond",
         "notes": "SAS (2609.13141). End-to-end LM-loss gates vs Top-K + dense-attention distillation. Narrow task only."
       }
+    },
+    {
+      "source": "task:posttrain-attention-sparsification",
+      "target": "method:minimax-sa2",
+      "relation": "addresses_task_method",
+      "properties": {}
+    },
+    {
+      "source": "method:minimax-sa2",
+      "target": "task:posttrain-attention-sparsification",
+      "relation": "targets_task",
+      "properties": {}
     },
     {
       "source": "task:posttrain-attention-sparsification",
@@ -145418,6 +146651,30 @@
       "properties": {}
     },
     {
+      "source": "method:vista-mopd",
+      "target": "paper:vista-mopd",
+      "relation": "described_in",
+      "properties": {}
+    },
+    {
+      "source": "paper:vista-mopd",
+      "target": "method:vista-mopd",
+      "relation": "introduces",
+      "properties": {}
+    },
+    {
+      "source": "method:vista-mopd",
+      "target": "recipe:vista-mopd",
+      "relation": "implemented_by",
+      "properties": {}
+    },
+    {
+      "source": "recipe:vista-mopd",
+      "target": "method:vista-mopd",
+      "relation": "implements",
+      "properties": {}
+    },
+    {
       "source": "method:c-grpo",
       "target": "paper:c-grpo",
       "relation": "described_in",
@@ -146926,6 +148183,30 @@
     {
       "source": "recipe:setgrpo",
       "target": "method:setgrpo",
+      "relation": "implements",
+      "properties": {}
+    },
+    {
+      "source": "method:cbs-grpo",
+      "target": "paper:cbs-grpo",
+      "relation": "described_in",
+      "properties": {}
+    },
+    {
+      "source": "paper:cbs-grpo",
+      "target": "method:cbs-grpo",
+      "relation": "introduces",
+      "properties": {}
+    },
+    {
+      "source": "method:cbs-grpo",
+      "target": "recipe:cbs-grpo",
+      "relation": "implemented_by",
+      "properties": {}
+    },
+    {
+      "source": "recipe:cbs-grpo",
+      "target": "method:cbs-grpo",
       "relation": "implements",
       "properties": {}
     },
@@ -155612,6 +156893,30 @@
       "properties": {}
     },
     {
+      "source": "method:relpo",
+      "target": "paper:relpo",
+      "relation": "described_in",
+      "properties": {}
+    },
+    {
+      "source": "paper:relpo",
+      "target": "method:relpo",
+      "relation": "introduces",
+      "properties": {}
+    },
+    {
+      "source": "method:relpo",
+      "target": "recipe:relpo",
+      "relation": "implemented_by",
+      "properties": {}
+    },
+    {
+      "source": "recipe:relpo",
+      "target": "method:relpo",
+      "relation": "implements",
+      "properties": {}
+    },
+    {
       "source": "method:longzero",
       "target": "paper:longzero",
       "relation": "described_in",
@@ -156532,6 +157837,30 @@
     {
       "source": "recipe:fork-precision",
       "target": "method:fork-precision",
+      "relation": "implements",
+      "properties": {}
+    },
+    {
+      "source": "method:minimax-sa2",
+      "target": "paper:minimax-sa2",
+      "relation": "described_in",
+      "properties": {}
+    },
+    {
+      "source": "paper:minimax-sa2",
+      "target": "method:minimax-sa2",
+      "relation": "introduces",
+      "properties": {}
+    },
+    {
+      "source": "method:minimax-sa2",
+      "target": "recipe:minimax-sa2",
+      "relation": "implemented_by",
+      "properties": {}
+    },
+    {
+      "source": "recipe:minimax-sa2",
+      "target": "method:minimax-sa2",
       "relation": "implements",
       "properties": {}
     },
@@ -160408,6 +161737,30 @@
     {
       "source": "recipe:flashmorph2",
       "target": "method:flashmorph2",
+      "relation": "implements",
+      "properties": {}
+    },
+    {
+      "source": "method:dwc",
+      "target": "paper:dwc",
+      "relation": "described_in",
+      "properties": {}
+    },
+    {
+      "source": "paper:dwc",
+      "target": "method:dwc",
+      "relation": "introduces",
+      "properties": {}
+    },
+    {
+      "source": "method:dwc",
+      "target": "recipe:dwc",
+      "relation": "implemented_by",
+      "properties": {}
+    },
+    {
+      "source": "recipe:dwc",
+      "target": "method:dwc",
       "relation": "implements",
       "properties": {}
     },
@@ -166274,6 +167627,30 @@
       "properties": {}
     },
     {
+      "source": "method:reactopsd",
+      "target": "paper:reactopsd",
+      "relation": "described_in",
+      "properties": {}
+    },
+    {
+      "source": "paper:reactopsd",
+      "target": "method:reactopsd",
+      "relation": "introduces",
+      "properties": {}
+    },
+    {
+      "source": "method:reactopsd",
+      "target": "recipe:reactopsd",
+      "relation": "implemented_by",
+      "properties": {}
+    },
+    {
+      "source": "recipe:reactopsd",
+      "target": "method:reactopsd",
+      "relation": "implements",
+      "properties": {}
+    },
+    {
       "source": "method:tante",
       "target": "paper:tante",
       "relation": "described_in",
@@ -167224,6 +168601,30 @@
     {
       "source": "recipe:nemotron-3-super-latentmoe",
       "target": "method:nemotron-3-super-latentmoe",
+      "relation": "implements",
+      "properties": {}
+    },
+    {
+      "source": "method:case",
+      "target": "paper:case",
+      "relation": "described_in",
+      "properties": {}
+    },
+    {
+      "source": "paper:case",
+      "target": "method:case",
+      "relation": "introduces",
+      "properties": {}
+    },
+    {
+      "source": "method:case",
+      "target": "recipe:case",
+      "relation": "implemented_by",
+      "properties": {}
+    },
+    {
+      "source": "recipe:case",
+      "target": "method:case",
       "relation": "implements",
       "properties": {}
     },
@@ -169448,6 +170849,66 @@
       "properties": {}
     },
     {
+      "source": "paper:vista-mopd",
+      "target": "paper:opd",
+      "relation": "cites",
+      "properties": {}
+    },
+    {
+      "source": "paper:opd",
+      "target": "paper:vista-mopd",
+      "relation": "cited_by",
+      "properties": {}
+    },
+    {
+      "source": "paper:vista-mopd",
+      "target": "paper:open-mopd",
+      "relation": "cites",
+      "properties": {}
+    },
+    {
+      "source": "paper:open-mopd",
+      "target": "paper:vista-mopd",
+      "relation": "cited_by",
+      "properties": {}
+    },
+    {
+      "source": "paper:vista-mopd",
+      "target": "paper:mopd-router",
+      "relation": "cites",
+      "properties": {}
+    },
+    {
+      "source": "paper:mopd-router",
+      "target": "paper:vista-mopd",
+      "relation": "cited_by",
+      "properties": {}
+    },
+    {
+      "source": "paper:vista-mopd",
+      "target": "paper:rds-mopd",
+      "relation": "cites",
+      "properties": {}
+    },
+    {
+      "source": "paper:rds-mopd",
+      "target": "paper:vista-mopd",
+      "relation": "cited_by",
+      "properties": {}
+    },
+    {
+      "source": "paper:vista-mopd",
+      "target": "paper:vista",
+      "relation": "cites",
+      "properties": {}
+    },
+    {
+      "source": "paper:vista",
+      "target": "paper:vista-mopd",
+      "relation": "cited_by",
+      "properties": {}
+    },
+    {
       "source": "paper:c-grpo",
       "target": "paper:minimax-m1",
       "relation": "cites",
@@ -170680,6 +172141,66 @@
     {
       "source": "paper:a2d",
       "target": "paper:dlm-ar-compute-gap",
+      "relation": "cited_by",
+      "properties": {}
+    },
+    {
+      "source": "paper:cbs-grpo",
+      "target": "paper:minimax-m1",
+      "relation": "cites",
+      "properties": {}
+    },
+    {
+      "source": "paper:minimax-m1",
+      "target": "paper:cbs-grpo",
+      "relation": "cited_by",
+      "properties": {}
+    },
+    {
+      "source": "paper:cbs-grpo",
+      "target": "paper:scalerl",
+      "relation": "cites",
+      "properties": {}
+    },
+    {
+      "source": "paper:scalerl",
+      "target": "paper:cbs-grpo",
+      "relation": "cited_by",
+      "properties": {}
+    },
+    {
+      "source": "paper:cbs-grpo",
+      "target": "paper:two-clocks-rlvr",
+      "relation": "cites",
+      "properties": {}
+    },
+    {
+      "source": "paper:two-clocks-rlvr",
+      "target": "paper:cbs-grpo",
+      "relation": "cited_by",
+      "properties": {}
+    },
+    {
+      "source": "paper:cbs-grpo",
+      "target": "paper:ngu",
+      "relation": "cites",
+      "properties": {}
+    },
+    {
+      "source": "paper:ngu",
+      "target": "paper:cbs-grpo",
+      "relation": "cited_by",
+      "properties": {}
+    },
+    {
+      "source": "paper:cbs-grpo",
+      "target": "paper:thinkprior",
+      "relation": "cites",
+      "properties": {}
+    },
+    {
+      "source": "paper:thinkprior",
+      "target": "paper:cbs-grpo",
       "relation": "cited_by",
       "properties": {}
     },
@@ -175628,6 +177149,66 @@
       "properties": {}
     },
     {
+      "source": "paper:relpo",
+      "target": "paper:a2d",
+      "relation": "cites",
+      "properties": {}
+    },
+    {
+      "source": "paper:a2d",
+      "target": "paper:relpo",
+      "relation": "cited_by",
+      "properties": {}
+    },
+    {
+      "source": "paper:relpo",
+      "target": "paper:forkgrpo",
+      "relation": "cites",
+      "properties": {}
+    },
+    {
+      "source": "paper:forkgrpo",
+      "target": "paper:relpo",
+      "relation": "cited_by",
+      "properties": {}
+    },
+    {
+      "source": "paper:relpo",
+      "target": "paper:justopd",
+      "relation": "cites",
+      "properties": {}
+    },
+    {
+      "source": "paper:justopd",
+      "target": "paper:relpo",
+      "relation": "cited_by",
+      "properties": {}
+    },
+    {
+      "source": "paper:relpo",
+      "target": "paper:canvasanneal",
+      "relation": "cites",
+      "properties": {}
+    },
+    {
+      "source": "paper:canvasanneal",
+      "target": "paper:relpo",
+      "relation": "cited_by",
+      "properties": {}
+    },
+    {
+      "source": "paper:relpo",
+      "target": "paper:remar",
+      "relation": "cites",
+      "properties": {}
+    },
+    {
+      "source": "paper:remar",
+      "target": "paper:relpo",
+      "relation": "cited_by",
+      "properties": {}
+    },
+    {
       "source": "paper:longzero",
       "target": "paper:j-zero",
       "relation": "cites",
@@ -176464,6 +178045,66 @@
     {
       "source": "paper:canopy",
       "target": "paper:fork-precision",
+      "relation": "cited_by",
+      "properties": {}
+    },
+    {
+      "source": "paper:minimax-sa2",
+      "target": "paper:sas",
+      "relation": "cites",
+      "properties": {}
+    },
+    {
+      "source": "paper:sas",
+      "target": "paper:minimax-sa2",
+      "relation": "cited_by",
+      "properties": {}
+    },
+    {
+      "source": "paper:minimax-sa2",
+      "target": "paper:hisa-rope",
+      "relation": "cites",
+      "properties": {}
+    },
+    {
+      "source": "paper:hisa-rope",
+      "target": "paper:minimax-sa2",
+      "relation": "cited_by",
+      "properties": {}
+    },
+    {
+      "source": "paper:minimax-sa2",
+      "target": "paper:intra",
+      "relation": "cites",
+      "properties": {}
+    },
+    {
+      "source": "paper:intra",
+      "target": "paper:minimax-sa2",
+      "relation": "cited_by",
+      "properties": {}
+    },
+    {
+      "source": "paper:minimax-sa2",
+      "target": "paper:openattention",
+      "relation": "cites",
+      "properties": {}
+    },
+    {
+      "source": "paper:openattention",
+      "target": "paper:minimax-sa2",
+      "relation": "cited_by",
+      "properties": {}
+    },
+    {
+      "source": "paper:minimax-sa2",
+      "target": "paper:deepseek-v4",
+      "relation": "cites",
+      "properties": {}
+    },
+    {
+      "source": "paper:deepseek-v4",
+      "target": "paper:minimax-sa2",
       "relation": "cited_by",
       "properties": {}
     },
@@ -179164,6 +180805,66 @@
     {
       "source": "paper:uno",
       "target": "paper:specopd",
+      "relation": "cited_by",
+      "properties": {}
+    },
+    {
+      "source": "paper:dwc",
+      "target": "paper:opd",
+      "relation": "cites",
+      "properties": {}
+    },
+    {
+      "source": "paper:opd",
+      "target": "paper:dwc",
+      "relation": "cited_by",
+      "properties": {}
+    },
+    {
+      "source": "paper:dwc",
+      "target": "paper:flash-opd",
+      "relation": "cites",
+      "properties": {}
+    },
+    {
+      "source": "paper:flash-opd",
+      "target": "paper:dwc",
+      "relation": "cited_by",
+      "properties": {}
+    },
+    {
+      "source": "paper:dwc",
+      "target": "paper:sh-opd",
+      "relation": "cites",
+      "properties": {}
+    },
+    {
+      "source": "paper:sh-opd",
+      "target": "paper:dwc",
+      "relation": "cited_by",
+      "properties": {}
+    },
+    {
+      "source": "paper:dwc",
+      "target": "paper:sparse-teacher-support",
+      "relation": "cites",
+      "properties": {}
+    },
+    {
+      "source": "paper:sparse-teacher-support",
+      "target": "paper:dwc",
+      "relation": "cited_by",
+      "properties": {}
+    },
+    {
+      "source": "paper:dwc",
+      "target": "paper:resopd",
+      "relation": "cites",
+      "properties": {}
+    },
+    {
+      "source": "paper:resopd",
+      "target": "paper:dwc",
       "relation": "cited_by",
       "properties": {}
     },
@@ -183764,6 +185465,54 @@
       "properties": {}
     },
     {
+      "source": "paper:reactopsd",
+      "target": "paper:vista",
+      "relation": "cites",
+      "properties": {}
+    },
+    {
+      "source": "paper:vista",
+      "target": "paper:reactopsd",
+      "relation": "cited_by",
+      "properties": {}
+    },
+    {
+      "source": "paper:reactopsd",
+      "target": "paper:actionopd",
+      "relation": "cites",
+      "properties": {}
+    },
+    {
+      "source": "paper:actionopd",
+      "target": "paper:reactopsd",
+      "relation": "cited_by",
+      "properties": {}
+    },
+    {
+      "source": "paper:reactopsd",
+      "target": "paper:canopy",
+      "relation": "cites",
+      "properties": {}
+    },
+    {
+      "source": "paper:canopy",
+      "target": "paper:reactopsd",
+      "relation": "cited_by",
+      "properties": {}
+    },
+    {
+      "source": "paper:reactopsd",
+      "target": "paper:pivotopd",
+      "relation": "cites",
+      "properties": {}
+    },
+    {
+      "source": "paper:pivotopd",
+      "target": "paper:reactopsd",
+      "relation": "cited_by",
+      "properties": {}
+    },
+    {
       "source": "paper:tante",
       "target": "paper:fno",
       "relation": "cites",
@@ -184460,6 +186209,54 @@
       "properties": {}
     },
     {
+      "source": "paper:case",
+      "target": "paper:magicbeanstalk",
+      "relation": "cites",
+      "properties": {}
+    },
+    {
+      "source": "paper:magicbeanstalk",
+      "target": "paper:case",
+      "relation": "cited_by",
+      "properties": {}
+    },
+    {
+      "source": "paper:case",
+      "target": "paper:ngu",
+      "relation": "cites",
+      "properties": {}
+    },
+    {
+      "source": "paper:ngu",
+      "target": "paper:case",
+      "relation": "cited_by",
+      "properties": {}
+    },
+    {
+      "source": "paper:case",
+      "target": "paper:thinkprior",
+      "relation": "cites",
+      "properties": {}
+    },
+    {
+      "source": "paper:thinkprior",
+      "target": "paper:case",
+      "relation": "cited_by",
+      "properties": {}
+    },
+    {
+      "source": "paper:case",
+      "target": "paper:minimax-m1",
+      "relation": "cites",
+      "properties": {}
+    },
+    {
+      "source": "paper:minimax-m1",
+      "target": "paper:case",
+      "relation": "cited_by",
+      "properties": {}
+    },
+    {
       "source": "paper:soft-mtp",
       "target": "paper:echo-mtp",
       "relation": "cites",
@@ -185060,6 +186857,12 @@
       "properties": {}
     },
     {
+      "source": "recipe:vista-mopd",
+      "target": "task:student-distillation",
+      "relation": "recipe_for_task",
+      "properties": {}
+    },
+    {
       "source": "recipe:c-grpo",
       "target": "task:math-code-rl-dense",
       "relation": "recipe_for_task",
@@ -185374,6 +187177,12 @@
     {
       "source": "recipe:setgrpo",
       "target": "task:multi-reward-rlvr",
+      "relation": "recipe_for_task",
+      "properties": {}
+    },
+    {
+      "source": "recipe:cbs-grpo",
+      "target": "task:math-code-rl-dense",
       "relation": "recipe_for_task",
       "properties": {}
     },
@@ -186836,6 +188645,12 @@
       "properties": {}
     },
     {
+      "source": "recipe:relpo",
+      "target": "task:diffusion-lm-ar-delta-recycle",
+      "relation": "recipe_for_task",
+      "properties": {}
+    },
+    {
       "source": "recipe:longzero",
       "target": "task:data-free-self-evolution",
       "relation": "recipe_for_task",
@@ -187030,6 +188845,12 @@
     {
       "source": "recipe:fork-precision",
       "target": "task:outcome-only-long-horizon-agent-rl",
+      "relation": "recipe_for_task",
+      "properties": {}
+    },
+    {
+      "source": "recipe:minimax-sa2",
+      "target": "task:posttrain-attention-sparsification",
       "relation": "recipe_for_task",
       "properties": {}
     },
@@ -187810,6 +189631,12 @@
     {
       "source": "recipe:flashmorph2",
       "target": "task:posttrain-attention-sparsification",
+      "relation": "recipe_for_task",
+      "properties": {}
+    },
+    {
+      "source": "recipe:dwc",
+      "target": "task:student-distillation",
       "relation": "recipe_for_task",
       "properties": {}
     },
@@ -189008,6 +190835,12 @@
       "properties": {}
     },
     {
+      "source": "recipe:reactopsd",
+      "target": "task:privileged-teacher-opsd",
+      "relation": "recipe_for_task",
+      "properties": {}
+    },
+    {
       "source": "recipe:tante",
       "target": "task:operator-grid-pde",
       "relation": "recipe_for_task",
@@ -189166,6 +190999,12 @@
     {
       "source": "recipe:nemotron-3-super-latentmoe",
       "target": "task:pretrain-moe-frontier",
+      "relation": "recipe_for_task",
+      "properties": {}
+    },
+    {
+      "source": "recipe:case",
+      "target": "task:math-code-rl-dense",
       "relation": "recipe_for_task",
       "properties": {}
     },
