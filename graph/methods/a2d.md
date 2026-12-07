@@ -7,6 +7,9 @@ status: active
 sota_for: []
 supersedes: []
 do_not_use_for:
+  - when: 'resolution-lifted policy optimization / shared completion-fiber potential (ReLPO; not ForkGRPO / not A2D)'
+    reason: 'A2D recycles an AR weight delta; ReLPO is RL on an AR–diffusion LM via a shared completion-fiber potential'
+    use_instead: method:relpo
   - when: 'insert/delete Levenshtein post-train on a masked dLLM (not AR-delta recycle)'
     reason: 'A2D recycles an AR weight delta; Levenshtein Editing is insert/delete post-train on a dLLM'
     use_instead: method:levenshtein-edit-dlm

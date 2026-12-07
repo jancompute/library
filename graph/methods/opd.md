@@ -9,6 +9,12 @@ sota_for:
 supersedes:
   - method:on-policy-distillation
 do_not_use_for:
+  - when: 'K-way restricted FKL + windowed rollouts / lagged sync (DWC; not Flash-OPD / not SH-OPD)'
+    reason: 'OPD remains reverse-KL matching; DWC is a throughput rewrite of OPD'
+    use_instead: method:dwc
+  - when: 'routing-preserving IS for MOPD (VISTA-MOPD; not gold-solution VISTA / not Open-MOPD default)'
+    reason: 'OPD remains single-teacher matching; VISTA-MOPD is cheaper multi-teacher IS. MUST NOT reuse slug vista'
+    use_instead: method:vista-mopd
   - when: 'adaptive OPD / prefix replay of teacher histories (AdaOPD; not CARE-OPD student-prefix replay)'
     reason: 'OPD remains live reverse-KL matching; AdaOPD samples teacher histories with adaptive q_a'
     use_instead: method:adaopd

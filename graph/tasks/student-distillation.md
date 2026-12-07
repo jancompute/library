@@ -5,6 +5,10 @@ title: "Small Local Student Distillation from Strong Teacher"
 domain: "post-training"
 summary: "Distilling reasoning and conversational capabilities from multi-hundred-billion parameter frontier teachers into small local student models."
 redirects:
+  - when: "K-way restricted FKL + windowed rollouts / lagged sync (DWC; not Flash-OPD / not SH-OPD / not Sparse Teacher Support / not ResOPD)"
+    to: "method:dwc"
+  - when: "routing-preserving IS for MOPD (VISTA-MOPD; not gold-solution VISTA / not Open-MOPD default / not MOPD-Router)"
+    to: "method:vista-mopd"
   - when: "style-gap adaptive OPD/SFT mix for medical VLMs (AdaOPD-style; not prefix-replay AdaOPD)"
     to: "method:adaopd-style-gap"
   - when: "adaptive OPD for multi-turn agents / prefix replay of teacher histories (AdaOPD; not CARE-OPD / not ReOPD)"
@@ -303,6 +307,8 @@ current_sota:
     value: "83.4% headroom recovery in a single deployable student"
     notes: "Open-MOPD (2608.19098) fixes multi-teacher imbalance with token-share balancing and gap-aware dynamic budgeting."
 methods:
+  - method:dwc
+  - method:vista-mopd
   - method:adaopd-style-gap
   - method:adaopd
   - method:trod
@@ -450,7 +456,7 @@ methods:
   - method:lmopd
   - method:latent-mopd
   - method:rp-opd
-last_reviewed: '2026-12-03'
+last_reviewed: '2026-12-07'
 tags:
   - post-training
   - distillation

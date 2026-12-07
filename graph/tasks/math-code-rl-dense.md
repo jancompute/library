@@ -19,6 +19,10 @@ out_of_scope:
   - "Cancellation-aware off-policy sequence masking (CARM)"
   - "MCMC projection sampling then ordinary SFT (Sampling SFT)"
 redirects:
+  - when: "critical batch size / prompt vs rollout GRPO CBS (CBS-GRPO; not Pass@1 CISPO / not two-clocks)"
+    to: "method:cbs-grpo"
+  - when: "competence-aware mixed-outcome selection + error-targeted intermediates (CASE; not MagicBeanStalk / not NGU / not Pass@1 CISPO)"
+    to: "method:case"
   - when: "sequence-level score centering / optional-stopping mean-one running ratio (SeqSC; not Pass@1 CISPO / not RSC)"
     to: "method:seqsc"
   - when: "Thompson-sampled GRPO prompt curriculum / zero-variance groups (TSC; not NGU / not ThinkPrior / not Pass@1 CISPO)"
@@ -243,6 +247,8 @@ current_sota:
     value: "Default SOTA for Dense RL"
     notes: "CISPO via MiniMax-M1 (2506.13585) + ScaleRL (2510.13786)."
 methods:
+  - method:cbs-grpo
+  - method:case
   - method:seqsc
   - method:tsc-grpo
   - method:sampler-replay
@@ -354,7 +360,7 @@ methods:
   - method:mesh-learning
   - method:opsft
   - method:rgpo
-last_reviewed: '2026-12-02'
+last_reviewed: '2026-12-07'
 tags:
   - post-training
   - reasoning

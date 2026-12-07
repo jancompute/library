@@ -187,6 +187,7 @@ task:continuous-diffusion-lm-pretrain -> method:semicat (2610.17590, 2026-10-13)
   when aligning text-to-image diffusion or flow models with rewards -> task:posttrain-diffusion
   when lossless multi-token / diffusion-augmented AR serving -> task:diffusion-augmented-ar
 task:diffusion-lm-ar-delta-recycle -> method:a2d (2610.41574, 2026-10-07)
+  when resolution-lifted policy optimization / shared completion-fiber potential (ReLPO; not ForkGRPO / not A2D / not JustOPD) -> method:relpo
   when insert/delete Levenshtein post-train on a masked dLLM (not lookahead-edit LED / not AR-delta recycle) -> method:levenshtein-edit-dlm
   when GRPO unmask/retain/remask policy on a frozen dLLM (ReMaRL; not AR-delta recycle / not TDLM / not ForkGRPO) -> method:remar
   when full-block unbiased ELBO for masked dLLM post-train (SEBO; not AR-delta recycle) -> method:sebo
@@ -325,6 +326,7 @@ task:parameter-efficient-fine-tuning -> method:lr-matters-lora (2611.27148, 2026
   when stacking independently trained LoRA adapters / sequential skill add without an inference router -> task:lora-skill-composition
   when preference-conditioned jointly trained per-objective LoRA GRPO (LambdaMix; not LoRA quality default) -> method:lambdamix
 task:posttrain-attention-sparsification -> method:sas (2609.13141, 2026-09-14)
+  when MiniMax Sparse Attention 2 / shared-KV MQA + Index Branch + MagiSparse (not SAS gated budget / not OpenAttention / not INTRA) -> method:minimax-sa2
   when on-policy discrete hybrid layer selection (FlashMorph2; not SAS gated budget) -> method:flashmorph2
   when HiSA hidden-dimension RoPE QK sparsity from scratch (not SAS gated budget) -> method:hisa-rope
   when interleaved scatter/gather static sparse attention (INTRA) -> method:intra
@@ -517,6 +519,8 @@ task:label-free-reasoner-posttrain -> method:u-opsd (2611.20691, 2026-08-28)
 task:label-free-test-time-reasoner -> method:ttpo (2608.27448, 2026-08-28)
   when multiple-solution test-time RL that breaks the frequency conflict (MS-TTRL) -> method:ms-ttrl
 task:math-code-rl-dense -> method:cispo (2612.02448, 2026-08-26)
+  when critical batch size / prompt vs rollout GRPO CBS (CBS-GRPO; not Pass@1 CISPO / not two-clocks) -> method:cbs-grpo
+  when competence-aware mixed-outcome selection + error-targeted intermediates (CASE; not MagicBeanStalk / not NGU / not Pass@1 CISPO) -> method:case
   when sequence-level score centering / optional-stopping mean-one running ratio (SeqSC; not Pass@1 CISPO / not RSC) -> method:seqsc
   when Thompson-sampled GRPO prompt curriculum / zero-variance groups (TSC; not NGU / not ThinkPrior / not Pass@1 CISPO) -> method:tsc-grpo
   when train the sampler not the trainer / replay hidden states logits routing (Sampler Replay; not TRACE / not Gumbel / not Pass@1 CISPO) -> method:sampler-replay
@@ -682,6 +686,7 @@ task:olympiad-math-posttrain -> method:nemotron-imo-gold (2609.10712, 2026-09-11
   when general chat / instruct SFT -> task:instruct-sft-alignment
   when choosing the Nemotron 3 Ultra / frontier MoE architecture -> task:pretrain-moe-frontier
 task:outcome-only-long-horizon-agent-rl -> method:canopy (2612.00078, 2026-09-04)
+  when reasoning-induced action lock-in / reconsideration marker (ReActOPSD; not CANOPY coverage / not ActionOPD / not PivotOPD) -> method:reactopsd
   when robot-use LLM RL / tree-structured curriculum + staged context annealing (Neso; not CANOPY coverage / not TD-MPC2) -> method:neso
   when observation-masked GRPO / veil latest-obs update (VeilGRPO; not CANOPY coverage / not RECAP / not SuffiCE) -> method:veilgrpo
   when adaptive env-pool / academic-compute terminal RL (TMin; not CANOPY coverage / not CodeMidas factory) -> method:tmin
@@ -770,6 +775,8 @@ task:passk-reasoning-coverage -> method:es-reasoning (2610.39295, 2026-08-31)
   when routed off-mode GRPO diversity (ROAM-GRPO; not ES-reasoning) -> method:roam-grpo
   when pass@1 vs pass@k no-free-lunch under RLVR -> paper:rlvr-no-free-lunch
 task:privileged-teacher-opsd -> method:vista (2612.00577, 2026-08-31)
+  when reasoning-induced action lock-in / reconsideration marker + action continuation (ReActOPSD; not VISTA / not ActionOPD / not PivotOPD) -> method:reactopsd
+  when routing-preserving IS for MOPD (VISTA-MOPD; not gold-solution VISTA) -> method:vista-mopd
   when zero-data on-policy self-evolution / synthesizer GRPO plus privileged OPSD of self-written hints (OPSE; not VISTA / not J-Zero default) -> method:opse
   when training-free residual-stream offset after privileged OPSD (OPSD Recentering; not VISTA / not NSD / not Steer-Teacher / not TRA) -> method:opsd-recentering
   when time-reversal OPD for Video-LLMs (TROD; not gold-solution VISTA / not PhysOPSD / not OraRL) -> method:trod
@@ -816,6 +823,8 @@ task:privileged-teacher-opsd -> method:vista (2612.00577, 2026-08-31)
 task:reasoning-rl-alignment -> method:cispo (2612.02448, 2026-08-26) + method:sapo (2612.02448, 2026-08-26)
   when NO-THINK-mode GRPO gains that reactivate THINK-mode behavior -> paper:thinking-leakage
 task:student-distillation -> method:opd (2612.00078, 2026-08-26) + method:open-mopd (2611.34397, 2026-08-28)
+  when K-way restricted FKL + windowed rollouts / lagged sync (DWC; not Flash-OPD / not SH-OPD / not Sparse Teacher Support / not ResOPD) -> method:dwc
+  when routing-preserving IS for MOPD (VISTA-MOPD; not gold-solution VISTA / not Open-MOPD default / not MOPD-Router) -> method:vista-mopd
   when style-gap adaptive OPD/SFT mix for medical VLMs (AdaOPD-style; not prefix-replay AdaOPD) -> method:adaopd-style-gap
   when adaptive OPD for multi-turn agents / prefix replay of teacher histories (AdaOPD; not CARE-OPD / not ReOPD) -> method:adaopd
   when time-reversal OPD for Video-LLMs (TROD; not OraRL / not PhysOPSD) -> method:trod
@@ -1160,6 +1169,7 @@ task:pretrain-dense-7b -> method:muon2 (2611.41906, 2026-08-26)
   when Muon-style norm-aware update for embedding tables (1->2) and LM head (2->inf) instead of AdamW -> method:muonio
   when one-step prefix-augmented OPD for continued pretrain (PA1-OPD) -> method:pa1-opd
 task:pretrain-moe-frontier -> method:deepseek-v4 (2611.05804, 2026-08-26) + method:kimi-k3 (2607.24653, 2026-08-26)
+  when MiniMax Sparse Attention 2 / MSA2 native sparse attn (not V4 / not SAS gated budget) -> method:minimax-sa2
   when local ortho + on-demand global (Muon-LoGo; not V4 / not Muon2 / not EnergyCal) -> method:muon-logo
   when grouped Hyper-Connection residual read/write (GHC; not V4 / not cmHC / not TPHC) -> method:ghc
   when contract mHC permutation bases toward the Birkhoff barycenter (cmHC; not V4 / mHC default) -> method:cmhc
@@ -2322,6 +2332,20 @@ task:rl-video-mllm -> method:orarl (2612.01875, 2026-08-27)
 
 763. **Lead into Gold**: **Lead into Gold** (`method:lead-into-gold`, `arXiv:2612.04365`) on `task:open-data-recipe`. Active plug-in. Symbolically generated deduction mix replacing 5–25% of a fixed-size instruct mix. ProofWriter up to +16 / FOLIO +6 / BBH multi-step +7 / GPQA-quant +13; 13-bench avg +7.1. Mention on `task:instruct-sft-alignment`. Distinct from OLMo-3 / SYNTH / AutoSFT / Generative Curation. No public code. Does **not** replace OLMo-3.
 
+764. **CBS-GRPO**: **CBS-GRPO** (`method:cbs-grpo`, `arXiv:2612.07110`) on `task:math-code-rl-dense`. Active plug-in. Critical batch size for on-policy GRPO along prompts vs rollouts. Qwen2.5-Math-1.5B-Instruct DAPO / AIME 1983–2024 B*≈3.6k prompts (N*≈58k); K*≈60 rollouts (N*≈7.7k); double-prompts 87 steps vs double-rollouts 125 from B=128,K=16 (157). Distinct from CISPO / two-clocks-rlvr / NGU / ThinkPrior. No public code. Does **not** replace CISPO.
+
+765. **DWC**: **DWC** (`method:dwc`, `arXiv:2612.07748`) on `task:student-distillation`. Active plug-in. K-way restricted FKL plus windowed rollouts with lagged sync. Qwen3-4B-Instruct-2507 → Qwen3-1.7B DAPO-Math 1×H100 +29.1% throughput (3634 vs 2814 obs/GPU-s), 1.61× (3.32 vs 5.36 h), 53.41%→55.02% six-bench. Code dwe-lab/DWC. Distinct from Flash-OPD / SH-OPD / Sparse Teacher Support / ResOPD. Does **not** replace OPD.
+
+766. **VISTA-MOPD**: **VISTA-MOPD** (`method:vista-mopd`, `arXiv:2612.07534`) on `task:student-distillation`. Active plug-in. Routing-preserving IS: always eval routed teacher + p aux; 1+p evals independent of K. 97.3% of exact-pool recovery on Qwen2.5 with 1.50 vs 3 teacher evals. MUST NOT reuse slug `vista`. Distinct from gold-solution VISTA / Open-MOPD / MOPD-Router / RDS-MOPD. No public code. Does **not** replace Open-MOPD or VISTA.
+
+767. **CASE**: **CASE** (`method:case`, `arXiv:2612.06757`) on `task:math-code-rl-dense`. Active plug-in. Mixed-outcome boundary selection plus teacher-generated verified intermediates on GRPO. Qwen-3.5-9B +7.69 pp OOD pass@1 vs base (code/math/finance). Code ElaineZhao92/CASE. Distinct from MagicBeanStalk / NGU / ThinkPrior. Does **not** replace CISPO.
+
+768. **ReActOPSD**: **ReActOPSD** (`method:reactopsd`, `arXiv:2612.07712`) on `task:privileged-teacher-opsd`. Active plug-in. Reasoning-induced action lock-in; reconsideration marker plus action continuation; Stage-1 SFT then Stage-2 GRPO+OPSD. Qwen2.5-1.5B ALFWorld 90.71% (+20.71 vs GRPO+OPSD); 3B 84.29% (+12.14); unseen 83.58 vs 70.90; lock-in 53% vs 27%. Mention on `task:outcome-only-long-horizon-agent-rl`. Code announced leiye302.github.io/ReActOPSD-Project-Page/. Distinct from VISTA / ActionOPD / PivotOPD. Does **not** replace VISTA or CANOPY.
+
+769. **ReLPO**: **ReLPO** (`method:relpo`, `arXiv:2612.06768`) on `task:diffusion-lm-ar-delta-recycle`. Active plug-in. Resolution-lifted policy optimization: shared potential over completion fibers. Evo backbone 52.5→59.7 vs strongest of 8 RL baselines 56.4; separate potentials 57.7; conventional critic 58.7. Distinct from ForkGRPO / CanvasAnneal / A2D / JustOPD / ReMaRL. No public code. Does **not** replace A2D.
+
+770. **MiniMax SA2**: **MiniMax Sparse Attention 2** (`method:minimax-sa2`, `arXiv:2612.07395`) on `task:posttrain-attention-sparsification`. Active plug-in. Shared-KV MQA plus Index Branch plus 2-layer lookahead plus MagiSparse. MiniMax-M4 every attention layer; 4× KV vs M3; 4.48×/8.00× TFLOP/s vs MSA in FP8 prefill/decode; MagiSparse −68.7% KV comm. Mention on `task:pretrain-moe-frontier`. Code MiniMax-AI/MiniMax-M4. Distinct from SAS / OpenAttention / INTRA / LazyFlash / HiSA. Does **not** replace SAS or DeepSeek-V4.
+
 
 ---
 
@@ -3087,6 +3111,13 @@ The knowledge graph encodes the following explicit supersession relationships:
 - `opsd-recentering` (2612.04920) is an active training-free residual-stream offset after privileged OPSD. Distinct from VISTA / NSD / Steer-Teacher / TRA. It does not supersede `vista`.
 - `sled-lora` (2612.05200) is an active metadata-free streaming LoRA expert-discovery plug-in. Distinct from ACLArena / READ. AnySSR is not a library node. It does not supersede `aclarena` or `read-lora`.
 - `lead-into-gold` (2612.04365) is an active symbolically generated deduction-mix plug-in. Distinct from OLMo-3 / SYNTH / AutoSFT / Generative Curation. It does not supersede `olmo-3`.
+- `cbs-grpo` (2612.07110) is an active GRPO batch-scaling plug-in. Distinct from CISPO / two-clocks-rlvr / NGU / ThinkPrior. It does not supersede `cispo`.
+- `dwc` (2612.07748) is an active K-way FKL plus windowed-rollout OPD plug-in. Distinct from Flash-OPD / SH-OPD / Sparse Teacher Support / ResOPD. It does not supersede `opd`.
+- `vista-mopd` (2612.07534) is an active routing-preserving MOPD IS plug-in. MUST NOT reuse slug `vista`. Distinct from gold-solution VISTA / Open-MOPD / MOPD-Router / RDS-MOPD. It does not supersede `vista` or `open-mopd`.
+- `case` (2612.06757) is an active competence-boundary GRPO data plug-in. Distinct from MagicBeanStalk / NGU / ThinkPrior. It does not supersede `cispo`.
+- `reactopsd` (2612.07712) is an active reconsideration-conditioned privileged-OPSD plug-in. Distinct from VISTA / ActionOPD / PivotOPD. It does not supersede `vista` or `canopy`.
+- `relpo` (2612.06768) is an active resolution-lifted AR–diffusion RL plug-in. Distinct from ForkGRPO / CanvasAnneal / A2D / JustOPD / ReMaRL. It does not supersede `a2d`.
+- `minimax-sa2` (2612.07395) is an active MiniMax-M4 native sparse-attention plug-in. Distinct from SAS / OpenAttention / INTRA / LazyFlash / HiSA. It does not supersede `sas` or `deepseek-v4`.
 
 
 ---

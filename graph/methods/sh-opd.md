@@ -7,6 +7,9 @@ status: active
 sota_for: []
 supersedes: []
 do_not_use_for:
+  - when: 'K-way restricted FKL + windowed rollouts / lagged sync (DWC; not Flash-OPD / not SH-OPD)'
+    reason: 'SH-OPD samples one shared horizon per batch; DWC windows every trajectory without waiting for completion'
+    use_instead: method:dwc
   - when: 'same-tokenizer single-teacher matching distillation'
     reason: 'OPD remains matching; SH-OPD samples a shared rollout horizon per batch'
     use_instead: method:opd

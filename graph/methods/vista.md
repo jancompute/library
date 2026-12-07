@@ -8,6 +8,12 @@ sota_for:
   - task:privileged-teacher-opsd
 supersedes: []
 do_not_use_for:
+  - when: 'routing-preserving IS for MOPD (VISTA-MOPD; not gold-solution VISTA)'
+    reason: 'MUST NOT reuse slug vista. This VISTA (2608.28306) is gold-solution OPSD; VISTA-MOPD (2612.07534) is routing-preserving MOPD IS'
+    use_instead: method:vista-mopd
+  - when: 'reasoning-induced action lock-in / reconsideration marker + action continuation (ReActOPSD; not gold-solution VISTA)'
+    reason: 'VISTA remains gold-solution OPSD; ReActOPSD conditions the teacher on a reconsideration marker plus the student action continuation'
+    use_instead: method:reactopsd
   - when: 'zero-data on-policy self-evolution / synthesizer GRPO plus privileged OPSD of self-written hints (OPSE; not gold-solution VISTA)'
     reason: 'VISTA remains gold-solution OPSD; OPSE is zero-data synthesizer GRPO plus hinted OPSD'
     use_instead: method:opse

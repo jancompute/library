@@ -7,6 +7,9 @@ status: active
 sota_for: []
 supersedes: []
 do_not_use_for:
+  - when: 'resolution-lifted policy optimization / shared completion-fiber potential (ReLPO; not ForkGRPO / not A2D)'
+    reason: 'ForkGRPO forks GRPO rollouts; ReLPO lifts a shared critic over resolutions'
+    use_instead: method:relpo
   - when: 'full-block unbiased ELBO for masked dLLM post-train (SEBO)'
     reason: 'ForkGRPO is GRPO-family dLLM RL; SEBO is an ELBO estimator'
     use_instead: method:sebo
