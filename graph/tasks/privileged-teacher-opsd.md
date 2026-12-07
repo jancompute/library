@@ -5,6 +5,10 @@ title: "Privileged-Teacher On-Policy Self-Distillation"
 domain: "post-training"
 summary: "On-policy self-distillation where a same-size teacher is privileged with a gold reference solution and a deterministic outcome verifier, rather than a larger frozen teacher model."
 redirects:
+  - when: "reasoning-induced action lock-in / reconsideration marker + action continuation (ReActOPSD; not VISTA / not ActionOPD / not PivotOPD)"
+    to: "method:reactopsd"
+  - when: "routing-preserving IS for MOPD (VISTA-MOPD; not gold-solution VISTA)"
+    to: "method:vista-mopd"
   - when: "zero-data on-policy self-evolution / synthesizer GRPO plus privileged OPSD of self-written hints (OPSE; not VISTA / not J-Zero default)"
     to: "method:opse"
   - when: "training-free residual-stream offset after privileged OPSD (OPSD Recentering; not VISTA / not NSD / not Steer-Teacher / not TRA)"
@@ -99,6 +103,7 @@ current_sota:
     value: "VISTA 44.0 / 64.3 / 66.9 vs OPSD 43.4 / 63.6 / 64.8 vs GRPO 37.7 / 62.7 / 64.0"
     notes: "VISTA (2608.28306) keeps the OPSD student update and adapts the privileged teacher on verified rollouts at top-k teacher-first KL positions."
 methods:
+  - method:reactopsd
   - method:opsd-recentering
   - method:opse
   - method:trod
@@ -146,7 +151,7 @@ methods:
   - method:sampling-sft
   - method:air-opd
   - method:rc-opd
-last_reviewed: '2026-12-04'
+last_reviewed: '2026-12-07'
 tags:
   - post-training
   - distillation

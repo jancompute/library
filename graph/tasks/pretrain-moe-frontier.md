@@ -13,6 +13,8 @@ out_of_scope:
   - "NVL72 fused dispatch megakernel (Mixture-of-Kittens)"
   - "Olympiad specialist post-train (Nemotron IMO Gold)"
 redirects:
+  - when: "MiniMax Sparse Attention 2 / MSA2 native sparse attn (not V4 / not SAS gated budget)"
+    to: "method:minimax-sa2"
   - when: "local ortho + on-demand global (Muon-LoGo; not V4 / not Muon2 / not EnergyCal)"
     to: "method:muon-logo"
   - when: "grouped Hyper-Connection residual read/write (GHC; not V4 / not cmHC / not TPHC)"
@@ -69,6 +71,7 @@ current_sota:
     value: "Frontier Co-Default SOTA"
     notes: "Kimi-K3 (2607.24653) architecture co-default with DeepSeek-V4."
 methods:
+  - method:minimax-sa2
   - method:muon-logo
   - method:ghc
   - method:cmhc
@@ -100,7 +103,7 @@ methods:
   - method:recurrent-looped-transformer
   - method:drmoet
   - method:maskerade
-last_reviewed: '2026-12-01'
+last_reviewed: '2026-12-07'
 tags:
   - pretraining
   - moe

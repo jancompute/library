@@ -7,6 +7,9 @@ status: active
 sota_for: []
 supersedes: []
 do_not_use_for:
+  - when: "K-way restricted FKL + windowed rollouts / lagged sync (DWC; not Flash-OPD first-passage)"
+    reason: "Flash-OPD stops full sequences early; DWC submits fixed windows without waiting for completion"
+    use_instead: method:dwc
   - when: "choosing the single-teacher distillation algorithm"
     reason: "Flash-OPD shortens OPD rollouts; OPD remains the matching default"
     use_instead: "method:opd"

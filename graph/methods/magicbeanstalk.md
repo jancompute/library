@@ -7,16 +7,18 @@ status: active
 sota_for: []
 supersedes: []
 do_not_use_for:
-- when: single-turn dense math/code Pass@1 RLVR algorithm
-  reason: CISPO remains Pass@1; MagicBeanStalk synthesizes calibrated problems to escape zero-advantage
-    groups
-  use_instead: method:cispo
-- when: all-zero verifier groups / gated process supervision
-  reason: VeriGate gates PRMs; MagicBeanStalk grows new problems from hard seeds
-  use_instead: method:verigate
-- when: hindsight-to-foresight distillation when verifier groups are silent (SRD)
-  reason: SRD distills hindsight; MagicBeanStalk synthesizes new mid-difficulty problems
-  use_instead: method:srd
+  - when: 'competence-aware mixed-outcome selection + error-targeted intermediates (CASE; not MagicBeanStalk / not NGU)'
+    reason: 'MagicBeanStalk synthesizes calibrated children from always-fail seeds; CASE keeps mixed-outcome groups and teacher-writes intermediates'
+    use_instead: method:case
+  - when: single-turn dense math/code Pass@1 RLVR algorithm
+    reason: CISPO remains Pass@1; MagicBeanStalk synthesizes calibrated problems to escape zero-advantage groups
+    use_instead: method:cispo
+  - when: all-zero verifier groups / gated process supervision
+    reason: VeriGate gates PRMs; MagicBeanStalk grows new problems from hard seeds
+    use_instead: method:verigate
+  - when: hindsight-to-foresight distillation when verifier groups are silent (SRD)
+    reason: SRD distills hindsight; MagicBeanStalk synthesizes new mid-difficulty problems
+    use_instead: method:srd
 assumptions:
 - 'RLVR with a verifiable corpus that is mostly all-success or all-fail for the target policy and budget.
   Paper: 78K pooled math corpus ~88% zero-advantage; gpt-oss-120b and DeepSeek v4Flash; also finance synthesis.'

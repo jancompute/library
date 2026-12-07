@@ -12,6 +12,8 @@ out_of_scope:
   - "SWE issue-to-patch harness"
   - "KV-compressed CED MoE serving (DeepSeek-V4.1-Flash)"
 redirects:
+  - when: "MiniMax Sparse Attention 2 / shared-KV MQA + Index Branch + MagiSparse (not SAS gated budget / not OpenAttention / not INTRA)"
+    to: "method:minimax-sa2"
   - when: "on-policy discrete hybrid layer selection (FlashMorph2; not SAS gated budget)"
     to: "method:flashmorph2"
   - when: "HiSA hidden-dimension RoPE QK sparsity from scratch (not SAS gated budget)"
@@ -40,13 +42,14 @@ current_sota:
     value: "+6.0 to +7.7 MATH500; +10.6 to +15.5 GPQA-Diamond"
     notes: "SAS (2609.13141). End-to-end LM-loss gates vs Top-K + dense-attention distillation. Narrow task only."
 methods:
+  - method:minimax-sa2
   - method:flashmorph2
   - method:hisa-rope
   - method:intra
   - method:openattention
   - method:lazyflash
   - method:sas
-last_reviewed: '2026-11-20'
+last_reviewed: '2026-12-07'
 tags:
   - efficiency
   - sparse-attention

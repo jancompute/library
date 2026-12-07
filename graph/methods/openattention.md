@@ -7,6 +7,9 @@ status: active
 sota_for: []
 supersedes: []
 do_not_use_for:
+- when: 'MiniMax Sparse Attention 2 / shared-KV MQA + Index Branch + MagiSparse (not SAS gated budget)'
+  reason: 'OpenAttention keeps a 1-token unread-tail proxy; MSA2 is MiniMax-M4 native sparse attention'
+  use_instead: method:minimax-sa2
 - when: 'the locked first hop on task:posttrain-attention-sparsification'
   reason: 'SAS remains the gated post-train first hop; OpenAttention keeps a 1-token proxy for the unread tail'
   use_instead: method:sas

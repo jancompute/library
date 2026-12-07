@@ -8,6 +8,9 @@ sota_for:
   - task:student-distillation
 supersedes: []
 do_not_use_for:
+  - when: 'routing-preserving IS for MOPD (VISTA-MOPD; not gold-solution VISTA / not Open-MOPD default / not MOPD-Router)'
+    reason: 'Open-MOPD remains the 83.4% bake-off; VISTA-MOPD is a cheaper teacher-eval IS rewrite. MUST NOT reuse slug vista'
+    use_instead: method:vista-mopd
   - when: 'uniform merge then short full-vocab reverse-KL MOPD (Uni-MOPD; not Open-MOPD default / not BaC-MOPD)'
     reason: 'Open-MOPD remains the 83.4% bake-off; Uni-MOPD is a merge-then-short-MOPD recipe; paper Open-MOPD is not that bake-off'
     use_instead: method:uni-mopd

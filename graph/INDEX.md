@@ -383,6 +383,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 ### task:diffusion-lm-ar-delta-recycle — Diffusion-LM Recycle of Autoregressive Post-Training Deltas
 - **Scope**: Adding an AR post-training delta onto a converted dLLM base, and composing that recycle with direct diffusion post-training. First hop is A2D. Not image/flow reward alignment, not discrete-DLM canvas RL, not AR multi-token serving.
 - **SOTA**: `method:a2d` `2610.41574` (as_of 2026-10-07) — AR post-training delta added to a converted dLLM base: AR delta on converted dLLM approaches direct diffusion PT and composes with it; AR/diffusion deltas nearly orthogonal
+  - do not use when resolution-lifted policy optimization / shared completion-fiber potential (ReLPO; not ForkGRPO / not A2D) → `method:relpo`
   - do not use when insert/delete Levenshtein post-train on a masked dLLM (not AR-delta recycle) → `method:levenshtein-edit-dlm`
   - do not use when full-block unbiased ELBO for masked dLLM post-train (SEBO; not AR-delta recycle) → `method:sebo`
   - do not use when LoRA-only AR to masked DLM conversion (BYOD; not a weight-delta recycle) → `method:byod`
@@ -395,6 +396,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when discrete DLM curriculum RL with a teacher canvas → `method:canvasanneal`
   - do not use when lossless multi-token AR serving → `method:uno`
 - **Redirects**:
+  - when resolution-lifted policy optimization / shared completion-fiber potential (ReLPO; not ForkGRPO / not A2D / not JustOPD) → `method:relpo`
   - when insert/delete Levenshtein post-train on a masked dLLM (not lookahead-edit LED / not AR-delta recycle) → `method:levenshtein-edit-dlm`
   - when GRPO unmask/retain/remask policy on a frozen dLLM (ReMaRL; not AR-delta recycle / not TDLM / not ForkGRPO) → `method:remar`
   - when full-block unbiased ELBO for masked dLLM post-train (SEBO; not AR-delta recycle) → `method:sebo`
@@ -670,6 +672,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 ### task:posttrain-attention-sparsification — Post-Training Attention Sparsification
 - **Scope**: Post-train (or mid-train) gated / Top-K sparse attention on a frozen or lightly updated dense LM under a fixed attention budget. Context ranking aligned to LM loss.
 - **SOTA**: `method:sas` `2609.13141` (as_of 2026-09-14) — MATH500 / GPQA-Diamond at 1024-token budget, Qwen3-4B/8B/14B: +6.0 to +7.7 MATH500; +10.6 to +15.5 GPQA-Diamond
+  - do not use when MiniMax Sparse Attention 2 / shared-KV MQA + Index Branch + MagiSparse (not SAS gated budget) → `method:minimax-sa2`
   - do not use when on-policy discrete hybrid layer selection (FlashMorph2; not SAS gated budget) → `method:flashmorph2`
   - do not use when HiSA hidden-dimension RoPE QK sparsity from scratch (not SAS gated budget) → `method:hisa-rope`
   - do not use when interleaved scatter/gather static sparse attention (INTRA) → `method:intra`
@@ -680,6 +683,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when lossless multi-token AR serving / diffusion-augmented decode → `method:uno`
   - do not use when GitHub issue to patch / SWE harness → `method:mini-swe-agent`
 - **Redirects**:
+  - when MiniMax Sparse Attention 2 / shared-KV MQA + Index Branch + MagiSparse (not SAS gated budget / not OpenAttention / not INTRA) → `method:minimax-sa2`
   - when on-policy discrete hybrid layer selection (FlashMorph2; not SAS gated budget) → `method:flashmorph2`
   - when HiSA hidden-dimension RoPE QK sparsity from scratch (not SAS gated budget) → `method:hisa-rope`
   - when interleaved scatter/gather static sparse attention (INTRA) → `method:intra`
@@ -1093,6 +1097,8 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 ### task:math-code-rl-dense — Mathematical and Code RL Reasoning (Dense Policies)
 - **Scope**: Single-turn (or short-CoT) dense math/code RLVR with a programmatic verifier. Pass@1 default is CISPO.
 - **SOTA**: `method:cispo` `2612.02448` (as_of 2026-08-26) — MATH-500 / AIME 2024 / LiveCodeBench: Default SOTA for Dense RL
+  - do not use when critical batch size / prompt vs rollout GRPO CBS (CBS-GRPO; not Pass@1 CISPO / not two-clocks) → `method:cbs-grpo`
+  - do not use when competence-aware mixed-outcome selection + error-targeted intermediates (CASE; not MagicBeanStalk / not NGU / not Pass@1 CISPO) → `method:case`
   - do not use when sequence-level score centering / optional-stopping mean-one running ratio (SeqSC; not Pass@1 CISPO / not RSC) → `method:seqsc`
   - do not use when entropy-rank token keep-mask on DAPO/GRPO (CreditFilter; not GMTS |E·ω|) → `method:creditfilter`
   - do not use when LoRA RLVR rank collapse / structure over scale (not rsLoRA + LR sweep / not CISPO default) → `paper:lora-rlvr-rank-collapse`
@@ -1169,6 +1175,8 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when on-policy parameter update direction SFT (OPSFT), not Pass@1 RLVR → `method:opsft`
   - do not use when adaptive ground-truth rationale scaffolding for sparse-reward RLVR → `method:rgpo`
 - **Redirects**:
+  - when critical batch size / prompt vs rollout GRPO CBS (CBS-GRPO; not Pass@1 CISPO / not two-clocks) → `method:cbs-grpo`
+  - when competence-aware mixed-outcome selection + error-targeted intermediates (CASE; not MagicBeanStalk / not NGU / not Pass@1 CISPO) → `method:case`
   - when sequence-level score centering / optional-stopping mean-one running ratio (SeqSC; not Pass@1 CISPO / not RSC) → `method:seqsc`
   - when Thompson-sampled GRPO prompt curriculum / zero-variance groups (TSC; not NGU / not ThinkPrior / not Pass@1 CISPO) → `method:tsc-grpo`
   - when train the sampler not the trainer / replay hidden states logits routing (Sampler Replay; not TRACE / not Gumbel / not Pass@1 CISPO) → `method:sampler-replay`
@@ -1418,6 +1426,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 ### task:outcome-only-long-horizon-agent-rl — Outcome-Only Long-Horizon Agent RL
 - **Scope**: Policy training for multi-turn agents judged only at episode end, where the failure modes are signal starvation (all-success / all-fail groups) and policy drift on a small revisited task pool. Includes the outcome-blind rubric variant when no programmatic checker exists.
 - **SOTA**: `method:canopy` `2612.00078` (as_of 2026-09-04) — AppWorld Test-Normal / Test-Challenge TGC, Qwen3-14B (Feb 2026 leaderboard): 86.9 / 67.6
+  - do not use when reasoning-induced action lock-in / reconsideration marker (ReActOPSD; not CANOPY coverage) → `method:reactopsd`
   - do not use when adaptive OPD / prefix replay of teacher histories (AdaOPD; not CANOPY coverage / not CARE-OPD) → `method:adaopd`
   - do not use when deferred summarization + suffix-compatibility local reward (SuffiCE; not CANOPY coverage) → `method:suffice`
   - do not use when all-fail GRPO splice salvage (SPLICE; not GRAFT / not Harness-S / not CANOPY coverage) → `method:splice`
@@ -1472,6 +1481,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when learning rubric rewards for rubric-based RL (vacuous credit) → `method:metarubric`
   - do not use when per-state shrinkage of step-level advantage for agentic RL (GiGPO-style groups) → `method:adastep`
 - **Redirects**:
+  - when reasoning-induced action lock-in / reconsideration marker (ReActOPSD; not CANOPY coverage / not ActionOPD / not PivotOPD) → `method:reactopsd`
   - when robot-use LLM RL / tree-structured curriculum + staged context annealing (Neso; not CANOPY coverage / not TD-MPC2) → `method:neso`
   - when observation-masked GRPO / veil latest-obs update (VeilGRPO; not CANOPY coverage / not RECAP / not SuffiCE) → `method:veilgrpo`
   - when adaptive env-pool / academic-compute terminal RL (TMin; not CANOPY coverage / not CodeMidas factory) → `method:tmin`
@@ -1569,6 +1579,8 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 
 ### task:privileged-teacher-opsd — Privileged-Teacher On-Policy Self-Distillation
 - **SOTA**: `method:vista` `2612.00577` (as_of 2026-08-31) — AIME24 / AIME25 / HMMT25 Avg@12 (Qwen3-1.7B/4B/8B instruct): VISTA 44.0 / 64.3 / 66.9 vs OPSD 43.4 / 63.6 / 64.8 vs GRPO 37.7 / 62.7 / 64.0
+  - do not use when routing-preserving IS for MOPD (VISTA-MOPD; not gold-solution VISTA) → `method:vista-mopd`
+  - do not use when reasoning-induced action lock-in / reconsideration marker + action continuation (ReActOPSD; not gold-solution VISTA) → `method:reactopsd`
   - do not use when zero-data on-policy self-evolution / synthesizer GRPO plus privileged OPSD of self-written hints (OPSE; not gold-solution VISTA) → `method:opse`
   - do not use when time-reversal OPD for Video-LLMs (TROD; not gold-solution VISTA) → `method:trod`
   - do not use when termination-aware OPSD / stop-continue plus repetition unlikelihood (TA-OPSD) → `method:ta-opsd`
@@ -1600,6 +1612,8 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when privileged-context content (demo vs feedback vs rephrase) as OPSD drift, not a trainer → `method:privileged-context-drift`
   - do not use when teachable prefixes + recoverability verification against Teacher Drift (TOPSD) → `method:topsd`
 - **Redirects**:
+  - when reasoning-induced action lock-in / reconsideration marker + action continuation (ReActOPSD; not VISTA / not ActionOPD / not PivotOPD) → `method:reactopsd`
+  - when routing-preserving IS for MOPD (VISTA-MOPD; not gold-solution VISTA) → `method:vista-mopd`
   - when zero-data on-policy self-evolution / synthesizer GRPO plus privileged OPSD of self-written hints (OPSE; not VISTA / not J-Zero default) → `method:opse`
   - when training-free residual-stream offset after privileged OPSD (OPSD Recentering; not VISTA / not NSD / not Steer-Teacher / not TRA) → `method:opsd-recentering`
   - when time-reversal OPD for Video-LLMs (TROD; not gold-solution VISTA / not PhysOPSD / not OraRL) → `method:trod`
@@ -1646,6 +1660,8 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 
 ### task:reasoning-rl-alignment — Reinforcement Learning & Reasoning Post-Training
 - **SOTA**: `method:cispo` `2612.02448` (as_of 2026-08-26) — AIME 2024 / MATH-500: SOTA for Dense Long-CoT
+  - do not use when critical batch size / prompt vs rollout GRPO CBS (CBS-GRPO; not Pass@1 CISPO / not two-clocks) → `method:cbs-grpo`
+  - do not use when competence-aware mixed-outcome selection + error-targeted intermediates (CASE; not MagicBeanStalk / not NGU / not Pass@1 CISPO) → `method:case`
   - do not use when sequence-level score centering / optional-stopping mean-one running ratio (SeqSC; not Pass@1 CISPO / not RSC) → `method:seqsc`
   - do not use when entropy-rank token keep-mask on DAPO/GRPO (CreditFilter; not GMTS |E·ω|) → `method:creditfilter`
   - do not use when LoRA RLVR rank collapse / structure over scale (not rsLoRA + LR sweep / not CISPO default) → `paper:lora-rlvr-rank-collapse`
@@ -1731,6 +1747,8 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 
 ### task:student-distillation — Small Local Student Distillation from Strong Teacher
 - **SOTA**: `method:opd` `2612.00078` (as_of 2026-08-26) — GSM8k / HumanEval / MT-Bench Student Evaluation: Default SOTA for single-teacher student distillation
+  - do not use when K-way restricted FKL + windowed rollouts / lagged sync (DWC; not Flash-OPD / not SH-OPD) → `method:dwc`
+  - do not use when routing-preserving IS for MOPD (VISTA-MOPD; not gold-solution VISTA / not Open-MOPD default) → `method:vista-mopd`
   - do not use when adaptive OPD / prefix replay of teacher histories (AdaOPD; not CARE-OPD student-prefix replay) → `method:adaopd`
   - do not use when time-reversal OPD for Video-LLMs (TROD; not text OPD default) → `method:trod`
   - do not use when prefix-replay OPD (CARE-OPD; not SWE-OPD / not CARE-PO) → `method:care-opd`
@@ -1821,6 +1839,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when act-first / reason-later multi-turn OPD (inverse dynamics + async full-response distill) → `method:actfirst-opd`
   - do not use when rubric-privileged OPD warm start before rubric-based RL → `method:rp-opd`
 - **SOTA**: `method:open-mopd` `2611.34397` (as_of 2026-08-28) — Multi-Teacher Capability Integration (SmolLM3-3B Benchmark): 83.4% headroom recovery in a single deployable student
+  - do not use when routing-preserving IS for MOPD (VISTA-MOPD; not gold-solution VISTA / not Open-MOPD default / not MOPD-Router) → `method:vista-mopd`
   - do not use when uniform merge then short full-vocab reverse-KL MOPD (Uni-MOPD; not Open-MOPD default / not BaC-MOPD) → `method:uni-mopd`
   - do not use when branch-and-consolidate multi-teacher OPD of drifted specialists (BaC-MOPD; not Open-MOPD default) → `method:bac-mopd`
   - do not use when observation-aligned MOPD for VL agents (Reframe) → `method:reframe`
@@ -1843,6 +1862,8 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when representation-level (hidden-state) multi-teacher OPD → `method:latent-mopd`
   - do not use when parameter-prior MOPD (experts as trainable mixing coefficients; P2-MOPD) → `method:p2-mopd`
 - **Redirects**:
+  - when K-way restricted FKL + windowed rollouts / lagged sync (DWC; not Flash-OPD / not SH-OPD / not Sparse Teacher Support / not ResOPD) → `method:dwc`
+  - when routing-preserving IS for MOPD (VISTA-MOPD; not gold-solution VISTA / not Open-MOPD default / not MOPD-Router) → `method:vista-mopd`
   - when style-gap adaptive OPD/SFT mix for medical VLMs (AdaOPD-style; not prefix-replay AdaOPD) → `method:adaopd-style-gap`
   - when adaptive OPD for multi-turn agents / prefix replay of teacher histories (AdaOPD; not CARE-OPD / not ReOPD) → `method:adaopd`
   - when time-reversal OPD for Video-LLMs (TROD; not OraRL / not PhysOPSD) → `method:trod`
@@ -2440,12 +2461,14 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 ### task:pretrain-moe-frontier — Pretrain Mixture-of-Experts (MoE) Architecture at Scale
 - **Scope**: Frontier MoE pretrain architecture template. Co-default is DeepSeek-V4 + Kimi-K3.
 - **SOTA**: `method:deepseek-v4` `2611.05804` (as_of 2026-08-26) — Frontier MoE Benchmarks & Throughput: Frontier Pareto SOTA
+  - do not use when MiniMax Sparse Attention 2 / MSA2 native sparse attn (not V4 / not SAS gated budget) → `method:minimax-sa2`
   - do not use when inference deactivation must match train-time weight rule → `paper:moe-expert-deactivation-weight-rule`
   - do not use when nested sparsity for scalable pretraining and continual learning (NESTOR) → `method:nestor`
   - do not use when training-free MoE compression via groupwise subspace sharing and pruning (GS-MoE) → `method:gs-moe`
   - do not use when training-free MoE expert prune by routing entropy (SPARE) → `method:spare-moe`
 - **SOTA**: `method:kimi-k3` `2607.24653` (as_of 2026-08-26) — Frontier MoE Benchmarks & Long-Context Throughput: Frontier Co-Default SOTA
 - **Redirects**:
+  - when MiniMax Sparse Attention 2 / MSA2 native sparse attn (not V4 / not SAS gated budget) → `method:minimax-sa2`
   - when local ortho + on-demand global (Muon-LoGo; not V4 / not Muon2 / not EnergyCal) → `method:muon-logo`
   - when grouped Hyper-Connection residual read/write (GHC; not V4 / not cmHC / not TPHC) → `method:ghc`
   - when contract mHC permutation bases toward the Birkhoff barycenter (cmHC; not V4 / mHC default) → `method:cmhc`

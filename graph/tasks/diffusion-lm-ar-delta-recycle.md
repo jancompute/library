@@ -12,6 +12,8 @@ out_of_scope:
   - "Dense AR Pass@1 RLVR (CISPO)"
   - "Continuous diffusion language model pretrain (SemiCat / DoubleCat)"
 redirects:
+  - when: "resolution-lifted policy optimization / shared completion-fiber potential (ReLPO; not ForkGRPO / not A2D / not JustOPD)"
+    to: "method:relpo"
   - when: "insert/delete Levenshtein post-train on a masked dLLM (not lookahead-edit LED / not AR-delta recycle)"
     to: "method:levenshtein-edit-dlm"
   - when: "GRPO unmask/retain/remask policy on a frozen dLLM (ReMaRL; not AR-delta recycle / not TDLM / not ForkGRPO)"
@@ -58,6 +60,7 @@ current_sota:
     value: "AR delta on converted dLLM approaches direct diffusion PT and composes with it; AR/diffusion deltas nearly orthogonal"
     notes: "A2D (2610.08108). Method status active. Does not replace DiffusionOPSD / Self-OPD / CanvasAnneal."
 methods:
+  - method:relpo
   - method:levenshtein-edit-dlm
   - method:remar
   - method:sebo
@@ -77,7 +80,7 @@ methods:
   - method:diffusion-opsd
   - method:self-opd
   - method:uno
-last_reviewed: '2026-11-19'
+last_reviewed: '2026-12-07'
 tags:
   - diffusion
   - post-training

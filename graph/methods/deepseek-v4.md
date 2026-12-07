@@ -9,6 +9,9 @@ sota_for:
 supersedes:
   - method:deepseek-v3
 do_not_use_for:
+  - when: "MiniMax Sparse Attention 2 / MSA2 native sparse attn (not V4 / not SAS gated budget)"
+    reason: "DeepSeek-V4 remains the MoE pretrain template; MSA2 is sparse attention inside MiniMax-M4"
+    use_instead: "method:minimax-sa2"
   - when: "inference deactivation must match train-time weight rule"
     reason: "Gotcha on expert-deactivation PPL; does not retarget DeepSeek-V4"
     use_instead: "paper:moe-expert-deactivation-weight-rule"

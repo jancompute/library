@@ -8,6 +8,9 @@ sota_for:
   - task:posttrain-attention-sparsification
 supersedes: []
 do_not_use_for:
+  - when: 'MiniMax Sparse Attention 2 / shared-KV MQA + Index Branch + MagiSparse (not SAS gated budget)'
+    reason: 'SAS remains gated post-train first hop; MSA2 is MiniMax-M4 native sparse attention'
+    use_instead: method:minimax-sa2
   - when: 'on-policy discrete hybrid layer selection (FlashMorph2; not SAS gated budget)'
     reason: 'SAS remains gated post-train first hop; FlashMorph2 selects which layers keep full attention'
     use_instead: method:flashmorph2

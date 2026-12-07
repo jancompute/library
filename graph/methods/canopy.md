@@ -8,6 +8,9 @@ sota_for:
   - task:outcome-only-long-horizon-agent-rl
 supersedes: []
 do_not_use_for:
+  - when: 'reasoning-induced action lock-in / reconsideration marker (ReActOPSD; not CANOPY coverage)'
+    reason: 'CANOPY remains sparse-outcome coverage; ReActOPSD is privileged OPSD of action lock-in'
+    use_instead: method:reactopsd
   - when: 'adaptive OPD / prefix replay of teacher histories (AdaOPD; not CANOPY coverage / not CARE-OPD)'
     reason: 'CANOPY remains sparse-outcome coverage; AdaOPD is adaptive teacher-history OPD'
     use_instead: method:adaopd

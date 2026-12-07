@@ -10,6 +10,12 @@ sota_for:
 supersedes:
   - method:dapo
 do_not_use_for:
+  - when: 'critical batch size / prompt vs rollout GRPO CBS (CBS-GRPO; not Pass@1 CISPO / not two-clocks)'
+    reason: 'CISPO remains Pass@1; CBS-GRPO is a GRPO batch-scaling measurement, not a loss'
+    use_instead: method:cbs-grpo
+  - when: 'competence-aware mixed-outcome selection + error-targeted intermediates (CASE; not MagicBeanStalk / not NGU / not Pass@1 CISPO)'
+    reason: 'CISPO remains Pass@1; CASE is a competence-boundary data plug-in on GRPO'
+    use_instead: method:case
   - when: 'sequence-level score centering / optional-stopping mean-one running ratio (SeqSC; not Pass@1 CISPO / not RSC)'
     reason: 'CISPO remains Pass@1; SeqSC is sequence-level centering of IS weights'
     use_instead: method:seqsc
