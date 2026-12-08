@@ -22,6 +22,12 @@ out_of_scope:
   - "Category-aware SWE expert RL (Category-Aware SWE Experts)"
   - "Structural tool vs summary credit under GRPO (SLCA-GRPO)"
 redirects:
+  - when: "sampler-side transport KL / HCT (Transport KL; not async stragglers / not TRACE / not Grace)"
+    to: "method:transport-kl"
+  - when: "BCE critic + proximal value smoothing (PAC; not async stragglers / not Actor-then-Critic)"
+    to: "method:proximal-actor-critic"
+  - when: "off-policy hindsight distillation of teacher GRPO traces (OPHD; not async stragglers / not live reverse-KL OPD)"
+    to: "method:ophd"
   - when: "refresh vs reweight for lag vs engine discrepancy / leak from top-K logp (Grace; not async stragglers / not TRACE / not DLC)"
     to: "method:grace"
   - when: "observation-masked GRPO / veil latest-obs update (VeilGRPO; not async stragglers / not CANOPY coverage)"
@@ -128,6 +134,9 @@ current_sota:
     value: "Default SOTA for agentic async RL"
     notes: "SAO (2607.07508) decouples environment tool execution from policy optimization with importance-corrected replay buffers."
 methods:
+  - method:transport-kl
+  - method:proximal-actor-critic
+  - method:ophd
   - method:veilgrpo
   - method:tmin
   - method:grace
@@ -180,7 +189,7 @@ methods:
   - method:pact
   - method:slca-grpo
   - method:ftw
-last_reviewed: '2026-12-04'
+last_reviewed: '2026-12-08'
 tags:
   - post-training
   - agentic
@@ -197,6 +206,9 @@ This is **policy training**. Building a software-engineering agent loop is `task
 
 ## SOTA Recommendation (as of 2026-09-08)
 
+- **Related sampler-side transport KL (not this async default)**: `method:transport-kl` (`arXiv:2612.08976`) on `task:fp4-rl-train-rollout-alignment`. HCT 43.37/52.69 vs No KL +2.51/+1.43. Distinct from TRACE / Grace / Gumbel. No public code. Does not replace SAO or TRACE / TRIAGE.
+- **Related BCE critic + proximal value smoothing (not this async default)**: `method:proximal-actor-critic` (`arXiv:2612.10857`) on `task:token-level-critic-rl`. MUST NOT reuse slug `pact`. Qwen3-8B SearchGym 3.7× sample / 2.4× wall vs GRPO. Distinct from BPCO / PACT. No public code. Does not replace SAO.
+- **Related off-policy hindsight distill (not this async default)**: `method:ophd` (`arXiv:2612.08251`) on `task:student-distillation`. Qwen3-8B MOPHD (D) 38.9 vs GRPO 35.7. Distinct from OPD / Rollout Reuse. No public code. Does not replace SAO or OPD.
 - **Related observation-masked GRPO (not this async default)**: `method:veilgrpo` (`arXiv:2612.05497`) on `task:outcome-only-long-horizon-agent-rl`. Full-context sample, observation mask at the loss. WebShop 4.60%→43.87%; ALFWorld 16.42%→63.43%. Distinct from CANOPY / SAO / RECAP. No public code. Does not replace SAO.
 - **Related academic-compute terminal RL / ZPD env-pool rotation (not this async default)**: `method:tmin` (`arXiv:2612.04874`) on `task:coding-agent-rl-environment-construction`. TMin-4B AVG 47.6 vs TMax-4B 48.4. Distinct from CodeMidas / T1. Code joykirat18/Tmin. Does not replace SAO or CodeMidas.
 - **Related refresh-vs-reweight leak (not this async default)**: `method:grace` (`arXiv:2612.02058`) on `task:fp4-rl-train-rollout-alignment`. Center every step; refresh when lag leak exceeds budget; truncate when engine discrepancy grows. Highest in 9/9; 7–9× fewer refreshes; +up to 4.4 pts vs SC+TIS. Distinct from TRACE / TRIAGE / DLC / Sampler Replay. No public code. Does not replace SAO or TRACE / TRIAGE.

@@ -15,6 +15,10 @@ out_of_scope:
   - "Data/env construction for coding-agent RL from source code (CodeMidas)"
   - "Multi-stage agent continual learning (ACLArena)"
 redirects:
+  - when: "off-policy hindsight distillation of teacher GRPO traces (OPHD; not CANOPY coverage / not live reverse-KL OPD)"
+    to: "method:ophd"
+  - when: "BCE critic + proximal value smoothing (PAC; not CANOPY coverage / not Actor-then-Critic)"
+    to: "method:proximal-actor-critic"
   - when: "reasoning-induced action lock-in / reconsideration marker (ReActOPSD; not CANOPY coverage / not ActionOPD / not PivotOPD)"
     to: "method:reactopsd"
   - when: "robot-use LLM RL / tree-structured curriculum + staged context annealing (Neso; not CANOPY coverage / not TD-MPC2)"
@@ -191,6 +195,8 @@ current_sota:
     value: "86.9 / 67.6"
     notes: "CANOPY (2609.01245). Sparse outcome reward, n=32, KL-anchored on-policy. Does not replace SAO, FoldGRPO, CISPO, mini-swe-agent, or omp2-harness. DRACO is the outcome-blind rubric sibling, not a supersession."
 methods:
+  - method:ophd
+  - method:proximal-actor-critic
   - method:reactopsd
   - method:veilgrpo
   - method:tmin
@@ -273,7 +279,7 @@ methods:
   - method:scad
   - method:metarubric
   - method:hierarchical-moe-routing-control
-last_reviewed: '2026-12-07'
+last_reviewed: '2026-12-08'
 tags:
   - post-training
   - agentic
@@ -298,6 +304,8 @@ Two siblings share this task and are not substitutes:
 
 ## SOTA Recommendation (as of 2026-09-04)
 
+- **Related off-policy hindsight distill (not this coverage default)**: `method:ophd` (`arXiv:2612.08251`) on `task:student-distillation`. Qwen3-8B MOPHD (D) 38.9 vs GRPO 35.7. Distinct from OPD / Rollout Reuse. No public code. Does not replace CANOPY or OPD.
+- **Related BCE critic + proximal value smoothing (not this coverage default)**: `method:proximal-actor-critic` (`arXiv:2612.10857`) on `task:token-level-critic-rl`. MUST NOT reuse slug `pact`. Qwen3-8B SearchGym 3.7× sample / 2.4× wall vs GRPO. Distinct from BPCO / PACT. No public code. Does not replace CANOPY.
 - **Optional observation-masked GRPO (not this coverage default)**: `method:veilgrpo` (`arXiv:2612.05497`). Sample full-context trajectories; mask tool observations at the update and drop the next response. WebShop latest-obs 4.60%→43.87%; ALFWorld latest-step 16.42%→63.43%. Distinct from CANOPY / RECAP / SuffiCE / FoldGRPO. No public code. Mention on `task:agentic-async-rl`. Does not replace CANOPY.
 - **Related academic-compute terminal RL / ZPD env-pool rotation (not this coverage default)**: `method:tmin` (`arXiv:2612.04874`) on `task:coding-agent-rl-environment-construction`. TMin-4B AVG 47.6 vs TMax-4B 48.4 (~20× cheaper). Distinct from CodeMidas / T1 / ReTerm / TerminalHorizon. Code joykirat18/Tmin. Does not replace CANOPY or CodeMidas.
 - **Optional robot-use LLM RL (not this coverage default)**: `method:neso` (`arXiv:2612.02557`). Tree-structured curriculum, verifiable progress, staged context annealing; distill 27B RL into 4B then refine. LIBERO-Spatial 27B 0.2%→70.6%, 4B 71.6%. Mention on `task:visuomotor-servo-control`. Distinct from CANOPY / TD-MPC2 / RecreationWorld. No public code. Does not replace CANOPY or TD-MPC2.

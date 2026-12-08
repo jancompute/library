@@ -19,6 +19,12 @@ out_of_scope:
   - "Cancellation-aware off-policy sequence masking (CARM)"
   - "MCMC projection sampling then ordinary SFT (Sampling SFT)"
 redirects:
+  - when: "asymmetric reread / outcome-gated reread credit (ARG; not Pass@1 CISPO / not Cliff / not GMTS)"
+    to: "method:arg"
+  - when: "adaptive group number against endogenous forgetting (AGN; not Pass@1 CISPO / not TAR / not endogenous-forgetting-rl)"
+    to: "method:agn"
+  - when: "off-policy hindsight distillation of teacher GRPO traces (OPHD; not Pass@1 CISPO / not live reverse-KL OPD)"
+    to: "method:ophd"
   - when: "critical batch size / prompt vs rollout GRPO CBS (CBS-GRPO; not Pass@1 CISPO / not two-clocks)"
     to: "method:cbs-grpo"
   - when: "competence-aware mixed-outcome selection + error-targeted intermediates (CASE; not MagicBeanStalk / not NGU / not Pass@1 CISPO)"
@@ -247,6 +253,9 @@ current_sota:
     value: "Default SOTA for Dense RL"
     notes: "CISPO via MiniMax-M1 (2506.13585) + ScaleRL (2510.13786)."
 methods:
+  - method:arg
+  - method:agn
+  - method:ophd
   - method:cbs-grpo
   - method:case
   - method:seqsc
@@ -360,7 +369,7 @@ methods:
   - method:mesh-learning
   - method:opsft
   - method:rgpo
-last_reviewed: '2026-12-07'
+last_reviewed: '2026-12-08'
 tags:
   - post-training
   - reasoning
@@ -376,6 +385,9 @@ Training dense language models to generate long chains of thought (CoT) and veri
 
 ## SOTA Recommendation (as of 2026-09-09)
 
+- **Optional asymmetric reread credit (not Pass@1 CISPO)**: `method:arg` (`arXiv:2612.11646`). Frozen reread tagger on mixed-group failures; mean-one weights. Qwen2.5-1.5B/3B, Llama-3.2-3B all-fact acc 67.88→75.29 (+7.42 pp) vs Uniform; commission −8.58 pp; 252 runs; 1.39% overhead. Distinct from Cliff / GMTS / CreditFilter / MCPO / SLCA-GRPO. Code ModeLiberaL/asymmetric-reread-grpo. Does not replace CISPO.
+- **Optional adaptive group number (not Pass@1 CISPO)**: `method:agn` (`arXiv:2612.11064`). Reallocates a fixed GRPO budget off decided prompts near the plateau. At 3× default LR, removes 2/3 of within-task forgetting on Qwen3-0.6B Dr.GRPO and +2.4 val acc. Also Qwen3-1.7B / Llama-3.2-1B-Instruct / PPO / DAPO. Distinct from endogenous-forgetting-rl / TAR. No public code. Does not replace CISPO.
+- **Related off-policy hindsight distill (not Pass@1 CISPO)**: `method:ophd` (`arXiv:2612.08251`) on `task:student-distillation`. Qwen3-8B MOPHD (D) 38.9 vs GRPO 35.7. Distinct from OPD / Rollout Reuse. No public code. Does not replace CISPO or OPD.
 - **Related sequence-level score centering (not Pass@1 CISPO)**: `method:seqsc` (`arXiv:2612.02448`) on `task:fp4-rl-train-rollout-alignment`. Optional stopping on a mean-one running ratio. +14.6 / +12.7 / +6.6 vs token-level SC for Seq-TIS / GSPO / TOPR. Distinct from RSC / Grace / TRACE. No public code. Does not replace CISPO.
 - **Optional Thompson-sampled GRPO curriculum (not Pass@1 CISPO)**: `method:tsc-grpo` (`arXiv:2611.39369`). Before-generation prediction of which prompts will have varied rewards. ~32% more accuracy gain; 55–96% fewer zero-variance groups; DAPO ~2× rollouts. Code +28%; 63% of uniform rollouts to best held-out. Distinct from NGU / ThinkPrior / AdaRoll / FADE / C-GRPO / DataFlex-RL. No public code. Does not replace CISPO.
 - **Related sampler-gradient replay (not Pass@1 CISPO)**: `method:sampler-replay` (`arXiv:2611.41862`) on `task:fp4-rl-train-rollout-alignment`. Train the sampler; Score Centering is logits-only special case. No public code. Does not replace CISPO or TRACE / TRIAGE.

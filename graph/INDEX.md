@@ -739,6 +739,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when quota MixRL + tri-buffer sampling for agentic skill add (Maco-RL; not LoRA experts) → `method:maco-rl`
   - do not use when SFT forgets less at lower LR and batch (Tune for Retention) → `paper:tune-for-retention`
 - **Redirects**:
+  - when trust-region constrained self-distillation (TRSD; not LoRA experts / not ACLArena) → `method:trsd`
   - when gate-projection binary-mask deletion (Deletion Tuning; not LoRA experts) → `method:deletion-tuning`
   - when streaming LoRA expert discovery / metadata-free (SLED-LoRA; not ACLArena / not READ) → `method:sled-lora`
   - when file-based coding-agent memory via async OPD (CAMP-II; not LoRA experts) → `method:camp-ii`
@@ -795,6 +796,9 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when structural credit split for tool-call vs natural-language-summary tokens, not async stragglers → `task:tool-agent-segment-credit`
   - do not use when CEM-style critic-free RFT from replay when group rollouts are impractical (stateful sandboxes) → `method:ftw`
 - **Redirects**:
+  - when sampler-side transport KL / HCT (Transport KL; not async stragglers / not TRACE / not Grace) → `method:transport-kl`
+  - when BCE critic + proximal value smoothing (PAC; not async stragglers / not Actor-then-Critic) → `method:proximal-actor-critic`
+  - when off-policy hindsight distillation of teacher GRPO traces (OPHD; not async stragglers / not live reverse-KL OPD) → `method:ophd`
   - when refresh vs reweight for lag vs engine discrepancy / leak from top-K logp (Grace; not async stragglers / not TRACE / not DLC) → `method:grace`
   - when observation-masked GRPO / veil latest-obs update (VeilGRPO; not async stragglers / not CANOPY coverage) → `method:veilgrpo`
   - when adaptive env-pool / academic-compute terminal RL (TMin; not async stragglers / not CodeMidas factory) → `method:tmin`
@@ -910,6 +914,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when long-horizon terminal-agent data engine / pre-completed work detection → `method:terminalhorizon`
   - do not use when forward+reverse env factory from real repos (ProgramGen; not source-only) → `method:programgen`
 - **Redirects**:
+  - when recursive task evolution / skill+state grafting (RTE; not CodeMidas source-only / not ProgramGen / not TMin) → `method:rte`
   - when forward+reverse env factory from real repos (ProgramGen; not CodeMidas source-only / not ProgramGym from-scratch) → `method:programgen`
   - when adaptive env-pool / academic-compute terminal RL (TMin; not CodeMidas factory / not T1 / not TerminalHorizon) → `method:tmin`
   - when tool-centric env synthesis from MCP traces (ToolSpace; not the source-code env factory) → `method:toolspace`
@@ -1020,6 +1025,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when rollout-guided QAT that caches mantissa/scale, not direction-aware rebalance → `method:trace`
   - do not use when dense Pass@1 math/code RLVR loss → `method:cispo`
 - **Redirects**:
+  - when sampler-side transport KL / HCT (Transport KL; not TRACE/TRIAGE default / not Grace / not Gumbel) → `method:transport-kl`
   - when refresh vs reweight for lag vs engine discrepancy / leak from top-K logp (Grace; not TRACE/TRIAGE default / not DLC) → `method:grace`
   - when sequence-level score centering / optional-stopping mean-one running ratio (SeqSC; not TRACE/TRIAGE default / not RSC) → `method:seqsc`
   - when train the sampler not the trainer / replay hidden states logits routing (Sampler Replay; not TRACE/TRIAGE default / not Gumbel) → `method:sampler-replay`
@@ -1060,6 +1066,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when SFT-free RL-only domain adaptation from a base model → `method:onepo`
 - **SOTA**: `method:nemotron-cascade-2` `2603.19220` (as_of 2026-08-26) — Arena-Hard / Multi-Stage SFT: Industrial SOTA Alt
 - **Redirects**:
+  - when trust-region constrained self-distillation (TRSD; not DCO / not InstructReplay / not OLMo-3 default) → `method:trsd`
   - when assistant-turn replay during factual FT (InstructReplay; not DCO / not OLMo-3 default) → `method:instructreplay`
   - when LoRA-probe SFT data selection (SFTProbe) → `method:sftprobe`
   - when steering-vector residual-stream hook in SFT/distill (SV-Training) → `method:sv-training`
@@ -1175,6 +1182,9 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when on-policy parameter update direction SFT (OPSFT), not Pass@1 RLVR → `method:opsft`
   - do not use when adaptive ground-truth rationale scaffolding for sparse-reward RLVR → `method:rgpo`
 - **Redirects**:
+  - when asymmetric reread / outcome-gated reread credit (ARG; not Pass@1 CISPO / not Cliff / not GMTS) → `method:arg`
+  - when adaptive group number against endogenous forgetting (AGN; not Pass@1 CISPO / not TAR / not endogenous-forgetting-rl) → `method:agn`
+  - when off-policy hindsight distillation of teacher GRPO traces (OPHD; not Pass@1 CISPO / not live reverse-KL OPD) → `method:ophd`
   - when critical batch size / prompt vs rollout GRPO CBS (CBS-GRPO; not Pass@1 CISPO / not two-clocks) → `method:cbs-grpo`
   - when competence-aware mixed-outcome selection + error-targeted intermediates (CASE; not MagicBeanStalk / not NGU / not Pass@1 CISPO) → `method:case`
   - when sequence-level score centering / optional-stopping mean-one running ratio (SeqSC; not Pass@1 CISPO / not RSC) → `method:seqsc`
@@ -1481,6 +1491,8 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when learning rubric rewards for rubric-based RL (vacuous credit) → `method:metarubric`
   - do not use when per-state shrinkage of step-level advantage for agentic RL (GiGPO-style groups) → `method:adastep`
 - **Redirects**:
+  - when off-policy hindsight distillation of teacher GRPO traces (OPHD; not CANOPY coverage / not live reverse-KL OPD) → `method:ophd`
+  - when BCE critic + proximal value smoothing (PAC; not CANOPY coverage / not Actor-then-Critic) → `method:proximal-actor-critic`
   - when reasoning-induced action lock-in / reconsideration marker (ReActOPSD; not CANOPY coverage / not ActionOPD / not PivotOPD) → `method:reactopsd`
   - when robot-use LLM RL / tree-structured curriculum + staged context annealing (Neso; not CANOPY coverage / not TD-MPC2) → `method:neso`
   - when observation-masked GRPO / veil latest-obs update (VeilGRPO; not CANOPY coverage / not RECAP / not SuffiCE) → `method:veilgrpo`
@@ -1862,6 +1874,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when representation-level (hidden-state) multi-teacher OPD → `method:latent-mopd`
   - do not use when parameter-prior MOPD (experts as trainable mixing coefficients; P2-MOPD) → `method:p2-mopd`
 - **Redirects**:
+  - when off-policy hindsight distillation of teacher GRPO traces (OPHD; not live reverse-KL OPD / not Rollout Reuse / not CARE-OPD) → `method:ophd`
   - when K-way restricted FKL + windowed rollouts / lagged sync (DWC; not Flash-OPD / not SH-OPD / not Sparse Teacher Support / not ResOPD) → `method:dwc`
   - when routing-preserving IS for MOPD (VISTA-MOPD; not gold-solution VISTA / not Open-MOPD default / not MOPD-Router) → `method:vista-mopd`
   - when style-gap adaptive OPD/SFT mix for medical VLMs (AdaOPD-style; not prefix-replay AdaOPD) → `method:adaopd-style-gap`
@@ -2054,6 +2067,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when cumulative log-odds value parameterization (Tracking-Value PPO) → `method:tppo`
   - do not use when Actor-then-Critic IS-aligned critic after axiomatic token credit → `method:pact`
 - **Redirects**:
+  - when BCE critic + proximal value smoothing (PAC; not Actor-then-Critic / not BPCO default) → `method:proximal-actor-critic`
   - when Stabilized Selective Scalable Actor-Critic for long-CoT (S3AC) → `method:s3ac`
   - when sparse prefix probes then redistributed GRPO credit (ProbePO), not a learned critic → `method:probe-po`
   - when Actor-then-Critic IS-aligned critic after axiomatic token credit → `method:pact`

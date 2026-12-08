@@ -347,6 +347,7 @@ task:training-data-attribution -> method:magic (2504.16430, 2026-09-01)
   when factory process / experiments-as-code / lineage -> task:industrial-model-building
   when output-layer-gradient data selection for SFT/RL (cheaper LESS/GradAlign features) -> method:lesser
 task:agent-continual-learning -> method:aclarena (2611.34703, 2026-09-23)
+  when trust-region constrained self-distillation (TRSD; not LoRA experts / not ACLArena) -> method:trsd
   when gate-projection binary-mask deletion (Deletion Tuning; not LoRA experts) -> method:deletion-tuning
   when streaming LoRA expert discovery / metadata-free (SLED-LoRA; not ACLArena / not READ) -> method:sled-lora
   when file-based coding-agent memory via async OPD (CAMP-II; not LoRA experts) -> method:camp-ii
@@ -363,6 +364,9 @@ task:agent-continual-learning -> method:aclarena (2611.34703, 2026-09-23)
   when quota MixRL + tri-buffer sampling for agentic skill add (Maco-RL; not LoRA experts) -> method:maco-rl
   when SFT forgets less at lower LR and batch (Tune for Retention) -> paper:tune-for-retention
 task:agentic-async-rl -> method:sao (2612.02058, 2026-08-26)
+  when sampler-side transport KL / HCT (Transport KL; not async stragglers / not TRACE / not Grace) -> method:transport-kl
+  when BCE critic + proximal value smoothing (PAC; not async stragglers / not Actor-then-Critic) -> method:proximal-actor-critic
+  when off-policy hindsight distillation of teacher GRPO traces (OPHD; not async stragglers / not live reverse-KL OPD) -> method:ophd
   when refresh vs reweight for lag vs engine discrepancy / leak from top-K logp (Grace; not async stragglers / not TRACE / not DLC) -> method:grace
   when observation-masked GRPO / veil latest-obs update (VeilGRPO; not async stragglers / not CANOPY coverage) -> method:veilgrpo
   when adaptive env-pool / academic-compute terminal RL (TMin; not async stragglers / not CodeMidas factory) -> method:tmin
@@ -436,6 +440,7 @@ task:all-zero-verifier-groups -> method:verigate (2611.34777, 2026-08-26)
   when escaping the RLVR zero-advantage trap with recursive calibrated problem synthesis -> method:magicbeanstalk
   when outcome-only RL inducing process supervision / generative PRMs (TIPS) -> method:tips
 task:coding-agent-rl-environment-construction -> method:codemidas (2609.22068, 2026-09-21)
+  when recursive task evolution / skill+state grafting (RTE; not CodeMidas source-only / not ProgramGen / not TMin) -> method:rte
   when forward+reverse env factory from real repos (ProgramGen; not CodeMidas source-only / not ProgramGym from-scratch) -> method:programgen
   when adaptive env-pool / academic-compute terminal RL (TMin; not CodeMidas factory / not T1 / not TerminalHorizon) -> method:tmin
   when tool-centric env synthesis from MCP traces (ToolSpace; not the source-code env factory) -> method:toolspace
@@ -479,6 +484,7 @@ task:direct-preference-alignment -> method:olmo-3 (2612.02061, 2026-08-26)
   when DPO hyperparameter landscape and transfer across scale -> paper:dpo-hp-landscape
 task:distill-reasoner-verifier -> method:opdvr (2608.24696, 2026-08-27)
 task:fp4-rl-train-rollout-alignment -> method:trace (2612.02058, 2026-10-07) + method:triage (2612.02058, 2026-10-07)
+  when sampler-side transport KL / HCT (Transport KL; not TRACE/TRIAGE default / not Grace / not Gumbel) -> method:transport-kl
   when refresh vs reweight for lag vs engine discrepancy / leak from top-K logp (Grace; not TRACE/TRIAGE default / not DLC) -> method:grace
   when sequence-level score centering / optional-stopping mean-one running ratio (SeqSC; not TRACE/TRIAGE default / not RSC) -> method:seqsc
   when train the sampler not the trainer / replay hidden states logits routing (Sampler Replay; not TRACE/TRIAGE default / not Gumbel) -> method:sampler-replay
@@ -497,6 +503,7 @@ task:fp4-rl-train-rollout-alignment -> method:trace (2612.02058, 2026-10-07) + m
   when production post-train stack rather than FP4 RL numerics -> task:frontier-rl-posttrain-stack
   when INT4 KV-cache async RLVR rollouts with INT8 sink/recent protection (not NVFP4 train–rollout mismatch) -> method:kv4-rl
 task:instruct-sft-alignment -> method:olmo-3 (2612.02061, 2026-08-26) + method:nemotron-cascade-2 (2603.19220, 2026-08-26)
+  when trust-region constrained self-distillation (TRSD; not DCO / not InstructReplay / not OLMo-3 default) -> method:trsd
   when assistant-turn replay during factual FT (InstructReplay; not DCO / not OLMo-3 default) -> method:instructreplay
   when LoRA-probe SFT data selection (SFTProbe) -> method:sftprobe
   when steering-vector residual-stream hook in SFT/distill (SV-Training) -> method:sv-training
@@ -519,6 +526,9 @@ task:label-free-reasoner-posttrain -> method:u-opsd (2611.20691, 2026-08-28)
 task:label-free-test-time-reasoner -> method:ttpo (2608.27448, 2026-08-28)
   when multiple-solution test-time RL that breaks the frequency conflict (MS-TTRL) -> method:ms-ttrl
 task:math-code-rl-dense -> method:cispo (2612.02448, 2026-08-26)
+  when asymmetric reread / outcome-gated reread credit (ARG; not Pass@1 CISPO / not Cliff / not GMTS) -> method:arg
+  when adaptive group number against endogenous forgetting (AGN; not Pass@1 CISPO / not TAR / not endogenous-forgetting-rl) -> method:agn
+  when off-policy hindsight distillation of teacher GRPO traces (OPHD; not Pass@1 CISPO / not live reverse-KL OPD) -> method:ophd
   when critical batch size / prompt vs rollout GRPO CBS (CBS-GRPO; not Pass@1 CISPO / not two-clocks) -> method:cbs-grpo
   when competence-aware mixed-outcome selection + error-targeted intermediates (CASE; not MagicBeanStalk / not NGU / not Pass@1 CISPO) -> method:case
   when sequence-level score centering / optional-stopping mean-one running ratio (SeqSC; not Pass@1 CISPO / not RSC) -> method:seqsc
@@ -686,6 +696,8 @@ task:olympiad-math-posttrain -> method:nemotron-imo-gold (2609.10712, 2026-09-11
   when general chat / instruct SFT -> task:instruct-sft-alignment
   when choosing the Nemotron 3 Ultra / frontier MoE architecture -> task:pretrain-moe-frontier
 task:outcome-only-long-horizon-agent-rl -> method:canopy (2612.00078, 2026-09-04)
+  when off-policy hindsight distillation of teacher GRPO traces (OPHD; not CANOPY coverage / not live reverse-KL OPD) -> method:ophd
+  when BCE critic + proximal value smoothing (PAC; not CANOPY coverage / not Actor-then-Critic) -> method:proximal-actor-critic
   when reasoning-induced action lock-in / reconsideration marker (ReActOPSD; not CANOPY coverage / not ActionOPD / not PivotOPD) -> method:reactopsd
   when robot-use LLM RL / tree-structured curriculum + staged context annealing (Neso; not CANOPY coverage / not TD-MPC2) -> method:neso
   when observation-masked GRPO / veil latest-obs update (VeilGRPO; not CANOPY coverage / not RECAP / not SuffiCE) -> method:veilgrpo
@@ -823,6 +835,7 @@ task:privileged-teacher-opsd -> method:vista (2612.00577, 2026-08-31)
 task:reasoning-rl-alignment -> method:cispo (2612.02448, 2026-08-26) + method:sapo (2612.02448, 2026-08-26)
   when NO-THINK-mode GRPO gains that reactivate THINK-mode behavior -> paper:thinking-leakage
 task:student-distillation -> method:opd (2612.00078, 2026-08-26) + method:open-mopd (2611.34397, 2026-08-28)
+  when off-policy hindsight distillation of teacher GRPO traces (OPHD; not live reverse-KL OPD / not Rollout Reuse / not CARE-OPD) -> method:ophd
   when K-way restricted FKL + windowed rollouts / lagged sync (DWC; not Flash-OPD / not SH-OPD / not Sparse Teacher Support / not ResOPD) -> method:dwc
   when routing-preserving IS for MOPD (VISTA-MOPD; not gold-solution VISTA / not Open-MOPD default / not MOPD-Router) -> method:vista-mopd
   when style-gap adaptive OPD/SFT mix for medical VLMs (AdaOPD-style; not prefix-replay AdaOPD) -> method:adaopd-style-gap
@@ -984,6 +997,7 @@ task:teacher-free-on-policy-self-adaptation -> method:opsa (2608.31046, 2026-09-
   when verifier-grounded same-model self-improvement with privileged hindsight -> task:math-code-rl-dense
   when zero-natural-data self-play pretraining from random init (UTM programs) -> task:zero-natural-data-self-play-pretrain
 task:token-level-critic-rl -> method:bpco (2608.23566, 2026-08-27)
+  when BCE critic + proximal value smoothing (PAC; not Actor-then-Critic / not BPCO default) -> method:proximal-actor-critic
   when Stabilized Selective Scalable Actor-Critic for long-CoT (S3AC) -> method:s3ac
   when sparse prefix probes then redistributed GRPO credit (ProbePO), not a learned critic -> method:probe-po
   when Actor-then-Critic IS-aligned critic after axiomatic token credit -> method:pact
@@ -2346,6 +2360,20 @@ task:rl-video-mllm -> method:orarl (2612.01875, 2026-08-27)
 
 770. **MiniMax SA2**: **MiniMax Sparse Attention 2** (`method:minimax-sa2`, `arXiv:2612.07395`) on `task:posttrain-attention-sparsification`. Active plug-in. Shared-KV MQA plus Index Branch plus 2-layer lookahead plus MagiSparse. MiniMax-M4 every attention layer; 4× KV vs M3; 4.48×/8.00× TFLOP/s vs MSA in FP8 prefill/decode; MagiSparse −68.7% KV comm. Mention on `task:pretrain-moe-frontier`. Code MiniMax-AI/MiniMax-M4. Distinct from SAS / OpenAttention / INTRA / LazyFlash / HiSA. Does **not** replace SAS or DeepSeek-V4.
 
+771. **OPHD**: **OPHD** (`method:ophd`, `arXiv:2612.08251`) on `task:student-distillation`. Active plug-in. Off-policy hindsight distillation: teacher GRPO; student replays teacher batches with IS and frozen look-ahead scores. Qwen3-8B thinking-mode mixed-domain MOPHD (D) 38.9% vs GRPO 35.7 / MOPD 36.9 / OPD 35.8 at 1.15× vs 1.99–2.01× step time; OPHD (V+D) ATC 29.9→38.4 (+8.5); IF MOPHD 44.6 vs GRPO 40.2. Mentions on `task:math-code-rl-dense` / `task:outcome-only-long-horizon-agent-rl` / `task:agentic-async-rl`. Distinct from OPD / Rollout Reuse / SRD / CARE-OPD. No public code. Does **not** replace OPD.
+
+772. **PAC**: **Proximal Actor-Critic** (`method:proximal-actor-critic`, `arXiv:2612.10857`) on `task:token-level-critic-rl`. Active plug-in. BCE critic plus proximal value smoothing. MUST NOT reuse slug `pact`. Qwen3-8B SearchGym 8×H100 vs GRPO 3.7× sample / 2.4× wall at ≥90% ID; peak ID 97.2 vs 93.9; OOD 43.9 vs 36.5 (+7.4); 3.1× fewer tokens (853 vs 2672); 26% fewer tool calls (5.3 vs 7.1). Mentions on `task:agentic-async-rl` / `task:outcome-only-long-horizon-agent-rl`. Distinct from BPCO / PACT / TPPO / S3AC. No public code. Does **not** replace BPCO.
+
+773. **ARG**: **Asymmetric-Reread-GRPO** (`method:arg`, `arXiv:2612.11646`) on `task:math-code-rl-dense`. Active plug-in. Frozen reread tagger on mixed-group failures; mean-one weights. Qwen2.5-1.5B/3B, Llama-3.2-3B all-fact acc 67.88→75.29 (+7.42 pp) vs Uniform; commission −8.58 pp; 252 runs; 1.39% overhead. Distinct from Cliff / GMTS / CreditFilter / MCPO / SLCA-GRPO. Code ModeLiberaL/asymmetric-reread-grpo. Does **not** replace CISPO.
+
+774. **Transport KL**: **Transport KL** (`method:transport-kl`, `arXiv:2612.08976`) on `task:fp4-rl-train-rollout-alignment`. Active plug-in. Sampler-side HCT. Qwen3-4B TACO/DeepCoder → LiveCodeBench 279 cycle 300 HCT 43.37/52.69 vs No KL +2.51/+1.43; HCT-SG peak cycle 275 44.53/53.76. Mention on `task:agentic-async-rl`. Distinct from TRACE / TRIAGE / DLC / RSC / Grace / Gumbel / Sampler Replay. No public code. Does **not** replace TRACE / TRIAGE.
+
+775. **TRSD**: **TRSD** (`method:trsd`, `arXiv:2612.08430`) on `task:instruct-sft-alignment`. Active plug-in. Trust-region constrained self-distillation. Qwen2.5-7B-Instruct Medical FKL IFEval 48.56→60.91, Acc 40.20→40.90; Tool Use Hellinger Acc 62.89→72.16 / IFEval 53.14→58.08; sequential Medical→Science retain ≥67.26 vs SFT 0.99; 80.7% of 311 configs improve joint vs SDFT. Mention on `task:agent-continual-learning`. Distinct from DCO / InstructReplay / SynthSelf. Code RicharMd/TRSD. Does **not** replace OLMo-3.
+
+776. **AGN**: **Adaptive Group Number** (`method:agn`, `arXiv:2612.11064`) on `task:math-code-rl-dense`. Active plug-in. Reallocates a fixed GRPO budget off decided prompts near the plateau. At 3× default LR, removes 2/3 of within-task forgetting on Qwen3-0.6B Dr.GRPO and +2.4 val acc. Also Qwen3-1.7B / Llama-3.2-1B-Instruct / PPO / DAPO. Distinct from endogenous-forgetting-rl / TAR. No public code. Does **not** replace CISPO.
+
+777. **RTE**: **Recursive Task Evolution** (`method:rte`, `arXiv:2612.10994`) on `task:coding-agent-rl-environment-construction`. Active plug-in. Skill grafting plus state grafting; 5.8k reviewed trajectories SFT. Qwen3.5-27B TB2.1 pass@1 42.70→62.64 / pass@4 61.80→76.40 vs RST-27B 48.31/59.55. Distinct from CodeMidas / ProgramGen / TerminalHorizon / TMin / ReTerm. No public code. Does **not** replace CodeMidas.
+
 
 ---
 
@@ -3118,6 +3146,13 @@ The knowledge graph encodes the following explicit supersession relationships:
 - `reactopsd` (2612.07712) is an active reconsideration-conditioned privileged-OPSD plug-in. Distinct from VISTA / ActionOPD / PivotOPD. It does not supersede `vista` or `canopy`.
 - `relpo` (2612.06768) is an active resolution-lifted AR–diffusion RL plug-in. Distinct from ForkGRPO / CanvasAnneal / A2D / JustOPD / ReMaRL. It does not supersede `a2d`.
 - `minimax-sa2` (2612.07395) is an active MiniMax-M4 native sparse-attention plug-in. Distinct from SAS / OpenAttention / INTRA / LazyFlash / HiSA. It does not supersede `sas` or `deepseek-v4`.
+- `ophd` (2612.08251) is an active off-policy hindsight-distill plug-in. Distinct from OPD / Rollout Reuse / SRD / CARE-OPD. It does not supersede `opd`.
+- `proximal-actor-critic` (2612.10857) is an active BCE+proximal critic plug-in. MUST NOT reuse slug `pact`. Distinct from BPCO / PACT / TPPO / S3AC. It does not supersede `bpco` or `pact`.
+- `arg` (2612.11646) is an active failure-only reread-credit plug-in. Distinct from Cliff / GMTS / CreditFilter / MCPO / SLCA-GRPO. It does not supersede `cispo`.
+- `transport-kl` (2612.08976) is an active sampler-side HCT plug-in. Distinct from TRACE / TRIAGE / DLC / RSC / Grace / Gumbel / Sampler Replay. It does not supersede `trace` or `triage`.
+- `trsd` (2612.08430) is an active trust-region self-distill plug-in. Distinct from DCO / InstructReplay / SynthSelf. It does not supersede `olmo-3`.
+- `agn` (2612.11064) is an active GRPO group-number plug-in against within-task forgetting. Distinct from endogenous-forgetting-rl / TAR. It does not supersede `cispo`.
+- `rte` (2612.10994) is an active recursive task-evolution env plug-in. Distinct from CodeMidas / ProgramGen / TerminalHorizon / TMin / ReTerm. It does not supersede `codemidas`.
 
 
 ---

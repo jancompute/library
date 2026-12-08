@@ -12,6 +12,8 @@ out_of_scope:
   - "Frontier RL post-train engine (Miles)"
   - "W4A4 PTQ noise law (KBBQ)"
 redirects:
+  - when: "sampler-side transport KL / HCT (Transport KL; not TRACE/TRIAGE default / not Grace / not Gumbel)"
+    to: "method:transport-kl"
   - when: "refresh vs reweight for lag vs engine discrepancy / leak from top-K logp (Grace; not TRACE/TRIAGE default / not DLC)"
     to: "method:grace"
   - when: "sequence-level score centering / optional-stopping mean-one running ratio (SeqSC; not TRACE/TRIAGE default / not RSC)"
@@ -60,6 +62,7 @@ current_sota:
     value: "up to 2.3×"
     notes: "TRIAGE (2610.07043). Dual-active with TRACE. Method status active. No head-to-head vs TRACE."
 methods:
+  - method:transport-kl
   - method:grace
   - method:seqsc
   - method:sampler-replay
@@ -79,7 +82,7 @@ methods:
   - method:mxfp4-mi355x
   - method:sapo
   - method:cispo
-last_reviewed: '2026-12-02'
+last_reviewed: '2026-12-08'
 tags:
   - post-training
   - quantization
@@ -101,6 +104,7 @@ This is **not** native FP4 hardware training from scratch.
 - **Evaluation Pitfalls**: TRACE and TRIAGE have **no head-to-head**. TRACE caches rollout mantissa/scale into QAT; TRIAGE rebalances amplifying negative-advantage/negative-gap updates. Do not retarget Quartet-II.
 
 ## SOTA Recommendation (as of 2026-10-07)
+- **Optional sampler-side transport KL (not this first hop)**: `method:transport-kl` (`arXiv:2612.08976`). HCT transports the sampler toward the trainer. Qwen3-4B TACO/DeepCoder → LiveCodeBench 279 cycle 300 HCT 43.37/52.69 vs No KL +2.51/+1.43; HCT-SG peak cycle 275 44.53/53.76. Distinct from TRACE / TRIAGE / DLC / RSC / Grace / Gumbel / Sampler Replay. No public code. Mention on `task:agentic-async-rl`. Does not replace TRACE / TRIAGE.
 - **Optional refresh vs reweight on leak (not this first hop)**: `method:grace` (`arXiv:2612.02058`). Center every step; refresh when lag leak exceeds budget; truncate when engine discrepancy grows. Highest in 9/9; 7–9× fewer refreshes vs on-policy under stale sampler; +up to 4.4 pts vs SC+TIS under NVFP4. Distinct from TRACE / TRIAGE / DLC / RSC / Sampler Replay / Gumbel. No public code. Mention on `task:agentic-async-rl`. Does not replace TRACE / TRIAGE.
 - **Optional sequence-level score centering (not this first hop)**: `method:seqsc` (`arXiv:2612.02448`). Optional stopping on a mean-one running ratio. +14.6 / +12.7 / +6.6 vs token-level SC for Seq-TIS / GSPO / TOPR. Distinct from RSC / Grace / TRACE. No public code. Mentions on `task:math-code-rl-moe` / `task:math-code-rl-dense` / `task:agentic-async-rl`. Does not replace TRACE / TRIAGE.
 - **Optional sampler replay (not this first hop)**: `method:sampler-replay` (`arXiv:2611.41862`). Train the sampler by replaying hidden states, logits, and routing; Score Centering is the logits-only special case. Outperforms TIM baselines under quantization / perturbation / staleness. Mentions on `task:math-code-rl-dense` / `task:agentic-async-rl`. Distinct from TRACE / TRIAGE / Gumbel Substitution / DLC / RSC. No public code. Does not replace TRACE / TRIAGE.
