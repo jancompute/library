@@ -11,6 +11,9 @@ supersedes:
   - method:dora
   - method:delora
 do_not_use_for:
+  - when: 'scale and placement dominate PEFT method and precision under a consumer-GPU budget (not rsLoRA + LR sweep)'
+    reason: 'Quality default remains vanilla LoRA + rsLoRA + LR sweep; this is a scale/placement gotcha, not a method swap'
+    use_instead: paper:peft-scale-placement
   - when: 'LoRA RLVR rank collapse / structure over scale (not rsLoRA + LR sweep / not CISPO default)'
     reason: 'Quality default remains vanilla LoRA + rsLoRA + LR sweep; this is a rank-collapse gotcha, not a DoRA revival'
     use_instead: paper:lora-rlvr-rank-collapse
@@ -57,6 +60,7 @@ do_not_use_for:
     reason: "Quality default is a single-adapter recipe; READ owns multi-skill composition"
     use_instead: "method:read-lora"
 papers:
+  - paper:peft-scale-placement
   - paper:lora-rlvr-rank-collapse
   - paper:deletion-tuning
   - paper:lora-task-format
@@ -74,7 +78,7 @@ claims:
     date: "2026-08-26"
     verified: true
     notes: "Vanilla LoRA with rank-stabilized scaling (rsLoRA, alpha/sqrt(r)) and calibrated learning rate sweep."
-last_reviewed: '2026-11-23'
+last_reviewed: '2026-12-09'
 tags:
   - peft
   - lora

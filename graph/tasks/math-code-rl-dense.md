@@ -19,6 +19,8 @@ out_of_scope:
   - "Cancellation-aware off-policy sequence masking (CARM)"
   - "MCMC projection sampling then ordinary SFT (Sampling SFT)"
 redirects:
+  - when: "gradient-norm spike rewrite/filter at the data source (Content Clipping; not Pass@1 CISPO / not ARG / not AGN)"
+    to: "method:content-clipping"
   - when: "asymmetric reread / outcome-gated reread credit (ARG; not Pass@1 CISPO / not Cliff / not GMTS)"
     to: "method:arg"
   - when: "adaptive group number against endogenous forgetting (AGN; not Pass@1 CISPO / not TAR / not endogenous-forgetting-rl)"
@@ -253,6 +255,7 @@ current_sota:
     value: "Default SOTA for Dense RL"
     notes: "CISPO via MiniMax-M1 (2506.13585) + ScaleRL (2510.13786)."
 methods:
+  - method:content-clipping
   - method:arg
   - method:agn
   - method:ophd
@@ -369,7 +372,7 @@ methods:
   - method:mesh-learning
   - method:opsft
   - method:rgpo
-last_reviewed: '2026-12-08'
+last_reviewed: '2026-12-09'
 tags:
   - post-training
   - reasoning
@@ -385,6 +388,7 @@ Training dense language models to generate long chains of thought (CoT) and veri
 
 ## SOTA Recommendation (as of 2026-09-09)
 
+- **Optional data-source spike rewrite/filter (not Pass@1 CISPO)**: `method:content-clipping` (`arXiv:2612.12169`). Qwen3.5-9B GRPO AIME24 64.6→82.3 / AIME25 56.0→78.7; Omega +7.9; SFT 95th-pct grad-norm −22.6%, downstream 45.8→47.4. Mention on `task:instruct-sft-alignment`. Distinct from CISPO / ARG / AGN. No public code. Does not replace CISPO.
 - **Optional asymmetric reread credit (not Pass@1 CISPO)**: `method:arg` (`arXiv:2612.11646`). Frozen reread tagger on mixed-group failures; mean-one weights. Qwen2.5-1.5B/3B, Llama-3.2-3B all-fact acc 67.88→75.29 (+7.42 pp) vs Uniform; commission −8.58 pp; 252 runs; 1.39% overhead. Distinct from Cliff / GMTS / CreditFilter / MCPO / SLCA-GRPO. Code ModeLiberaL/asymmetric-reread-grpo. Does not replace CISPO.
 - **Optional adaptive group number (not Pass@1 CISPO)**: `method:agn` (`arXiv:2612.11064`). Reallocates a fixed GRPO budget off decided prompts near the plateau. At 3× default LR, removes 2/3 of within-task forgetting on Qwen3-0.6B Dr.GRPO and +2.4 val acc. Also Qwen3-1.7B / Llama-3.2-1B-Instruct / PPO / DAPO. Distinct from endogenous-forgetting-rl / TAR. No public code. Does not replace CISPO.
 - **Related off-policy hindsight distill (not Pass@1 CISPO)**: `method:ophd` (`arXiv:2612.08251`) on `task:student-distillation`. Qwen3-8B MOPHD (D) 38.9 vs GRPO 35.7. Distinct from OPD / Rollout Reuse. No public code. Does not replace CISPO or OPD.

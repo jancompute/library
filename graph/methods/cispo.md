@@ -10,6 +10,9 @@ sota_for:
 supersedes:
   - method:dapo
 do_not_use_for:
+  - when: 'data-source spike rewrite/filter (Content Clipping; not Pass@1 CISPO / not ARG / not AGN)'
+    reason: 'CISPO remains Pass@1; Content Clipping rewrites or filters gradient-norm spike batches'
+    use_instead: method:content-clipping
   - when: 'critical batch size / prompt vs rollout GRPO CBS (CBS-GRPO; not Pass@1 CISPO / not two-clocks)'
     reason: 'CISPO remains Pass@1; CBS-GRPO is a GRPO batch-scaling measurement, not a loss'
     use_instead: method:cbs-grpo
@@ -241,8 +244,9 @@ do_not_use_for:
   - when: "adaptive ground-truth rationale scaffolding for sparse-reward RLVR"
     reason: "CISPO remains Pass@1; RGPO scaffolds GT rationales"
     use_instead: "method:rgpo"
-last_reviewed: '2026-12-02'
+last_reviewed: '2026-12-09'
 papers:
+  - paper:content-clipping
   - paper:seqsc
   - paper:creditfilter
   - paper:lora-rlvr-rank-collapse

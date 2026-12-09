@@ -65,6 +65,9 @@ do_not_use_for:
   - when: 'leverage of a weight update; bf16 freeze without fp32 master'
     reason: 'Gotcha on stage-wise leverage / master weights; does not retarget Muon2'
     use_instead: paper:weight-update-leverage
+  - when: 'AdamW moment histories; retain v and reconstruct m'
+    reason: 'Gotcha on AdamW first/second-moment pairing; does not retarget Muon2'
+    use_instead: paper:adamw-moment-histories
   - when: 'LM-head quantization time-bomb loss spikes'
     reason: 'Gotcha on LM-head quant error; does not retarget Muon2'
     use_instead: paper:quantization-loss-spikes
@@ -143,7 +146,7 @@ do_not_use_for:
   - when: "finite Newton-Schulz plus epsilon loses spectral max-margin"
     reason: "Gotcha on practical Muon NS; does not retarget the 7B default"
     use_instead: "paper:muon-ns-bias"
-last_reviewed: '2026-11-23'
+last_reviewed: '2026-12-09'
 papers:
   - paper:muon-wins
   - paper:selective-weight-decay
@@ -158,6 +161,7 @@ papers:
   - paper:hinted-scaling-laws
   - paper:muon-first-moe-layer
   - paper:weight-update-leverage
+  - paper:adamw-moment-histories
   - paper:quantization-loss-spikes
   - paper:muon-last-iterate-ns
   - paper:muon-quadratic-polar

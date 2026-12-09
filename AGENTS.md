@@ -154,7 +154,9 @@ task:directed-sssp-nonneg -> method:bmssp (2504.17033, 2026-08)
 task:1bit-extreme-quantization -> method:sparse-bitnet (2611.11223, 2026-08-26)
   when error-diffusion residual buffers for binary-weight on-device training -> method:error-diffusion
   when Ising / Sigma-Delta sampling for binary-ternary on-edge training -> method:sigma-delta-sampler
-task:fp4-hardware-training -> method:quartet-ii (2611.16426, 2026-08-26) + method:mxfp4-mi355x (2605.09825, 2026-08-26)
+task:fp4-hardware-training -> method:quartet-ii (2612.11732, 2026-08-26) + method:mxfp4-mi355x (2605.09825, 2026-08-26)
+  when native NVFP4 sparse activation residual + activation-aware rounding (ResRound; not Quartet-II default / not CHALICE PTQ) -> method:resround
+  when block-local N:M mask discovery (BLADE; not native FP4 training / not GradCodeS) -> method:blade
   when hardware-legal FP4 PTQ codes/scales (CHALICE; not native FP4 training / not DualQuant / not ResCom / not SoScale) -> method:chalice
   when Hessian-aware hierarchical FP4 scale-code search (SoScale; not native FP4 training) -> method:soscale
   when nGPT looped 4B NVFP4 recipe (Dory; not Quartet-II default) -> method:dory
@@ -214,6 +216,7 @@ task:pixel-diffusion-pretrain -> method:representation-guidance (2610.12978, 202
   when continuous diffusion language model pretrain (not pixel DiT) -> task:continuous-diffusion-lm-pretrain
   when recycle an AR post-training weight delta onto a converted dLLM -> task:diffusion-lm-ar-delta-recycle
 task:posttrain-diffusion -> method:diffusion-opsd (2611.40610, 2026-08-27) + method:self-opd (2611.40610, 2026-08-28)
+  when weight-free dominance-volume multi-reward on a DiffusionNFT host (Harmony; not DiffusionOPSD default) -> method:harmony
   when online few-step diffusion RL via positive/negative distribution matching (DiffusionPOND; not FewStepRL host port / not DiffusionOPSD default) -> method:diffusionpond
   when on-policy endpoint-distillation of remaining velocity from frozen full rollouts (VaRL; not DiffusionOPSD default / not SERF) -> method:varl
   when prefix-sparse diffusion OPD / step-1 prefix editing rollouts (PrefixOPD; not DiffusionOPSD default / not Self-OPD) -> method:prefixopd
@@ -258,7 +261,8 @@ task:diffusion-augmented-ar -> method:uno (2610.31819, 2026-09-08)
   when speculative draft co-train inside long-context RL (separate draft), not diffusion-augmented AR -> task:frontier-rl-posttrain-stack
   when input-heavy agentic / KV-compressed CED MoE serving -> task:input-heavy-agentic-moe-serving
   when curriculum RL for a discrete diffusion LM (canvas anneal), not AR serving -> task:posttrain-diffusion
-task:full-lowbit-finetune -> method:gradcodes (2611.13410, 2026-09-01)
+task:full-lowbit-finetune -> method:gradcodes (2612.12170, 2026-09-01)
+  when block-local N:M mask discovery (BLADE; not GradCodeS default / not Quartet-II) -> method:blade
   when closed-loop teacher steering for quantized agents (SteerDistill; not GradCodeS default) -> method:steerdistill
   when train native SwiGLU gate as top-k FFN router (SGA-Sparse) -> method:sga-sparse
   when forward-only block-spectral phone specialists (FuRA-S; mixed adapter OK) -> method:fura-s
@@ -289,7 +293,8 @@ task:full-param-memory-efficient-pretrain -> method:scale (2611.33951, 2026-08-2
   when mixed-precision scaling law for which pass to keep high precision (not optimizer-state memory) -> method:mixed-precision-scaling
   when structure-aware Muon on Monarch-factored weights (not SCALE subspace) -> method:monarch-muon
   when subspace Muon with residual correction (PMRC / SMRC) -> method:pmrc
-task:lora-quality-tuning -> method:lr-matters-lora (2611.27148, 2026-08-26)
+task:lora-quality-tuning -> method:lr-matters-lora (2612.11733, 2026-08-26)
+  when scale and placement dominate PEFT method and precision under a consumer-GPU budget (not rsLoRA + LR sweep) -> paper:peft-scale-placement
   when LoRA RLVR rank collapse / structure over scale (not rsLoRA + LR sweep / not CISPO default) -> paper:lora-rlvr-rank-collapse
   when K-FAC low-curvature sequential PEFT (CurvDelta / CurvLoRA; not rsLoRA + LR sweep) -> method:curvdelta
   when frozen activation-derived basis plus layer scalars (SCALAR; not rsLoRA + LR sweep) -> method:scalar-peft
@@ -313,7 +318,8 @@ task:lora-skill-composition -> method:read-lora (2609.31600, 2026-09-28)
   when memory must fit a 4-bit PEFT stack -> task:4bit-peft-quantization
   when instruct FT under a behavioral-drift budget / layer-selective freeze of instruct models rather than LoRA composition -> task:instruct-sft-alignment
   when deployed checkpoint must stay NF4/INT4/MXFP4 with no high-precision adapter -> task:full-lowbit-finetune
-task:parameter-efficient-fine-tuning -> method:lr-matters-lora (2611.27148, 2026-08-26) + method:aqlora-q (2608.23816, 2026-08-26)
+task:parameter-efficient-fine-tuning -> method:lr-matters-lora (2612.11733, 2026-08-26) + method:aqlora-q (2608.23816, 2026-08-26)
+  when scale and placement dominate PEFT method and precision under a consumer-GPU budget (not rsLoRA + LR sweep) -> paper:peft-scale-placement
   when LoRA RLVR rank collapse / structure over scale (not rsLoRA + LR sweep / not CISPO default) -> paper:lora-rlvr-rank-collapse
   when K-FAC low-curvature sequential PEFT (CurvDelta / CurvLoRA; not LoRA quality default) -> method:curvdelta
   when frozen activation-derived basis plus layer scalars (SCALAR; not LoRA quality default) -> method:scalar-peft
@@ -503,6 +509,7 @@ task:fp4-rl-train-rollout-alignment -> method:trace (2612.02058, 2026-10-07) + m
   when production post-train stack rather than FP4 RL numerics -> task:frontier-rl-posttrain-stack
   when INT4 KV-cache async RLVR rollouts with INT8 sink/recent protection (not NVFP4 train–rollout mismatch) -> method:kv4-rl
 task:instruct-sft-alignment -> method:olmo-3 (2612.02061, 2026-08-26) + method:nemotron-cascade-2 (2603.19220, 2026-08-26)
+  when gradient-norm spike rewrite/filter at the data source (Content Clipping; not OLMo-3 default) -> method:content-clipping
   when trust-region constrained self-distillation (TRSD; not DCO / not InstructReplay / not OLMo-3 default) -> method:trsd
   when assistant-turn replay during factual FT (InstructReplay; not DCO / not OLMo-3 default) -> method:instructreplay
   when LoRA-probe SFT data selection (SFTProbe) -> method:sftprobe
@@ -525,7 +532,8 @@ task:label-free-reasoner-posttrain -> method:u-opsd (2611.20691, 2026-08-28)
   when majority-vote unsupervised RLVR collapse from cross-task coupling -> paper:unsupervised-rlvr-collapse
 task:label-free-test-time-reasoner -> method:ttpo (2608.27448, 2026-08-28)
   when multiple-solution test-time RL that breaks the frequency conflict (MS-TTRL) -> method:ms-ttrl
-task:math-code-rl-dense -> method:cispo (2612.02448, 2026-08-26)
+task:math-code-rl-dense -> method:cispo (2612.12169, 2026-08-26)
+  when gradient-norm spike rewrite/filter at the data source (Content Clipping; not Pass@1 CISPO / not ARG / not AGN) -> method:content-clipping
   when asymmetric reread / outcome-gated reread credit (ARG; not Pass@1 CISPO / not Cliff / not GMTS) -> method:arg
   when adaptive group number against endogenous forgetting (AGN; not Pass@1 CISPO / not TAR / not endogenous-forgetting-rl) -> method:agn
   when off-policy hindsight distillation of teacher GRPO traces (OPHD; not Pass@1 CISPO / not live reverse-KL OPD) -> method:ophd
@@ -668,7 +676,8 @@ task:mllm-rl-prompt-curriculum -> method:eps-prompt-scaffolding (2609.15051, 202
   when MoE/VL RLVR loss rather than prompt curriculum -> task:math-code-rl-moe
   when outcome-only long-horizon agent RL (coverage / anti-drift or rubric credit) -> task:outcome-only-long-horizon-agent-rl
   when region-level RL / fine-grained MLLM perception (not prompt scaffolding) -> task:mllm-finegrained-perception-rl
-task:multi-reward-rlvr -> method:corrgrpo (2611.19064, 2026-10-02) + method:dara (2611.09634, 2026-10-02)
+task:multi-reward-rlvr -> method:corrgrpo (2612.11922, 2026-10-02) + method:dara (2611.09634, 2026-10-02)
+  when weight-free dominance-volume multi-reward RL (Harmony; not Pearson/density aggregation) -> method:harmony
   when partial-order likelihood over Pareto rankings (POLPO; not Pearson aggregation) -> method:polpo
   when two-stage OT baseline + budget-neutral token credit (TACE) -> method:tace
   when grader-noise coefficient-set calibration on rubric GRPO (SetGRPO) -> method:setgrpo
@@ -832,9 +841,10 @@ task:privileged-teacher-opsd -> method:vista (2612.00577, 2026-08-31)
   when hidden-state privileged OPSD after GRPO (PR-OPD / invisible advantage) -> method:pr-opd
   when system-prompt verbal regularization of a privileged teacher (VRSD) -> method:vrsd
   when self-distillation OOD: SDPO/OPSD gains largely do not transfer -> paper:self-distillation-ood
-task:reasoning-rl-alignment -> method:cispo (2612.02448, 2026-08-26) + method:sapo (2612.02448, 2026-08-26)
+task:reasoning-rl-alignment -> method:cispo (2612.12169, 2026-08-26) + method:sapo (2612.02448, 2026-08-26)
   when NO-THINK-mode GRPO gains that reactivate THINK-mode behavior -> paper:thinking-leakage
 task:student-distillation -> method:opd (2612.00078, 2026-08-26) + method:open-mopd (2611.34397, 2026-08-28)
+  when safety-preserving token mask on OPD (SP-OPD; not OPD default / not OPSA) -> method:sp-opd
   when off-policy hindsight distillation of teacher GRPO traces (OPHD; not live reverse-KL OPD / not Rollout Reuse / not CARE-OPD) -> method:ophd
   when K-way restricted FKL + windowed rollouts / lagged sync (DWC; not Flash-OPD / not SH-OPD / not Sparse Teacher Support / not ResOPD) -> method:dwc
   when routing-preserving IS for MOPD (VISTA-MOPD; not gold-solution VISTA / not Open-MOPD default / not MOPD-Router) -> method:vista-mopd
@@ -939,6 +949,7 @@ task:student-distillation -> method:opd (2612.00078, 2026-08-26) + method:open-m
   when reverse-KL OPD transfers compositional skill but not new facts -> paper:opd-skill-not-knowledge
   when cross-tokenizer OPD (strict 1:1 coverage / student-selected top-16 shared-vocab reverse-KL) -> task:cross-tokenizer-opd
   when negative-policy rollouts complement teacher OPD when overlap is low -> method:np-opd
+  when safety-preserving token mask / SP-OPD (not poison-ASR warning / not small-to-large safety reuse) -> method:sp-opd
   when OPD used for safety alignment / backdoor transfer risk -> paper:opd-safety-backdoor
   when MOPD vs tuned off-policy SFT/Soft-KD confound (training design / GPU-hour cost) -> paper:rethink-mopd
   when SMC / sequence-level power distillation from a frozen teacher (one generation) -> method:oppd
@@ -1114,6 +1125,7 @@ task:llm-pretraining-optimization -> method:muon2 (2611.41906, 2026-08-26)
   when affine 1/sqrt(t) effective-LR schedule under weight-normalized training (AIR) -> method:air-elr
   when Muon raises first MoE layer routing-bias span -> paper:muon-first-moe-layer
   when leverage of a weight update across pretrain / SFT / RL / DPO; bf16 freeze without fp32 master -> paper:weight-update-leverage
+  when AdamW moment-history retain-v reconstruct-m (not Muon2 default) -> paper:adamw-moment-histories
   when LM-head quantization time-bomb loss spikes; SGD-momentum on the head -> paper:quantization-loss-spikes
   when Gram-Schmidt radial projection for Muon without fixing weight norm (MuonGS) -> method:muongs
   when Muon MoE routed-expert loss-spike attenuation (EnergyCal) -> method:energycal
@@ -2374,6 +2386,20 @@ task:rl-video-mllm -> method:orarl (2612.01875, 2026-08-27)
 
 777. **RTE**: **Recursive Task Evolution** (`method:rte`, `arXiv:2612.10994`) on `task:coding-agent-rl-environment-construction`. Active plug-in. Skill grafting plus state grafting; 5.8k reviewed trajectories SFT. Qwen3.5-27B TB2.1 pass@1 42.70→62.64 / pass@4 61.80→76.40 vs RST-27B 48.31/59.55. Distinct from CodeMidas / ProgramGen / TerminalHorizon / TMin / ReTerm. No public code. Does **not** replace CodeMidas.
 
+778. **ResRound**: **ResRound** (`method:resround`, `arXiv:2612.11732`) on `task:fp4-hardware-training`. Active plug-in. Native NVFP4 sparse activation residuals plus activation-aware E2M1 rounding. GPT-2 345M / Llama 1.24B recover 30.7% / 40.0% of the TE-NVFP4 vs BF16 final-5% val-loss gap; Llama 2 7B / Llama 3.1 8B 1.33× / 1.30× BF16 throughput, 96.6% / 96.3% of TE-NVFP4. Distinct from Quartet-II / DualQuant / ResCom / SoScale / CHALICE. Code lhn-zhng/ResRound. Does **not** replace Quartet-II.
+
+779. **Harmony**: **Harmony** (`method:harmony`, `arXiv:2612.11922`) on `task:multi-reward-rlvr`. Active plug-in. Weight-free dominance volume; never scalarizes. SD3.5-M DiffusionNFT PickScore 23.83 / ImageReward 1.41 vs CorrGRPO-norm 22.64 / 1.19; weakest-reward 0.93 vs 0.72/0.67; Safe RLHF most helpful 75.3%; over-refusal 1.2% vs weighted 60.0% / CorrGRPO 98.4%. Mention on `task:posttrain-diffusion`. Code announced ma-xu/Harmony. Distinct from CorrGRPO / DARA / POLPO / LambdaMix. Does **not** replace CorrGRPO / DARA.
+
+780. **Content Clipping**: **Content Clipping** (`method:content-clipping`, `arXiv:2612.12169`) on `task:math-code-rl-dense`. Active plug-in. Data-source spike rewrite/filter. Qwen3.5-9B GRPO AIME24 64.6→82.3 / AIME25 56.0→78.7; Omega +7.9; SFT 95th-pct grad-norm −22.6%, downstream 45.8→47.4. Mention on `task:instruct-sft-alignment`. Distinct from CISPO / ARG / AGN. No public code. Does **not** replace CISPO.
+
+781. **SP-OPD**: **SP-OPD** (`method:sp-opd`, `arXiv:2612.12969`) on `task:student-distillation`. Active plug-in. Safety-preserving OPD token mask. Qwen3-1.7B Biology SDFT 80.00/17.57 → 76.00/7.99; Chem 64.89/13.10 → 61.93/6.07; Physics 67.50/22.04 → 67.50/8.63. Complements `paper:opd-safety-backdoor` / `paper:native-safety-opd`. Distinct from OPD / OPSA. No public code. Does **not** replace OPD.
+
+782. **BLADE**: **BLADE** (`method:blade`, `arXiv:2612.12170`) on `task:full-lowbit-finetune`. Active plug-in. Block-local N:M mask discovery with error compensation. MaskLLM 2:4 at ~26× less GPU mem / 49× fewer GPU-h. Mention on `task:fp4-hardware-training`. Distinct from GradCodeS / Quartet-II. No public code. Does **not** replace GradCodeS.
+
+783. **PEFT scale and placement** (claim note, no new method): `paper:peft-scale-placement` (`arXiv:2612.11733`) on `task:lora-quality-tuning`. GSM8K effect sizes scale +12.10 / placement +5.80 / method +2.20 / rank +1.70 / precision +0.80; adapted 1.5B 71.40±0.27 vs unadapted 7B 68.50±0.42. Complements `paper:lora-task-format`. Does **not** retarget lr-matters-lora.
+
+784. **AdamW moment histories** (claim note, no new method): `paper:adamw-moment-histories` (`arXiv:2612.11735`) on `task:llm-pretraining-optimization`. Retain v and reconstruct m; checkpoint 17.819→11.879 GB. Complements `paper:weight-update-leverage`. Does **not** retarget Muon2.
+
 
 ---
 
@@ -3153,6 +3179,13 @@ The knowledge graph encodes the following explicit supersession relationships:
 - `trsd` (2612.08430) is an active trust-region self-distill plug-in. Distinct from DCO / InstructReplay / SynthSelf. It does not supersede `olmo-3`.
 - `agn` (2612.11064) is an active GRPO group-number plug-in against within-task forgetting. Distinct from endogenous-forgetting-rl / TAR. It does not supersede `cispo`.
 - `rte` (2612.10994) is an active recursive task-evolution env plug-in. Distinct from CodeMidas / ProgramGen / TerminalHorizon / TMin / ReTerm. It does not supersede `codemidas`.
+- `resround` (2612.11732) is an active native-NVFP4 residual+rounding plug-in. Distinct from Quartet-II / DualQuant / ResCom / SoScale / CHALICE. It does not supersede `quartet-ii`.
+- `harmony` (2612.11922) is an active weight-free multi-reward plug-in. Distinct from CorrGRPO / DARA / POLPO / LambdaMix. It does not supersede `corrgrpo` or `dara`.
+- `content-clipping` (2612.12169) is an active data-source spike rewrite/filter plug-in. Distinct from CISPO / ARG / AGN. It does not supersede `cispo`.
+- `sp-opd` (2612.12969) is an active safety-preserving OPD token-mask plug-in. Distinct from OPD / OPSA / opd-safety-backdoor / native-safety-opd. It does not supersede `opd`.
+- `blade` (2612.12170) is an active block-local N:M mask-discovery plug-in. Distinct from GradCodeS / Quartet-II. It does not supersede `gradcodes`.
+- `paper:peft-scale-placement` (2612.11733) is a PEFT scale/placement gotcha. It does not retarget `lr-matters-lora`.
+- `paper:adamw-moment-histories` (2612.11735) is an AdamW moment-history gotcha. Complements `paper:weight-update-leverage`. It does not retarget `muon2`.
 
 
 ---

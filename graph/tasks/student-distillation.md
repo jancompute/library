@@ -5,6 +5,8 @@ title: "Small Local Student Distillation from Strong Teacher"
 domain: "post-training"
 summary: "Distilling reasoning and conversational capabilities from multi-hundred-billion parameter frontier teachers into small local student models."
 redirects:
+  - when: "safety-preserving token mask on OPD (SP-OPD; not OPD default / not OPSA)"
+    to: "method:sp-opd"
   - when: "off-policy hindsight distillation of teacher GRPO traces (OPHD; not live reverse-KL OPD / not Rollout Reuse / not CARE-OPD)"
     to: "method:ophd"
   - when: "K-way restricted FKL + windowed rollouts / lagged sync (DWC; not Flash-OPD / not SH-OPD / not Sparse Teacher Support / not ResOPD)"
@@ -213,6 +215,8 @@ redirects:
     to: "task:cross-tokenizer-opd"
   - when: "negative-policy rollouts complement teacher OPD when overlap is low"
     to: "method:np-opd"
+  - when: "safety-preserving token mask / SP-OPD (not poison-ASR warning / not small-to-large safety reuse)"
+    to: "method:sp-opd"
   - when: "OPD used for safety alignment / backdoor transfer risk"
     to: "paper:opd-safety-backdoor"
   - when: "MOPD vs tuned off-policy SFT/Soft-KD confound (training design / GPU-hour cost)"
@@ -309,6 +313,7 @@ current_sota:
     value: "83.4% headroom recovery in a single deployable student"
     notes: "Open-MOPD (2608.19098) fixes multi-teacher imbalance with token-share balancing and gap-aware dynamic budgeting."
 methods:
+  - method:sp-opd
   - method:ophd
   - method:dwc
   - method:vista-mopd
@@ -459,7 +464,7 @@ methods:
   - method:lmopd
   - method:latent-mopd
   - method:rp-opd
-last_reviewed: '2026-12-08'
+last_reviewed: '2026-12-09'
 tags:
   - post-training
   - distillation
@@ -474,6 +479,7 @@ Training small local students (1B–8B) from large teacher models (70B–405B) w
 
 ## SOTA Recommendation (as of 2026-09-09)
 
+- **Optional safety-preserving token mask (not this matching default)**: `method:sp-opd` (`arXiv:2612.12969`). Gradient-guided keep-mask of OPD KL terms that conflict with a safety reference. Qwen3-1.7B Biology SDFT 80.00/17.57 → 76.00/7.99; Chem 64.89/13.10 → 61.93/6.07; Physics 67.50/22.04 → 67.50/8.63; ToolAlpaca OPD(RL) 54.64/43.45 → 53.61/36.42. Complements `paper:opd-safety-backdoor` / `paper:native-safety-opd`. Distinct from OPD / OPSA / EOPSA (not a library node). No public code. Does not replace OPD.
 - **Optional off-policy hindsight distillation of teacher GRPO traces (not this matching default)**: `method:ophd` (`arXiv:2612.08251`). Teacher GRPO; student replays teacher batches with IS and look-ahead frozen scores. Qwen3-8B thinking-mode mixed-domain MOPHD (D) 38.9% vs GRPO 35.7 / MOPD 36.9 / OPD 35.8 at 1.15× vs 1.99–2.01× step time. OPHD (V+D) ATC 29.9→38.4 (+8.5). IF MOPHD 44.6 vs GRPO 40.2. Distinct from OPD / Rollout Reuse / SRD / CARE-OPD. No public code. Mentions on `task:math-code-rl-dense` / `task:outcome-only-long-horizon-agent-rl` / `task:agentic-async-rl`. Does not replace OPD.
 - **Optional style-gap OPD/SFT mix for medical VLMs (not this matching default; not prefix-replay AdaOPD)**: `method:adaopd-style-gap` (`arXiv:2612.02892`). Language-style gap 3.05 nats/token; vanilla OPD collapses. MIMIC-CXR 1/RadCliQ 0.931 vs OPD 0.726. Distinct slug from `method:adaopd` (`arXiv:2612.00078`). Code announced JornyWan/AdaOPD. Does not replace OPD or prefix-replay AdaOPD.
 - **Optional adaptive prefix-replay of teacher histories (not this matching default)**: `method:adaopd` (`arXiv:2612.00078`). Adaptive history sampling plus token-prefix weights. Qwen3-30B-A3B-Instruct → Qwen3-8B 100 updates 58.7 vs ReOPD 57.4 vs published online OPD 56.5. Distinct from CARE-OPD / ReOPD (not a library node). Code announced. Mention on `task:outcome-only-long-horizon-agent-rl`. Does not replace OPD or CANOPY.
@@ -565,7 +571,7 @@ Training small local students (1B–8B) from large teacher models (70B–405B) w
 - **Optional sequence-level power distill**: `method:oppd` (`arXiv:2610.06804`) SMC against a frozen teacher's power distribution. MATH500 +23.0 / GSM8K +27.3 vs untrained. Code ArminAzizi98/OPPD. Does not replace OPD or CISPO.
 - **Optional cross-tokenizer OPD (not this same-tokenizer default)**: `method:cross-tokenizer-opd` on `task:cross-tokenizer-opd` (`arXiv:2610.08448`). Strict 1:1 covers 85.57–96.98% of student tokens; k=16 retains ≥96% of full shared-vocab OPD. Does not replace OPD.
 - **Optional negative-policy OPD**: `method:np-opd` (`arXiv:2610.07874`) complements teacher supervision when overlap is low. Code naver-ai/np-opd. Related to NSD, not a replacement of OPD.
-- **Gotcha (OPD-for-safety backdoor)**: `paper:opd-safety-backdoor` (`arXiv:2610.07654`). 3% poison → up to 70% ASR; more epochs amplify. Warning on OPD used for safety alignment. Does not retarget OPD matching.
+- **Gotcha (OPD-for-safety backdoor)**: `paper:opd-safety-backdoor` (`arXiv:2610.07654`). 3% poison → up to 70% ASR; more epochs amplify. Warning on OPD used for safety alignment. Pair with `method:sp-opd` (token mask, not a poison detector). Does not retarget OPD matching.
 - **Gotcha (MOPD training-design confound)**: `paper:rethink-mopd` (`arXiv:2610.04272`). Tuned SFT/Soft-KD can approach MOPD; MOPD 14.8–23.1× SFT GPU-h. Announced GitHub 404. Does not retarget Open-MOPD.
 - **Optional bilevel OPD token weights**: `method:metaopd` (`arXiv:2610.11989`) learns keep-weights from post-update validation NLL. Avg@8/Pass@8 +1.99/+5.97 (0.6B), +2.25/+6.41 (1.7B) vs uniform OPD. No public code. Does not replace OPD or IER-OPD.
 - **Optional probability-space keep-mask**: `method:dial-opd` (`arXiv:2610.11659`) downweights low-low tokens. Up to +5.25pp at 40% tokens; Pass@16 13.33→26.67. Code EIT-NLP/DIAL-OPD. Does not replace OPD, IER-OPD, or sparse-opd-supervision.

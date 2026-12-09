@@ -311,7 +311,8 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - when Ising / Sigma-Delta sampling for binary-ternary on-edge training → `method:sigma-delta-sampler`
 
 ### task:fp4-hardware-training — Native FP4 Hardware Training
-- **SOTA**: `method:quartet-ii` `2611.16426` (as_of 2026-08-26) — NVFP4 Hardware Training Benchmarks: Default SOTA for NVFP4 hardware training
+- **SOTA**: `method:quartet-ii` `2612.11732` (as_of 2026-08-26) — NVFP4 Hardware Training Benchmarks: Default SOTA for NVFP4 hardware training
+  - do not use when native NVFP4 residual+rounding (ResRound; not Quartet-II default) → `method:resround`
   - do not use when Hessian-aware hierarchical FP4 scale-code search (SoScale; not native FP4 training) → `method:soscale`
   - do not use when nGPT looped 4B NVFP4 recipe (Dory) → `method:dory`
   - do not use when MXFP4 MoE LLM train recipe that closes the gap to BF16 (ALTO) → `method:alto-mxfp4`
@@ -323,6 +324,8 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when MXFP4 MoE LLM train recipe that closes the gap to BF16 (ALTO) → `method:alto-mxfp4`
   - do not use when MXFP4 MoE LLM train recipe that closes the gap to BF16 (ALTO) → `method:alto-mxfp4`
 - **Redirects**:
+  - when native NVFP4 sparse activation residual + activation-aware rounding (ResRound; not Quartet-II default / not CHALICE PTQ) → `method:resround`
+  - when block-local N:M mask discovery (BLADE; not native FP4 training / not GradCodeS) → `method:blade`
   - when hardware-legal FP4 PTQ codes/scales (CHALICE; not native FP4 training / not DualQuant / not ResCom / not SoScale) → `method:chalice`
   - when Hessian-aware hierarchical FP4 scale-code search (SoScale; not native FP4 training) → `method:soscale`
   - when nGPT looped 4B NVFP4 recipe (Dory; not Quartet-II default) → `method:dory`
@@ -455,6 +458,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when flow-model RL via proximal velocity matching (~100 updates vs Flow-GRPO ~4k) → `method:mend`
   - do not use when signed advantages + Lagrange velocity-drift budget for flow RL (SIFR) → `method:sifr`
 - **Redirects**:
+  - when weight-free dominance-volume multi-reward on a DiffusionNFT host (Harmony; not DiffusionOPSD default) → `method:harmony`
   - when online few-step diffusion RL via positive/negative distribution matching (DiffusionPOND; not FewStepRL host port / not DiffusionOPSD default) → `method:diffusionpond`
   - when on-policy endpoint-distillation of remaining velocity from frozen full rollouts (VaRL; not DiffusionOPSD default / not SERF) → `method:varl`
   - when prefix-sparse diffusion OPD / step-1 prefix editing rollouts (PrefixOPD; not DiffusionOPSD default / not Self-OPD) → `method:prefixopd`
@@ -528,7 +532,8 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 
 ### task:full-lowbit-finetune — Fully Low-Bit Fine-Tuning in Quantized Code Space
 - **Scope**: Deployment-faithful fine-tuning over quantization codes and scales (NF4 / INT4 / MXFP4) so the optimized state is the deployed state.
-- **SOTA**: `method:gradcodes` `2611.13410` (as_of 2026-09-01) — Llama-3.2-1B-Instruct GSM8K fully 4-bit: GradCodeS Full 41.63 vs PV-Tuning 36.92 vs QLoRA-4Merge 24.79 vs Base-4 25.85
+- **SOTA**: `method:gradcodes` `2612.12170` (as_of 2026-09-01) — Llama-3.2-1B-Instruct GSM8K fully 4-bit: GradCodeS Full 41.63 vs PV-Tuning 36.92 vs QLoRA-4Merge 24.79 vs Base-4 25.85
+  - do not use when block-local N:M mask discovery (BLADE; not GradCodeS default) → `method:blade`
   - do not use when closed-loop teacher steering for quantized agents (SteerDistill) → `method:steerdistill`
   - do not use when train native SwiGLU gate as top-k FFN router (SGA-Sparse) → `method:sga-sparse`
   - do not use when forward-only block-spectral phone specialists (FuRA-S) → `method:fura-s`
@@ -540,6 +545,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when native FP4 hardware training from scratch → `method:quartet-ii`
   - do not use when 24GB quality LoRA without a fully quantized checkpoint constraint → `method:lr-matters-lora`
 - **Redirects**:
+  - when block-local N:M mask discovery (BLADE; not GradCodeS default / not Quartet-II) → `method:blade`
   - when closed-loop teacher steering for quantized agents (SteerDistill; not GradCodeS default) → `method:steerdistill`
   - when train native SwiGLU gate as top-k FFN router (SGA-Sparse) → `method:sga-sparse`
   - when forward-only block-spectral phone specialists (FuRA-S; mixed adapter OK) → `method:fura-s`
@@ -585,7 +591,8 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 - **Out of scope**: ~7B dense pretrain optimizer (Muon2); Native FP4 hardware training from scratch (Quartet-II); Quality LoRA on 24GB (vanilla LoRA + rsLoRA + LR sweep)
 
 ### task:lora-quality-tuning — LoRA Quality Tuning on Single GPU
-- **SOTA**: `method:lr-matters-lora` `2611.27148` (as_of 2026-08-26) — Single GPU PEFT / MMLU / GSM8k: Matches/exceeds DoRA
+- **SOTA**: `method:lr-matters-lora` `2612.11733` (as_of 2026-08-26) — Single GPU PEFT / MMLU / GSM8k: Matches/exceeds DoRA
+  - do not use when scale and placement dominate PEFT method and precision under a consumer-GPU budget (not rsLoRA + LR sweep) → `paper:peft-scale-placement`
   - do not use when LoRA RLVR rank collapse / structure over scale (not rsLoRA + LR sweep / not CISPO default) → `paper:lora-rlvr-rank-collapse`
   - do not use when K-FAC low-curvature sequential PEFT (CurvDelta / CurvLoRA; not rsLoRA + LR sweep) → `method:curvdelta`
   - do not use when frozen activation-derived basis plus layer scalars (SCALAR; not rsLoRA + LR sweep) → `method:scalar-peft`
@@ -602,6 +609,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when dynamic tangent LoRA branch via residual-gradient SVD → `method:dt-lora`
   - do not use when stacking independently trained LoRA adapters / sequential skill add without an inference router → `method:read-lora`
 - **Redirects**:
+  - when scale and placement dominate PEFT method and precision under a consumer-GPU budget (not rsLoRA + LR sweep) → `paper:peft-scale-placement`
   - when LoRA RLVR rank collapse / structure over scale (not rsLoRA + LR sweep / not CISPO default) → `paper:lora-rlvr-rank-collapse`
   - when K-FAC low-curvature sequential PEFT (CurvDelta / CurvLoRA; not rsLoRA + LR sweep) → `method:curvdelta`
   - when frozen activation-derived basis plus layer scalars (SCALAR; not rsLoRA + LR sweep) → `method:scalar-peft`
@@ -636,7 +644,8 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 - **Out of scope**: Single-adapter quality LoRA on 24GB (vanilla LoRA + rsLoRA + LR sweep); 4-bit PEFT stack (AQLoRA-Q / AutoQRA); Instruct FT under a behavioral-drift budget / layer-selective freeze (DCO); RLVR-stable rank-normalized LoRA A (NoRA); Fully low-bit checkpoints with no high-precision adapter (GradCodeS)
 
 ### task:parameter-efficient-fine-tuning — Parameter-Efficient Fine-Tuning (PEFT) & Low-Rank Adaptation
-- **SOTA**: `method:lr-matters-lora` `2611.27148` (as_of 2026-08-26) — Single GPU PEFT / MMLU / GSM8k: Vanilla LoRA + rsLoRA + LR sweep SOTA (NOT DoRA)
+- **SOTA**: `method:lr-matters-lora` `2612.11733` (as_of 2026-08-26) — Single GPU PEFT / MMLU / GSM8k: Vanilla LoRA + rsLoRA + LR sweep SOTA (NOT DoRA)
+  - do not use when scale and placement dominate PEFT method and precision under a consumer-GPU budget (not rsLoRA + LR sweep) → `paper:peft-scale-placement`
   - do not use when LoRA RLVR rank collapse / structure over scale (not rsLoRA + LR sweep / not CISPO default) → `paper:lora-rlvr-rank-collapse`
   - do not use when K-FAC low-curvature sequential PEFT (CurvDelta / CurvLoRA; not rsLoRA + LR sweep) → `method:curvdelta`
   - do not use when frozen activation-derived basis plus layer scalars (SCALAR; not rsLoRA + LR sweep) → `method:scalar-peft`
@@ -657,6 +666,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when forward-only block-spectral phone specialists (FuRA-S) → `method:fura-s`
   - do not use when NVFP4 data-flow LoRA on Blackwell consumer GPUs (PACT; not Actor-then-Critic) → `method:pact-nvfp4-lora`
 - **Redirects**:
+  - when scale and placement dominate PEFT method and precision under a consumer-GPU budget (not rsLoRA + LR sweep) → `paper:peft-scale-placement`
   - when LoRA RLVR rank collapse / structure over scale (not rsLoRA + LR sweep / not CISPO default) → `paper:lora-rlvr-rank-collapse`
   - when K-FAC low-curvature sequential PEFT (CurvDelta / CurvLoRA; not LoRA quality default) → `method:curvdelta`
   - when frozen activation-derived basis plus layer scalars (SCALAR; not LoRA quality default) → `method:scalar-peft`
@@ -1066,6 +1076,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when SFT-free RL-only domain adaptation from a base model → `method:onepo`
 - **SOTA**: `method:nemotron-cascade-2` `2603.19220` (as_of 2026-08-26) — Arena-Hard / Multi-Stage SFT: Industrial SOTA Alt
 - **Redirects**:
+  - when gradient-norm spike rewrite/filter at the data source (Content Clipping; not OLMo-3 default) → `method:content-clipping`
   - when trust-region constrained self-distillation (TRSD; not DCO / not InstructReplay / not OLMo-3 default) → `method:trsd`
   - when assistant-turn replay during factual FT (InstructReplay; not DCO / not OLMo-3 default) → `method:instructreplay`
   - when LoRA-probe SFT data selection (SFTProbe) → `method:sftprobe`
@@ -1103,7 +1114,8 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 
 ### task:math-code-rl-dense — Mathematical and Code RL Reasoning (Dense Policies)
 - **Scope**: Single-turn (or short-CoT) dense math/code RLVR with a programmatic verifier. Pass@1 default is CISPO.
-- **SOTA**: `method:cispo` `2612.02448` (as_of 2026-08-26) — MATH-500 / AIME 2024 / LiveCodeBench: Default SOTA for Dense RL
+- **SOTA**: `method:cispo` `2612.12169` (as_of 2026-08-26) — MATH-500 / AIME 2024 / LiveCodeBench: Default SOTA for Dense RL
+  - do not use when data-source spike rewrite/filter (Content Clipping; not Pass@1 CISPO / not ARG / not AGN) → `method:content-clipping`
   - do not use when critical batch size / prompt vs rollout GRPO CBS (CBS-GRPO; not Pass@1 CISPO / not two-clocks) → `method:cbs-grpo`
   - do not use when competence-aware mixed-outcome selection + error-targeted intermediates (CASE; not MagicBeanStalk / not NGU / not Pass@1 CISPO) → `method:case`
   - do not use when sequence-level score centering / optional-stopping mean-one running ratio (SeqSC; not Pass@1 CISPO / not RSC) → `method:seqsc`
@@ -1182,6 +1194,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when on-policy parameter update direction SFT (OPSFT), not Pass@1 RLVR → `method:opsft`
   - do not use when adaptive ground-truth rationale scaffolding for sparse-reward RLVR → `method:rgpo`
 - **Redirects**:
+  - when gradient-norm spike rewrite/filter at the data source (Content Clipping; not Pass@1 CISPO / not ARG / not AGN) → `method:content-clipping`
   - when asymmetric reread / outcome-gated reread credit (ARG; not Pass@1 CISPO / not Cliff / not GMTS) → `method:arg`
   - when adaptive group number against endogenous forgetting (AGN; not Pass@1 CISPO / not TAR / not endogenous-forgetting-rl) → `method:agn`
   - when off-policy hindsight distillation of teacher GRPO traces (OPHD; not Pass@1 CISPO / not live reverse-KL OPD) → `method:ophd`
@@ -1367,7 +1380,8 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 
 ### task:multi-reward-rlvr — Multi-Reward RLVR Aggregation
 - **Scope**: Multi-objective GRPO-family advantage aggregation (sum-then-normalize vs reward-wise then density-correct). First hop is CorrGRPO (correlation scale) + DARA (active-group density). Not single-reward Pass@1, not a CISPO replacement.
-- **SOTA**: `method:corrgrpo` `2611.19064` (as_of 2026-10-02) — Qwen2.5-Coder-7B-Instruct coding Avg Pass@1 (LeetCodeDataset / HumanEval / MBPP / LCB v6): 51.49 vs GRPO 47.28 / GDPO 48.88 / base 47.64
+- **SOTA**: `method:corrgrpo` `2612.11922` (as_of 2026-10-02) — Qwen2.5-Coder-7B-Instruct coding Avg Pass@1 (LeetCodeDataset / HumanEval / MBPP / LCB v6): 51.49 vs GRPO 47.28 / GDPO 48.88 / base 47.64
+  - do not use when weight-free multi-reward dominance volume (Harmony; not Pearson aggregation) → `method:harmony`
   - do not use when partial-order likelihood over Pareto rankings (POLPO; not Pearson aggregation) → `method:polpo`
   - do not use when two-stage OT baseline + budget-neutral token credit (TACE) → `method:tace`
   - do not use when priority-preserving primary/auxiliary advantage fusion (PAPO) → `method:papo`
@@ -1388,6 +1402,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when lexicographic priority multi-objective OPD from reward-specialist teachers (not scalarized multi-reward RL) → `method:lmopd`
   - do not use when preference-conditioned per-objective LoRA GRPO (LambdaMix; not density aggregation) → `method:lambdamix`
 - **Redirects**:
+  - when weight-free dominance-volume multi-reward RL (Harmony; not Pearson/density aggregation) → `method:harmony`
   - when partial-order likelihood over Pareto rankings (POLPO; not Pearson aggregation) → `method:polpo`
   - when two-stage OT baseline + budget-neutral token credit (TACE) → `method:tace`
   - when grader-noise coefficient-set calibration on rubric GRPO (SetGRPO) → `method:setgrpo`
@@ -1671,7 +1686,8 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - when self-distillation OOD: SDPO/OPSD gains largely do not transfer → `paper:self-distillation-ood`
 
 ### task:reasoning-rl-alignment — Reinforcement Learning & Reasoning Post-Training
-- **SOTA**: `method:cispo` `2612.02448` (as_of 2026-08-26) — AIME 2024 / MATH-500: SOTA for Dense Long-CoT
+- **SOTA**: `method:cispo` `2612.12169` (as_of 2026-08-26) — AIME 2024 / MATH-500: SOTA for Dense Long-CoT
+  - do not use when data-source spike rewrite/filter (Content Clipping; not Pass@1 CISPO / not ARG / not AGN) → `method:content-clipping`
   - do not use when critical batch size / prompt vs rollout GRPO CBS (CBS-GRPO; not Pass@1 CISPO / not two-clocks) → `method:cbs-grpo`
   - do not use when competence-aware mixed-outcome selection + error-targeted intermediates (CASE; not MagicBeanStalk / not NGU / not Pass@1 CISPO) → `method:case`
   - do not use when sequence-level score centering / optional-stopping mean-one running ratio (SeqSC; not Pass@1 CISPO / not RSC) → `method:seqsc`
@@ -1837,6 +1853,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when cross-tokenizer OPD (strict 1:1 coverage / student-selected top-16 shared-vocab reverse-KL) → `method:cross-tokenizer-opd`
   - do not use when negative-policy rollouts complement teacher OPD when overlap is low → `method:np-opd`
   - do not use when OPD used for safety alignment / backdoor transfer risk → `paper:opd-safety-backdoor`
+  - do not use when safety-preserving OPD token mask (SP-OPD; not matching default) → `method:sp-opd`
   - do not use when RL-train the teacher on fixed student prefixes then freeze before distillation → `method:prep-opd`
   - do not use when SMC / sequence-level power distillation from a frozen teacher (one generation) → `method:oppd`
   - do not use when adaptive per-trajectory OPD rollout horizon via first-passage of low teacher–student compatibility → `method:flash-opd`
@@ -1874,6 +1891,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when representation-level (hidden-state) multi-teacher OPD → `method:latent-mopd`
   - do not use when parameter-prior MOPD (experts as trainable mixing coefficients; P2-MOPD) → `method:p2-mopd`
 - **Redirects**:
+  - when safety-preserving token mask on OPD (SP-OPD; not OPD default / not OPSA) → `method:sp-opd`
   - when off-policy hindsight distillation of teacher GRPO traces (OPHD; not live reverse-KL OPD / not Rollout Reuse / not CARE-OPD) → `method:ophd`
   - when K-way restricted FKL + windowed rollouts / lagged sync (DWC; not Flash-OPD / not SH-OPD / not Sparse Teacher Support / not ResOPD) → `method:dwc`
   - when routing-preserving IS for MOPD (VISTA-MOPD; not gold-solution VISTA / not Open-MOPD default / not MOPD-Router) → `method:vista-mopd`
@@ -1978,6 +1996,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - when reverse-KL OPD transfers compositional skill but not new facts → `paper:opd-skill-not-knowledge`
   - when cross-tokenizer OPD (strict 1:1 coverage / student-selected top-16 shared-vocab reverse-KL) → `task:cross-tokenizer-opd`
   - when negative-policy rollouts complement teacher OPD when overlap is low → `method:np-opd`
+  - when safety-preserving token mask / SP-OPD (not poison-ASR warning / not small-to-large safety reuse) → `method:sp-opd`
   - when OPD used for safety alignment / backdoor transfer risk → `paper:opd-safety-backdoor`
   - when MOPD vs tuned off-policy SFT/Soft-KD confound (training design / GPU-hour cost) → `paper:rethink-mopd`
   - when SMC / sequence-level power distillation from a frozen teacher (one generation) → `method:oppd`
@@ -2286,6 +2305,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when affine 1/sqrt(t) effective-LR schedule under weight-normalized training (AIR) → `method:air-elr`
   - do not use when Muon raises first MoE layer routing-bias span → `paper:muon-first-moe-layer`
   - do not use when leverage of a weight update; bf16 freeze without fp32 master → `paper:weight-update-leverage`
+  - do not use when AdamW moment histories; retain v and reconstruct m → `paper:adamw-moment-histories`
   - do not use when LM-head quantization time-bomb loss spikes → `paper:quantization-loss-spikes`
   - do not use when tensor-aware mix-then-polarize optimizer (TUON; not T-MUON) → `method:tuon`
   - do not use when last-iterate finite Newton-Schulz Muon stationarity → `paper:muon-last-iterate-ns`
@@ -2336,6 +2356,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - when affine 1/sqrt(t) effective-LR schedule under weight-normalized training (AIR) → `method:air-elr`
   - when Muon raises first MoE layer routing-bias span → `paper:muon-first-moe-layer`
   - when leverage of a weight update across pretrain / SFT / RL / DPO; bf16 freeze without fp32 master → `paper:weight-update-leverage`
+  - when AdamW moment-history retain-v reconstruct-m (not Muon2 default) → `paper:adamw-moment-histories`
   - when LM-head quantization time-bomb loss spikes; SGD-momentum on the head → `paper:quantization-loss-spikes`
   - when Gram-Schmidt radial projection for Muon without fixing weight norm (MuonGS) → `method:muongs`
   - when Muon MoE routed-expert loss-spike attenuation (EnergyCal) → `method:energycal`
@@ -2431,6 +2452,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when affine 1/sqrt(t) effective-LR schedule under weight-normalized training (AIR) → `method:air-elr`
   - do not use when Muon raises first MoE layer routing-bias span → `paper:muon-first-moe-layer`
   - do not use when leverage of a weight update; bf16 freeze without fp32 master → `paper:weight-update-leverage`
+  - do not use when AdamW moment histories; retain v and reconstruct m → `paper:adamw-moment-histories`
   - do not use when LM-head quantization time-bomb loss spikes → `paper:quantization-loss-spikes`
   - do not use when tensor-aware mix-then-polarize optimizer (TUON; not T-MUON) → `method:tuon`
   - do not use when last-iterate finite Newton-Schulz Muon stationarity → `paper:muon-last-iterate-ns`

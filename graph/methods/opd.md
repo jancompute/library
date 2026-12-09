@@ -243,6 +243,9 @@ do_not_use_for:
   - when: "OPD used for safety alignment / backdoor transfer risk"
     reason: "A backdoored safety teacher transfers hidden behavior under OPD"
     use_instead: "paper:opd-safety-backdoor"
+  - when: "safety-preserving OPD token mask (SP-OPD; not matching default)"
+    reason: "OPD remains matching; SP-OPD masks KL terms that conflict with a safety reference"
+    use_instead: "method:sp-opd"
   - when: "RL-train the teacher on fixed student prefixes then freeze before distillation"
     reason: "OPD keeps a frozen teacher; Prep-OPD is prepare-then-freeze, SCOUT is interleaved"
     use_instead: "method:prep-opd"
@@ -282,7 +285,7 @@ do_not_use_for:
   - when: "rubric-privileged OPD warm start before rubric-based RL"
     reason: "OPD remains matching distillation; RP-OPD is a rubric-privileged warm start then rubric RL"
     use_instead: "method:rp-opd"
-last_reviewed: '2026-12-02'
+last_reviewed: '2026-12-09'
 papers:
   - paper:adaopd
   - paper:trod
@@ -326,6 +329,7 @@ papers:
   - paper:opd-vanishing-signals
   - paper:opd-skill-not-knowledge
   - paper:opd-safety-backdoor
+  - paper:sp-opd
   - paper:cross-tokenizer-opd
   - paper:np-opd
   - paper:rethink-mopd

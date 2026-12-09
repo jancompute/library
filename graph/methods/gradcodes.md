@@ -8,6 +8,9 @@ sota_for:
   - task:full-lowbit-finetune
 supersedes: []
 do_not_use_for:
+  - when: "block-local N:M mask discovery (BLADE; not GradCodeS default)"
+    reason: "GradCodeS remains fully low-bit FT; BLADE discovers N:M masks, not quantization codes"
+    use_instead: "method:blade"
   - when: "closed-loop teacher steering for quantized agents (SteerDistill)"
     reason: "GradCodeS remains code-space FT; SteerDistill is W4A16 agent QAT via closed-loop teacher steering"
     use_instead: "method:steerdistill"
@@ -44,6 +47,7 @@ assumptions:
   - "Paper scale is Qwen3-0.6B and Llama-3.2-1B/3B-Instruct, three seeds."
 last_reviewed: '2026-11-10'
 papers:
+  - paper:blade
   - paper:steerdistill
   - paper:sga-sparse
   - paper:gradcodes
