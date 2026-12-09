@@ -18,6 +18,7 @@ current_sota:
     value: "Industrial SOTA Alt"
     notes: "Nemotron-Cascade-2 (2603.19220) for industrial multi-stage SFT."
 methods:
+  - method:content-clipping
   - method:trsd
   - method:lead-into-gold
   - method:instructreplay
@@ -41,6 +42,8 @@ methods:
   - method:dco
   - method:opsft
 redirects:
+  - when: "gradient-norm spike rewrite/filter at the data source (Content Clipping; not OLMo-3 default)"
+    to: "method:content-clipping"
   - when: "trust-region constrained self-distillation (TRSD; not DCO / not InstructReplay / not OLMo-3 default)"
     to: "method:trsd"
   - when: "assistant-turn replay during factual FT (InstructReplay; not DCO / not OLMo-3 default)"
@@ -75,7 +78,7 @@ redirects:
     to: "task:parameter-efficient-fine-tuning"
   - when: "on-policy parameter update direction SFT (OPSFT)"
     to: "method:opsft"
-last_reviewed: '2026-12-08'
+last_reviewed: '2026-12-09'
 tags:
   - post-training
   - instruct
@@ -91,6 +94,7 @@ Transforming base pre-trained models into safe, capable, instruction-following c
 
 ## SOTA Recommendation (as of 2026-09-11)
 
+- **Related data-source spike rewrite/filter (not this instruct default)**: `method:content-clipping` (`arXiv:2612.12169`) on `task:math-code-rl-dense`. SFT 95th-pct grad-norm −22.6%, downstream 45.8→47.4; Qwen3.5-9B GRPO AIME24 64.6→82.3. Distinct from OLMo-3 / ARG / AGN. No public code. Does not replace OLMo-3.
 - **Optional trust-region constrained self-distillation (not this instruct default)**: `method:trsd` (`arXiv:2612.08430`). Qwen2.5-7B-Instruct Medical FKL IFEval 48.56→60.91, Acc 40.20→40.90; Tool Use Hellinger Acc 62.89→72.16 / IFEval 53.14→58.08; sequential Medical→Science retain ≥67.26 vs SFT 0.99; 80.7% of 311 configs improve joint vs SDFT. Distinct from DCO / InstructReplay / SynthSelf. Code RicharMd/TRSD. Mention on `task:agent-continual-learning`. Does not replace OLMo-3.
 - **Optional symbolically generated deduction mix (not this instruct default)**: `method:lead-into-gold` (`arXiv:2612.04365`) on `task:open-data-recipe`. Replace 5–25% of a fixed-size mix; ProofWriter up to +16. Distinct from OLMo-3 / AutoSFT / SYNTH. No public code. Does not replace OLMo-3.
 - **Optional assistant-turn replay during factual FT (not this instruct default)**: `method:instructreplay` (`arXiv:2611.32918`). Frozen M0 assistant turns. General-bench decline 28.1→2.4 vs standard FT −35 pts (SmolLM3-3B IFEval 71%→9%). Code xiaofengShi/InstructReplay. Does not replace OLMo-3 or DCO.

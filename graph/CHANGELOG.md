@@ -6,6 +6,39 @@ rewrite history. Format: [docs/ingestion-guide.md](../docs/ingestion-guide.md) �
 
 ---
 
+### 2026-12-09 — weekday SOTA sweep (ResRound, Harmony, Content Clipping, SP-OPD, BLADE; peft-scale-placement, adamw-moment-histories)
+- Five active plug-ins plus two claim notes. No current_sota retarget (Muon2 / CISPO / OPD / Open-MOPD / SAPO / SAO / CANOPY / DRACO / SCALE / Quartet-II / AQLoRA-Q / Iris / Uno / OraRL / omp2 / RecreationWorld / Claude computer-use / Miles / mini-SWE-agent / DiffusionOPSD / Self-OPD / CodeMidas / BPCO / GradCodeS / VISTA / OLMo-3 / Mamba-2 / lr-matters-lora / SemiCat / Cross-Tokenizer OPD / J-Zero / NeoHorse-1 / ACE / TTPO / SAS / Vision-RL2 / Sparse-BitNet / A2D / CorrGRPO / DARA / TRACE / TRIAGE / RLT / VeriGate / u-OPSD / MAGIC / Representation Guidance / Repeated-Token Worth / PACE / OPSA / ES-reasoning / ELR / SMELT / ScaleQ-1.58 / FoldGRPO / ACLArena / READ).
+- Window: 2026-12-09 Librarian weekday sweep after merged PR 82 (watermark 2612.11646 ingest / listing considered 2612.11651, 7de8128, 2646 nodes / 11010 edges). Covers Tuesday 08 Dec 2026 evening through Wednesday 09 Dec 2026 arXiv cs.LG/cs.CL/cs.AI after 2612.11651 plus HF Daily 2026-12-08 leftovers / 2026-12-09. Highest ingested paper this sweep is SP-OPD 2612.12969. Listing considered moves to 2612.13684. Distinct `resround` from Quartet-II / DualQuant / ResCom / SoScale / CHALICE. Distinct `harmony` from CorrGRPO / DARA / POLPO / LambdaMix. Distinct `content-clipping` from CISPO / ARG / AGN. Distinct `sp-opd` from OPD / OPSA / opd-safety-backdoor / native-safety-opd. Distinct `blade` from GradCodeS / Quartet-II / sparsity-24-vs-quant.
+- SKIP (considered, not ingested): Loop Closes 2612.11854; Task Vector Reuse 2612.11879; StreamAPD 2612.11333; F2R 2612.08857; RFS 2612.00568; ECOS 2612.09310 (already skipped, slug clash with method:ecos). HF Daily 2026-12-08/09 video/robot leftovers skipped. Prior SKIP (LoopMax, TinyLoop, JELLO, HOPD, Uni-MOPD leftover, CMoE, Effective-Weight AdamW, LSLoRA, RoboMOPD, CoSR, TileWeaver, One Order One Vote, Lean 4B GRPO vs EI, Q-Filtered Decoding, Not All Teachers Are Reachable, muon-stale-momentum, AOPSI, MiniMax-M4 leftover) stays skipped. Honor ARG 2612.11646 as previous ingest high.
+
+### 2026-12-09 — ingest method:resround (active on task:fp4-hardware-training; does not supersede method:quartet-ii / method:chalice / method:rescom)
+- Added paper:resround, method:resround, recipe:resround (`code_status: released`, lhn-zhng/ResRound).
+- Status active (`sota_for: []`). Native NVFP4 sparse activation residuals (SAR) plus activation-aware E2M1 rounding (AWR) on Transformer Engine. GPT-2 345M / Llama 1.24B recover 30.7% / 40.0% of the TE-NVFP4 vs BF16 final-5% val-loss gap; Llama 2 7B / Llama 3.1 8B 1.33× / 1.30× BF16 throughput, 96.6% / 96.3% of TE-NVFP4. Distinct from Quartet-II / DualQuant / ResCom / SoScale / CHALICE.
+
+### 2026-12-09 — ingest method:harmony (active on task:multi-reward-rlvr; does not supersede method:corrgrpo / method:dara / method:polpo)
+- Added paper:harmony, method:harmony, recipe:harmony (`code_status: announced`, ma-xu/Harmony). Mention on task:posttrain-diffusion.
+- Status active (`sota_for: []`). Weight-free dominance volume; never scalarizes. SD3.5-M DiffusionNFT PickScore 23.83 / ImageReward 1.41 vs CorrGRPO-norm 22.64 / 1.19; weakest-reward 0.93 vs 0.72/0.67; Safe RLHF most helpful 75.3%; over-refusal 1.2% vs weighted 60.0% / CorrGRPO 98.4%. Distinct from CorrGRPO / DARA / POLPO / LambdaMix.
+
+### 2026-12-09 — ingest method:content-clipping (active on task:math-code-rl-dense; does not supersede method:cispo / method:arg / method:olmo-3)
+- Added paper:content-clipping, method:content-clipping, recipe:content-clipping (`code_status: none`, `repo_url: none found`). Mention on task:instruct-sft-alignment.
+- Status active (`sota_for: []`). Data-source spike rewrite/filter. Qwen3.5-9B GRPO AIME24 64.6→82.3 / AIME25 56.0→78.7; Omega +7.9; SFT 95th-pct grad-norm −22.6%, downstream 45.8→47.4. Distinct from CISPO / ARG / AGN / OLMo-3.
+
+### 2026-12-09 — ingest method:sp-opd (active on task:student-distillation; does not supersede method:opd / method:opsa / paper:opd-safety-backdoor)
+- Added paper:sp-opd, method:sp-opd, recipe:sp-opd (`code_status: none`, `repo_url: none found`).
+- Status active (`sota_for: []`). Safety-preserving OPD token mask. Qwen3-1.7B Biology SDFT 80.00/17.57 → 76.00/7.99; Chem 64.89/13.10 → 61.93/6.07; Physics 67.50/22.04 → 67.50/8.63; ToolAlpaca OPD(RL) 54.64/43.45 → 53.61/36.42. Complements paper:opd-safety-backdoor / paper:native-safety-opd. Distinct from OPD / OPSA / EOPSA (not a library node).
+
+### 2026-12-09 — ingest method:blade (active on task:full-lowbit-finetune; does not supersede method:gradcodes / method:quartet-ii / paper:sparsity-24-vs-quant)
+- Added paper:blade, method:blade, recipe:blade (`code_status: none`, `repo_url: none found`). Mention on task:fp4-hardware-training.
+- Status active (`sota_for: []`). Block-local N:M mask discovery with error compensation. Matches MaskLLM 2:4 at ~26× less GPU mem / 49× fewer GPU-h (25.9 vs 1280 A100-h LLaMA-2-7B); 4:8 +2.0–3.5 pp; Qwen3-0.6B/4B / GPT-OSS-20B 4:8 MLP 78/85/92% dense thinking vs 59/81/88% one-shot. Distinct from GradCodeS / Quartet-II. Pair with paper:sparsity-24-vs-quant.
+
+### 2026-12-09 — ingest paper:peft-scale-placement (claim note on task:lora-quality-tuning / task:parameter-efficient-fine-tuning; does not retarget method:lr-matters-lora)
+- Added paper:peft-scale-placement (`code_status: announced`, arXiv ancillary analysis scripts). Linked from method:lr-matters-lora.
+- GSM8K effect sizes: scale +12.10 / placement +5.80 / method +2.20 / rank +1.70 / precision +0.80; adapted 1.5B 71.40±0.27 vs unadapted 7B 68.50±0.42. Complements paper:lora-task-format. Does not retarget lr-matters-lora.
+
+### 2026-12-09 — ingest paper:adamw-moment-histories (claim note on task:llm-pretraining-optimization; does not retarget method:muon2)
+- Added paper:adamw-moment-histories (`code_status: none`). Linked from method:muon2 / method:adamw-optimizer.
+- Retain v and reconstruct m; checkpoint 17.819→11.879 GB. Complements paper:weight-update-leverage. Does not retarget Muon2.
+
 ### 2026-12-08 — weekday SOTA sweep (OPHD, PAC, ARG, Transport KL, TRSD, AGN, RTE)
 - Seven active plug-ins. No current_sota retarget (Muon2 / CISPO / OPD / Open-MOPD / SAPO / SAO / CANOPY / DRACO / SCALE / Quartet-II / AQLoRA-Q / Iris / Uno / OraRL / omp2 / RecreationWorld / Claude computer-use / Miles / mini-SWE-agent / DiffusionOPSD / Self-OPD / CodeMidas / BPCO / GradCodeS / VISTA / OLMo-3 / Mamba-2 / lr-matters-lora / SemiCat / Cross-Tokenizer OPD / J-Zero / NeoHorse-1 / ACE / TTPO / SAS / Vision-RL2 / Sparse-BitNet / A2D / CorrGRPO / DARA / TRACE / TRIAGE / RLT / VeriGate / u-OPSD / MAGIC / Representation Guidance / Repeated-Token Worth / PACE / OPSA / ES-reasoning / ELR / SMELT / ScaleQ-1.58 / FoldGRPO / ACLArena / READ).
 - Window: 2026-12-08 Librarian weekday sweep after merged PR 81 (watermark 2612.07748 ingest / listing considered 2612.07984, 7c2f5c3, 2625 nodes / 10887 edges). Covers Monday 07 Dec 2026 evening through Tuesday 08 Dec 2026 arXiv cs.LG/cs.CL/cs.AI after 2612.07984 plus HF Daily 2026-12-07 leftovers / 2026-12-08. Highest ingested paper this sweep is ARG 2612.11646. Listing considered moves to 2612.11651. Distinct `ophd` from OPD / Rollout Reuse / SRD / CARE-OPD. Distinct `proximal-actor-critic` from BPCO / PACT / TPPO / S3AC (MUST NOT reuse slug pact). Distinct `arg` from Cliff / GMTS / CreditFilter / MCPO / SLCA-GRPO. Distinct `transport-kl` from TRACE / TRIAGE / DLC / RSC / Grace / Gumbel / Sampler Replay. Distinct `trsd` from DCO / InstructReplay / SynthSelf. Distinct `agn` from endogenous-forgetting-rl / TAR. Distinct `rte` from CodeMidas / ProgramGen / TerminalHorizon / TMin / ReTerm.

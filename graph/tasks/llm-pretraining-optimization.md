@@ -58,6 +58,8 @@ redirects:
     to: "paper:muon-first-moe-layer"
   - when: "leverage of a weight update across pretrain / SFT / RL / DPO; bf16 freeze without fp32 master"
     to: "paper:weight-update-leverage"
+  - when: "AdamW moment-history retain-v reconstruct-m (not Muon2 default)"
+    to: "paper:adamw-moment-histories"
   - when: "LM-head quantization time-bomb loss spikes; SGD-momentum on the head"
     to: "paper:quantization-loss-spikes"
   - when: "Gram-Schmidt radial projection for Muon without fixing weight norm (MuonGS)"
@@ -202,7 +204,7 @@ methods:
   - method:muonio
   - method:adam-beta-cubic
   - method:bulkboost
-last_reviewed: '2026-12-01'
+last_reviewed: '2026-12-09'
 tags:
   - pretraining
   - optimizer
@@ -273,4 +275,5 @@ Pretraining modern neural network models involves minimizing cross-entropy loss 
 - **Optional AIR ELR schedule (not this 7B default)**: `method:air-elr` (`arXiv:2610.40362`). Affine 1/sqrt(t) ELR; ~0.01 loss vs cosine on 128B-token MoE. No public code. Does not replace Muon2.
 - **Gotcha (Muon first MoE layer)**: `paper:muon-first-moe-layer` (`arXiv:2610.37914`). Muon roughly doubles first-layer routing-bias span. Code marcoshernanz/muon-moe-routing. Does not retarget Muon2.
 - **Gotcha (weight-update leverage)**: `paper:weight-update-leverage` (`arXiv:2610.37719`). bf16 without fp32 master freezes 36-99% of coords. Does not retarget Muon2.
+- **Gotcha (AdamW moment histories)**: `paper:adamw-moment-histories` (`arXiv:2612.11735`). Retain v and reconstruct m; checkpoint 17.819→11.879 GB. Complements `paper:weight-update-leverage`. Does not retarget Muon2.
 - **Gotcha (quantization loss spikes)**: `paper:quantization-loss-spikes` (`arXiv:2610.38277`). LM-head quant time-bombs; SGD+momentum on the head. Does not retarget Muon2.

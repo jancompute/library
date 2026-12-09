@@ -10,6 +10,7 @@ supersedes: []
 papers:
   - paper:adamw-paper
   - paper:adam-beta-cubic
+  - paper:adamw-moment-histories
 recipes: []
 claims:
   - benchmark: "Standard Transformer Pretraining"

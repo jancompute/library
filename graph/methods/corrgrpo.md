@@ -7,6 +7,9 @@ status: active
 sota_for: []
 supersedes: []
 do_not_use_for:
+  - when: 'weight-free multi-reward dominance volume (Harmony; not Pearson aggregation)'
+    reason: 'CorrGRPO remains Pearson aggregation; Harmony never scalarizes and uses dominance volume'
+    use_instead: method:harmony
   - when: 'partial-order likelihood over Pareto rankings (POLPO; not Pearson aggregation)'
     reason: 'CorrGRPO remains Pearson aggregation; POLPO is listwise likelihood over Pareto rankings'
     use_instead: method:polpo
@@ -41,8 +44,9 @@ assumptions:
   - "Several sequence-level reward components on a GRPO-family host. Paper: Qwen2.5-Coder 0.5B–7B coding; also tool calling and agent security. GDPO is a paper baseline, not a library method."
   - "Zero-variance reward rows/columns of the correlation matrix are zeroed, including the diagonal."
   - "Official code HKUST-KnowComp/CorrGRPO released as of 2026-10-01."
-last_reviewed: '2026-11-17'
+last_reviewed: '2026-12-09'
 papers:
+  - paper:harmony
   - paper:polpo
   - paper:lambdamix
   - paper:corrgrpo

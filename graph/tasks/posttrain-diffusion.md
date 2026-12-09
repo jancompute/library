@@ -18,6 +18,7 @@ current_sota:
     value: "Outperforms Flow-GRPO, Flow-OPD, and DiffusionNFT without external task-specific teachers"
     notes: "Self-OPD (2608.26872) provides teacher-free per-step pull-push distillation for flow matching multi-objective alignment."
 methods:
+  - method:harmony
   - method:diffusionpond
   - method:varl
   - method:prefixopd
@@ -45,6 +46,8 @@ methods:
   - method:rewardverse
   - method:a2d
 redirects:
+  - when: "weight-free dominance-volume multi-reward on a DiffusionNFT host (Harmony; not DiffusionOPSD default)"
+    to: "method:harmony"
   - when: "online few-step diffusion RL via positive/negative distribution matching (DiffusionPOND; not FewStepRL host port / not DiffusionOPSD default)"
     to: "method:diffusionpond"
   - when: "on-policy endpoint-distillation of remaining velocity from frozen full rollouts (VaRL; not DiffusionOPSD default / not SERF)"
@@ -95,7 +98,7 @@ redirects:
     to: "method:forkgrpo"
   - when: "signed advantages + Lagrange velocity-drift budget for flow RL (SIFR)"
     to: "method:sifr"
-last_reviewed: '2026-12-03'
+last_reviewed: '2026-12-09'
 tags:
   - diffusion
   - post-training
@@ -109,6 +112,7 @@ tags:
 Aligning generative diffusion and flow models with downstream reward functions (aesthetic quality, text-image alignment, human preference ratings). Endpoint rewards create a structural mismatch because feedback is only observed on decoded final images, while the model operates across multi-step denoising trajectories.
 
 ## SOTA Recommendation (as of 2026-09-14)
+- **Related weight-free multi-reward (not this first hop)**: `method:harmony` (`arXiv:2612.11922`) on `task:multi-reward-rlvr`. SD3.5-M DiffusionNFT PickScore 23.83 / ImageReward 1.41 vs CorrGRPO-norm 22.64 / 1.19. Code announced ma-xu/Harmony. Distinct from DiffusionOPSD / Self-OPD / DiffusionPOND. Does not replace DiffusionOPSD or Self-OPD.
 - **Optional online few-step positive/negative matching (not this first hop)**: `method:diffusionpond` (`arXiv:2612.03900`). Online distribution matching of positive vs negative few-step rollouts; no teacher, reward-gradient, or likelihood. SD3.5-M-Turbo NFE=4 leads 6/7; Wan2.1 1.3B VBench 84.25; 14B Gemini-judged +20.1% vs 4-step init / +10.9% vs 50-step base. Code Tencent-TEXCH/DiffusionPOND. Distinct from FewStepRL / DiffusionOPSD / Self-OPD / SERF / VaRL / PrefixOPD / SPM. Does not replace DiffusionOPSD or Self-OPD.
 - **Optional on-policy endpoint-distillation of remaining velocity (not this first hop)**: `method:varl` (`arXiv:2611.40610`). Frozen full rollouts teach remaining trajectory; policy update through one local denoising step. FLUX.1-dev 0.4229 HPSv2.1 and 78.58 GenEval. Distinct from DiffusionOPSD / Self-OPD / SERF / iTDM / PrefixOPD. No public code. Does not replace DiffusionOPSD or Self-OPD.
 - **Optional prefix-sparse diffusion OPD (not this first hop)**: `method:prefixopd` (`arXiv:2611.39838`). Low-noise generation queries plus step-1 prefix editing; skips 81.8% of editing forwards. −44.5% active train time; T2I +3.7%; eight-route editing +9.3%; diagnostic +15.5%; equal-compute up to +17.4%. Project worldbench.github.io/Rethinking-OPD-DM/. Distinct from DiffusionOPSD / Self-OPD. No GitHub. Does not replace DiffusionOPSD or Self-OPD.
