@@ -21,7 +21,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 
 ### task:agent-harness-runtime — Agent Harness Runtime
 - **Scope**: Architecture of a production coding-agent harness that must survive multiplexed local workspaces, remote drivers, spectators, and untrusted autonomous factory jobs (the four envelope tests in the Stencil Harness Playbook).
-- **SOTA**: `method:omp2-harness` `2610.27889` (as_of 2026-09-02) — Pi official extension examples (Appendix A) + four envelope tests: 2 correct of 78 Pi examples (60 stateless, 17 stateful); journal covering message tree only ⇒ rewind/fork/resume lie
+- **SOTA**: `method:omp2-harness` `2612.14010` (as_of 2026-09-02) — Pi official extension examples (Appendix A) + four envelope tests: 2 correct of 78 Pi examples (60 stateless, 17 stateful); journal covering message tree only ⇒ rewind/fork/resume lie
   - do not use when learnable Compression+Steering over typed State during GRPO (ModHarness-RL; not the production kernel) → `method:modharness-rl`
   - do not use when sibling-harness rescue of all-fail GRPO groups (Harness-S; not the production kernel) → `method:harness-s`
   - do not use when MCTS full-harness search (HarnessFlow; not the production kernel) → `method:harnessflow`
@@ -45,6 +45,8 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when distill optimized-harness behaviors into weights under a fixed target harness → `method:harness-zero`
   - do not use when recursive self-rewrite of a research-agent harness (accepted rewrite is the next incumbent) → `method:aide2`
   - do not use when harness curriculum as a non-stationary bandit over failure-pattern arms → `method:activesaddler`
+  - do not use when frozen-weight 7-layer search harness RSI (SearchEvo; not the production kernel) → `method:searchevo`
+  - do not use when first-vs-last recursive harness improvement on web-search agents → `paper:rhi-web-search`
 - **Redirects**:
   - when recursive policy-harness evolution of a memory manager (MemRSI; not the production kernel) → `method:memrsi`
   - when learnable Compression+Steering over typed State during GRPO (ModHarness-RL; not the production kernel) → `method:modharness-rl`
@@ -60,6 +62,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - when harness self-evolution for long-horizon terminal agents (RiseHarness) → `method:riseharness`
   - when MaD-RSI model-as-data harness RSI across heterogeneous LLMs → `method:mad-rsi`
   - when harness optimization elicitation vs expansion → `paper:harness-elicitation-expansion`
+  - when first-vs-last RSI comparisons mislead on web-search (RHI) → `paper:rhi-web-search`
   - when just-in-time rubric training harness co-evolving with the policy (HarnessRL) → `method:harnessrl`
   - when alternating harness+policy optimization (Self-HPO) → `method:self-hpo`
   - when hypothesis-tree recursive scientific RSI (DiscoveryRSI) → `method:discoveryrsi`
@@ -76,6 +79,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - when recursive self-rewrite of a research-agent harness (accepted rewrite is the next incumbent) → `method:aide2`
   - when harness curriculum as a non-stationary bandit over failure-pattern arms → `method:activesaddler`
   - when recurrent textual harness for agentic continual learning (not the production kernel) → `method:reharness`
+  - when frozen-weight 7-layer search harness RSI (SearchEvo; not the production kernel / not Iris) → `method:searchevo`
 - **Out of scope**: SWE-bench eval loops and issue-to-patch start loops; Training an agent policy (SAO); Outcome-only long-horizon agent RL (CANOPY / DRACO); Dumped 10M-token prompts (RLM); MCP as the product protocol (MCP stays agent-communication); Recurrent CED-style architecture (RLT); Harness distillation into weights under a fixed target harness (Harness-Zero); Recursive self-rewrite of a research-agent harness (AIDE2); Harness curriculum as a non-stationary bandit over failure-pattern arms (ActiveSaddler)
 
 ### task:agent-memory — Agent Memory
@@ -187,7 +191,8 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 
 ### task:long-context-prompt-offload — Long-Context Prompt Offload
 - **Scope**: Dumped corpus ≫ context window. RLM REPL offload. Not a SWE harness and not trajectory folding.
-- **SOTA**: `method:rlm` `2611.31258` (as_of 2025-12) — GPT-5 Table 1 OOLONG-Pairs / BrowseComp+ 1K (depth=1): OOLONG-Pairs 58.0 vs compaction 0.1 vs Claude Code offload 6.5; BrowseComp+ 1K 91.3 vs compaction 70.5 vs base 0.0 OOM
+- **SOTA**: `method:rlm` `2612.10052` (as_of 2025-12) — GPT-5 Table 1 OOLONG-Pairs / BrowseComp+ 1K (depth=1): OOLONG-Pairs 58.0 vs compaction 0.1 vs Claude Code offload 6.5; BrowseComp+ 1K 91.3 vs compaction 70.5 vs base 0.0 OOM
+  - do not use when window-boundary adaptive KV refresh (RefMem; not dumped-corpus offload) → `method:refmem`
   - do not use when behavior-distortion compaction RL for long-horizon agents (RECAP; not dumped-corpus offload) → `method:recap`
   - do not use when textbook-study RL / BookNavigator (studying a book, not dumped-corpus offload) → `method:booknavigator`
   - do not use when compaction without retraining a native window (You Don't Need Long Context) → `paper:you-dont-need-long-context`
@@ -203,6 +208,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - when textbook-study RL / BookNavigator (studying a book, not dumped-corpus offload) → `method:booknavigator`
   - when compaction without retraining a native window (You Don't Need Long Context) → `paper:you-dont-need-long-context`
   - when trained compaction notes inside a 20K window (MEMENTO) → `method:memento`
+  - when window-boundary adaptive KV refresh during RLVR (RefMem; not dumped-corpus offload) → `method:refmem`
   - when GitHub issue to patch without a dumped corpus → `task:software-engineering-agent-harness`
   - when long tool/web/SWE trajectory with folding → `task:long-horizon-tool-agent`
   - when post-train sparse attention / context ranking under a fixed budget → `task:posttrain-attention-sparsification`
@@ -681,7 +687,8 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 
 ### task:posttrain-attention-sparsification — Post-Training Attention Sparsification
 - **Scope**: Post-train (or mid-train) gated / Top-K sparse attention on a frozen or lightly updated dense LM under a fixed attention budget. Context ranking aligned to LM loss.
-- **SOTA**: `method:sas` `2609.13141` (as_of 2026-09-14) — MATH500 / GPQA-Diamond at 1024-token budget, Qwen3-4B/8B/14B: +6.0 to +7.7 MATH500; +10.6 to +15.5 GPQA-Diamond
+- **SOTA**: `method:sas` `2612.10052` (as_of 2026-09-14) — MATH500 / GPQA-Diamond at 1024-token budget, Qwen3-4B/8B/14B: +6.0 to +7.7 MATH500; +10.6 to +15.5 GPQA-Diamond
+  - do not use when window-boundary adaptive KV refresh (RefMem; not SAS gated budget) → `method:refmem`
   - do not use when MiniMax Sparse Attention 2 / shared-KV MQA + Index Branch + MagiSparse (not SAS gated budget) → `method:minimax-sa2`
   - do not use when on-policy discrete hybrid layer selection (FlashMorph2; not SAS gated budget) → `method:flashmorph2`
   - do not use when HiSA hidden-dimension RoPE QK sparsity from scratch (not SAS gated budget) → `method:hisa-rope`
@@ -693,6 +700,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when lossless multi-token AR serving / diffusion-augmented decode → `method:uno`
   - do not use when GitHub issue to patch / SWE harness → `method:mini-swe-agent`
 - **Redirects**:
+  - when window-boundary adaptive KV refresh during RLVR (RefMem; not SAS gated budget) → `method:refmem`
   - when MiniMax Sparse Attention 2 / shared-KV MQA + Index Branch + MagiSparse (not SAS gated budget / not OpenAttention / not INTRA) → `method:minimax-sa2`
   - when on-policy discrete hybrid layer selection (FlashMorph2; not SAS gated budget) → `method:flashmorph2`
   - when HiSA hidden-dimension RoPE QK sparsity from scratch (not SAS gated budget) → `method:hisa-rope`
@@ -862,8 +870,10 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 
 ### task:agentic-rsi-routing-posttrain — Agentic RSI Routing-Harness Post-Training
 - **Scope**: Agentic post-training that converts routing-harness records (predicted demand, selected tier, interaction) into SFT curriculum and routing-guided OPD, then reallocates the next mix from capability feedback.
-- **SOTA**: `method:neohorse-1` `2611.08318` (as_of 2026-09-09) — 10-bench macro (agentic / coding / IF) vs Qwen3.5 same size: 4B 58.94→64.87; 9B 65.60→69.04
+- **SOTA**: `method:neohorse-1` `2612.14010` (as_of 2026-09-09) — 10-bench macro (agentic / coding / IF) vs Qwen3.5 same size: 4B 58.94→64.87; 9B 65.60→69.04
   - do not use when criteria exposure / verifier leakage in embodied RSI → `paper:criteria-exposure`
+  - do not use when frozen-weight 7-layer search harness RSI (SearchEvo; not routing-guided OPD) → `method:searchevo`
+  - do not use when first-vs-last recursive harness improvement on web-search agents → `paper:rhi-web-search`
   - do not use when RSI-Craft post-train env gym (RSI-Dojo) → `method:rsi-dojo`
   - do not use when harness scaling / train through a factorized harness space (Harness Scaling) → `method:harness-scaling`
   - do not use when build a SWE / issue-to-patch harness rather than post-train from routing traces → `method:mini-swe-agent`
@@ -878,6 +888,8 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when harness curriculum as a non-stationary bandit over failure-pattern arms → `method:activesaddler`
 - **Redirects**:
   - when criteria exposure / verifier leakage in embodied RSI → `paper:criteria-exposure`
+  - when first-vs-last RSI comparisons mislead on web-search (RHI) → `paper:rhi-web-search`
+  - when frozen-weight 7-layer search harness RSI (SearchEvo; not routing-guided OPD) → `method:searchevo`
   - when RSI-Craft post-train env gym (RSI-Dojo; not routing-guided OPD) → `method:rsi-dojo`
   - when harness scaling / train through a factorized harness space (Harness Scaling) → `method:harness-scaling`
   - when alternating harness+policy optimization (Self-HPO), not routing-guided OPD → `method:self-hpo`
@@ -895,13 +907,15 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 - **Out of scope**: SWE issue-to-patch harness (mini-SWE-agent); Async tool-latency / straggler RL (SAO); AppWorld outcome-only coverage / anti-drift (CANOPY); Live-web multi-hop search-agent climbing (Iris); Single-turn dense math/code RLVR (CISPO); Text-only single-teacher distillation default (OPD); Regularized harness RSI with a frozen backbone (RRSI); Harness distillation into weights under a fixed target harness (Harness-Zero); Recursive self-rewrite of a research-agent harness (AIDE2); Harness curriculum as a non-stationary bandit over failure-pattern arms (ActiveSaddler)
 
 ### task:all-zero-verifier-groups — All-Zero Verifier Groups & Process Supervision
-- **SOTA**: `method:verigate` `2611.34777` (as_of 2026-08-26) — All-Zero Verifier Group Benchmarks / Process Supervision: Default SOTA for verifier gating
+- **SOTA**: `method:verigate` `2612.14890` (as_of 2026-08-26) — All-Zero Verifier Group Benchmarks / Process Supervision: Default SOTA for verifier gating
+  - do not use when draft-then-act in-context salvage of all-fail GRPO groups (TRACE-GRPO; not PICO / not GRAFT / not SPLICE) → `method:trace-grpo`
   - do not use when all-fail GRPO splice salvage (SPLICE; not PICO / not GRAFT) → `method:splice`
   - do not use when hindsight-to-foresight distillation when verifier groups are silent → `method:srd`
   - do not use when multi-model / all-fail group salvage by peer trajectory exchange → `method:graft`
 - **Redirects**:
   - when nearest-verified-program SFT on failed GRPO rollouts (Repair Witnesses; not PICO / not GRAFT / not SPLICE) → `method:repair-witnesses`
   - when all-fail GRPO splice salvage (SPLICE; not PICO / not GRAFT) → `method:splice`
+  - when draft-then-act all-fail salvage (TRACE-GRPO; not PICO / not GRAFT / not SPLICE / not method:trace) → `method:trace-grpo`
   - when policy-compatible joint decoding when all rollouts fail (PICO) → `method:pico`
   - when hindsight-to-foresight distillation when verifier groups are silent (SRD) → `method:srd`
   - when escaping the RLVR zero-advantage trap with recursive calibrated problem synthesis → `method:magicbeanstalk`
@@ -1114,8 +1128,10 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 
 ### task:math-code-rl-dense — Mathematical and Code RL Reasoning (Dense Policies)
 - **Scope**: Single-turn (or short-CoT) dense math/code RLVR with a programmatic verifier. Pass@1 default is CISPO.
-- **SOTA**: `method:cispo` `2612.12169` (as_of 2026-08-26) — MATH-500 / AIME 2024 / LiveCodeBench: Default SOTA for Dense RL
+- **SOTA**: `method:cispo` `2612.14065` (as_of 2026-08-26) — MATH-500 / AIME 2024 / LiveCodeBench: Default SOTA for Dense RL
   - do not use when data-source spike rewrite/filter (Content Clipping; not Pass@1 CISPO / not ARG / not AGN) → `method:content-clipping`
+  - do not use when stop until both outcomes + predictable baseline (stopped-sum; not Pass@1 CISPO / not NGU / not ThinkPrior) → `method:stopped-sum`
+  - do not use when variance-aware GSPO sequence clip (VA-SPO; not Pass@1 CISPO / not GAPO) → `method:va-spo`
   - do not use when critical batch size / prompt vs rollout GRPO CBS (CBS-GRPO; not Pass@1 CISPO / not two-clocks) → `method:cbs-grpo`
   - do not use when competence-aware mixed-outcome selection + error-targeted intermediates (CASE; not MagicBeanStalk / not NGU / not Pass@1 CISPO) → `method:case`
   - do not use when sequence-level score centering / optional-stopping mean-one running ratio (SeqSC; not Pass@1 CISPO / not RSC) → `method:seqsc`
@@ -1195,6 +1211,8 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when adaptive ground-truth rationale scaffolding for sparse-reward RLVR → `method:rgpo`
 - **Redirects**:
   - when gradient-norm spike rewrite/filter at the data source (Content Clipping; not Pass@1 CISPO / not ARG / not AGN) → `method:content-clipping`
+  - when stop until both outcomes + predictable baseline (stopped-sum; not Pass@1 CISPO / not NGU / not ThinkPrior) → `method:stopped-sum`
+  - when variance-aware GSPO sequence clip from group reward std (VA-SPO; not Pass@1 CISPO / not GAPO / not skipped VASPO) → `method:va-spo`
   - when asymmetric reread / outcome-gated reread credit (ARG; not Pass@1 CISPO / not Cliff / not GMTS) → `method:arg`
   - when adaptive group number against endogenous forgetting (AGN; not Pass@1 CISPO / not TAR / not endogenous-forgetting-rl) → `method:agn`
   - when off-policy hindsight distillation of teacher GRPO traces (OPHD; not Pass@1 CISPO / not live reverse-KL OPD) → `method:ophd`
@@ -1311,12 +1329,14 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 - **Out of scope**: Long-horizon interactive agents judged only at episode end (CANOPY / DRACO); Async tool-latency RL (SAO); Live-web multi-hop search-agent training (Iris); Pass@K / coverage / no-backward (ES-reasoning / DATPO); Olympiad NL proofs / IMO TTC (Nemotron IMO Gold); Multimodal VL prompt scaffolding / online EPS curriculum (not dense text Pass@1); Multi-stage agent capability stacking / continual learning (ACLArena); Structural tool vs summary credit under GRPO (SLCA-GRPO); MoE train–infer engine mismatch IS (CIS-RL); Multi-reward GRPO aggregation (CorrGRPO / DARA); Cancellation-aware off-policy sequence masking (CARM); MCMC projection sampling then ordinary SFT (Sampling SFT)
 
 ### task:math-code-rl-moe — Mathematical and Code RL Reasoning (MoE Policies)
-- **SOTA**: `method:sapo` `2612.02448` (as_of 2026-08-26) — Qwen3 MoE / MATH-500 MoE RL: Default SOTA for MoE/VL RL
+- **SOTA**: `method:sapo` `2612.14253` (as_of 2026-08-26) — Qwen3 MoE / MATH-500 MoE RL: Default SOTA for MoE/VL RL
+  - do not use when variance-aware GSPO sequence clip (VA-SPO; not SAPO default / not GAPO) → `method:va-spo`
   - do not use when sequence-level score centering / optional-stopping mean-one running ratio (SeqSC; not SAPO default / not RSC) → `method:seqsc`
   - do not use when exact-KL prefix importance-ratio clipping (EPIC) → `method:epic`
   - do not use when MoE bidirectional high-k then distill-back OPD (MoEvolve) → `method:moevolve`
   - do not use when MoE/VL RLVR train–infer engine mismatch (calibrated IS on log-odds displacement, not SAPO default) → `method:cis-rl`
 - **Redirects**:
+  - when variance-aware GSPO sequence clip from group reward std (VA-SPO; not SAPO default / not GAPO / not skipped VASPO) → `method:va-spo`
   - when sequence-level score centering / optional-stopping mean-one running ratio (SeqSC; not SAPO default / not RSC) → `method:seqsc`
   - when two-stage OT baseline + budget-neutral token credit (TACE; not SAPO default) → `method:tace`
   - when exact-KL prefix importance-ratio clipping (EPIC) → `method:epic`
@@ -1370,6 +1390,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when outcome-only long-horizon agent RL → `method:canopy`
   - do not use when region-level RL for fine-grained MLLM perception (RoI proposal, frozen reader) → `method:vision-rl2`
 - **Redirects**:
+  - when variance-aware GSPO sequence clip from group reward std (VA-SPO; not prompt scaffolding / not SAPO / not GAPO) → `method:va-spo`
   - when latent reward landing field from cross-modal geometry (Gaze-RL; not prompt scaffolding) → `method:gaze-rl`
   - when video annotation-as-rollout / fine-grained video perception RL → `task:rl-video-mllm`
   - when single-turn dense text math/code Pass@1 RLVR → `task:math-code-rl-dense`
@@ -1450,11 +1471,12 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 
 ### task:outcome-only-long-horizon-agent-rl — Outcome-Only Long-Horizon Agent RL
 - **Scope**: Policy training for multi-turn agents judged only at episode end, where the failure modes are signal starvation (all-success / all-fail groups) and policy drift on a small revisited task pool. Includes the outcome-blind rubric variant when no programmatic checker exists.
-- **SOTA**: `method:canopy` `2612.00078` (as_of 2026-09-04) — AppWorld Test-Normal / Test-Challenge TGC, Qwen3-14B (Feb 2026 leaderboard): 86.9 / 67.6
+- **SOTA**: `method:canopy` `2612.14890` (as_of 2026-09-04) — AppWorld Test-Normal / Test-Challenge TGC, Qwen3-14B (Feb 2026 leaderboard): 86.9 / 67.6
   - do not use when reasoning-induced action lock-in / reconsideration marker (ReActOPSD; not CANOPY coverage) → `method:reactopsd`
   - do not use when adaptive OPD / prefix replay of teacher histories (AdaOPD; not CANOPY coverage / not CARE-OPD) → `method:adaopd`
   - do not use when deferred summarization + suffix-compatibility local reward (SuffiCE; not CANOPY coverage) → `method:suffice`
   - do not use when all-fail GRPO splice salvage (SPLICE; not GRAFT / not Harness-S / not CANOPY coverage) → `method:splice`
+  - do not use when draft-then-act in-context salvage of all-fail GRPO groups (TRACE-GRPO; not CANOPY coverage / not VeriGate) → `method:trace-grpo`
   - do not use when prefix-replay OPD (CARE-OPD; not CANOPY coverage / not CARE-PO) → `method:care-opd`
   - do not use when RL with verifiable beliefs / simulator posterior commit-vs-continue (RLVB; not CANOPY coverage) → `method:rlvb`
   - do not use when behavior-distortion compaction RL (RECAP; not CANOPY coverage) → `method:recap`
@@ -1519,6 +1541,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - when graph-grounded skill evolution without extra LLM generation (G-Skill; not CANOPY coverage / not ACE playbook) → `method:g-skill`
   - when preregistered TreeOPSD replication / posterior vs clipped TreePO → `paper:treeopsd-replication`
   - when all-fail GRPO splice salvage (SPLICE; not GRAFT / not Harness-S / not CANOPY coverage) → `method:splice`
+  - when draft-then-act all-fail salvage (TRACE-GRPO; not CANOPY coverage / not SPLICE / not method:trace) → `method:trace-grpo`
   - when prefix-replay OPD (CARE-OPD; not CANOPY coverage / not CARE-PO) → `method:care-opd`
   - when RL with verifiable beliefs / simulator posterior commit-vs-continue (RLVB; not CANOPY coverage) → `method:rlvb`
   - when behavior-distortion compaction RL (RECAP; not CANOPY coverage) → `method:recap`
@@ -1686,8 +1709,10 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - when self-distillation OOD: SDPO/OPSD gains largely do not transfer → `paper:self-distillation-ood`
 
 ### task:reasoning-rl-alignment — Reinforcement Learning & Reasoning Post-Training
-- **SOTA**: `method:cispo` `2612.12169` (as_of 2026-08-26) — AIME 2024 / MATH-500: SOTA for Dense Long-CoT
+- **SOTA**: `method:cispo` `2612.14065` (as_of 2026-08-26) — AIME 2024 / MATH-500: SOTA for Dense Long-CoT
   - do not use when data-source spike rewrite/filter (Content Clipping; not Pass@1 CISPO / not ARG / not AGN) → `method:content-clipping`
+  - do not use when stop until both outcomes + predictable baseline (stopped-sum; not Pass@1 CISPO / not NGU / not ThinkPrior) → `method:stopped-sum`
+  - do not use when variance-aware GSPO sequence clip (VA-SPO; not Pass@1 CISPO / not GAPO) → `method:va-spo`
   - do not use when critical batch size / prompt vs rollout GRPO CBS (CBS-GRPO; not Pass@1 CISPO / not two-clocks) → `method:cbs-grpo`
   - do not use when competence-aware mixed-outcome selection + error-targeted intermediates (CASE; not MagicBeanStalk / not NGU / not Pass@1 CISPO) → `method:case`
   - do not use when sequence-level score centering / optional-stopping mean-one running ratio (SeqSC; not Pass@1 CISPO / not RSC) → `method:seqsc`
@@ -1765,7 +1790,8 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when catastrophic strategy collapse in RLVR (coach prompting + strategy-balancing heads) → `method:mesh-learning`
   - do not use when on-policy parameter update direction SFT (OPSFT), not Pass@1 RLVR → `method:opsft`
   - do not use when adaptive ground-truth rationale scaffolding for sparse-reward RLVR → `method:rgpo`
-- **SOTA**: `method:sapo` `2612.02448` (as_of 2026-08-26) — Qwen MoE / VL Reasoning: SOTA for MoE/VL RL
+- **SOTA**: `method:sapo` `2612.14253` (as_of 2026-08-26) — Qwen MoE / VL Reasoning: SOTA for MoE/VL RL
+  - do not use when variance-aware GSPO sequence clip (VA-SPO; not SAPO default / not GAPO) → `method:va-spo`
   - do not use when sequence-level score centering / optional-stopping mean-one running ratio (SeqSC; not SAPO default / not RSC) → `method:seqsc`
   - do not use when exact-KL prefix importance-ratio clipping (EPIC) → `method:epic`
   - do not use when MoE bidirectional high-k then distill-back OPD (MoEvolve) → `method:moevolve`
@@ -2115,7 +2141,8 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 
 ### task:web-search-agent-rl — Web Search Agent Training
 - **Scope**: Policy training for ReAct search agents (search/scrape against the live web) with synthetic multi-hop tasks, trajectory/turn filtering, in-cluster judge/summarizer, and iterative SFT-RL climbing.
-- **SOTA**: `method:iris` `2611.12125` (as_of 2026-09-08) — BrowseComp / BrowseComp-ZH / DeepSearchQA / HLE-text, discard-all CM, open-source same-size: Iris-mini 82.2/84.8/86.9/52.3; Iris-pro 88.6/85.1/92.9/56.4
+- **SOTA**: `method:iris` `2612.15230` (as_of 2026-09-08) — BrowseComp / BrowseComp-ZH / DeepSearchQA / HLE-text, discard-all CM, open-source same-size: Iris-mini 82.2/84.8/86.9/52.3; Iris-pro 88.6/85.1/92.9/56.4
+  - do not use when frozen-weight search harness RSI (SearchEvo; not Iris live-web SFT-RL climbing) → `method:searchevo`
   - do not use when simulated search env co-design from document collections (DR-Anything; not Iris live-web SFT-RL climbing) → `method:dr-anything`
   - do not use when evidence-only document potential credit (ECA; not Iris SFT-RL climbing) → `method:eca`
   - do not use when controllable tool-call efficiency / anchored reference budget (CARE-PO) → `method:care-po`
@@ -2129,6 +2156,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when single-turn math/code Pass@1 RLVR → `method:cispo`
 - **Redirects**:
   - when simulated search env co-design from document collections (DR-Anything; not Iris live-web SFT-RL climbing) → `method:dr-anything`
+  - when frozen-weight 7-layer search harness RSI (SearchEvo; not Iris live-web SFT-RL climbing) → `method:searchevo`
   - when evidence-only document potential credit (ECA; not Iris SFT-RL climbing) → `method:eca`
   - when AI-designed RLVR scaffolds / AutoScaffold (not Iris SFT-RL climbing) → `method:autoscaffold`
   - when controllable tool-call efficiency / anchored reference budget (CARE-PO) → `method:care-po`
@@ -2151,7 +2179,8 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 
 ### task:compute-matched-moe-looped-pretrain — Compute-Matched MoE Looped Pretraining
 - **Scope**: Compute-matched looped MoE pretrain recipes (which layers to loop, how many visits, width/expert/KV matching). First hop is SMELT. Does not choose the frontier MoE architecture template.
-- **SOTA**: `method:smelt` `2611.34821` (as_of 2026-09-01) — Chinchilla-style MoE scaling ladder, compute-optimal CE Gain vs unlooped Baseline: 6.8–18.0% on the fitted sparse-grid frontier (10^20–10^21 FLOPs)
+- **SOTA**: `method:smelt` `2612.13385` (as_of 2026-09-01) — Chinchilla-style MoE scaling ladder, compute-optimal CE Gain vs unlooped Baseline: 6.8–18.0% on the fitted sparse-grid frontier (10^20–10^21 FLOPs)
+  - do not use when expert-tied 700B SFT looping (MiMiMo; not SMELT Chinchilla) → `method:mimimo`
   - do not use when gated Core looped MoE plus extra experts (Gated-Loop MoE; not SMELT Chinchilla) → `method:gated-loop-moe`
   - do not use when KV-as-memory looping / U-MoLT encoder-decoder readout (MoLT; not middle-layer looping) → `method:molt`
   - do not use when parameter revisit buys almost nothing in looped LLM pretrain (LoopTitan) → `paper:looptitan`
@@ -2164,6 +2193,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when recurrent CED all-token recurrence → `method:recurrent-looped-transformer`
   - do not use when elastic mixed-depth looped LM (gated state update / mixed loop counts) → `method:elr`
 - **Redirects**:
+  - when expert-tied 700B HySparse2 SFT looping (MiMiMo; not SMELT Chinchilla) → `method:mimimo`
   - when gated Core looped MoE plus extra experts (Gated-Loop MoE; not SMELT Chinchilla) → `method:gated-loop-moe`
   - when parameter revisit buys almost nothing in looped LLM pretrain (LoopTitan) → `paper:looptitan`
   - when KV-as-memory looping / U-MoLT encoder-decoder readout (MoLT; not middle-layer looping) → `method:molt`
@@ -2217,7 +2247,8 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 
 ### task:elastic-depth-looped-lm — Elastic-Depth Looped Language Models
 - **Scope**: Elastic / mixed-depth looped LM training (gated state update, mixed loop counts per optimizer step, loop-index/budget conditioning, late mixed-depth conversion). First hop is ELR. Not Huginn-style fixed-point looping, not compute-matched MoE layer looping, not CED all-token recurrence.
-- **SOTA**: `method:elr` `2611.34923` (as_of 2026-10-13) — 4B dense / 30B-A3B MoE 10-task avg vs matched unlooped baseline: 4B −0.52 / +7.25; 30B-A3B +1.04 / +4.75
+- **SOTA**: `method:elr` `2612.13385` (as_of 2026-10-13) — 4B dense / 30B-A3B MoE 10-task avg vs matched unlooped baseline: 4B −0.52 / +7.25; 30B-A3B +1.04 / +4.75
+  - do not use when expert-tied 700B SFT looping (MiMiMo; not mixed-depth ELR) → `method:mimimo`
   - do not use when gated RMS-rescaled feedback + two-stream multiplexing / depth+token superposition (Recurloop; not mixed-depth ELR) → `method:recurloop`
   - do not use when KV-as-memory looping / U-MoLT encoder-decoder readout (MoLT; not mixed-depth ELR) → `method:molt`
   - do not use when gated Core looped MoE plus extra experts (Gated-Loop MoE; not mixed-depth ELR) → `method:gated-loop-moe`
@@ -2234,6 +2265,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - when gated RMS-rescaled feedback + two-stream multiplexing / depth+token superposition (Recurloop; not mixed-depth ELR) → `method:recurloop`
   - when KV-as-memory looping / U-MoLT encoder-decoder readout (MoLT; not mixed-depth ELR) → `method:molt`
   - when gated Core looped MoE plus extra experts (Gated-Loop MoE; not mixed-depth ELR) → `method:gated-loop-moe`
+  - when expert-tied 700B HySparse2 SFT looping (MiMiMo; not mixed-depth ELR / not SMELT Chinchilla) → `method:mimimo`
   - when convert the student to cross-token recurrence during OPD (Recurrent Student OPD; not mixed-depth ELR / not Concertina) → `method:recurrent-student-opd`
   - when residual looped pretrain / Loopback Transformer (not mixed-depth ELR) → `method:loopback-transformer`
   - when fold N teacher layers into a shared loop then FKL+CE (Concertina; not mixed-depth ELR) → `method:concertina`

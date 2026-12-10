@@ -12,6 +12,8 @@ out_of_scope:
   - "SWE issue-to-patch harness"
   - "KV-compressed CED MoE serving (DeepSeek-V4.1-Flash)"
 redirects:
+  - when: "window-boundary adaptive KV refresh during RLVR (RefMem; not SAS gated budget)"
+    to: "method:refmem"
   - when: "MiniMax Sparse Attention 2 / shared-KV MQA + Index Branch + MagiSparse (not SAS gated budget / not OpenAttention / not INTRA)"
     to: "method:minimax-sa2"
   - when: "on-policy discrete hybrid layer selection (FlashMorph2; not SAS gated budget)"
@@ -42,6 +44,7 @@ current_sota:
     value: "+6.0 to +7.7 MATH500; +10.6 to +15.5 GPQA-Diamond"
     notes: "SAS (2609.13141). End-to-end LM-loss gates vs Top-K + dense-attention distillation. Narrow task only."
 methods:
+  - method:refmem
   - method:minimax-sa2
   - method:flashmorph2
   - method:hisa-rope
@@ -49,7 +52,7 @@ methods:
   - method:openattention
   - method:lazyflash
   - method:sas
-last_reviewed: '2026-12-07'
+last_reviewed: '2026-12-10'
 tags:
   - efficiency
   - sparse-attention
@@ -68,6 +71,7 @@ A dense pretrained Transformer must decode under a cap on attended context units
 - **Evaluation Pitfalls**: Do not mix this with RLM dumped-prompt offload or with Mamba-style pretrain architecture.
 
 ## SOTA Recommendation (as of 2026-09-14)
+- **Related window-boundary KV refresh (not this gated-budget default)**: `method:refmem` (`arXiv:2612.10052`) on `task:long-context-prompt-offload`. Qwen3-4B-Thinking RLVR +5.4 vs full +6.1; H200 479k vs 163k. Code atom-llm/atom. Does not replace SAS or RLM.
 - **Optional on-policy hybrid layer selection (not this gated-budget default)**: `method:flashmorph2` (`arXiv:2611.24809`). Vs FlashMorph RULER 63.26→65.68 / LongBench 29.86→30.94; 0.72–3.57 GPU-h for 0.6B–8B. No public v2 repo. Mention on `task:linear-time-sequence-modeling`. Does not replace SAS.
 - **Related HiSA RoPE QK sparsity from scratch (not this gated-budget default)**: `method:hisa-rope` (`arXiv:2611.26363`) on `task:pretrain-dense-7b`. 135M 4K val 2.880 vs dense 2.906 at 29.3% QK. Code ambroise-b/hisa. Distinct from AF1 HiSA. Does not replace SAS.
 - **Primary Method (this task only)**: **SAS** (`method:sas`, `paper:sas` `arXiv:2609.13141`).

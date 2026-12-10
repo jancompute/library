@@ -11,6 +11,12 @@ do_not_use_for:
   - when: "criteria exposure / verifier leakage in embodied RSI"
     reason: "Gotcha: reading the verifier overfits criteria; does not retarget routing-guided OPD"
     use_instead: "paper:criteria-exposure"
+  - when: "frozen-weight 7-layer search harness RSI (SearchEvo; not routing-guided OPD)"
+    reason: "NeoHorse-1 updates weights from routing traces; SearchEvo evolves a frozen-weight search harness"
+    use_instead: "method:searchevo"
+  - when: "first-vs-last recursive harness improvement on web-search agents"
+    reason: "Gotcha: RHI does not accumulate; does not retarget routing-guided OPD"
+    use_instead: "paper:rhi-web-search"
   - when: "RSI-Craft post-train env gym (RSI-Dojo)"
     reason: "NeoHorse-1 remains routing-guided OPD; RSI-Dojo is a 281-env post-train gym"
     use_instead: "method:rsi-dojo"
@@ -51,8 +57,9 @@ assumptions:
   - "A deployed routing harness over a heterogeneous model pool that logs predicted demand, selected tier, and the interaction."
   - "Paper: 4B and 9B agent-native models; SGLang v0.5.17; thinking mode; eval on ten harness/tool/code/IF benches."
   - "RSI here is one evaluation–selection–update prototype, not an automated research loop."
-last_reviewed: "2026-09-23"
+last_reviewed: "2026-12-10"
 papers:
+  - paper:rhi-web-search
   - paper:criteria-exposure
   - paper:neohorse-1
 recipes:

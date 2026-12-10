@@ -7,6 +7,9 @@ status: sota
 sota_for:
   - task:all-zero-verifier-groups
 do_not_use_for:
+  - when: "draft-then-act in-context salvage of all-fail GRPO groups (TRACE-GRPO; not PICO / not GRAFT / not SPLICE)"
+    reason: "VeriGate gates process supervision; TRACE-GRPO drafts then acts so later rollouts can copy a salvageable prefix. MUST NOT reuse slug trace"
+    use_instead: "method:trace-grpo"
   - when: "all-fail GRPO splice salvage (SPLICE; not PICO / not GRAFT)"
     reason: "VeriGate gates process supervision; SPLICE splices frozen-proposal options at a branch point"
     use_instead: "method:splice"
@@ -17,6 +20,7 @@ do_not_use_for:
     reason: "VeriGate gates a PRM on same-model all-zero groups; GRAFT replaces the group with a peer's rollouts"
     use_instead: "method:graft"
 papers:
+  - paper:trace-grpo
   - paper:splice
   - paper:verigate
 recipes:

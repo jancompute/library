@@ -7,6 +7,9 @@ status: active
 sota_for: []
 supersedes: []
 do_not_use_for:
+- when: 'expert-tied 700B SFT looping (MiMiMo; not mixed-depth ELR)'
+  reason: 'ELR remains mixed-depth elastic recurrence; MiMiMo shares experts of a 22-layer self-decoder at 700B SFT'
+  use_instead: method:mimimo
 - when: 'gated RMS-rescaled feedback + two-stream multiplexing / depth+token superposition (Recurloop; not mixed-depth ELR)'
   reason: 'ELR remains mixed-depth elastic recurrence; Recurloop is gated RMS-rescaled feedback plus two-stream multiplexing'
   use_instead: method:recurloop
@@ -48,8 +51,9 @@ assumptions:
 - Looped LM (dense 4B or MoE 30B-A3B in the paper). Mixed loop counts per optimizer
   update. Can convert a pretrained unlooped checkpoint late.
 - No public code as of 2026-10-13.
-last_reviewed: '2026-12-03'
+last_reviewed: '2026-12-10'
 papers:
+- paper:mimimo
 - paper:molt
 - paper:gated-loop-moe
 - paper:no-free-loop

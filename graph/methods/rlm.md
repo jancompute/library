@@ -8,6 +8,9 @@ sota_for:
   - task:long-context-prompt-offload
 supersedes: []
 do_not_use_for:
+  - when: "window-boundary adaptive KV refresh (RefMem; not dumped-corpus offload)"
+    reason: "RLM is dumped-prompt REPL offload; RefMem re-assesses KV at window boundaries under a sub-linear memory penalty"
+    use_instead: "method:refmem"
   - when: "behavior-distortion compaction RL for long-horizon agents (RECAP; not dumped-corpus offload)"
     reason: "RLM is dumped-prompt REPL offload; RECAP jointly trains agent summaries so compact history preserves post-compaction actions"
     use_instead: "method:recap"
@@ -41,8 +44,9 @@ do_not_use_for:
 assumptions:
   - "Dense dumped input ≫ window. Prompt is a REPL variable. Depth 1 default."
   - "No 405B-style claims. Do not cite unofficial BrowseComp+ 47.3; paper Table 1 is 91.3."
-last_reviewed: "2026-10-05"
+last_reviewed: "2026-12-10"
 papers:
+  - paper:refmem
   - paper:recap
   - paper:you-dont-need-long-context
   - paper:rlm

@@ -8,6 +8,9 @@ sota_for:
   - task:posttrain-attention-sparsification
 supersedes: []
 do_not_use_for:
+  - when: 'window-boundary adaptive KV refresh (RefMem; not SAS gated budget)'
+    reason: 'SAS remains gated post-train first hop; RefMem re-assesses KV at window boundaries under a sub-linear memory penalty'
+    use_instead: method:refmem
   - when: 'MiniMax Sparse Attention 2 / shared-KV MQA + Index Branch + MagiSparse (not SAS gated budget)'
     reason: 'SAS remains gated post-train first hop; MSA2 is MiniMax-M4 native sparse attention'
     use_instead: method:minimax-sa2
@@ -41,8 +44,9 @@ do_not_use_for:
 assumptions:
   - "Dense pretrained Transformer. Train only AttnGates; freeze the backbone. Paper: Qwen3-4B/8B/14B, OpenR1-Math-220k, block size 64, 8x H20."
   - "Host selector is the SeerAttention-R AttnGate; SAS changes the training signal from dense-attention distillation to LM-loss gates."
-last_reviewed: '2026-11-20'
+last_reviewed: '2026-12-10'
 papers:
+  - paper:refmem
   - paper:sas
 recipes:
   - recipe:sas

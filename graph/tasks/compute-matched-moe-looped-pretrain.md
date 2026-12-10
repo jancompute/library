@@ -14,6 +14,8 @@ out_of_scope:
   - "~7B dense NTP optimizer (Muon2)"
   - "Elastic mixed-depth looped LM training (ELR)"
 redirects:
+  - when: "expert-tied 700B HySparse2 SFT looping (MiMiMo; not SMELT Chinchilla)"
+    to: "method:mimimo"
   - when: "gated Core looped MoE plus extra experts (Gated-Loop MoE; not SMELT Chinchilla)"
     to: "method:gated-loop-moe"
   - when: "parameter revisit buys almost nothing in looped LLM pretrain (LoopTitan)"
@@ -48,6 +50,7 @@ current_sota:
     value: "6.8–18.0% on the fitted sparse-grid frontier (10^20–10^21 FLOPs)"
     notes: "SMELT (2609.01343). Active looped-MoE recipe. Does not replace DeepSeek-V4 / Kimi-K3 / CE-MoE."
 methods:
+  - method:mimimo
   - method:gated-loop-moe
   - method:molt
   - method:uploop
@@ -57,7 +60,7 @@ methods:
   - method:ce-moe
   - method:deepseek-v4
   - method:kimi-k3
-last_reviewed: '2026-11-27'
+last_reviewed: '2026-12-10'
 tags:
   - pretraining
   - moe
@@ -76,6 +79,7 @@ Decide whether looping MoE layers helps when you cannot spend extra FLOPs, extra
 - **Evaluation Pitfalls**: Iso-parameter looping that grows FLOPs and KV is a different comparison. Do not treat SMELT as a replacement of DeepSeek-V4 / Kimi-K3.
 
 ## SOTA Recommendation (as of 2026-09-12)
+- **Optional expert-tied 700B SFT looping (not this first hop)**: `method:mimimo` (`arXiv:2612.13385`). Shares experts of a 22-layer self-decoder only. 700B HySparse2 87B tokens val 0.571 vs upcycling 0.573 / vanilla 0.643; DeepSWE 44.0% vs vanilla 23.0 / model-loop 37.2 / upcycling 45.1; 83K vs 122K tokens. Expert-tied +0.74% params. Mention on `task:elastic-depth-looped-lm`. Not SMELT Chinchilla. No public train repo. Does not replace SMELT or ELR.
 - **Optional gated Core looped MoE (not this first hop)**: `method:gated-loop-moe` (`arXiv:2611.34276`). Shared Core plus extra experts; 69B MLA +1.16pp / 51B KDA +2.29pp after 1T. 200B PPL listing is not the SMELT Chinchilla protocol. GitHub announced. Mention on `task:elastic-depth-looped-lm`. Does not replace SMELT.
 - **Gotcha (LoopTitan)**: `paper:looptitan` (`arXiv:2611.34821`). Extra parameter revisits buy almost nothing vs matched compute. Code datamllab/LoopTitan. Does not retarget SMELT or Gated-Loop MoE.
 - **Related KV-as-memory looping (not this first hop)**: `method:molt` (`arXiv:2611.34923`) on `task:recurrent-encoder-decoder-lm`. U-MoLT encoder-decoder readout, not middle-layer looping. Code hustvl/MoLT. Does not replace SMELT.

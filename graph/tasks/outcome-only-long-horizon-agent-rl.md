@@ -41,6 +41,8 @@ redirects:
     to: "paper:treeopsd-replication"
   - when: "all-fail GRPO splice salvage (SPLICE; not GRAFT / not Harness-S / not CANOPY coverage)"
     to: "method:splice"
+  - when: "draft-then-act all-fail salvage (TRACE-GRPO; not CANOPY coverage / not SPLICE / not method:trace)"
+    to: "method:trace-grpo"
   - when: "prefix-replay OPD (CARE-OPD; not CANOPY coverage / not CARE-PO)"
     to: "method:care-opd"
   - when: "RL with verifiable beliefs / simulator posterior commit-vs-continue (RLVB; not CANOPY coverage)"
@@ -207,6 +209,7 @@ methods:
   - method:progress-aware-opd
   - method:g-skill
   - method:splice
+  - method:trace-grpo
   - method:care-opd
   - method:rlvb
   - method:recap
@@ -279,7 +282,7 @@ methods:
   - method:scad
   - method:metarubric
   - method:hierarchical-moe-routing-control
-last_reviewed: '2026-12-08'
+last_reviewed: '2026-12-10'
 tags:
   - post-training
   - agentic
@@ -316,6 +319,7 @@ Two siblings share this task and are not substitutes:
 - **Optional graph-grounded skill evolution (not this coverage default)**: `method:g-skill` (`arXiv:2611.36935`). Persistent task graphs; Task / Step Skills via reverse BFS; no extra LLM generation. Qwen2.5-3B WebShop 62.8±3.4→89.4±2.0; Qwen3-4B ALFWorld 38.7→77.6 with GRPO. Code XMUDeepLIT/G-Skill. Mention on `task:agent-memory`. Distinct from ACE / Code2Skill / MDSkill. Does not replace CANOPY.
 - **Gotcha (preregistered TreeOPSD replication)**: `paper:treeopsd-replication` (`arXiv:2611.35156`). vs unclipped TreePO QA +3.76 [+2.81,+4.76], BC+ +3.45 with seed CIs including 0; posterior term 1.05% < 2%. vs clipped TreePO BC+ +0.08 [−1.24,+1.41]. Unclipped TreePO destabilizes. Does not retarget CANOPY.
 - **Optional all-fail GRPO splice salvage (not this coverage default)**: `method:splice` (`arXiv:2611.34777`). Frozen proposal splices bounded options at a branch point; learner-conditioned continuations. +2.8–9.8pp vs GRPO on SWE-Verified and BrowseComp-Plus; +10.8pp graduation on initially failed SWE. Mentions on `task:all-zero-verifier-groups` / `task:agentic-async-rl`. Distinct from GRAFT / Harness-S / PICO / VeriGate. No public code. Does not replace CANOPY.
+- **Related draft-then-act all-fail salvage (not this coverage default)**: `method:trace-grpo` (`arXiv:2612.14890`) on `task:all-zero-verifier-groups`. FrozenLake Qwen3-0.6B 0.706 vs GRPO 0.578; BFCL v4 Qwen3-8B 52.5 vs 45.0/40.0/45.0/42.5. MUST NOT reuse slug `trace`. Code Andyldm/trace-grpo. Does not replace CANOPY or VeriGate.
 - **Related prefix-replay OPD (not this coverage default)**: `method:care-opd` (`arXiv:2611.34756`) on `task:student-distillation`. SWE-Verified 59.5% vs async online OPD; −45% E2E / −44% env actions. Distinct from CARE-PO. No public code. Does not replace CANOPY or OPD.
 - **Optional verifiable-belief RL (not this coverage default)**: `method:rlvb` (`arXiv:2611.32884`). Simulator posterior over a hidden answer; never reads the written belief. +17.1% vs base; GRPO/PPO fall below base. Code declare-lab/RLVB. Does not replace CANOPY or CISPO.
 - **Related behavior-distortion compaction RL (not this coverage default)**: `method:recap` (`arXiv:2611.31258`) on `task:long-horizon-tool-agent`. Qwen3.5-4B 32K BrowseComp-Plus +4.6 / SWE-Verified +4.3 vs GRPO. Code eth-medical-ai-lab/recap. Does not replace CANOPY or FoldGRPO.

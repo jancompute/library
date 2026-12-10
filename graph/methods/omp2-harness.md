@@ -77,11 +77,18 @@ do_not_use_for:
   - when: "harness curriculum as a non-stationary bandit over failure-pattern arms"
     reason: "omp² is the kernel spec; ActiveSaddler schedules training scenarios"
     use_instead: "method:activesaddler"
+  - when: "frozen-weight 7-layer search harness RSI (SearchEvo; not the production kernel)"
+    reason: "omp2 remains the production kernel; SearchEvo evolves a search scaffold with frozen weights"
+    use_instead: "method:searchevo"
+  - when: "first-vs-last recursive harness improvement on web-search agents"
+    reason: "Gotcha: RHI does not accumulate; first-vs-last can look like progress"
+    use_instead: "paper:rhi-web-search"
 assumptions:
   - "You are implementing a harness kernel, not wrapping a 100-line ReAct loop."
   - "The four envelope tests must hold: multiplexed workspace, remote driver, spectator, untrusted factory."
-last_reviewed: '2026-11-16'
+last_reviewed: '2026-12-10'
 papers:
+  - paper:rhi-web-search
   - paper:harness-elicitation-expansion
   - paper:harness-playbook
 recipes:

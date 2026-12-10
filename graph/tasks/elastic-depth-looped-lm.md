@@ -21,6 +21,8 @@ redirects:
   to: method:molt
 - when: gated Core looped MoE plus extra experts (Gated-Loop MoE; not mixed-depth ELR)
   to: method:gated-loop-moe
+- when: expert-tied 700B HySparse2 SFT looping (MiMiMo; not mixed-depth ELR / not SMELT Chinchilla)
+  to: method:mimimo
 - when: convert the student to cross-token recurrence during OPD (Recurrent Student OPD; not mixed-depth ELR / not Concertina)
   to: method:recurrent-student-opd
 - when: residual looped pretrain / Loopback Transformer (not mixed-depth ELR)
@@ -58,6 +60,7 @@ methods:
 - method:recurloop
 - method:molt
 - method:gated-loop-moe
+- method:mimimo
 - method:recurrent-student-opd
 - method:loopback-transformer
 - method:concertina
@@ -69,7 +72,7 @@ methods:
 - method:looped-models-done-right
 - method:smelt
 - method:recurrent-looped-transformer
-last_reviewed: '2026-12-03'
+last_reviewed: '2026-12-10'
 tags:
 - pretraining
 - looped-lm
@@ -92,6 +95,7 @@ This is **not** Huginn-style fixed-point looping and not SMELT's compute-matched
 - **Optional gated RMS-rescaled feedback + two-stream multiplexing (not this first hop)**: `method:recurloop` (`arXiv:2612.03907`). Depth+token superposition. Up to 2.39× FLOP efficiency (2.0× without data repetition); 1.64×–1.85× H100; 1.3B beats Qwen3.5-2B-Base on ten-task mean and all four math/coding benches. Code zgcagi/Recurloop. Mention on `task:recurrent-encoder-decoder-lm`. Distinct from ELR / SMELT / Loopback / RLT / MoLT / Gated-Loop MoE. Does not replace ELR.
 - **Related KV-as-memory looping (not this first hop)**: `method:molt` (`arXiv:2611.34923`) on `task:recurrent-encoder-decoder-lm`. U-MoLT 1.7× val CE token efficiency at 700M vs OLMo3. Code hustvl/MoLT. Does not replace ELR.
 - **Related gated Core looped MoE (not this first hop)**: `method:gated-loop-moe` (`arXiv:2611.34276`) on `task:compute-matched-moe-looped-pretrain`. 69B MLA +1.16pp / 51B KDA +2.29pp after 1T. GitHub announced. Does not replace ELR.
+- **Related expert-tied 700B SFT looping (not this first hop)**: `method:mimimo` (`arXiv:2612.13385`) on `task:compute-matched-moe-looped-pretrain`. DeepSWE 44.0% vs vanilla 23.0 / model-loop 37.2; 83K vs 122K tokens. Not mixed-depth ELR. No public train repo. Does not replace ELR or SMELT.
 - **Related recurrent student OPD (not this first hop)**: `method:recurrent-student-opd` (`arXiv:2611.28603`) on `task:student-distillation`. Cross-token recurrence during OPD, not mixed-depth looping. No public code. Does not replace ELR.
 - **Related residual looped pretrain (not this first hop)**: `method:loopback-transformer` (`arXiv:2611.07226`) on `task:llm-pretraining-optimization`. Stores residual updates; matched tokens and executed depth. Code yancyou/Loopback. Does not replace ELR.
 - **Related teacher-layer folding (not this first hop)**: `method:concertina` (`arXiv:2611.18113`) on `task:student-distillation`. Folds an existing teacher, not mixed-depth from scratch. Code myboker/concertina. Does not replace ELR.
