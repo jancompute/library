@@ -25,7 +25,7 @@ Use this quick-routing table as of **2026-09-28**:
 task:agent-communication -> method:mcp (2602.11988, 2026-07)
   when building the SWE loop rather than the tool protocol -> task:software-engineering-agent-harness
   when wanting a multi-agent crew as the communication layer -> task:multi-agent-orchestration
-task:agent-harness-runtime -> method:omp2-harness (2610.27889, 2026-09-02)
+task:agent-harness-runtime -> method:omp2-harness (2612.14010, 2026-09-02)
   when recursive policy-harness evolution of a memory manager (MemRSI; not the production kernel) -> method:memrsi
   when learnable Compression+Steering over typed State during GRPO (ModHarness-RL; not the production kernel) -> method:modharness-rl
   when sibling-harness rescue of all-fail GRPO groups (Harness-S; not the production kernel) -> method:harness-s
@@ -40,6 +40,7 @@ task:agent-harness-runtime -> method:omp2-harness (2610.27889, 2026-09-02)
   when harness self-evolution for long-horizon terminal agents (RiseHarness) -> method:riseharness
   when MaD-RSI model-as-data harness RSI across heterogeneous LLMs -> method:mad-rsi
   when harness optimization elicitation vs expansion -> paper:harness-elicitation-expansion
+  when first-vs-last RSI comparisons mislead on web-search (RHI) -> paper:rhi-web-search
   when just-in-time rubric training harness co-evolving with the policy (HarnessRL) -> method:harnessrl
   when alternating harness+policy optimization (Self-HPO) -> method:self-hpo
   when hypothesis-tree recursive scientific RSI (DiscoveryRSI) -> method:discoveryrsi
@@ -56,6 +57,7 @@ task:agent-harness-runtime -> method:omp2-harness (2610.27889, 2026-09-02)
   when recursive self-rewrite of a research-agent harness (accepted rewrite is the next incumbent) -> method:aide2
   when harness curriculum as a non-stationary bandit over failure-pattern arms -> method:activesaddler
   when recurrent textual harness for agentic continual learning (not the production kernel) -> method:reharness
+  when frozen-weight 7-layer search harness RSI (SearchEvo; not the production kernel / not Iris) -> method:searchevo
 task:agent-memory -> method:ace (2611.16409, 2025-10)
   when recursive policy-harness evolution of a memory manager (MemRSI; not write-time playbook) -> method:memrsi
   when graph-grounded skill evolution (G-Skill; not write-time playbook) -> method:g-skill
@@ -104,11 +106,12 @@ task:hybrid-computer-use-agent-rl -> method:recreationworld (2609.22000, 2026-09
   when programmatic checker AppWorld coverage / anti-drift -> task:outcome-only-long-horizon-agent-rl
   when data/env construction for coding-agent RL from source code -> task:coding-agent-rl-environment-construction
   when synthesized GUI software environments for computer-use agent training (not OSWorld 2.0 ranking) -> method:softwaregym
-task:long-context-prompt-offload -> method:rlm (2611.31258, 2025-12)
+task:long-context-prompt-offload -> method:rlm (2612.10052, 2025-12)
   when behavior-distortion compaction RL for long-horizon agents (RECAP; not dumped-corpus offload) -> method:recap
   when textbook-study RL / BookNavigator (studying a book, not dumped-corpus offload) -> method:booknavigator
   when compaction without retraining a native window (You Don't Need Long Context) -> paper:you-dont-need-long-context
   when trained compaction notes inside a 20K window (MEMENTO) -> method:memento
+  when window-boundary adaptive KV refresh during RLVR (RefMem; not dumped-corpus offload) -> method:refmem
   when GitHub issue to patch without a dumped corpus -> task:software-engineering-agent-harness
   when long tool/web/SWE trajectory with folding -> task:long-horizon-tool-agent
   when post-train sparse attention / context ranking under a fixed budget -> task:posttrain-attention-sparsification
@@ -331,7 +334,8 @@ task:parameter-efficient-fine-tuning -> method:lr-matters-lora (2612.11733, 2026
   when instruct FT under a behavioral-drift budget / layer-selective freeze of instruct models rather than LoRA quality -> task:instruct-sft-alignment
   when stacking independently trained LoRA adapters / sequential skill add without an inference router -> task:lora-skill-composition
   when preference-conditioned jointly trained per-objective LoRA GRPO (LambdaMix; not LoRA quality default) -> method:lambdamix
-task:posttrain-attention-sparsification -> method:sas (2609.13141, 2026-09-14)
+task:posttrain-attention-sparsification -> method:sas (2612.10052, 2026-09-14)
+  when window-boundary adaptive KV refresh during RLVR (RefMem; not SAS gated budget) -> method:refmem
   when MiniMax Sparse Attention 2 / shared-KV MQA + Index Branch + MagiSparse (not SAS gated budget / not OpenAttention / not INTRA) -> method:minimax-sa2
   when on-policy discrete hybrid layer selection (FlashMorph2; not SAS gated budget) -> method:flashmorph2
   when HiSA hidden-dimension RoPE QK sparsity from scratch (not SAS gated budget) -> method:hisa-rope
@@ -422,8 +426,10 @@ task:agentic-async-rl -> method:sao (2612.02058, 2026-08-26)
   when replace IS weight ρ by ρ^α to hit a target ESS (TETPO) -> method:tetpo
   when INT4 KV-cache async RLVR rollouts with INT8 sink/recent protection -> method:kv4-rl
   when async single-rollout SWE recipe (Muon + token-avg loss + truncated IS) -> method:muon-lh-rl
-task:agentic-rsi-routing-posttrain -> method:neohorse-1 (2611.08318, 2026-09-09)
+task:agentic-rsi-routing-posttrain -> method:neohorse-1 (2612.14010, 2026-09-09)
   when criteria exposure / verifier leakage in embodied RSI -> paper:criteria-exposure
+  when first-vs-last RSI comparisons mislead on web-search (RHI) -> paper:rhi-web-search
+  when frozen-weight 7-layer search harness RSI (SearchEvo; not routing-guided OPD) -> method:searchevo
   when RSI-Craft post-train env gym (RSI-Dojo; not routing-guided OPD) -> method:rsi-dojo
   when harness scaling / train through a factorized harness space (Harness Scaling) -> method:harness-scaling
   when alternating harness+policy optimization (Self-HPO), not routing-guided OPD -> method:self-hpo
@@ -438,9 +444,10 @@ task:agentic-rsi-routing-posttrain -> method:neohorse-1 (2611.08318, 2026-09-09)
   when distill optimized-harness behaviors into weights under a fixed target harness -> task:harness-distillation
   when recursive self-rewrite of a research-agent harness, not routing-guided OPD -> method:aide2
   when harness curriculum as a non-stationary bandit over failure-pattern arms -> method:activesaddler
-task:all-zero-verifier-groups -> method:verigate (2611.34777, 2026-08-26)
+task:all-zero-verifier-groups -> method:verigate (2612.14890, 2026-08-26)
   when nearest-verified-program SFT on failed GRPO rollouts (Repair Witnesses; not PICO / not GRAFT / not SPLICE) -> method:repair-witnesses
   when all-fail GRPO splice salvage (SPLICE; not PICO / not GRAFT) -> method:splice
+  when draft-then-act all-fail salvage (TRACE-GRPO; not PICO / not GRAFT / not SPLICE / not method:trace) -> method:trace-grpo
   when policy-compatible joint decoding when all rollouts fail (PICO) -> method:pico
   when hindsight-to-foresight distillation when verifier groups are silent (SRD) -> method:srd
   when escaping the RLVR zero-advantage trap with recursive calibrated problem synthesis -> method:magicbeanstalk
@@ -532,8 +539,10 @@ task:label-free-reasoner-posttrain -> method:u-opsd (2611.20691, 2026-08-28)
   when majority-vote unsupervised RLVR collapse from cross-task coupling -> paper:unsupervised-rlvr-collapse
 task:label-free-test-time-reasoner -> method:ttpo (2608.27448, 2026-08-28)
   when multiple-solution test-time RL that breaks the frequency conflict (MS-TTRL) -> method:ms-ttrl
-task:math-code-rl-dense -> method:cispo (2612.12169, 2026-08-26)
+task:math-code-rl-dense -> method:cispo (2612.14065, 2026-08-26)
   when gradient-norm spike rewrite/filter at the data source (Content Clipping; not Pass@1 CISPO / not ARG / not AGN) -> method:content-clipping
+  when stop until both outcomes + predictable baseline (stopped-sum; not Pass@1 CISPO / not NGU / not ThinkPrior) -> method:stopped-sum
+  when variance-aware GSPO sequence clip from group reward std (VA-SPO; not Pass@1 CISPO / not GAPO / not skipped VASPO) -> method:va-spo
   when asymmetric reread / outcome-gated reread credit (ARG; not Pass@1 CISPO / not Cliff / not GMTS) -> method:arg
   when adaptive group number against endogenous forgetting (AGN; not Pass@1 CISPO / not TAR / not endogenous-forgetting-rl) -> method:agn
   when off-policy hindsight distillation of teacher GRPO traces (OPHD; not Pass@1 CISPO / not live reverse-KL OPD) -> method:ophd
@@ -647,7 +656,8 @@ task:math-code-rl-dense -> method:cispo (2612.12169, 2026-08-26)
   when routed off-mode GRPO diversity (ROAM-GRPO; not Pass@1 CISPO) -> method:roam-grpo
   when single-rollout token credit via causal vs hindsight JSD (HP-RLVR) -> method:hp-rlvr
   when scale RLVR EMA beta with eta so eta/(1-beta) stays in a safe regime -> method:rlvr-momentum
-task:math-code-rl-moe -> method:sapo (2612.02448, 2026-08-26)
+task:math-code-rl-moe -> method:sapo (2612.14253, 2026-08-26)
+  when variance-aware GSPO sequence clip from group reward std (VA-SPO; not SAPO default / not GAPO / not skipped VASPO) -> method:va-spo
   when sequence-level score centering / optional-stopping mean-one running ratio (SeqSC; not SAPO default / not RSC) -> method:seqsc
   when two-stage OT baseline + budget-neutral token credit (TACE; not SAPO default) -> method:tace
   when exact-KL prefix importance-ratio clipping (EPIC) -> method:epic
@@ -670,6 +680,7 @@ task:mllm-finegrained-perception-rl -> method:vision-rl2 (2609.19745, 2026-09-21
   when MoE/VL RLVR loss rather than region proposal -> task:math-code-rl-moe
   when MLLM privileged OPSD with textual spatial guidance from synthetic scenes (not crop-zoom teachers) -> method:where-opd
 task:mllm-rl-prompt-curriculum -> method:eps-prompt-scaffolding (2609.15051, 2026-09-15)
+  when variance-aware GSPO sequence clip from group reward std (VA-SPO; not prompt scaffolding / not SAPO / not GAPO) -> method:va-spo
   when latent reward landing field from cross-modal geometry (Gaze-RL; not prompt scaffolding) -> method:gaze-rl
   when video annotation-as-rollout / fine-grained video perception RL -> task:rl-video-mllm
   when single-turn dense text math/code Pass@1 RLVR -> task:math-code-rl-dense
@@ -704,7 +715,7 @@ task:olympiad-math-posttrain -> method:nemotron-imo-gold (2609.10712, 2026-09-11
   when single-turn math/code Pass@1 RLVR -> task:math-code-rl-dense
   when general chat / instruct SFT -> task:instruct-sft-alignment
   when choosing the Nemotron 3 Ultra / frontier MoE architecture -> task:pretrain-moe-frontier
-task:outcome-only-long-horizon-agent-rl -> method:canopy (2612.00078, 2026-09-04)
+task:outcome-only-long-horizon-agent-rl -> method:canopy (2612.14890, 2026-09-04)
   when off-policy hindsight distillation of teacher GRPO traces (OPHD; not CANOPY coverage / not live reverse-KL OPD) -> method:ophd
   when BCE critic + proximal value smoothing (PAC; not CANOPY coverage / not Actor-then-Critic) -> method:proximal-actor-critic
   when reasoning-induced action lock-in / reconsideration marker (ReActOPSD; not CANOPY coverage / not ActionOPD / not PivotOPD) -> method:reactopsd
@@ -718,6 +729,7 @@ task:outcome-only-long-horizon-agent-rl -> method:canopy (2612.00078, 2026-09-04
   when graph-grounded skill evolution without extra LLM generation (G-Skill; not CANOPY coverage / not ACE playbook) -> method:g-skill
   when preregistered TreeOPSD replication / posterior vs clipped TreePO -> paper:treeopsd-replication
   when all-fail GRPO splice salvage (SPLICE; not GRAFT / not Harness-S / not CANOPY coverage) -> method:splice
+  when draft-then-act all-fail salvage (TRACE-GRPO; not CANOPY coverage / not SPLICE / not method:trace) -> method:trace-grpo
   when prefix-replay OPD (CARE-OPD; not CANOPY coverage / not CARE-PO) -> method:care-opd
   when RL with verifiable beliefs / simulator posterior commit-vs-continue (RLVB; not CANOPY coverage) -> method:rlvb
   when behavior-distortion compaction RL (RECAP; not CANOPY coverage) -> method:recap
@@ -841,7 +853,7 @@ task:privileged-teacher-opsd -> method:vista (2612.00577, 2026-08-31)
   when hidden-state privileged OPSD after GRPO (PR-OPD / invisible advantage) -> method:pr-opd
   when system-prompt verbal regularization of a privileged teacher (VRSD) -> method:vrsd
   when self-distillation OOD: SDPO/OPSD gains largely do not transfer -> paper:self-distillation-ood
-task:reasoning-rl-alignment -> method:cispo (2612.12169, 2026-08-26) + method:sapo (2612.02448, 2026-08-26)
+task:reasoning-rl-alignment -> method:cispo (2612.14065, 2026-08-26) + method:sapo (2612.14253, 2026-08-26)
   when NO-THINK-mode GRPO gains that reactivate THINK-mode behavior -> paper:thinking-leakage
 task:student-distillation -> method:opd (2612.00078, 2026-08-26) + method:open-mopd (2611.34397, 2026-08-28)
   when safety-preserving token mask on OPD (SP-OPD; not OPD default / not OPSA) -> method:sp-opd
@@ -1023,8 +1035,9 @@ task:tool-agent-segment-credit -> method:slca-grpo (2609.29050, 2026-09-25)
   when single-turn math/code Pass@1 RLVR -> task:math-code-rl-dense
   when per-state shrinkage of step-level advantage for agentic RL (GiGPO-style groups) -> method:adastep
   when hindsight-guided tree exploration and turn-level credit (not tool vs summary split) -> method:treehca
-task:web-search-agent-rl -> method:iris (2611.12125, 2026-09-08)
+task:web-search-agent-rl -> method:iris (2612.15230, 2026-09-08)
   when simulated search env co-design from document collections (DR-Anything; not Iris live-web SFT-RL climbing) -> method:dr-anything
+  when frozen-weight 7-layer search harness RSI (SearchEvo; not Iris live-web SFT-RL climbing) -> method:searchevo
   when evidence-only document potential credit (ECA; not Iris SFT-RL climbing) -> method:eca
   when AI-designed RLVR scaffolds / AutoScaffold (not Iris SFT-RL climbing) -> method:autoscaffold
   when controllable tool-call efficiency / anchored reference budget (CARE-PO) -> method:care-po
@@ -1039,7 +1052,8 @@ task:web-search-agent-rl -> method:iris (2611.12125, 2026-09-08)
   when single-turn math/code Pass@1 RLVR -> task:math-code-rl-dense
   when agentic RSI / routing-harness post-train, not search-agent climbing -> task:agentic-rsi-routing-posttrain
 task:budget-consumer-pretrain -> method:puro-2b (2608.27370, 2026-08-31)
-task:compute-matched-moe-looped-pretrain -> method:smelt (2611.34821, 2026-09-01)
+task:compute-matched-moe-looped-pretrain -> method:smelt (2612.13385, 2026-09-01)
+  when expert-tied 700B HySparse2 SFT looping (MiMiMo; not SMELT Chinchilla) -> method:mimimo
   when gated Core looped MoE plus extra experts (Gated-Loop MoE; not SMELT Chinchilla) -> method:gated-loop-moe
   when parameter revisit buys almost nothing in looped LLM pretrain (LoopTitan) -> paper:looptitan
   when KV-as-memory looping / U-MoLT encoder-decoder readout (MoLT; not middle-layer looping) -> method:molt
@@ -1068,10 +1082,11 @@ task:dense-to-moe-upcycling -> method:maskerade (2610.19232, 2026-10-07)
   when communication-efficient expert layout rather than mask-expert upcycling -> method:ce-moe
   when static sparse upcycling via token-indexed embedding residuals (not routed mask experts) -> method:staple
   when heterogeneous per-layer expert utilization on a converted dense FFN -> method:spectral-moe
-task:elastic-depth-looped-lm -> method:elr (2611.34923, 2026-10-13)
+task:elastic-depth-looped-lm -> method:elr (2612.13385, 2026-10-13)
   when gated RMS-rescaled feedback + two-stream multiplexing / depth+token superposition (Recurloop; not mixed-depth ELR) -> method:recurloop
   when KV-as-memory looping / U-MoLT encoder-decoder readout (MoLT; not mixed-depth ELR) -> method:molt
   when gated Core looped MoE plus extra experts (Gated-Loop MoE; not mixed-depth ELR) -> method:gated-loop-moe
+  when expert-tied 700B HySparse2 SFT looping (MiMiMo; not mixed-depth ELR / not SMELT Chinchilla) -> method:mimimo
   when convert the student to cross-token recurrence during OPD (Recurrent Student OPD; not mixed-depth ELR / not Concertina) -> method:recurrent-student-opd
   when residual looped pretrain / Loopback Transformer (not mixed-depth ELR) -> method:loopback-transformer
   when fold N teacher layers into a shared loop then FKL+CE (Concertina; not mixed-depth ELR) -> method:concertina
@@ -2400,6 +2415,20 @@ task:rl-video-mllm -> method:orarl (2612.01875, 2026-08-27)
 
 784. **AdamW moment histories** (claim note, no new method): `paper:adamw-moment-histories` (`arXiv:2612.11735`) on `task:llm-pretraining-optimization`. Retain v and reconstruct m; checkpoint 17.819→11.879 GB. Complements `paper:weight-update-leverage`. Does **not** retarget Muon2.
 
+785. **VA-SPO**: **VA-SPO** (`method:va-spo`, `arXiv:2612.14253`) on `task:math-code-rl-moe`. Active plug-in. Variance-aware GSPO sequence clip from group reward \(\sigma_r\). Qwen3-VL-2B/8B avg 39.26/49.56 vs DAPO 38.28/47.81 / GSPO 38.22/47.75; Qwen3-1.7B/8B text 45.5/60.7 vs DAPO 44.6/59.5 / GSPO 44.4/59.7. Mentions on `task:mllm-rl-prompt-curriculum` / `task:math-code-rl-dense`. Distinct from SAPO / GAPO / skipped VASPO 2610.20516. Code shufangxun/vaspo. Does **not** replace SAPO.
+
+786. **TRACE-GRPO**: **TRACE-GRPO** (`method:trace-grpo`, `arXiv:2612.14890`) on `task:all-zero-verifier-groups`. Active plug-in. Draft-then-act in-context salvage of all-fail GRPO groups. FrozenLake Qwen3-0.6B 0.706 vs GRPO 0.578; BFCL 52.5 vs 45.0/40.0/45.0/42.5. Mention on `task:outcome-only-long-horizon-agent-rl`. MUST NOT reuse slug `trace`. Distinct from VeriGate / SPLICE / GRAFT / PICO. Code Andyldm/trace-grpo. Does **not** replace VeriGate.
+
+787. **MiMiMo**: **MiMiMo** (`method:mimimo`, `arXiv:2612.13385`) on `task:compute-matched-moe-looped-pretrain`. Active plug-in. Expert-tied 700B HySparse2 SFT loop. Val 0.571 vs upcycling 0.573 / vanilla 0.643; DeepSWE 44.0% vs vanilla 23.0 / model-loop 37.2 / upcycling 45.1; 83K vs 122K tokens. Mention on `task:elastic-depth-looped-lm`. Distinct from SMELT / ELR / Gated-Loop MoE. No public train repo. Does **not** replace SMELT.
+
+788. **RefMem**: **RefMem** (`method:refmem`, `arXiv:2612.10052`) on `task:long-context-prompt-offload`. Active plug-in. Window-boundary adaptive KV refresh. Qwen3-4B-Thinking RLVR +5.4 vs full +6.1 (p=0.2); DMS +3.6; text compaction −0.9; H200 479k vs 163k. Mention on `task:posttrain-attention-sparsification`. Distinct from RLM / MEMENTO / RECAP / SAS. Code atom-llm/atom. Does **not** replace RLM.
+
+789. **SearchEvo**: **SearchEvo** (`method:searchevo`, `arXiv:2612.15230`) on `task:agent-harness-runtime`. Active plug-in. Frozen-weight 7-layer search harness RSI. Qwen3.5-9B DRACO 52.85 (+10.09) / ResearchRubrics 54.67 (+7.03). Mentions on `task:web-search-agent-rl` / `task:agentic-rsi-routing-posttrain`. Distinct from Iris / NeoHorse-1 / omp2. No official GitHub. Does **not** replace omp2 or Iris.
+
+790. **Stopped-sum**: **Stopped-sum** (`method:stopped-sum`, `arXiv:2612.14065`) on `task:math-code-rl-dense`. Active plug-in. Stop until both outcomes plus a predictable baseline; DAPO refill is weight-neutral. Qwen2.5-Math-1.5B LoRA MATH500 0.463 vs GRPO 0.382. Distinct from CISPO / NGU / ThinkPrior / C-GRPO. No public GitHub. Does **not** replace CISPO.
+
+791. **RHI web search** (claim note, no new method): `paper:rhi-web-search` (`arXiv:2612.14010`) on `task:agent-harness-runtime` / `task:agentic-rsi-routing-posttrain`. First-vs-last RSI comparisons mislead; RHI does not accumulate. Complements `paper:harness-elicitation-expansion`. Does **not** retarget omp2, NeoHorse-1, or SearchEvo.
+
 
 ---
 
@@ -3186,6 +3215,13 @@ The knowledge graph encodes the following explicit supersession relationships:
 - `blade` (2612.12170) is an active block-local N:M mask-discovery plug-in. Distinct from GradCodeS / Quartet-II. It does not supersede `gradcodes`.
 - `paper:peft-scale-placement` (2612.11733) is a PEFT scale/placement gotcha. It does not retarget `lr-matters-lora`.
 - `paper:adamw-moment-histories` (2612.11735) is an AdamW moment-history gotcha. Complements `paper:weight-update-leverage`. It does not retarget `muon2`.
+- `va-spo` (2612.14253) is an active variance-aware GSPO clip plug-in. Distinct from SAPO / GAPO / skipped VASPO 2610.20516. It does not supersede `sapo`, `gapo`, or `cispo`.
+- `trace-grpo` (2612.14890) is an active draft-then-act all-fail salvage plug-in. MUST NOT reuse slug `trace`. Distinct from VeriGate / SPLICE / GRAFT / PICO. It does not supersede `verigate`, `splice`, or `trace`.
+- `mimimo` (2612.13385) is an active expert-tied 700B SFT-loop plug-in. Distinct from SMELT Chinchilla / ELR / Gated-Loop MoE. It does not supersede `smelt`, `elr`, or `gated-loop-moe`.
+- `refmem` (2612.10052) is an active window-boundary KV-refresh plug-in. Distinct from RLM / MEMENTO / RECAP / SAS. It does not supersede `rlm`, `memento`, or `sas`.
+- `searchevo` (2612.15230) is an active frozen-weight search-harness RSI plug-in. Distinct from Iris / NeoHorse-1 / omp2. It does not supersede `omp2-harness`, `iris`, or `neohorse-1`.
+- `stopped-sum` (2612.14065) is an active stop-until-both-outcomes GRPO plug-in. Distinct from CISPO / NGU / ThinkPrior / DAPO refill. It does not supersede `cispo`.
+- `paper:rhi-web-search` (2612.14010) is a first-vs-last RSI gotcha on web-search harnesses. Complements `paper:harness-elicitation-expansion`. It does not retarget `omp2-harness`, `neohorse-1`, or `searchevo`.
 
 
 ---

@@ -44,6 +44,8 @@ redirects:
     to: "method:mad-rsi"
   - when: "harness optimization elicitation vs expansion"
     to: "paper:harness-elicitation-expansion"
+  - when: "first-vs-last RSI comparisons mislead on web-search (RHI)"
+    to: "paper:rhi-web-search"
   - when: "just-in-time rubric training harness co-evolving with the policy (HarnessRL)"
     to: "method:harnessrl"
   - when: "alternating harness+policy optimization (Self-HPO)"
@@ -76,7 +78,9 @@ redirects:
     to: "method:activesaddler"
   - when: "recurrent textual harness for agentic continual learning (not the production kernel)"
     to: "method:reharness"
-last_reviewed: '2026-12-03'
+  - when: "frozen-weight 7-layer search harness RSI (SearchEvo; not the production kernel / not Iris)"
+    to: "method:searchevo"
+last_reviewed: '2026-12-10'
 current_sota:
   - method: method:omp2-harness
     as_of: "2026-09-02"
@@ -98,6 +102,7 @@ methods:
   - method:ssr
   - method:riseharness
   - method:mad-rsi
+  - method:searchevo
   - method:harnessrl
   - method:self-hpo
   - method:discoveryrsi
@@ -150,6 +155,8 @@ This is **not** the SWE-bench start/eval loop. Issue → patch / locked mini har
 - **Active harness curriculum (not this first hop)**: `method:activesaddler` (`arXiv:2610.00906`). Non-stationary bandit over failure-pattern arms; +4.4 GAIA2 / +7.5 TB2.0 vs the same optimizer with a frozen scenario order. Curriculum dimension, not a new kernel. Does not replace omp2, RRSI, AIDE2, Harness-Zero, or NeoHorse-1.
 - Related workflow, not this architecture: [prewalk](https://stencil.so/blog/prewalk) is a workflow on omp, not current_sota here.
 - **Not this task (recurrent textual CL harness)**: `method:reharness` (`arXiv:2610.12668`) on `task:agent-continual-learning`. Backward-revises retrieved reflections; not rewind/sandbox/TUI. Does not replace omp2, ACE, or ACLArena.
+- **Optional frozen-weight search harness RSI (not this first hop)**: `method:searchevo` (`arXiv:2612.15230`). 3 locked eval layers + 4 evolvable execution layers. Qwen3.5-9B DRACO 52.85 (+10.09) / ResearchRubrics 54.67 (+7.03); Qwen3.8-27B DRACO 74.12 / BrowseComp100 73.00; Flash Table 1 DRACO 77.69 / BrowseComp100 92.00. Mentions on `task:web-search-agent-rl` / `task:agentic-rsi-routing-posttrain`. Distinct from Iris / NeoHorse-1 / omp2. No official GitHub. Does not replace omp2 or Iris.
+- **Gotcha (first-vs-last RSI on web-search)**: `paper:rhi-web-search` (`arXiv:2612.14010`). First-versus-last RHI scores look like progress; intermediate checkpoints do not. Complements `paper:harness-elicitation-expansion`. Does not retarget omp2, NeoHorse-1, or SearchEvo.
 
 - **Optional terminal-agent RSI**: `method:terminal-rsi` (`arXiv:2610.22192`). RSR + RPR; TB4.0 19.84% / TB2.1 86.52%. No public code. Does not replace omp2 or RRSI.
 - **Optional formal Harness RSI**: `method:harness-rsi` (`arXiv:2610.18813`). PAC admission bounds. Code zgcagi/Harness-RSI. Does not replace omp2 or RRSI.

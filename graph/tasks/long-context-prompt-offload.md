@@ -20,6 +20,8 @@ redirects:
     to: "paper:you-dont-need-long-context"
   - when: "trained compaction notes inside a 20K window (MEMENTO)"
     to: "method:memento"
+  - when: "window-boundary adaptive KV refresh during RLVR (RefMem; not dumped-corpus offload)"
+    to: "method:refmem"
   - when: "GitHub issue to patch without a dumped corpus"
     to: "task:software-engineering-agent-harness"
   - when: "long tool/web/SWE trajectory with folding"
@@ -28,7 +30,7 @@ redirects:
     to: "task:posttrain-attention-sparsification"
   - when: "trained self-call + range-read harness (8K window matching a 1M native model on long docs)"
     to: "method:tacm"
-last_reviewed: '2026-11-25'
+last_reviewed: '2026-12-10'
 current_sota:
   - method: method:rlm
     as_of: "2025-12"
@@ -40,6 +42,7 @@ methods:
   - method:recap
   - method:booknavigator
   - method:memento
+  - method:refmem
   - method:rlm
   - method:coding-agent-file-offload
   - method:lambda-rlm
@@ -67,6 +70,7 @@ The input is a dense dumped string far larger than the model window. Do not comp
 - **Related textbook-study RL (not this dumped-prompt default)**: `method:booknavigator` (`arXiv:2610.39671`) on `task:olympiad-math-posttrain`. Page/section study interface, not a 10M dump. Does not replace RLM.
 - **Gotcha (compaction without retrain)**: `paper:you-dont-need-long-context` (`arXiv:2611.05306`). Compaction can replace a long native window for many dumped-document jobs. Does not retarget RLM or MEMENTO.
 - **Optional trained compaction (not this dumped-prompt default)**: `method:memento` (`arXiv:2611.00244`). Qwen3-8B book QA 36.9%→67.8% at ≤20K over books to 2.5M tokens. No public code. Does not replace RLM.
+- **Optional window-boundary KV refresh (not this dumped-prompt default)**: `method:refmem` (`arXiv:2612.10052`). Qwen3-4B-Thinking RLVR +5.4 vs full +6.1 (p=0.2); H200 479k vs 163k (3×). Code atom-llm/atom. Mention on `task:posttrain-attention-sparsification`. Distinct from RLM / MEMENTO / RECAP / SAS. Does not replace RLM.
 - **current_sota**: RLM (`method:rlm`).
 - **Active**: coding-agent file offload.
 - **Optional trained 8K harness (not this dumped-prompt default)**: `method:tacm` (`arXiv:2610.02404`). Qwen3.6-35B-A3B 8K vs GPT-5.4 1M on OOLONG-synth 80K 0.561 vs 0.539. Code brycesandlund/infinite-context. Does not replace RLM.

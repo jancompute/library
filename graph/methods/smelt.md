@@ -7,6 +7,9 @@ status: active
 sota_for: []
 supersedes: []
 do_not_use_for:
+  - when: 'expert-tied 700B SFT looping (MiMiMo; not SMELT Chinchilla)'
+    reason: 'SMELT remains compute-matched middle-layer looping; MiMiMo shares experts of a 22-layer self-decoder at 700B SFT. Not this Chinchilla protocol'
+    use_instead: method:mimimo
   - when: 'gated Core looped MoE plus extra experts (Gated-Loop MoE; not SMELT Chinchilla)'
     reason: 'SMELT remains compute-matched middle-layer looping; Gated-Loop MoE shares a Core and adds extra experts. 200B PPL listing is not this Chinchilla protocol'
     use_instead: method:gated-loop-moe
@@ -44,8 +47,9 @@ assumptions:
   - "Match per-token FLOPs, total non-embedding parameters, and KV cache against an unlooped MoE Baseline. Typical residual mismatch: FLOPs <4%, params <1%, KV <4%."
   - "Locked recipe: loop middle 50% of layers twice; physical depth matches the Baseline; scale looped residuals by 1/r with r=2; narrow H and raise expert count; GQA/head-size for KV."
   - "Paper ladder: 100M/200M/600M/1.6B active, up to 54B non-embedding, S≈85/95/97%. Internal corpus, AdamW WSD. No public code as of 2026-09-12."
-last_reviewed: "2026-11-27"
+last_reviewed: "2026-12-10"
 papers:
+  - paper:mimimo
   - paper:looptitan
   - paper:gated-loop-moe
   - paper:molt

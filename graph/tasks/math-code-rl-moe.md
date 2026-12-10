@@ -5,6 +5,8 @@ title: "Mathematical and Code RL Reasoning (MoE Policies)"
 domain: "post-training"
 summary: "Reinforcement learning for large-scale sparse Mixture-of-Experts (MoE) reasoning models."
 redirects:
+  - when: "variance-aware GSPO sequence clip from group reward std (VA-SPO; not SAPO default / not GAPO / not skipped VASPO)"
+    to: "method:va-spo"
   - when: "sequence-level score centering / optional-stopping mean-one running ratio (SeqSC; not SAPO default / not RSC)"
     to: "method:seqsc"
   - when: "two-stage OT baseline + budget-neutral token credit (TACE; not SAPO default)"
@@ -31,6 +33,7 @@ current_sota:
     value: "Default SOTA for MoE/VL RL"
     notes: "SAPO (2511.20347); GSPO only if Qwen3.5-Omni Talker."
 methods:
+  - method:va-spo
   - method:seqsc
   - method:tace
   - method:epic
@@ -46,7 +49,7 @@ methods:
   - method:cis-rl
   - method:carm
   - method:hierarchical-moe-routing-control
-last_reviewed: '2026-12-02'
+last_reviewed: '2026-12-10'
 tags:
   - post-training
   - reasoning
@@ -60,6 +63,7 @@ tags:
 Training sparse Mixture-of-Experts policies with reinforcement learning where dynamic expert routing introduces variance in token-level importance weights.
 
 ## SOTA Recommendation (as of 2026-08-26)
+- **Optional variance-aware GSPO sequence clip (not SAPO default)**: `method:va-spo` (`arXiv:2612.14253`). Asymmetric sequence clip from group reward \(\sigma_r\). Qwen3-VL-2B/8B avg 39.26/49.56 vs DAPO 38.28/47.81 / GSPO 38.22/47.75; Qwen3-1.7B/8B text 45.5/60.7 vs DAPO 44.6/59.5 / GSPO 44.4/59.7. Mentions on `task:mllm-rl-prompt-curriculum` / `task:math-code-rl-dense`. Distinct from SAPO / GAPO / skipped VASPO 2610.20516. Code shufangxun/vaspo. Does not replace SAPO.
 - **Optional sequence-level score centering (not SAPO default)**: `method:seqsc` (`arXiv:2612.02448`) on `task:fp4-rl-train-rollout-alignment`. Optional stopping on a mean-one running ratio. +14.6 / +12.7 / +6.6 vs token-level SC for Seq-TIS / GSPO / TOPR. Distinct from RSC / Grace / TRACE. No public code. Does not replace SAPO.
 - **Primary Method**: **SAPO** (`method:sapo`, 2511.20347, ms-swift `loss_type=sapo`).
 - **Omni / Talker**: **GSPO** (`method:gspo`) only if training Qwen3.5-Omni Talker (`paper:qwen35-omni`).

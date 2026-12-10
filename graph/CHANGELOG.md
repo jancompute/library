@@ -6,6 +6,39 @@ rewrite history. Format: [docs/ingestion-guide.md](../docs/ingestion-guide.md) �
 
 ---
 
+### 2026-12-10 — weekday SOTA sweep (VA-SPO, TRACE-GRPO, MiMiMo, RefMem, SearchEvo, stopped-sum; rhi-web-search)
+- Six active plug-ins plus one claim note. No current_sota retarget (Muon2 / CISPO / OPD / Open-MOPD / SAPO / SAO / CANOPY / DRACO / SCALE / Quartet-II / AQLoRA-Q / Iris / Uno / OraRL / omp2 / RecreationWorld / Claude computer-use / Miles / mini-SWE-agent / DiffusionOPSD / Self-OPD / CodeMidas / BPCO / GradCodeS / VISTA / OLMo-3 / Mamba-2 / lr-matters-lora / SemiCat / Cross-Tokenizer OPD / J-Zero / NeoHorse-1 / ACE / TTPO / SAS / Vision-RL2 / Sparse-BitNet / A2D / CorrGRPO / DARA / TRACE / TRIAGE / RLT / VeriGate / u-OPSD / MAGIC / Representation Guidance / Repeated-Token Worth / PACE / OPSA / ES-reasoning / ELR / SMELT / ScaleQ-1.58 / FoldGRPO / ACLArena / READ).
+- Window: 2026-12-10 Librarian weekday sweep after merged PR 83 (watermark 2612.12969 ingest / listing considered 2612.13684, e135de9, 2663 nodes / 11107 edges). Covers Wednesday 09 Dec 2026 evening through Thursday 10 Dec 2026 arXiv cs.LG/cs.CL/cs.AI after 2612.13684 plus HF Daily 2026-12-09 leftovers / 2026-12-10. Highest ingested paper this sweep is SearchEvo 2612.15230. Listing considered moves to 2612.15489. Distinct `va-spo` from SAPO / GAPO / skipped VASPO 2610.20516. Distinct `trace-grpo` from method:trace / VeriGate / SPLICE / GRAFT / PICO (MUST NOT reuse slug trace). Distinct `mimimo` from SMELT / ELR / Gated-Loop MoE. Distinct `refmem` from RLM / MEMENTO / RECAP / SAS. Distinct `searchevo` from Iris / NeoHorse-1 / omp2. Distinct `stopped-sum` from CISPO / NGU / ThinkPrior / C-GRPO / DAPO refill.
+- SKIP (considered, not ingested): MiniMax Code 2612.13801; Async Attention 2612.13771; DiZO 2612.15221; MixLoop 2612.15467; Direct Mixture Optimization 2612.14712; AnchorNorm 2612.14305; MintZero 2612.15016; EvoHint 2612.15347; SPKD 2612.14931; OPSDM 2612.14993; ProofKV 2612.14415; WaDi/LEAN. HF Daily 2026-12-09 leftover MiMiMo 2612.13385 ingested (missed on 12-09 SKIP). Honor 12-09 SKIPs (Loop Closes, Task Vector Reuse, StreamAPD, F2R, RFS, ECOS slug clash). Prior SKIP stays skipped. Honor SP-OPD 2612.12969 as previous ingest high.
+
+### 2026-12-10 — ingest method:va-spo (active on task:math-code-rl-moe; does not supersede method:sapo / method:gapo / method:cispo)
+- Added paper:va-spo, method:va-spo, recipe:va-spo (`code_status: released`, shufangxun/vaspo). Mentions on task:mllm-rl-prompt-curriculum / task:math-code-rl-dense.
+- Status active (`sota_for: []`). Variance-aware GSPO sequence clip from group reward \(\sigma_r\). Qwen3-VL-2B/8B avg 39.26/49.56 vs DAPO 38.28/47.81 / GSPO 38.22/47.75; Qwen3-1.7B/8B text 45.5/60.7 vs DAPO 44.6/59.5 / GSPO 44.4/59.7. Distinct from SAPO / GAPO / skipped VASPO 2610.20516.
+
+### 2026-12-10 — ingest method:trace-grpo (active on task:all-zero-verifier-groups; does not supersede method:verigate / method:splice / method:trace)
+- Added paper:trace-grpo, method:trace-grpo, recipe:trace-grpo (`code_status: released`, Andyldm/trace-grpo). Mention on task:outcome-only-long-horizon-agent-rl.
+- Status active (`sota_for: []`). Draft-then-act in-context salvage of all-fail GRPO groups. FrozenLake Qwen3-0.6B 0.706 vs GRPO 0.578; BFCL 52.5 vs 45.0/40.0/45.0/42.5. MUST NOT reuse slug `trace`. Distinct from VeriGate / SPLICE / GRAFT / PICO / Repair Witnesses / Harness-S.
+
+### 2026-12-10 — ingest method:mimimo (active on task:compute-matched-moe-looped-pretrain; does not supersede method:smelt / method:elr / method:gated-loop-moe)
+- Added paper:mimimo, method:mimimo, recipe:mimimo (`code_status: none`, `repo_url: none found`). Mention on task:elastic-depth-looped-lm.
+- Status active (`sota_for: []`). Expert-tied 700B HySparse2 SFT loop. Val 0.571 vs upcycling 0.573 / vanilla 0.643; DeepSWE 44.0% vs vanilla 23.0 / model-loop 37.2 / upcycling 45.1; 83K vs 122K tokens. Distinct from SMELT Chinchilla / ELR / Gated-Loop MoE.
+
+### 2026-12-10 — ingest method:refmem (active on task:long-context-prompt-offload; does not supersede method:rlm / method:memento / method:sas)
+- Added paper:refmem, method:refmem, recipe:refmem (`code_status: released`, atom-llm/atom). Mention on task:posttrain-attention-sparsification. HF Daily 2026-12-10 leftover before 2612.13684 cutoff.
+- Status active (`sota_for: []`). Window-boundary adaptive KV refresh. Qwen3-4B-Thinking RLVR +5.4 vs full +6.1 (p=0.2); DMS +3.6; text compaction −0.9; H200 479k vs 163k. Distinct from RLM / MEMENTO / RECAP / SAS.
+
+### 2026-12-10 — ingest method:searchevo (active on task:agent-harness-runtime; does not supersede method:omp2-harness / method:iris / method:neohorse-1)
+- Added paper:searchevo, method:searchevo, recipe:searchevo (`code_status: none`, `repo_url: none found`; kc0ed/SearchEVO is unrelated). Mentions on task:web-search-agent-rl / task:agentic-rsi-routing-posttrain.
+- Status active (`sota_for: []`). Frozen-weight 7-layer search harness RSI. Qwen3.5-9B DRACO 52.85 (+10.09) / ResearchRubrics 54.67 (+7.03). Distinct from Iris / NeoHorse-1 / omp2.
+
+### 2026-12-10 — ingest method:stopped-sum (active on task:math-code-rl-dense; does not supersede method:cispo / method:ngu / method:thinkprior)
+- Added paper:stopped-sum, method:stopped-sum, recipe:stopped-sum (`code_status: none`, `repo_url: none found`).
+- Status active (`sota_for: []`). Stop until both outcomes plus a predictable baseline; DAPO refill is weight-neutral. Qwen2.5-Math-1.5B LoRA MATH500 0.463 vs GRPO 0.382. Distinct from CISPO / NGU / ThinkPrior / C-GRPO / DAPO refill.
+
+### 2026-12-10 — ingest paper:rhi-web-search (claim note on task:agent-harness-runtime / task:agentic-rsi-routing-posttrain; does not retarget method:omp2-harness / method:neohorse-1 / method:searchevo)
+- Added paper:rhi-web-search. Linked from method:searchevo / method:omp2-harness / method:neohorse-1. Complements paper:harness-elicitation-expansion. paper:searchevo does not cite this note (cycle break).
+- First-vs-last RSI comparisons mislead; RHI does not accumulate on web-search creator–executor loops. Does not retarget omp2, NeoHorse-1, or SearchEvo.
+
 ### 2026-12-09 — weekday SOTA sweep (ResRound, Harmony, Content Clipping, SP-OPD, BLADE; peft-scale-placement, adamw-moment-histories)
 - Five active plug-ins plus two claim notes. No current_sota retarget (Muon2 / CISPO / OPD / Open-MOPD / SAPO / SAO / CANOPY / DRACO / SCALE / Quartet-II / AQLoRA-Q / Iris / Uno / OraRL / omp2 / RecreationWorld / Claude computer-use / Miles / mini-SWE-agent / DiffusionOPSD / Self-OPD / CodeMidas / BPCO / GradCodeS / VISTA / OLMo-3 / Mamba-2 / lr-matters-lora / SemiCat / Cross-Tokenizer OPD / J-Zero / NeoHorse-1 / ACE / TTPO / SAS / Vision-RL2 / Sparse-BitNet / A2D / CorrGRPO / DARA / TRACE / TRIAGE / RLT / VeriGate / u-OPSD / MAGIC / Representation Guidance / Repeated-Token Worth / PACE / OPSA / ES-reasoning / ELR / SMELT / ScaleQ-1.58 / FoldGRPO / ACLArena / READ).
 - Window: 2026-12-09 Librarian weekday sweep after merged PR 82 (watermark 2612.11646 ingest / listing considered 2612.11651, 7de8128, 2646 nodes / 11010 edges). Covers Tuesday 08 Dec 2026 evening through Wednesday 09 Dec 2026 arXiv cs.LG/cs.CL/cs.AI after 2612.11651 plus HF Daily 2026-12-08 leftovers / 2026-12-09. Highest ingested paper this sweep is SP-OPD 2612.12969. Listing considered moves to 2612.13684. Distinct `resround` from Quartet-II / DualQuant / ResCom / SoScale / CHALICE. Distinct `harmony` from CorrGRPO / DARA / POLPO / LambdaMix. Distinct `content-clipping` from CISPO / ARG / AGN. Distinct `sp-opd` from OPD / OPSA / opd-safety-backdoor / native-safety-opd. Distinct `blade` from GradCodeS / Quartet-II / sparsity-24-vs-quant.

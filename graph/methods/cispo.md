@@ -13,6 +13,12 @@ do_not_use_for:
   - when: 'data-source spike rewrite/filter (Content Clipping; not Pass@1 CISPO / not ARG / not AGN)'
     reason: 'CISPO remains Pass@1; Content Clipping rewrites or filters gradient-norm spike batches'
     use_instead: method:content-clipping
+  - when: 'stop until both outcomes + predictable baseline (stopped-sum; not Pass@1 CISPO / not NGU / not ThinkPrior)'
+    reason: 'CISPO remains Pass@1; stopped-sum waits until both outcomes appear then uses a predictable baseline'
+    use_instead: method:stopped-sum
+  - when: 'variance-aware GSPO sequence clip (VA-SPO; not Pass@1 CISPO / not GAPO)'
+    reason: 'CISPO remains Pass@1; VA-SPO is a GSPO-host sequence clip from group reward σ_r'
+    use_instead: method:va-spo
   - when: 'critical batch size / prompt vs rollout GRPO CBS (CBS-GRPO; not Pass@1 CISPO / not two-clocks)'
     reason: 'CISPO remains Pass@1; CBS-GRPO is a GRPO batch-scaling measurement, not a loss'
     use_instead: method:cbs-grpo
@@ -244,8 +250,10 @@ do_not_use_for:
   - when: "adaptive ground-truth rationale scaffolding for sparse-reward RLVR"
     reason: "CISPO remains Pass@1; RGPO scaffolds GT rationales"
     use_instead: "method:rgpo"
-last_reviewed: '2026-12-09'
+last_reviewed: '2026-12-10'
 papers:
+  - paper:stopped-sum
+  - paper:va-spo
   - paper:content-clipping
   - paper:seqsc
   - paper:creditfilter

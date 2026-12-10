@@ -20,6 +20,9 @@ do_not_use_for:
   - when: 'all-fail GRPO splice salvage (SPLICE; not GRAFT / not Harness-S / not CANOPY coverage)'
     reason: 'CANOPY remains sparse-outcome coverage; SPLICE splices frozen-proposal options at a branch point'
     use_instead: method:splice
+  - when: 'draft-then-act in-context salvage of all-fail GRPO groups (TRACE-GRPO; not CANOPY coverage / not VeriGate)'
+    reason: 'CANOPY remains sparse-outcome coverage; TRACE-GRPO is in-context salvage of silent groups. MUST NOT reuse slug trace'
+    use_instead: method:trace-grpo
   - when: 'prefix-replay OPD (CARE-OPD; not CANOPY coverage / not CARE-PO)'
     reason: 'CANOPY remains sparse-outcome coverage; CARE-OPD is prefix-replay distillation'
     use_instead: method:care-opd
@@ -174,8 +177,9 @@ assumptions:
   - "A held-out unit-test / patch verifier exists. Sparse fully-correct reward, not pass-fraction."
   - "Paper: Qwen3-14B on AppWorld train split (90 tasks), veRL, n=32, 50 turns / 32k train, 100 turns / 61k test, KL β=1e-4, lr 3e-6, 90 steps, hardest tier kept."
   - "SWE transfer retunes n=16, KL 1e-2, 80 turns / 36k, and -0.2 for no-patch terminals. Not a literal hyperparameter copy."
-last_reviewed: '2026-12-02'
+last_reviewed: '2026-12-10'
 papers:
+  - paper:trace-grpo
   - paper:adaopd
   - paper:suffice
   - paper:splice
