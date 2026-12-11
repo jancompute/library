@@ -181,6 +181,7 @@ task:continuous-control-world-model -> method:efficienttdmpc (2605.16692, 2026-0
 task:visuomotor-servo-control -> method:td-mpc2 (2310.16828, 2026-08-26)
   when robot-use LLM RL / tree-structured curriculum + staged context annealing (Neso; not TD-MPC2 servo / not RecreationWorld GUI+code) -> method:neso
 task:continuous-diffusion-lm-pretrain -> method:semicat (2610.17590, 2026-10-13)
+  when AR→blockwise semi-continuous DLM conversion (SC-dLLM; not SemiCat from-scratch / not Lafa flow) -> method:sc-dllm
   when GRPO unmask/retain/remask policy on a frozen dLLM (ReMaRL; not continuous pretrain) -> method:remar
   when temporal self-conditioning inside a frozen masked dLLM (TDLM; not continuous pretrain) -> method:tdlm
   when pure self-conditioning continuous DLM (LAW) -> method:law
@@ -192,6 +193,7 @@ task:continuous-diffusion-lm-pretrain -> method:semicat (2610.17590, 2026-10-13)
   when aligning text-to-image diffusion or flow models with rewards -> task:posttrain-diffusion
   when lossless multi-token / diffusion-augmented AR serving -> task:diffusion-augmented-ar
 task:diffusion-lm-ar-delta-recycle -> method:a2d (2610.41574, 2026-10-07)
+  when AR→blockwise semi-continuous DLM conversion (SC-dLLM; not A2D / not JustOPD / not Lafa) -> method:sc-dllm
   when resolution-lifted policy optimization / shared completion-fiber potential (ReLPO; not ForkGRPO / not A2D / not JustOPD) -> method:relpo
   when insert/delete Levenshtein post-train on a masked dLLM (not lookahead-edit LED / not AR-delta recycle) -> method:levenshtein-edit-dlm
   when GRPO unmask/retain/remask policy on a frozen dLLM (ReMaRL; not AR-delta recycle / not TDLM / not ForkGRPO) -> method:remar
@@ -219,6 +221,8 @@ task:pixel-diffusion-pretrain -> method:representation-guidance (2610.12978, 202
   when continuous diffusion language model pretrain (not pixel DiT) -> task:continuous-diffusion-lm-pretrain
   when recycle an AR post-training weight delta onto a converted dLLM -> task:diffusion-lm-ar-delta-recycle
 task:posttrain-diffusion -> method:diffusion-opsd (2611.40610, 2026-08-27) + method:self-opd (2611.40610, 2026-08-28)
+  when flow post-train as representation distribution matching (FlowRDM; not DiffusionOPSD default / not DiffusionART) -> method:flowrdm
+  when calibrated reward-extrapolation multi-teacher OPD of flow-matching (CARE-OPD-flow; not prefix-replay CARE-OPD / not DiffusionOPSD default) -> method:care-opd-flow
   when weight-free dominance-volume multi-reward on a DiffusionNFT host (Harmony; not DiffusionOPSD default) -> method:harmony
   when online few-step diffusion RL via positive/negative distribution matching (DiffusionPOND; not FewStepRL host port / not DiffusionOPSD default) -> method:diffusionpond
   when on-policy endpoint-distillation of remaining velocity from frozen full rollouts (VaRL; not DiffusionOPSD default / not SERF) -> method:varl
@@ -374,6 +378,7 @@ task:agent-continual-learning -> method:aclarena (2611.34703, 2026-09-23)
   when quota MixRL + tri-buffer sampling for agentic skill add (Maco-RL; not LoRA experts) -> method:maco-rl
   when SFT forgets less at lower LR and batch (Tune for Retention) -> paper:tune-for-retention
 task:agentic-async-rl -> method:sao (2612.02058, 2026-08-26)
+  when dense BF16 anchor plus sparse consecutive-step deltas (CoRoll; not async stragglers / not NeMo-DCR) -> method:coroll
   when sampler-side transport KL / HCT (Transport KL; not async stragglers / not TRACE / not Grace) -> method:transport-kl
   when BCE critic + proximal value smoothing (PAC; not async stragglers / not Actor-then-Critic) -> method:proximal-actor-critic
   when off-policy hindsight distillation of teacher GRPO traces (OPHD; not async stragglers / not live reverse-KL OPD) -> method:ophd
@@ -540,6 +545,7 @@ task:label-free-reasoner-posttrain -> method:u-opsd (2611.20691, 2026-08-28)
 task:label-free-test-time-reasoner -> method:ttpo (2608.27448, 2026-08-28)
   when multiple-solution test-time RL that breaks the frequency conflict (MS-TTRL) -> method:ms-ttrl
 task:math-code-rl-dense -> method:cispo (2612.14065, 2026-08-26)
+  when intra-group consensus reward plus extrinsic outcome (CaIR; not Pass@1 CISPO / not ExpDis / not ROAM-GRPO) -> method:cair
   when gradient-norm spike rewrite/filter at the data source (Content Clipping; not Pass@1 CISPO / not ARG / not AGN) -> method:content-clipping
   when stop until both outcomes + predictable baseline (stopped-sum; not Pass@1 CISPO / not NGU / not ThinkPrior) -> method:stopped-sum
   when variance-aware GSPO sequence clip from group reward std (VA-SPO; not Pass@1 CISPO / not GAPO / not skipped VASPO) -> method:va-spo
@@ -688,6 +694,7 @@ task:mllm-rl-prompt-curriculum -> method:eps-prompt-scaffolding (2609.15051, 202
   when outcome-only long-horizon agent RL (coverage / anti-drift or rubric credit) -> task:outcome-only-long-horizon-agent-rl
   when region-level RL / fine-grained MLLM perception (not prompt scaffolding) -> task:mllm-finegrained-perception-rl
 task:multi-reward-rlvr -> method:corrgrpo (2612.11922, 2026-10-02) + method:dara (2611.09634, 2026-10-02)
+  when calibrated reward-extrapolation multi-teacher OPD of flow-matching (CARE-OPD-flow; not Pearson/density aggregation / not prefix-replay CARE-OPD) -> method:care-opd-flow
   when weight-free dominance-volume multi-reward RL (Harmony; not Pearson/density aggregation) -> method:harmony
   when partial-order likelihood over Pareto rankings (POLPO; not Pearson aggregation) -> method:polpo
   when two-stage OT baseline + budget-neutral token credit (TACE) -> method:tace
@@ -804,6 +811,7 @@ task:outcome-only-long-horizon-agent-rl -> method:canopy (2612.14890, 2026-09-04
   when self-distillation methods vs GRPO on agent benches (no consistent win) -> paper:agentic-self-distill-reality
   when multi-turn RL mainly error recovery / long-horizon, not per-step quality -> paper:multi-turn-rl-budget
 task:passk-reasoning-coverage -> method:es-reasoning (2610.39295, 2026-08-31)
+  when intra-group consensus reward plus extrinsic outcome (CaIR; not ES-reasoning / not ExpDis / not ROAM-GRPO) -> method:cair
   when group-dependent coverage rewards / Team-GRPO (not ES-reasoning) -> method:team-grpo
   when routed off-mode GRPO diversity (ROAM-GRPO; not ES-reasoning) -> method:roam-grpo
   when pass@1 vs pass@k no-free-lunch under RLVR -> paper:rlvr-no-free-lunch
@@ -857,6 +865,7 @@ task:reasoning-rl-alignment -> method:cispo (2612.14065, 2026-08-26) + method:sa
   when NO-THINK-mode GRPO gains that reactivate THINK-mode behavior -> paper:thinking-leakage
 task:student-distillation -> method:opd (2612.00078, 2026-08-26) + method:open-mopd (2611.34397, 2026-08-28)
   when safety-preserving token mask on OPD (SP-OPD; not OPD default / not OPSA) -> method:sp-opd
+  when calibrated reward-extrapolation multi-teacher OPD of flow-matching (CARE-OPD-flow; not prefix-replay CARE-OPD / not CARE-PO / not Open-MOPD default) -> method:care-opd-flow
   when off-policy hindsight distillation of teacher GRPO traces (OPHD; not live reverse-KL OPD / not Rollout Reuse / not CARE-OPD) -> method:ophd
   when K-way restricted FKL + windowed rollouts / lagged sync (DWC; not Flash-OPD / not SH-OPD / not Sparse Teacher Support / not ResOPD) -> method:dwc
   when routing-preserving IS for MOPD (VISTA-MOPD; not gold-solution VISTA / not Open-MOPD default / not MOPD-Router) -> method:vista-mopd
@@ -1271,6 +1280,7 @@ task:operator-weather -> method:fourcastnet-3 (2507.12144, 2026-08-28)
 task:snn-sequence-modeling -> method:longspike (2606.12895, 2026-08-26)
 task:spiking-neural-networks-training -> method:longspike (2606.12895, 2026-08-26) + method:a2sg (2606.11236, 2026-08-26)
 task:frontier-rl-posttrain-stack -> method:miles (2611.09207, 2026-09-09)
+  when dense BF16 anchor plus sparse consecutive-step deltas (CoRoll; not Miles default / not NeMo-DCR) -> method:coroll
   when acceptance-aligned diffusion streaming / in-model speculative RLVR (DStreamer; not Miles / not Uno / not S3R / not NgramRL) -> method:dstreamer
   when colocated on-policy GPU reclaim (TIDE; not Miles / not ThunderSyncRL) -> method:tide
   when LoRA sync via compressed gradient + local optimizer replay (HiLo/Spar; not NeMo-DCR delta ship) -> method:hilo-lora-sync
@@ -2429,6 +2439,16 @@ task:rl-video-mllm -> method:orarl (2612.01875, 2026-08-27)
 
 791. **RHI web search** (claim note, no new method): `paper:rhi-web-search` (`arXiv:2612.14010`) on `task:agent-harness-runtime` / `task:agentic-rsi-routing-posttrain`. First-vs-last RSI comparisons mislead; RHI does not accumulate. Complements `paper:harness-elicitation-expansion`. Does **not** retarget omp2, NeoHorse-1, or SearchEvo.
 
+792. **SC-dLLM**: **SC-dLLM** (`method:sc-dllm`, `arXiv:2612.16310`) on `task:continuous-diffusion-lm-pretrain`. Active plug-in. AR→blockwise semi-continuous DLM conversion. Qwen2.5-Instruct 1.5B / 7B overall 46.8 / 63.89 vs Fast-dLLM v2 45.0 / 60.3; \(\tau=0.9\) HumanEval Plus / MBPP Plus +1.83 / +8.47 at 1.27× / 1.14×. Mention on `task:diffusion-lm-ar-delta-recycle`. Distinct from SemiCat / Lafa / A2D / JustOPD / BYOD. Code xyangzhou/SC-dLLM. Does **not** replace SemiCat or A2D.
+
+793. **FlowRDM**: **FlowRDM** (`method:flowrdm`, `arXiv:2612.16508`) on `task:posttrain-diffusion`. Active plug-in. Representation MMD flow post-train. SD3.5-M total reward 2.014→3.215 vs DiffusionART 3.100 / DiffusionNFT 3.121; FLUX 3.198 vs 3.106 / 2.995. Distinct from DiffusionOPSD / Self-OPD / DiffusionART / MEND / DiffusionPOND. Code vita-epfl/FlowRDM. Does **not** replace DiffusionOPSD or Self-OPD.
+
+794. **CARE-OPD-flow**: **CARE-OPD-flow** (`method:care-opd-flow`, `arXiv:2612.16783`) on `task:posttrain-diffusion`. Active plug-in. Calibrated reward-extrapolation multi-teacher flow OPD. SD3.5-M LoRA r=32 dense Pick / OCR / GenEval 23.70 / 95.09 / 97.00 in 4.1h vs teachers 23.70 / 93.77 / 95.08. Mentions on `task:student-distillation` / `task:multi-reward-rlvr`. MUST NOT reuse slug `care-opd`. Distinct from CARE-OPD prefix-replay / LMOPD / Open-MOPD / DiffusionOPSD / PrefixOPD / Harmony. GitHub tankuccino/CARE-OPD 404. Does **not** replace DiffusionOPSD, Open-MOPD, or prefix-replay CARE-OPD.
+
+795. **CaIR**: **CaIR** (`method:cair`, `arXiv:2612.16560`) on `task:math-code-rl-dense`. Active plug-in. Intra-group consensus plus outcome reward. AIME2025 Qwen3-8B Pass@1 42.2 vs GRPO 36.5 / DAPO 41.3, Pass@256 81.6 vs 67.8 / 77.4. Mention on `task:passk-reasoning-coverage`. Distinct from CISPO / ExpDis / ROAM-GRPO / TAR. Code shi-rq/CaIR. Does **not** replace CISPO or ES-reasoning.
+
+796. **CoRoll**: **CoRoll** (`method:coroll`, `arXiv:2612.16393`) on `task:frontier-rl-posttrain-stack`. Active plug-in. Dense BF16 anchor plus sparse consecutive-step deltas. Consecutive 0.32–0.43% of BF16 bytes; up to 2.90× vs Laminar / 2.53× vs PSRL. Mention on `task:agentic-async-rl`. Distinct from Miles / SAO / NeMo-DCR / ThunderSyncRL / TIDE. No public code. Does **not** replace Miles or SAO.
+
 
 ---
 
@@ -3221,6 +3241,11 @@ The knowledge graph encodes the following explicit supersession relationships:
 - `refmem` (2612.10052) is an active window-boundary KV-refresh plug-in. Distinct from RLM / MEMENTO / RECAP / SAS. It does not supersede `rlm`, `memento`, or `sas`.
 - `searchevo` (2612.15230) is an active frozen-weight search-harness RSI plug-in. Distinct from Iris / NeoHorse-1 / omp2. It does not supersede `omp2-harness`, `iris`, or `neohorse-1`.
 - `stopped-sum` (2612.14065) is an active stop-until-both-outcomes GRPO plug-in. Distinct from CISPO / NGU / ThinkPrior / DAPO refill. It does not supersede `cispo`.
+- `sc-dllm` (2612.16310) is an active AR→blockwise semi-continuous DLM conversion plug-in. Distinct from SemiCat / Lafa / A2D / JustOPD / BYOD. It does not supersede `semicat` or `a2d`.
+- `flowrdm` (2612.16508) is an active representation-MMD flow post-train plug-in. Distinct from DiffusionOPSD / Self-OPD / DiffusionART / MEND / DiffusionPOND. It does not supersede `diffusion-opsd` or `self-opd`.
+- `care-opd-flow` (2612.16783) is an active calibrated reward-extrapolation multi-teacher flow OPD plug-in. MUST NOT reuse slug `care-opd`. Distinct from prefix-replay CARE-OPD / CARE-PO / LMOPD / Open-MOPD / DiffusionOPSD / PrefixOPD / Harmony. It does not supersede `care-opd`, `diffusion-opsd`, or `open-mopd`.
+- `cair` (2612.16560) is an active intra-group consensus plus outcome GRPO-host plug-in. Distinct from CISPO / ExpDis / ROAM-GRPO / TAR. It does not supersede `cispo` or `es-reasoning`.
+- `coroll` (2612.16393) is an active mixed-version rollout storage plug-in. Distinct from Miles / SAO / NeMo-DCR / ThunderSyncRL / TIDE. It does not supersede `miles` or `sao`.
 - `paper:rhi-web-search` (2612.14010) is a first-vs-last RSI gotcha on web-search harnesses. Complements `paper:harness-elicitation-expansion`. It does not retarget `omp2-harness`, `neohorse-1`, or `searchevo`.
 
 

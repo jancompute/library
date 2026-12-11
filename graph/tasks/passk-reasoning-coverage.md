@@ -12,6 +12,7 @@ current_sota:
     value: "ES beats GRPO on Pass@16/@32 while still lifting Pass@1 over base; ES then GRPO keeps most of GRPO Pass@1 and the best Hard Pass@32"
     notes: "ES-reasoning (2608.27351). CISPO remains the Pass@1 dense RLVR default on task:math-code-rl-dense. GRPO stays retired."
 methods:
+  - method:cair
   - method:team-grpo
   - method:roam-grpo
   - method:es-reasoning
@@ -21,6 +22,8 @@ methods:
   - method:datpo
   - method:dart-es
 redirects:
+  - when: "intra-group consensus reward plus extrinsic outcome (CaIR; not ES-reasoning / not ExpDis / not ROAM-GRPO)"
+    to: "method:cair"
   - when: "group-dependent coverage rewards / Team-GRPO (not ES-reasoning)"
     to: "method:team-grpo"
   - when: "routed off-mode GRPO diversity (ROAM-GRPO; not ES-reasoning)"
@@ -28,7 +31,7 @@ redirects:
   - when: "pass@1 vs pass@k no-free-lunch under RLVR"
     to: "paper:rlvr-no-free-lunch"
 
-last_reviewed: '2026-11-20'
+last_reviewed: '2026-12-11'
 tags:
   - post-training
   - rl-alignment
@@ -48,6 +51,7 @@ Post-train a dense reasoner on verifiable math/code rewards when repeated-sampli
 
 ## SOTA Recommendation (as of 2026-09-09)
 
+- **Related intra-group consensus plus outcome reward (not this Pass@K default)**: `method:cair` (`arXiv:2612.16560`) on `task:math-code-rl-dense`. AIME2025 Qwen3-8B Pass@256 81.6 vs GRPO 67.8 / DAPO 77.4. Code shi-rq/CaIR. Distinct from ES-reasoning / ExpDis / ROAM-GRPO. Does not replace ES-reasoning.
 - **Optional group-dependent GRPO (not this Pass@K default)**: `method:team-grpo` (`arXiv:2611.02404`) on `task:math-code-rl-dense`. Does not replace ES-reasoning.
 - **Optional routed off-mode GRPO diversity (not this Pass@K default)**: `method:roam-grpo` (`arXiv:2611.25926`). pass@16 +4.7%; embedding cosine distance 1.5–2× on MATH lvl5. No public code. Mention on `task:math-code-rl-dense`. Distinct from Team-GRPO / DART-ES / DATPO. Does not replace ES-reasoning.
 - **Primary Method (Pass@K / coverage / no-backward)**: **ES-reasoning** (`method:es-reasoning`, `paper:es-reasoning` `arXiv:2608.27351`). Unchanged.

@@ -377,6 +377,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when curriculum RL for a discrete diffusion LM (canvas anneal) → `method:canvasanneal`
   - do not use when aligning text-to-image diffusion or flow models with rewards → `method:diffusion-opsd`
 - **Redirects**:
+  - when AR→blockwise semi-continuous DLM conversion (SC-dLLM; not SemiCat from-scratch / not Lafa flow) → `method:sc-dllm`
   - when GRPO unmask/retain/remask policy on a frozen dLLM (ReMaRL; not continuous pretrain) → `method:remar`
   - when temporal self-conditioning inside a frozen masked dLLM (TDLM; not continuous pretrain) → `method:tdlm`
   - when pure self-conditioning continuous DLM (LAW) → `method:law`
@@ -405,6 +406,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when discrete DLM curriculum RL with a teacher canvas → `method:canvasanneal`
   - do not use when lossless multi-token AR serving → `method:uno`
 - **Redirects**:
+  - when AR→blockwise semi-continuous DLM conversion (SC-dLLM; not A2D / not JustOPD / not Lafa) → `method:sc-dllm`
   - when resolution-lifted policy optimization / shared completion-fiber potential (ReLPO; not ForkGRPO / not A2D / not JustOPD) → `method:relpo`
   - when insert/delete Levenshtein post-train on a masked dLLM (not lookahead-edit LED / not AR-delta recycle) → `method:levenshtein-edit-dlm`
   - when GRPO unmask/retain/remask policy on a frozen dLLM (ReMaRL; not AR-delta recycle / not TDLM / not ForkGRPO) → `method:remar`
@@ -464,6 +466,8 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when flow-model RL via proximal velocity matching (~100 updates vs Flow-GRPO ~4k) → `method:mend`
   - do not use when signed advantages + Lagrange velocity-drift budget for flow RL (SIFR) → `method:sifr`
 - **Redirects**:
+  - when flow post-train as representation distribution matching (FlowRDM; not DiffusionOPSD default / not DiffusionART) → `method:flowrdm`
+  - when calibrated reward-extrapolation multi-teacher OPD of flow-matching (CARE-OPD-flow; not prefix-replay CARE-OPD / not DiffusionOPSD default) → `method:care-opd-flow`
   - when weight-free dominance-volume multi-reward on a DiffusionNFT host (Harmony; not DiffusionOPSD default) → `method:harmony`
   - when online few-step diffusion RL via positive/negative distribution matching (DiffusionPOND; not FewStepRL host port / not DiffusionOPSD default) → `method:diffusionpond`
   - when on-policy endpoint-distillation of remaining velocity from frozen full rollouts (VaRL; not DiffusionOPSD default / not SERF) → `method:varl`
@@ -814,6 +818,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when structural credit split for tool-call vs natural-language-summary tokens, not async stragglers → `task:tool-agent-segment-credit`
   - do not use when CEM-style critic-free RFT from replay when group rollouts are impractical (stateful sandboxes) → `method:ftw`
 - **Redirects**:
+  - when dense BF16 anchor plus sparse consecutive-step deltas (CoRoll; not async stragglers / not NeMo-DCR) → `method:coroll`
   - when sampler-side transport KL / HCT (Transport KL; not async stragglers / not TRACE / not Grace) → `method:transport-kl`
   - when BCE critic + proximal value smoothing (PAC; not async stragglers / not Actor-then-Critic) → `method:proximal-actor-critic`
   - when off-policy hindsight distillation of teacher GRPO traces (OPHD; not async stragglers / not live reverse-KL OPD) → `method:ophd`
@@ -1210,6 +1215,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when on-policy parameter update direction SFT (OPSFT), not Pass@1 RLVR → `method:opsft`
   - do not use when adaptive ground-truth rationale scaffolding for sparse-reward RLVR → `method:rgpo`
 - **Redirects**:
+  - when intra-group consensus reward plus extrinsic outcome (CaIR; not Pass@1 CISPO / not ExpDis / not ROAM-GRPO) → `method:cair`
   - when gradient-norm spike rewrite/filter at the data source (Content Clipping; not Pass@1 CISPO / not ARG / not AGN) → `method:content-clipping`
   - when stop until both outcomes + predictable baseline (stopped-sum; not Pass@1 CISPO / not NGU / not ThinkPrior) → `method:stopped-sum`
   - when variance-aware GSPO sequence clip from group reward std (VA-SPO; not Pass@1 CISPO / not GAPO / not skipped VASPO) → `method:va-spo`
@@ -1423,6 +1429,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when lexicographic priority multi-objective OPD from reward-specialist teachers (not scalarized multi-reward RL) → `method:lmopd`
   - do not use when preference-conditioned per-objective LoRA GRPO (LambdaMix; not density aggregation) → `method:lambdamix`
 - **Redirects**:
+  - when calibrated reward-extrapolation multi-teacher OPD of flow-matching (CARE-OPD-flow; not Pearson/density aggregation / not prefix-replay CARE-OPD) → `method:care-opd-flow`
   - when weight-free dominance-volume multi-reward RL (Harmony; not Pearson/density aggregation) → `method:harmony`
   - when partial-order likelihood over Pareto rankings (POLPO; not Pearson aggregation) → `method:polpo`
   - when two-stage OT baseline + budget-neutral token credit (TACE) → `method:tace`
@@ -1623,6 +1630,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when difficulty-aware reweighting + targeted replay on an ES trainer → `method:dart-es`
   - do not use when routed off-mode GRPO diversity (ROAM-GRPO; not ES-reasoning) → `method:roam-grpo`
 - **Redirects**:
+  - when intra-group consensus reward plus extrinsic outcome (CaIR; not ES-reasoning / not ExpDis / not ROAM-GRPO) → `method:cair`
   - when group-dependent coverage rewards / Team-GRPO (not ES-reasoning) → `method:team-grpo`
   - when routed off-mode GRPO diversity (ROAM-GRPO; not ES-reasoning) → `method:roam-grpo`
   - when pass@1 vs pass@k no-free-lunch under RLVR → `paper:rlvr-no-free-lunch`
@@ -1918,6 +1926,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when parameter-prior MOPD (experts as trainable mixing coefficients; P2-MOPD) → `method:p2-mopd`
 - **Redirects**:
   - when safety-preserving token mask on OPD (SP-OPD; not OPD default / not OPSA) → `method:sp-opd`
+  - when calibrated reward-extrapolation multi-teacher OPD of flow-matching (CARE-OPD-flow; not prefix-replay CARE-OPD / not CARE-PO / not Open-MOPD default) → `method:care-opd-flow`
   - when off-policy hindsight distillation of teacher GRPO traces (OPHD; not live reverse-KL OPD / not Rollout Reuse / not CARE-OPD) → `method:ophd`
   - when K-way restricted FKL + windowed rollouts / lagged sync (DWC; not Flash-OPD / not SH-OPD / not Sparse Teacher Support / not ResOPD) → `method:dwc`
   - when routing-preserving IS for MOPD (VISTA-MOPD; not gold-solution VISTA / not Open-MOPD default / not MOPD-Router) → `method:vista-mopd`
@@ -2685,6 +2694,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when cancellation-aware off-policy response mask (absolute token log-ratios) → `method:carm`
   - do not use when graph IR + runtime for RLM PPO/GRPO pipelines (RPEG; not the production engine) → `method:rpeg`
 - **Redirects**:
+  - when dense BF16 anchor plus sparse consecutive-step deltas (CoRoll; not Miles default / not NeMo-DCR) → `method:coroll`
   - when acceptance-aligned diffusion streaming / in-model speculative RLVR (DStreamer; not Miles / not Uno / not S3R / not NgramRL) → `method:dstreamer`
   - when colocated on-policy GPU reclaim (TIDE; not Miles / not ThunderSyncRL) → `method:tide`
   - when LoRA sync via compressed gradient + local optimizer replay (HiLo/Spar; not NeMo-DCR delta ship) → `method:hilo-lora-sync`

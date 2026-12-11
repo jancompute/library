@@ -7,6 +7,9 @@ status: active
 sota_for: []
 supersedes: []
 do_not_use_for:
+  - when: 'calibrated reward-extrapolation multi-teacher OPD of flow-matching (CARE-OPD-flow; not prefix-replay CARE-OPD / not CARE-PO)'
+    reason: 'This slug is prefix-replay agent OPD; flow extrapolation is method:care-opd-flow. MUST NOT reuse this slug.'
+    use_instead: method:care-opd-flow
   - when: 'adaptive OPD / prefix replay of teacher histories (AdaOPD; not CARE-OPD student-prefix replay)'
     reason: 'CARE-OPD completes student prefixes from replay; AdaOPD samples teacher histories with adaptive q_a'
     use_instead: method:adaopd
@@ -33,7 +36,7 @@ do_not_use_for:
     use_instead: method:canopy
 assumptions:
   - 'Student prefixes stored in a replay buffer; a teacher completes them; confidence gating plus hindsight-return allocation. SWE-bench Verified vs async online OPD. Distinct from SWE-OPD / PivotOPD / State-OPD / ECOD / method:care-po. No public GitHub as of 2026-11-26.'
-last_reviewed: '2026-12-02'
+last_reviewed: '2026-12-11'
 papers:
 - paper:adaopd
 - paper:care-opd
@@ -65,7 +68,7 @@ CARE-OPD keeps the OPD student update but drops live teacher rollouts. The stude
 - Agentic coding / long-horizon OPD where teacher rollouts dominate wall-clock and you can replay student prefixes.
 
 ## When NOT to Use
-Matching default remains `method:opd`. Cached-teacher SWE distill remains `method:swe-opd`. Pivotal-mistake multi-turn OPD remains `method:pivotopd`. Tool-budget RL remains `method:care-po`. Coverage default remains `method:canopy`.
+Matching default remains `method:opd`. Cached-teacher SWE distill remains `method:swe-opd`. Pivotal-mistake multi-turn OPD remains `method:pivotopd`. Tool-budget RL remains `method:care-po`. Coverage default remains `method:canopy`. Flow-matching reward-extrapolation OPD remains `method:care-opd-flow`.
 
 ## Relation to Existing SOTA
 Active plug-in (`sota_for: []`) on `task:student-distillation` with a mention on `task:outcome-only-long-horizon-agent-rl`. Distinct from SWE-OPD / PivotOPD / State-OPD / ECOD / CARE-PO. Does **not** replace OPD, Open-MOPD, or CANOPY.
@@ -73,4 +76,4 @@ Active plug-in (`sota_for: []`) on `task:student-distillation` with a mention on
 ## Gotchas & Failure Modes
 - No public GitHub as of 2026-11-26.
 - Prefix replay assumes the teacher can complete a student-seeded prefix; weak prefix coverage collapses to ordinary OPD cost.
-- Do not confuse with `method:care-po` (tool-call budget).
+- Do not confuse with `method:care-po` (tool-call budget) or `method:care-opd-flow` (flow reward-extrapolation).

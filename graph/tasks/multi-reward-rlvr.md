@@ -12,6 +12,8 @@ out_of_scope:
   - "Cancellation-aware off-policy sequence masking (CARM)"
   - "Outcome-only long-horizon agent RL (CANOPY)"
 redirects:
+  - when: "calibrated reward-extrapolation multi-teacher OPD of flow-matching (CARE-OPD-flow; not Pearson/density aggregation / not prefix-replay CARE-OPD)"
+    to: "method:care-opd-flow"
   - when: "weight-free dominance-volume multi-reward RL (Harmony; not Pearson/density aggregation)"
     to: "method:harmony"
   - when: "partial-order likelihood over Pareto rankings (POLPO; not Pearson aggregation)"
@@ -58,6 +60,7 @@ current_sota:
     value: "up to 26% fewer steps (tool format) / 65% fewer steps (math length); competitive final score"
     notes: "DARA (2610.00574). Inverse-sqrt density on advantage energy. Dual-active with CorrGRPO. GDPO is prior art, not a library node. Does not replace CISPO."
 methods:
+  - method:care-opd-flow
   - method:harmony
   - method:polpo
   - method:lambdamix
@@ -75,7 +78,7 @@ methods:
   - method:dr-grpo
   - method:carm
   - method:lmopd
-last_reviewed: '2026-12-09'
+last_reviewed: '2026-12-11'
 tags:
   - post-training
   - rl-alignment
@@ -97,6 +100,7 @@ This is **not** single-reward CISPO, not SAPO, and not CARM's off-policy sequenc
 - **Evaluation Pitfalls**: Do not treat a CISPO Pass@1 number as this task. GDPO is prior art in both papers and is **not** a library method. CorrGRPO and DARA have **no head-to-head**; they fix different residuals (Pearson scale vs active-group density).
 
 ## SOTA Recommendation (as of 2026-10-02)
+- **Related calibrated reward-extrapolation flow OPD (not this Pearson/density hop; not prefix-replay CARE-OPD)**: `method:care-opd-flow` (`arXiv:2612.16783`) on `task:posttrain-diffusion`. SD3.5-M LoRA r=32 dense Pick / OCR / GenEval 23.70 / 95.09 / 97.00 vs teachers 23.70 / 93.77 / 95.08. MUST NOT reuse slug `care-opd`. Distinct from Harmony / LMOPD / CorrGRPO / DARA. Does not replace CorrGRPO / DARA.
 - **Optional weight-free dominance volume (not this Pearson/density hop)**: `method:harmony` (`arXiv:2612.11922`). Never scalarizes; trains to enlarge dominance volume. SD3.5-M DiffusionNFT PickScore 23.83 / ImageReward 1.41 vs CorrGRPO-norm 22.64 / 1.19; weakest-reward 0.93 vs 0.72/0.67; Safe RLHF most helpful 75.3%; over-refusal 1.2% vs weighted 60.0% / CorrGRPO 98.4%. Mention on `task:posttrain-diffusion`. Code announced ma-xu/Harmony. Distinct from CorrGRPO / DARA / POLPO / LambdaMix. Does not replace CorrGRPO / DARA.
 - **Optional Pareto listwise likelihood (not this Pearson/density hop)**: `method:polpo` (`arXiv:2611.19064`). Maximizes probability of rankings consistent with Pareto dominance across verifiers. Distinct from `method:gpdpo`. No public code. Does not replace CorrGRPO / DARA.
 - **Primary (correlation / scale, this task only)**: **CorrGRPO** (`method:corrgrpo`, `paper:corrgrpo` `arXiv:2609.36820`). Keep the centered total reward; replace covariance-sum std with Pearson-correlation-sum. Status `active`. Dual-active with DARA.

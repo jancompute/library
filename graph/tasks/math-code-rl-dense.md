@@ -19,6 +19,8 @@ out_of_scope:
   - "Cancellation-aware off-policy sequence masking (CARM)"
   - "MCMC projection sampling then ordinary SFT (Sampling SFT)"
 redirects:
+  - when: "intra-group consensus reward plus extrinsic outcome (CaIR; not Pass@1 CISPO / not ExpDis / not ROAM-GRPO)"
+    to: "method:cair"
   - when: "gradient-norm spike rewrite/filter at the data source (Content Clipping; not Pass@1 CISPO / not ARG / not AGN)"
     to: "method:content-clipping"
   - when: "stop until both outcomes + predictable baseline (stopped-sum; not Pass@1 CISPO / not NGU / not ThinkPrior)"
@@ -259,6 +261,7 @@ current_sota:
     value: "Default SOTA for Dense RL"
     notes: "CISPO via MiniMax-M1 (2506.13585) + ScaleRL (2510.13786)."
 methods:
+  - method:cair
   - method:content-clipping
   - method:stopped-sum
   - method:va-spo
@@ -378,7 +381,7 @@ methods:
   - method:mesh-learning
   - method:opsft
   - method:rgpo
-last_reviewed: '2026-12-10'
+last_reviewed: '2026-12-11'
 tags:
   - post-training
   - reasoning
@@ -394,6 +397,7 @@ Training dense language models to generate long chains of thought (CoT) and veri
 
 ## SOTA Recommendation (as of 2026-09-09)
 
+- **Optional intra-group consensus plus outcome reward (not Pass@1 CISPO)**: `method:cair` (`arXiv:2612.16560`). \(r_{\mathrm{in}}=(N-|C_p|)/(N-1)\); \(r=r_{\mathrm{ex}}(1+\beta r_{\mathrm{in}})\). AIME2025 Qwen3-8B Pass@1 42.2 vs GRPO 36.5 / DAPO 41.3, Pass@256 81.6 vs 67.8 / 77.4. Mention on `task:passk-reasoning-coverage`. Code shi-rq/CaIR. Distinct from CISPO / ExpDis / ROAM-GRPO. Does not replace CISPO or ES-reasoning.
 - **Optional data-source spike rewrite/filter (not Pass@1 CISPO)**: `method:content-clipping` (`arXiv:2612.12169`). Qwen3.5-9B GRPO AIME24 64.6→82.3 / AIME25 56.0→78.7; Omega +7.9; SFT 95th-pct grad-norm −22.6%, downstream 45.8→47.4. Mention on `task:instruct-sft-alignment`. Distinct from CISPO / ARG / AGN. No public code. Does not replace CISPO.
 - **Optional stop-until-both-outcomes sampler (not Pass@1 CISPO)**: `method:stopped-sum` (`arXiv:2612.14065`). Stop until both outcomes plus a predictable baseline. Qwen2.5-Math-1.5B LoRA MATH500 hard 30k-cap 0.463 vs GRPO 0.382; uncapped +5.7 [+4.8,+6.7]; MATH L3–5 0.434 vs GRPO 0.373 vs RA 0.339. Of 8.8 pp, 5.5 is the baseline and 3.3 is stopping. Distinct from NGU / ThinkPrior / C-GRPO. No public code. Does not replace CISPO.
 - **Related variance-aware GSPO sequence clip (not Pass@1 CISPO)**: `method:va-spo` (`arXiv:2612.14253`) on `task:math-code-rl-moe`. Qwen3-1.7B/8B text 45.5/60.7 vs DAPO 44.6/59.5 / GSPO 44.4/59.7. Distinct from GAPO / skipped VASPO 2610.20516. Code shufangxun/vaspo. Does not replace CISPO or SAPO.

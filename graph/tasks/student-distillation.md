@@ -7,6 +7,8 @@ summary: "Distilling reasoning and conversational capabilities from multi-hundre
 redirects:
   - when: "safety-preserving token mask on OPD (SP-OPD; not OPD default / not OPSA)"
     to: "method:sp-opd"
+  - when: "calibrated reward-extrapolation multi-teacher OPD of flow-matching (CARE-OPD-flow; not prefix-replay CARE-OPD / not CARE-PO / not Open-MOPD default)"
+    to: "method:care-opd-flow"
   - when: "off-policy hindsight distillation of teacher GRPO traces (OPHD; not live reverse-KL OPD / not Rollout Reuse / not CARE-OPD)"
     to: "method:ophd"
   - when: "K-way restricted FKL + windowed rollouts / lagged sync (DWC; not Flash-OPD / not SH-OPD / not Sparse Teacher Support / not ResOPD)"
@@ -313,6 +315,7 @@ current_sota:
     value: "83.4% headroom recovery in a single deployable student"
     notes: "Open-MOPD (2608.19098) fixes multi-teacher imbalance with token-share balancing and gap-aware dynamic budgeting."
 methods:
+  - method:care-opd-flow
   - method:sp-opd
   - method:ophd
   - method:dwc
@@ -464,7 +467,7 @@ methods:
   - method:lmopd
   - method:latent-mopd
   - method:rp-opd
-last_reviewed: '2026-12-09'
+last_reviewed: '2026-12-11'
 tags:
   - post-training
   - distillation
@@ -479,6 +482,7 @@ Training small local students (1B–8B) from large teacher models (70B–405B) w
 
 ## SOTA Recommendation (as of 2026-09-09)
 
+- **Related calibrated reward-extrapolation flow OPD (not this matching default; not prefix-replay CARE-OPD)**: `method:care-opd-flow` (`arXiv:2612.16783`) on `task:posttrain-diffusion`. SD3.5-M LoRA r=32 dense Pick / OCR / GenEval 23.70 / 95.09 / 97.00 in 4.1h vs teachers 23.70 / 93.77 / 95.08. MUST NOT reuse slug `care-opd`. GitHub tankuccino/CARE-OPD 404. Distinct from CARE-OPD prefix-replay / LMOPD / Open-MOPD. Does not replace OPD or Open-MOPD.
 - **Optional safety-preserving token mask (not this matching default)**: `method:sp-opd` (`arXiv:2612.12969`). Gradient-guided keep-mask of OPD KL terms that conflict with a safety reference. Qwen3-1.7B Biology SDFT 80.00/17.57 → 76.00/7.99; Chem 64.89/13.10 → 61.93/6.07; Physics 67.50/22.04 → 67.50/8.63; ToolAlpaca OPD(RL) 54.64/43.45 → 53.61/36.42. Complements `paper:opd-safety-backdoor` / `paper:native-safety-opd`. Distinct from OPD / OPSA / EOPSA (not a library node). No public code. Does not replace OPD.
 - **Optional off-policy hindsight distillation of teacher GRPO traces (not this matching default)**: `method:ophd` (`arXiv:2612.08251`). Teacher GRPO; student replays teacher batches with IS and look-ahead frozen scores. Qwen3-8B thinking-mode mixed-domain MOPHD (D) 38.9% vs GRPO 35.7 / MOPD 36.9 / OPD 35.8 at 1.15× vs 1.99–2.01× step time. OPHD (V+D) ATC 29.9→38.4 (+8.5). IF MOPHD 44.6 vs GRPO 40.2. Distinct from OPD / Rollout Reuse / SRD / CARE-OPD. No public code. Mentions on `task:math-code-rl-dense` / `task:outcome-only-long-horizon-agent-rl` / `task:agentic-async-rl`. Does not replace OPD.
 - **Optional style-gap OPD/SFT mix for medical VLMs (not this matching default; not prefix-replay AdaOPD)**: `method:adaopd-style-gap` (`arXiv:2612.02892`). Language-style gap 3.05 nats/token; vanilla OPD collapses. MIMIC-CXR 1/RadCliQ 0.931 vs OPD 0.726. Distinct slug from `method:adaopd` (`arXiv:2612.00078`). Code announced JornyWan/AdaOPD. Does not replace OPD or prefix-replay AdaOPD.

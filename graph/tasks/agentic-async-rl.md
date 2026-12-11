@@ -22,6 +22,8 @@ out_of_scope:
   - "Category-aware SWE expert RL (Category-Aware SWE Experts)"
   - "Structural tool vs summary credit under GRPO (SLCA-GRPO)"
 redirects:
+  - when: "dense BF16 anchor plus sparse consecutive-step deltas (CoRoll; not async stragglers / not NeMo-DCR)"
+    to: "method:coroll"
   - when: "sampler-side transport KL / HCT (Transport KL; not async stragglers / not TRACE / not Grace)"
     to: "method:transport-kl"
   - when: "BCE critic + proximal value smoothing (PAC; not async stragglers / not Actor-then-Critic)"
@@ -134,6 +136,7 @@ current_sota:
     value: "Default SOTA for agentic async RL"
     notes: "SAO (2607.07508) decouples environment tool execution from policy optimization with importance-corrected replay buffers."
 methods:
+  - method:coroll
   - method:transport-kl
   - method:proximal-actor-critic
   - method:ophd
@@ -189,7 +192,7 @@ methods:
   - method:pact
   - method:slca-grpo
   - method:ftw
-last_reviewed: '2026-12-08'
+last_reviewed: '2026-12-11'
 tags:
   - post-training
   - agentic
@@ -206,6 +209,7 @@ This is **policy training**. Building a software-engineering agent loop is `task
 
 ## SOTA Recommendation (as of 2026-09-08)
 
+- **Related dense BF16 anchor plus sparse consecutive-step deltas (not this async default)**: `method:coroll` (`arXiv:2612.16393`) on `task:frontier-rl-posttrain-stack`. Consecutive 0.32–0.43% of BF16 bytes; up to 2.90× vs Laminar. Distinct from NeMo-DCR / ThunderSyncRL / TIDE. No public code. Does not replace SAO or Miles.
 - **Related sampler-side transport KL (not this async default)**: `method:transport-kl` (`arXiv:2612.08976`) on `task:fp4-rl-train-rollout-alignment`. HCT 43.37/52.69 vs No KL +2.51/+1.43. Distinct from TRACE / Grace / Gumbel. No public code. Does not replace SAO or TRACE / TRIAGE.
 - **Related BCE critic + proximal value smoothing (not this async default)**: `method:proximal-actor-critic` (`arXiv:2612.10857`) on `task:token-level-critic-rl`. MUST NOT reuse slug `pact`. Qwen3-8B SearchGym 3.7× sample / 2.4× wall vs GRPO. Distinct from BPCO / PACT. No public code. Does not replace SAO.
 - **Related off-policy hindsight distill (not this async default)**: `method:ophd` (`arXiv:2612.08251`) on `task:student-distillation`. Qwen3-8B MOPHD (D) 38.9 vs GRPO 35.7. Distinct from OPD / Rollout Reuse. No public code. Does not replace SAO or OPD.

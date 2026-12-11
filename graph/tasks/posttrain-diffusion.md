@@ -18,6 +18,8 @@ current_sota:
     value: "Outperforms Flow-GRPO, Flow-OPD, and DiffusionNFT without external task-specific teachers"
     notes: "Self-OPD (2608.26872) provides teacher-free per-step pull-push distillation for flow matching multi-objective alignment."
 methods:
+  - method:flowrdm
+  - method:care-opd-flow
   - method:harmony
   - method:diffusionpond
   - method:varl
@@ -46,6 +48,10 @@ methods:
   - method:rewardverse
   - method:a2d
 redirects:
+  - when: "flow post-train as representation distribution matching (FlowRDM; not DiffusionOPSD default / not DiffusionART)"
+    to: "method:flowrdm"
+  - when: "calibrated reward-extrapolation multi-teacher OPD of flow-matching (CARE-OPD-flow; not prefix-replay CARE-OPD / not DiffusionOPSD default)"
+    to: "method:care-opd-flow"
   - when: "weight-free dominance-volume multi-reward on a DiffusionNFT host (Harmony; not DiffusionOPSD default)"
     to: "method:harmony"
   - when: "online few-step diffusion RL via positive/negative distribution matching (DiffusionPOND; not FewStepRL host port / not DiffusionOPSD default)"
@@ -98,7 +104,7 @@ redirects:
     to: "method:forkgrpo"
   - when: "signed advantages + Lagrange velocity-drift budget for flow RL (SIFR)"
     to: "method:sifr"
-last_reviewed: '2026-12-09'
+last_reviewed: '2026-12-11'
 tags:
   - diffusion
   - post-training
@@ -112,6 +118,8 @@ tags:
 Aligning generative diffusion and flow models with downstream reward functions (aesthetic quality, text-image alignment, human preference ratings). Endpoint rewards create a structural mismatch because feedback is only observed on decoded final images, while the model operates across multi-step denoising trajectories.
 
 ## SOTA Recommendation (as of 2026-09-14)
+- **Optional representation distribution matching (not this first hop)**: `method:flowrdm` (`arXiv:2612.16508`). SD3.5-M total reward 2.014→3.215 vs DiffusionART 3.100 / DiffusionNFT 3.121; FLUX.1-dev 3.198 vs 3.106 / 2.995. Code vita-epfl/FlowRDM. Distinct from DiffusionOPSD / Self-OPD / DiffusionART / MEND / DiffusionPOND. Does not replace DiffusionOPSD or Self-OPD.
+- **Optional calibrated reward-extrapolation flow OPD (not this first hop; not prefix-replay CARE-OPD)**: `method:care-opd-flow` (`arXiv:2612.16783`). SD3.5-M LoRA r=32 dense Pick / OCR / GenEval 23.70 / 95.09 / 97.00 in 4.1h vs teachers 23.70 / 93.77 / 95.08. MUST NOT reuse slug `care-opd`. GitHub tankuccino/CARE-OPD 404. Distinct from CARE-OPD prefix-replay / LMOPD / Open-MOPD / DiffusionOPSD / PrefixOPD / Harmony. Does not replace DiffusionOPSD or Open-MOPD.
 - **Related weight-free multi-reward (not this first hop)**: `method:harmony` (`arXiv:2612.11922`) on `task:multi-reward-rlvr`. SD3.5-M DiffusionNFT PickScore 23.83 / ImageReward 1.41 vs CorrGRPO-norm 22.64 / 1.19. Code announced ma-xu/Harmony. Distinct from DiffusionOPSD / Self-OPD / DiffusionPOND. Does not replace DiffusionOPSD or Self-OPD.
 - **Optional online few-step positive/negative matching (not this first hop)**: `method:diffusionpond` (`arXiv:2612.03900`). Online distribution matching of positive vs negative few-step rollouts; no teacher, reward-gradient, or likelihood. SD3.5-M-Turbo NFE=4 leads 6/7; Wan2.1 1.3B VBench 84.25; 14B Gemini-judged +20.1% vs 4-step init / +10.9% vs 50-step base. Code Tencent-TEXCH/DiffusionPOND. Distinct from FewStepRL / DiffusionOPSD / Self-OPD / SERF / VaRL / PrefixOPD / SPM. Does not replace DiffusionOPSD or Self-OPD.
 - **Optional on-policy endpoint-distillation of remaining velocity (not this first hop)**: `method:varl` (`arXiv:2611.40610`). Frozen full rollouts teach remaining trajectory; policy update through one local denoising step. FLUX.1-dev 0.4229 HPSv2.1 and 78.58 GenEval. Distinct from DiffusionOPSD / Self-OPD / SERF / iTDM / PrefixOPD. No public code. Does not replace DiffusionOPSD or Self-OPD.
