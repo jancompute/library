@@ -5,6 +5,8 @@ title: "1-Bit / Ternary Extreme Weight Quantization"
 domain: "compression"
 summary: "Training ultra-low-bitwidth (-1, 0, 1) foundation models from scratch with native integer-addition matrix kernels."
 redirects:
+  - when: "discrete binary/ternary updates without FP master (DUET; not Sparse-BitNet default / not error-diffusion)"
+    to: "method:duet"
   - when: "error-diffusion residual buffers for binary-weight on-device training"
     to: "method:error-diffusion"
   - when: "Ising / Sigma-Delta sampling for binary-ternary on-edge training"
@@ -17,6 +19,7 @@ current_sota:
     value: "2026 BitNet SOTA line; parity with dense 2B4T baseline"
     notes: "Sparse-BitNet (2603.05168); keep 2B4T as dense cite."
 methods:
+  - method:duet
   - method:error-diffusion
   - method:sigma-delta-sampler
   - method:sparse-bitnet
@@ -27,7 +30,7 @@ methods:
   - method:bitembed
   - method:bitnet-b158
   - method:af1
-last_reviewed: '2026-10-27'
+last_reviewed: '2026-12-14'
 tags:
   - compression
   - quantization
@@ -41,6 +44,7 @@ tags:
 Training foundation models natively using ternary weights \(\{-1, 0, +1\}\), replacing expensive floating-point multiplications with integer additions.
 
 ## SOTA Recommendation (as of 2026-08-26)
+- **Optional discrete binary/ternary updates without FP master (not this native-pretrain hop)**: `method:duet` (`arXiv:2612.18371`) on `task:full-lowbit-finetune`. Qwen3-235B-A22B ternary FT 102.9 GiB/GPU vs STE 908. Distinct from Sparse-BitNet / Error-Diffusion / Sigma-Delta. GitHub HYU-VAIL/DUET README-only. Does not replace Sparse-BitNet.
 - **Native 1.58-Bit Pretrain**: **Sparse-BitNet** (`method:sparse-bitnet`, 2603.05168); keep 2B4T as dense baseline citation.
 - **Ternary Existing SOTA LLM**: **ScaleQ-1.58** (`method:scaleq-158`, 2608.01078).
 - **FP4 Hardware Train**: **Quartet-II NVFP4** (`method:quartet-ii`, 2601.22813) / **MXFP4** (`method:mxfp4-mi355x`, 2605.09825).

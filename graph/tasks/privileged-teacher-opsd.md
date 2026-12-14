@@ -5,6 +5,8 @@ title: "Privileged-Teacher On-Policy Self-Distillation"
 domain: "post-training"
 summary: "On-policy self-distillation where a same-size teacher is privileged with a gold reference solution and a deterministic outcome verifier, rather than a larger frozen teacher model."
 redirects:
+  - when: "black-box teacher locates earliest wrong step then placebo-calibrated self-teacher (MinCPSD; not gold-solution VISTA / not RC-OPD / not Air-OPD)"
+    to: "method:mincpsd"
   - when: "reasoning-induced action lock-in / reconsideration marker + action continuation (ReActOPSD; not VISTA / not ActionOPD / not PivotOPD)"
     to: "method:reactopsd"
   - when: "routing-preserving IS for MOPD (VISTA-MOPD; not gold-solution VISTA)"
@@ -103,6 +105,7 @@ current_sota:
     value: "VISTA 44.0 / 64.3 / 66.9 vs OPSD 43.4 / 63.6 / 64.8 vs GRPO 37.7 / 62.7 / 64.0"
     notes: "VISTA (2608.28306) keeps the OPSD student update and adapts the privileged teacher on verified rollouts at top-k teacher-first KL positions."
 methods:
+  - method:mincpsd
   - method:reactopsd
   - method:opsd-recentering
   - method:opse
@@ -151,7 +154,7 @@ methods:
   - method:sampling-sft
   - method:air-opd
   - method:rc-opd
-last_reviewed: '2026-12-07'
+last_reviewed: '2026-12-14'
 tags:
   - post-training
   - distillation
@@ -172,6 +175,7 @@ Train a problem-only student on its own rollouts using dense token-level targets
 
 ## SOTA Recommendation (as of 2026-09-08)
 
+- **Optional black-box first-wrong-step then placebo-calibrated self-teacher (not this gold-solution default)**: `method:mincpsd` (`arXiv:2612.17933`). Closed teacher locates the earliest wrong step; frozen student+guidance vs placebo is the self-teacher. Qwen3-4B all-fail AIME/HMMT pass@4 2→13 vs OPSD 5 / SFT collapse; 8B 6→14 vs OPSD 11; three rounds 17/20. Mention on `task:student-distillation`. Distinct from VISTA / RC-OPD / Air-OPD / OPD. Code jimmylihui/MinCPSD. Does not replace VISTA.
 - **Optional training-free residual-stream offset after privileged OPSD (not this gold-solution default)**: `method:opsd-recentering` (`arXiv:2612.04920`). Recovers full-budget accuracy; retains 58–95% of OPSD short-budget gain; hallucination −56–75% on Qwen3 1.7B/4B/8B + OLMo 3 7B. Distinct from VISTA / NSD / Steer-Teacher / TRA. No public code. Does not replace VISTA.
 - **Related zero-data synthesizer GRPO plus hinted OPSD (not this gold-solution default)**: `method:opse` (`arXiv:2612.00577`) on `task:data-free-self-evolution`. Synthesizer writes problem+hint; privileged OPSD of self-written hints. Qwen3-4B 55.7%→59.0% (1 round)→62.6% (3 rounds). Code GasolSun36/OPSE. Distinct from J-Zero / VISTA. Does not replace VISTA or J-Zero.
 - **Related time-reversal Video-LLM OPD (not this gold-solution default)**: `method:trod` (`arXiv:2612.01875`) on `task:rl-video-mllm`. Pull on matching order, push on reverse. Qwen2.5-VL-7B 47.8→51.7. Distinct from PhysOPSD / OraRL. No public code. Does not replace VISTA or OraRL.

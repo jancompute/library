@@ -11,6 +11,8 @@ out_of_scope:
   - "24GB quality LoRA in BF16/FP16 (vanilla LoRA + rsLoRA + LR sweep)"
   - "Post-training ternarization of an existing SOTA LLM (ScaleQ-1.58)"
 redirects:
+  - when: "discrete binary/ternary updates without FP master (DUET; not GradCodeS default / not Sparse-BitNet)"
+    to: "method:duet"
   - when: "block-local N:M mask discovery (BLADE; not GradCodeS default / not Quartet-II)"
     to: "method:blade"
   - when: "closed-loop teacher steering for quantized agents (SteerDistill; not GradCodeS default)"
@@ -33,7 +35,7 @@ redirects:
     to: "task:fp4-hardware-training"
   - when: "quality LoRA on 24GB without a fully quantized checkpoint constraint"
     to: "task:lora-quality-tuning"
-last_reviewed: '2026-12-09'
+last_reviewed: '2026-12-14'
 current_sota:
   - method: method:gradcodes
     as_of: "2026-09-01"
@@ -42,6 +44,7 @@ current_sota:
     value: "GradCodeS Full 41.63 vs PV-Tuning 36.92 vs QLoRA-4Merge 24.79 vs Base-4 25.85"
     notes: "GradCodeS (2608.30908). Does not replace AQLoRA-Q as 4-bit PEFT default or Quartet-II as NVFP4 hardware training."
 methods:
+  - method:duet
   - method:blade
   - method:steerdistill
   - method:sga-sparse
@@ -74,6 +77,7 @@ Fine-tune targeted transformer weights that must remain in a chosen low-bit data
 - **Evaluation Pitfalls**: Do not compare against QLoRA-16A or other mixed-precision adapters as if they were fully 4-bit. Do not treat this as native FP4 pretraining.
 
 ## SOTA Recommendation (as of 2026-09-01)
+- **Optional discrete binary/ternary updates without FP master (not this deployed-checkpoint hop)**: `method:duet` (`arXiv:2612.18371`). Transition budget then TopK. Qwen3-235B-A22B ternary FT 4×H200 102.9 GiB/GPU, 8.8× vs STE 908 / 6.8× vs ECO 703; avg 90.15 vs ECO 89.87. Mention on `task:1bit-extreme-quantization`. Distinct from GradCodeS / Sparse-BitNet / Error-Diffusion / ScaleQ-1.58. GitHub HYU-VAIL/DUET README-only. Does not replace GradCodeS.
 - **Optional block-local N:M (not this deployed-checkpoint hop)**: `method:blade` (`arXiv:2612.12170`). Matches MaskLLM 2:4 at ~26× less GPU mem / 49× fewer GPU-h (25.9 vs 1280 A100-h LLaMA-2-7B); 4:8 +2.0–3.5 pp; Qwen3-0.6B/4B / GPT-OSS-20B 4:8 MLP 78/85/92% dense thinking vs 59/81/88% one-shot. Mention on `task:fp4-hardware-training`. Pair with `paper:sparsity-24-vs-quant`. Distinct from GradCodeS / Quartet-II. No public code. Does not replace GradCodeS.
 - **Optional closed-loop agent QAT (not this deployed-checkpoint hop)**: `method:steerdistill` (`arXiv:2611.13410`). W4A16 within $1$ of BF16; $\tau^2$ vs QeRL $+1.84$ pp at $67\%$ fewer GPU-h. Code air-embodied-brain/SteerDistill. Does not replace GradCodeS.
 - **Optional SwiGLU-gate sparse FFN (not this deployed-checkpoint hop)**: `method:sga-sparse` (`arXiv:2611.11223`). $75$–$85\%$ FFN sparsity, $0.2$–$2.7$pp of dense; PTQ degrades so continued-QAT/joint-QAT; $2.5$-bit-eq matches dense $3$-bit QAT. No public code. Does not replace GradCodeS.

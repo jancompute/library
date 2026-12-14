@@ -9,6 +9,9 @@ sota_for:
 supersedes:
   - method:on-policy-distillation
 do_not_use_for:
+  - when: 'black-box teacher locates earliest wrong step then placebo-calibrated self-teacher (MinCPSD; not OPD default)'
+    reason: 'OPD remains reverse-KL matching; MinCPSD is privileged first-wrong-step self-teacher, not a matching default'
+    use_instead: method:mincpsd
   - when: 'K-way restricted FKL + windowed rollouts / lagged sync (DWC; not Flash-OPD / not SH-OPD)'
     reason: 'OPD remains reverse-KL matching; DWC is a throughput rewrite of OPD'
     use_instead: method:dwc

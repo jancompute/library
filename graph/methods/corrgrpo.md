@@ -7,6 +7,9 @@ status: active
 sota_for: []
 supersedes: []
 do_not_use_for:
+  - when: 'concave power utilities for multi-objective RL (PowerRL; not Pearson aggregation)'
+    reason: 'CorrGRPO remains Pearson aggregation; PowerRL rewrites advantages with concave power utilities'
+    use_instead: method:powerrl
   - when: 'weight-free multi-reward dominance volume (Harmony; not Pearson aggregation)'
     reason: 'CorrGRPO remains Pearson aggregation; Harmony never scalarizes and uses dominance volume'
     use_instead: method:harmony

@@ -7,6 +7,9 @@ status: active
 sota_for: []
 supersedes: []
 do_not_use_for:
+- when: 'train expected success under a distribution over test-time sampling budgets (BDRL; not CaIR)'
+  reason: 'CaIR is an intra-group consensus bonus; BDRL reweights prompts by expected success under a budget distribution'
+  use_instead: method:bdrl
 - when: 'single-turn dense math/code Pass@1 RLVR'
   reason: 'CISPO remains Pass@1; CaIR is an exploration bonus on a GRPO/DAPO host'
   use_instead: method:cispo

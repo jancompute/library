@@ -7,6 +7,9 @@ status: active
 sota_for: []
 supersedes: []
 do_not_use_for:
+    - when: 'end-to-end NVFP4/MXFP8 RL with stochastic rounding at weight-sync (not BF16+SR)'
+      reason: 'BF16+SR is train-time SR of the FP32→BF16 shadow; e2e-lowprec-rl is native NVFP4/MXFP8 with SR at every weight sync. MUST NOT reuse slug bf16-sr'
+      use_instead: method:e2e-lowprec-rl
     - when: 'unbiased fp32 to bf16 export of the served copy'
       reason: 'Fair Cast is export-time unbiased cast; BF16+SR is train-time SR of the FP32 shadow used for RL rollouts'
       use_instead: method:fair-cast

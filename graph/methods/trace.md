@@ -7,6 +7,9 @@ status: active
 sota_for: []
 supersedes: []
 do_not_use_for:
+  - when: 'end-to-end NVFP4/MXFP8 RL with stochastic rounding at weight-sync (not TRACE/TRIAGE default / not BF16+SR / not Fair Cast)'
+    reason: 'TRACE remains NVFP4 dual-active first hop; e2e-lowprec-rl is post-train released NVFP4/MXFP8 with SR at weight-sync'
+    use_instead: method:e2e-lowprec-rl
   - when: 'refresh vs reweight for lag vs engine discrepancy / leak from top-K logp (Grace; not TRACE/TRIAGE default / not DLC)'
     reason: 'TRACE remains NVFP4 dual-active; Grace is refresh vs reweight on leak from top-K logp'
     use_instead: method:grace
