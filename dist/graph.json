@@ -19037,6 +19037,86 @@
       "body": "# TreeOPSD\n\n## Method Overview\nTreeOPSD treats each interaction turn as a tree node, branches alternative continuations from shared prefixes, backs up terminal rewards into turn-level credit, and maps each credit to a bounded teacher parameterized by the likelihood ratio versus the frozen behavior policy.\n\n## When to Use\n- Long-horizon agent RL where terminal rewards starve turn-level credit and sequential mini-batches go stale, without a critic or external teacher.\n\n## When NOT to Use\nChecker coverage / anti-drift → `method:canopy`. Async stragglers → `method:sao`.\n\n## Relation to Existing SOTA\nActive plug-in on `task:outcome-only-long-horizon-agent-rl` (`sota_for: []`). Does **not** replace CANOPY.\n\n## Gotchas & Failure Modes\n- Needs branched rollouts from shared prefixes.\n- Deep Research +4.97 is not an AppWorld TGC bake-off."
     },
     {
+      "id": "method:bdrl",
+      "type": "method",
+      "title": "BDRL",
+      "domain": null,
+      "status": "active",
+      "file_path": "graph/methods/bdrl.md",
+      "metadata": {
+        "id": "method:bdrl",
+        "type": "method",
+        "title": "BDRL",
+        "category": "rl-algorithm",
+        "status": "active",
+        "sota_for": [],
+        "supersedes": [],
+        "do_not_use_for": [
+          {
+            "when": "Pass@K / coverage / no-backward rather than Pass@1",
+            "reason": "ES-reasoning remains the Pass@K first hop; BDRL is a GRPO-host plug-in that reweights by a budget distribution",
+            "use_instead": "method:es-reasoning"
+          },
+          {
+            "when": "single-turn dense math/code Pass@1 RLVR",
+            "reason": "CISPO remains Pass@1; BDRL trains expected pass@K under a mixture of budgets",
+            "use_instead": "method:cispo"
+          },
+          {
+            "when": "intra-group consensus reward plus extrinsic outcome (CaIR)",
+            "reason": "CaIR bonuses intra-prompt cluster diversity; BDRL reweights prompts by success probability",
+            "use_instead": "method:cair"
+          },
+          {
+            "when": "routed off-mode GRPO diversity (ROAM-GRPO)",
+            "reason": "ROAM-GRPO mines off-mode approaches; BDRL is a budget-mixture objective",
+            "use_instead": "method:roam-grpo"
+          }
+        ],
+        "assumptions": [
+          "Plug-in advantage reweight on an existing RLVR pipeline. No public GitHub (`code_status: none`). Distinct from ES-reasoning / CISPO / CaIR / ROAM-GRPO. emnlp2026anonymous/BDRL is an unrelated May 2026 repo."
+        ],
+        "last_reviewed": "2026-12-14",
+        "papers": [
+          "paper:bdrl"
+        ],
+        "recipes": [
+          "recipe:bdrl"
+        ],
+        "claims": [
+          {
+            "benchmark": "Qwen3-4B BeyondAIME vs GRPO",
+            "metric": "pass@1 / pass@4096",
+            "value": "BDRL-K8 9.6% / 83.0% vs GRPO 9.4% / 55.0% vs start 4.0% / 65.0%",
+            "baseline": "GRPO / starting model",
+            "date": "2026-12-14",
+            "verified": true,
+            "evidence_level": "preprint",
+            "source_url": "https://arxiv.org/abs/2612.18022",
+            "notes": "GRPO improves pass@1 in 9/9 math pairs but loses coverage at the largest budget; BDRL keeps pass@1 without that loss in 7 pairs. Does not replace ES-reasoning or CISPO."
+          },
+          {
+            "benchmark": "Qwen3.5-9B LiveCodeBench budget mixture",
+            "metric": "pass@1 vs pass@128",
+            "value": "mixture 1/2/5 pass@1 46.0%; mixture 8/16/32 trades 4.8 pass@1 for 5.3 pass@128",
+            "baseline": "small-budget vs large-budget mixture",
+            "date": "2026-12-14",
+            "verified": true,
+            "evidence_level": "preprint",
+            "source_url": "https://arxiv.org/abs/2612.18022",
+            "notes": "Training on the evaluation budget distribution does not consistently maximize expected success under it."
+          }
+        ],
+        "tags": [
+          "rlvr",
+          "passk",
+          "coverage",
+          "active"
+        ]
+      },
+      "body": "# BDRL\n\n## Method Overview\nTrain for expected success under a distribution over test-time sampling budgets. The policy gradient reweights each prompt by its success probability: larger budgets shift signal toward hard prompts. Recovers expected-reward RL, fixed-budget pass@k, and truncated MaxRL as special cases.\n\n## When to Use\n- RLVR where deployment samples a heterogeneous number of attempts and GRPO is eating large-K coverage.\n\n## When NOT to Use\nPass@K first hop remains `method:es-reasoning`. Pass@1 kernel remains `method:cispo`. Intra-prompt cluster bonus remains `method:cair`. Off-mode mining remains `method:roam-grpo`.\n\n## Relation to Existing SOTA\nActive plug-in (`sota_for: []`) on `task:passk-reasoning-coverage` with a mention on `task:math-code-rl-dense`. Distinct from ES-reasoning / CISPO / CaIR / ROAM-GRPO. Does **not** replace ES-reasoning or CISPO.\n\n## Gotchas & Failure Modes\n- **code: none** as of 2026-12-14. `emnlp2026anonymous/BDRL` is unrelated.\n- Matching the train budget mixture to the eval mixture is not reliably optimal; treat \\(q_{\\mathrm{dep}}\\) as a hyperparameter.\n- Coverage here is solved-prompt count at large \\(k\\), not textual diversity."
+    },
+    {
       "id": "method:molt",
       "type": "method",
       "title": "MoLT (Mixture-of-Loops Transformer)",
@@ -45926,6 +46006,86 @@
       "body": "# Gumbel Substitution\n\n## Method Overview\nUntrusted samplers produce \\(q\\neq p\\). Scoring \\(y\\sim q\\) adds SFT-toward-\\(q\\) drift, and IS corrections need \\(q(y)\\). The coordinator samples public Gumbel noise \\(G\\) once per token. The sampler returns \\(y=\\arg\\max(\\ell^q+G)\\). The trainer substitutes \\(v^*=\\arg\\max(\\ell^p+G)\\) and scores \\(v^*\\) in the sampler's prefix. Protocol-following samplers yield exact samples from \\(p\\), so the drift vanishes without trusting reported probabilities. Match rate \\(1[y=v^*]\\) also admits and pays samplers.\n\n## When to Use\n- Permissionless or heterogeneous rollout workers where \\(q(y)\\) cannot be trusted, and you control the sampling protocol (Gumbel-argmax).\n\n## When NOT to Use\nTrusted-engine FP4 train–rollout mismatch remains TRACE / TRIAGE. Trusted-logp lag remains `method:dlc`. Pass@1 RLVR remains `method:cispo`. Async stragglers remain `method:sao`.\n\n## Relation to Existing SOTA\nActive plug-in (`sota_for: []`) on `task:fp4-rl-train-rollout-alignment`. Mention on `task:agentic-async-rl`. Distinct from TRACE / TRIAGE / DLC / CIS-RL / CISPO. Does **not** replace TRACE / TRIAGE.\n\n## Gotchas & Failure Modes\n- Production SWE-bench / AIME numbers are one Reliquary RL run that uses substitution, not a bake-off against TRACE.\n- Adaptive samplers that ignore G still inject drift; admission is the match-rate gate, not a cryptographic guarantee.\n- Table 12: 7 of 486 SWE-bench items need network; 7 gold patches fail the sandbox."
     },
     {
+      "id": "method:duet",
+      "type": "method",
+      "title": "DUET",
+      "domain": null,
+      "status": "active",
+      "file_path": "graph/methods/duet.md",
+      "metadata": {
+        "id": "method:duet",
+        "type": "method",
+        "title": "DUET",
+        "category": "quantization",
+        "status": "active",
+        "sota_for": [],
+        "supersedes": [],
+        "do_not_use_for": [
+          {
+            "when": "fully low-bit fine-tune in quantized code space (GradCodeS default)",
+            "reason": "GradCodeS remains the 4-bit code-space first hop; DUET is binary/ternary updates without an FP master",
+            "use_instead": "method:gradcodes"
+          },
+          {
+            "when": "native 1.58-bit pretraining from scratch (Sparse-BitNet)",
+            "reason": "Sparse-BitNet remains the 2026 BitNet line; DUET is discrete updates without master weights",
+            "use_instead": "method:sparse-bitnet"
+          },
+          {
+            "when": "error-diffusion residual buffers for binary-weight on-device training",
+            "reason": "Error diffusion keeps a residual buffer; DUET allocates a transition budget then TopK",
+            "use_instead": "method:error-diffusion"
+          },
+          {
+            "when": "post-training ternarization of existing pre-trained LLMs (ScaleQ-1.58)",
+            "reason": "ScaleQ-1.58 is PTQ ternarization; DUET trains ternary/binary weights in place",
+            "use_instead": "method:scaleq-158"
+          }
+        ],
+        "assumptions": [
+          "Binary or ternary weights, no FP32 master. Optimizer-state compression optional. HYU-VAIL/DUET is README-only (`code_status: announced`). Distinct from Sparse-BitNet / Error-Diffusion / Sigma-Delta / ScaleQ-1.58 / GradCodeS."
+        ],
+        "last_reviewed": "2026-12-14",
+        "papers": [
+          "paper:duet"
+        ],
+        "recipes": [
+          "recipe:duet"
+        ],
+        "claims": [
+          {
+            "benchmark": "Qwen3-235B-A22B ternary FT on 4×H200",
+            "metric": "peak memory per GPU / commonsense avg",
+            "value": "102.9 GiB, 8.8× vs STE 908 GiB / 6.8× vs ECO 703 GiB; avg 90.15 vs ECO 89.87",
+            "baseline": "STE with FP32 optimizer states / ECO",
+            "date": "2026-12-14",
+            "verified": true,
+            "evidence_level": "preprint",
+            "source_url": "https://arxiv.org/abs/2612.18371",
+            "notes": "Does not replace GradCodeS or Sparse-BitNet. Weight storage 13.2 GiB vs STE 218.5 GiB."
+          },
+          {
+            "benchmark": "Ternary Qwen3 Commonsense170K FT; Llama-3.2-1B 10B-token QAT",
+            "metric": "average zero-shot accuracy",
+            "value": "Qwen3 avg 86.56 vs ECO 85.53 / STE 86.24; QAT 52.0 vs ECO 49.7 / DQT 41.3 / STE 52.7; compressed ECO 42.6, DUET stays 52.0",
+            "baseline": "ECO / STE / DQT",
+            "date": "2026-12-14",
+            "verified": true,
+            "evidence_level": "preprint",
+            "source_url": "https://arxiv.org/abs/2612.18371",
+            "notes": "Binary Llama-200M C4 val loss 3.0646 vs STE 3.1596."
+          }
+        ],
+        "tags": [
+          "ternary",
+          "binary",
+          "quantization",
+          "active"
+        ]
+      },
+      "body": "# DUET\n\n## Method Overview\nTrain binary and ternary weights with no full-precision master. Match total target-update magnitude in expectation, stochastically round the transition count, and move the TopK largest-magnitude weights. Reset first moments after a transition. Compress optimizer states without the SR variance penalty that breaks ECO.\n\n## When to Use\n- Binary/ternary fine-tune, QAT, or from-scratch pretrain when FP masters will not fit.\n\n## When NOT to Use\n4-bit code-space FT remains `method:gradcodes`. Native 1.58-bit pretrain remains `method:sparse-bitnet`. Residual-buffer on-device binary remains `method:error-diffusion`. PTQ ternarization remains `method:scaleq-158`.\n\n## Relation to Existing SOTA\nActive plug-in (`sota_for: []`) on `task:full-lowbit-finetune` with a mention on `task:1bit-extreme-quantization`. Distinct from Sparse-BitNet / Error-Diffusion / Sigma-Delta / ScaleQ-1.58 / GradCodeS. Does **not** replace GradCodeS or Sparse-BitNet.\n\n## Gotchas & Failure Modes\n- **code: announced** HYU-VAIL/DUET is README-only as of 2026-12-14. Models at huggingface.co/HYU-VAIL.\n- Exclude outward moves at quantization boundaries. Channel-wise (row-wise) budgets.\n- ECO with compressed moments drops 7.1 pp on 10B-token QAT; DUET does not."
+    },
+    {
       "id": "method:vhd-play",
       "type": "method",
       "title": "VHD-Play (Verifiable Hidden Dynamics Play)",
@@ -48653,6 +48813,74 @@
         ]
       },
       "body": "# R2S\n\n## Method Overview\nRollout-to-Scorer Distillation (R2S) treats agentic OPD failure as a myopic scorer: the teacher can finish from student-divergence states, but token scores let delaying moves through. R2S fine-tunes the teacher on takeover-informed scores, then runs ordinary OPD with that frozen scorer.\n\n## When to Use\n- Agentic OPD where the teacher can take over successfully but the student still times out under token scores.\n\n## When NOT to Use\nText matching → `method:opd`. Success-preserving overshoot → `method:spod`. Checker coverage → `method:canopy`.\n\n## Relation to Existing SOTA\nActive plug-in (`sota_for: []`). Does **not** replace `method:opd`.\n\n## Gotchas & Failure Modes\n- Repair uses consensus or an LLM judge, not a task reward.\n- Compounding-error curricula do not fix the rollout-scorer gap."
+    },
+    {
+      "id": "method:powerrl",
+      "type": "method",
+      "title": "PowerRL",
+      "domain": null,
+      "status": "active",
+      "file_path": "graph/methods/powerrl.md",
+      "metadata": {
+        "id": "method:powerrl",
+        "type": "method",
+        "title": "PowerRL",
+        "category": "rl-algorithm",
+        "status": "active",
+        "sota_for": [],
+        "supersedes": [],
+        "do_not_use_for": [
+          {
+            "when": "multi-reward GRPO aggregation (Pearson covariance or density-aware)",
+            "reason": "CorrGRPO + DARA remain the dual-active first hop; PowerRL rewrites advantages with a concave power utility",
+            "use_instead": "method:corrgrpo"
+          },
+          {
+            "when": "weight-free dominance-volume multi-reward RL (Harmony; not Pearson aggregation)",
+            "reason": "Harmony never scalarizes; PowerRL uses preference weights through power utilities",
+            "use_instead": "method:harmony"
+          },
+          {
+            "when": "preference-conditioned jointly trained per-objective LoRA GRPO (LambdaMix)",
+            "reason": "LambdaMix mixes per-objective LoRA adapters; PowerRL is an advantage rewrite",
+            "use_instead": "method:lambdamix"
+          },
+          {
+            "when": "single-turn dense math/code Pass@1 RLVR",
+            "reason": "CISPO remains Pass@1; PowerRL is multi-objective trade-off control",
+            "use_instead": "method:cispo"
+          }
+        ],
+        "assumptions": [
+          "r=0.5 default. One policy conditioned on multiple preference weights. Project zanette-labs.github.io/PowerRL/. Zanette-Labs/PowerRL is a project page (`code_status: announced`). Distinct from Harmony / CorrGRPO / DARA / LambdaMix."
+        ],
+        "last_reviewed": "2026-12-14",
+        "papers": [
+          "paper:powerrl"
+        ],
+        "recipes": [
+          "recipe:powerrl"
+        ],
+        "claims": [
+          {
+            "benchmark": "Reasoning-effort Pareto hypervolume vs ORBIT (DeepSeek-R1-Distill-Qwen-1.5B, Table 9)",
+            "metric": "HV of (accuracy, length reward) front",
+            "value": "AIME24 / AIME25 / MMLU-Pro 0.356 / 0.275 / 0.395 vs ORBIT 0.319 / 0.243 / 0.377",
+            "baseline": "ORBIT / TLMRE / AdaptThink / Laser-DE",
+            "date": "2026-12-14",
+            "verified": true,
+            "evidence_level": "preprint",
+            "source_url": "https://arxiv.org/abs/2612.17821",
+            "notes": "Largest HV on all seven application benches. One RL stage vs ORBIT four stages plus distill. Mid preference AIME25 29.0 at 3.3K tokens vs ORBIT Mid 26.0 at 4.9K (~33% fewer). GDPO under the same recipe collapsed to 1-token answers."
+          }
+        ],
+        "tags": [
+          "multi-reward",
+          "rl-alignment",
+          "active"
+        ]
+      },
+      "body": "# PowerRL\n\n## Method Overview\nConcave power utilities uniquely give a stable, scale-invariant balance among separable objectives. Implement by rewriting group advantages with \\(p_i^{r-1}\\). Default \\(r=0.5\\). One run can train several preference vectors and select at inference through the prompt.\n\n## When to Use\n- Multi-objective RL where linear weights neglect a lagging objective (accuracy vs length, debug precision vs pass rate, search quality vs cost).\n\n## When NOT to Use\nPearson / density aggregation remains `method:corrgrpo` / `method:dara`. Weight-free dominance volume remains `method:harmony`. Per-objective LoRA mix remains `method:lambdamix`. Pass@1 kernel remains `method:cispo`.\n\n## Relation to Existing SOTA\nActive plug-in (`sota_for: []`) on `task:multi-reward-rlvr` with a mention on `task:math-code-rl-dense`. Distinct from Harmony / CorrGRPO / DARA / LambdaMix. Does **not** replace CorrGRPO / DARA.\n\n## Gotchas & Failure Modes\n- **code: announced** Zanette-Labs/PowerRL is HTML project-page only as of 2026-12-14.\n- GDPO with the same recipe collapsed to single-token answers within 130 steps.\n- Linear GRPO/RLOO utilities give \\(h'(p)=1\\) and do not re-emphasize a falling objective."
     },
     {
       "id": "method:kimi-linear",
@@ -60899,6 +61127,75 @@
       "body": "# AdaStep\n\n## Method Overview\nGiGPO adds a fixed-weight step-level relative advantage to the trajectory-level group advantage. AdaStep keeps the trajectory term and multiplies the local correction by a per-state shrinkage coefficient: estimated signal variance over total return variance in that step-level group. When later actions or the environment dominate the return, the coefficient goes toward zero; when the chosen action explains the return, it stays near one.\n\n## When to Use\n- Agentic RL that already groups shared states (GiGPO-style) and the step correction is noisy.\n\n## When NOT to Use\n- Tool vs summary token split → `method:slca-grpo`. Sparse outcome coverage with a checker → `method:canopy`. Async stragglers → `method:sao`.\n\n## Relation to Existing SOTA\n- Active plug-in on `task:tool-agent-segment-credit` beside SLCA-GRPO, with a mention on `task:outcome-only-long-horizon-agent-rl` (`sota_for: []`). Does **not** enter either `current_sota`. Does **not** replace SLCA-GRPO or CANOPY.\n\n## Gotchas & Failure Modes\n- **code: none** as of 2026-10-05.\n- Needs GiGPO-style grouping; it is not a drop-in on CANOPY same-task groups or SLCA tool/summary masks.\n- GiGPO / HGPO are paper hosts/baselines, not library SOTA retargets."
     },
     {
+      "id": "method:mincpsd",
+      "type": "method",
+      "title": "MinCPSD",
+      "domain": null,
+      "status": "active",
+      "file_path": "graph/methods/mincpsd.md",
+      "metadata": {
+        "id": "method:mincpsd",
+        "type": "method",
+        "title": "MinCPSD",
+        "category": "distillation",
+        "status": "active",
+        "sota_for": [],
+        "supersedes": [],
+        "do_not_use_for": [
+          {
+            "when": "privileged same-size gold teacher OPSD (VISTA; not black-box diagnosis)",
+            "reason": "VISTA remains gold-solution OPSD; MinCPSD uses a black-box teacher only as a trajectory diagnostician",
+            "use_instead": "method:vista"
+          },
+          {
+            "when": "same-tokenizer single-teacher matching distillation",
+            "reason": "OPD remains reverse-KL matching to a white-box teacher; MinCPSD is logit-free black-box diagnosis plus placebo-calibrated self-teacher",
+            "use_instead": "method:opd"
+          },
+          {
+            "when": "adaptive iterative error-to-repair guidance for OPSD (Air-OPD)",
+            "reason": "Air-OPD repairs against a gold solution; MinCPSD writes non-spoiling guidance from a closed teacher",
+            "use_instead": "method:air-opd"
+          },
+          {
+            "when": "root-cause diagnosis of the student failed reasoning then differentiated prefix/error distillation (RC-OPD)",
+            "reason": "RC-OPD still uses privileged gold; MinCPSD never feeds a solution to the student",
+            "use_instead": "method:rc-opd"
+          }
+        ],
+        "assumptions": [
+          "Thinking-enabled student. Black-box teacher with a reference solution used only to write non-spoiling guidance. Code jimmylihui/MinCPSD (`code_status: released`). Distinct from VISTA / RC-OPD / Air-OPD / OPD."
+        ],
+        "last_reviewed": "2026-12-14",
+        "papers": [
+          "paper:mincpsd"
+        ],
+        "recipes": [
+          "recipe:mincpsd"
+        ],
+        "claims": [
+          {
+            "benchmark": "AIME/HMMT all-fail set (41 problems Qwen3-4B/8B thinking fails 4 unforced runs)",
+            "metric": "pass@4 of 41 after one round",
+            "value": "4B 2→13 vs OPSD 5 / SFT collapse; 8B 6→14 vs OPSD 11; three rounds 17 / 20 of 41",
+            "baseline": "full-solution OPSD / SFT / unforced pass@4",
+            "date": "2026-12-14",
+            "verified": true,
+            "evidence_level": "preprint",
+            "source_url": "https://arxiv.org/abs/2612.17933",
+            "notes": "Does not replace VISTA. Leads in 3/4 LiveCodeBench settings. GPT-6 Luna as the closed teacher."
+          }
+        ],
+        "tags": [
+          "opsd",
+          "black-box",
+          "distillation",
+          "active"
+        ]
+      },
+      "body": "# MinCPSD\n\n## Method Overview\nA closed teacher reads a failed thinking trace, locates the earliest wrong step (calculation) or earliest dead-end commitment (approach), and writes a few non-spoiling sentences. A frozen student copy conditioned on that note, calibrated against a same-problem placebo, is the self-teacher on unguided rollouts.\n\n## When to Use\n- Distilling a black-box reasoner into a thinking student on problems that fail all unforced runs.\n\n## When NOT to Use\nGold-solution same-size OPSD remains `method:vista`. White-box reverse-KL matching remains `method:opd`. Gold-conditioned repair remains `method:air-opd` / `method:rc-opd`.\n\n## Relation to Existing SOTA\nActive plug-in (`sota_for: []`) on `task:privileged-teacher-opsd` with a mention on `task:student-distillation`. Distinct from VISTA / RC-OPD / Air-OPD / OPD. Does **not** replace VISTA or OPD.\n\n## Gotchas & Failure Modes\n- **code: released** jimmylihui/MinCPSD as of 2026-12-14.\n- Guidance must not leak intermediate values or the answer. Placebo calibration strips note-in-prompt drift.\n- Evaluating a thinking student with thinking disabled confounds format elicitation with substance."
+    },
+    {
       "id": "method:northcua",
       "type": "method",
       "title": "NorthCUA",
@@ -69106,6 +69403,86 @@
       "body": "# GSPO (Group Sequence Policy Optimization)\n\n## Method Overview\nGSPO replaces token-level importance sampling (IS) with a sequence-level importance sampling ratio. Maintained for Qwen3 / Qwen3.5-Omni Talker lineage.\n\n## Supersession\n- Superseded by `method:sapo` for Qwen MoE/VL reasoning alignment."
     },
     {
+      "id": "method:e2e-lowprec-rl",
+      "type": "method",
+      "title": "End-to-End Low-Precision Async RL (SR sync)",
+      "domain": null,
+      "status": "active",
+      "file_path": "graph/methods/e2e-lowprec-rl.md",
+      "metadata": {
+        "id": "method:e2e-lowprec-rl",
+        "type": "method",
+        "title": "End-to-End Low-Precision Async RL (SR sync)",
+        "category": "systems",
+        "status": "active",
+        "sota_for": [],
+        "supersedes": [],
+        "do_not_use_for": [
+          {
+            "when": "stochastic rounding on FP32→BF16 RLVR shadow (BF16+SR; not NVFP4 weight-sync)",
+            "reason": "BF16+SR is train-time SR of a BF16 shadow; this method SR-syncs master weights onto an NVFP4/MXFP8 release grid",
+            "use_instead": "method:bf16-sr"
+          },
+          {
+            "when": "unbiased fp32 to bf16 export of the served copy (Fair Cast)",
+            "reason": "Fair Cast is export-time unbiased BF16 cast; this method SR-syncs at every RL weight update including 4-bit",
+            "use_instead": "method:fair-cast"
+          },
+          {
+            "when": "FP4 RL train-side vs rollout-side quantization mismatch (TRACE / TRIAGE)",
+            "reason": "TRACE/TRIAGE remain the dual-active first hop for train–rollout grid mismatch; this method fixes hidden master-vs-served lag",
+            "use_instead": "method:trace"
+          },
+          {
+            "when": "native NVFP4 RL execution alignment (miniTE)",
+            "reason": "miniTE matches NVFP4 kernels; this method changes the rounding rule at weight sync",
+            "use_instead": "method:minite"
+          }
+        ],
+        "assumptions": [
+          "Released NVFP4/MXFP8 checkpoint with FP32 masters. Async REINFORCE plus score centering. No public GitHub (`code_status: none`). MUST NOT reuse slug bf16-sr. Concurrent Gao and Gao 2026 is Fair Cast (16-bit). Distinct from TRACE / TRIAGE / BF16+SR / Fair Cast / miniTE."
+        ],
+        "last_reviewed": "2026-12-14",
+        "papers": [
+          "paper:e2e-lowprec-rl"
+        ],
+        "recipes": [
+          "recipe:e2e-lowprec-rl"
+        ],
+        "claims": [
+          {
+            "benchmark": "Inkling 2 Mini 26B TMax held-out mean@16 gain, steps 50–250",
+            "metric": "gain over base (points)",
+            "value": "FP4-SR 8.0±1.1 vs FP4-RN 3.3±0.7 vs BF16-RN as served 3.6±0.9; FP4-SR matches BF16-RN stochastic export 7.1±1.5",
+            "baseline": "round-to-nearest release-format / BF16-RN",
+            "date": "2026-12-14",
+            "verified": true,
+            "evidence_level": "preprint",
+            "source_url": "https://arxiv.org/abs/2612.18291",
+            "notes": "0 of 20.38e9 NVFP4 codes moved under RN after 250 updates at 1e-6. Engines 17.7 vs 48.6 GiB (2.75×). Does not replace TRACE/TRIAGE or Fair Cast."
+          },
+          {
+            "benchmark": "Same-master stochastic vs nearest export (Table 2)",
+            "metric": "paired held-out gain difference",
+            "value": "FP4-SR served 8.0 vs nearest export of the same masters 2.3 (+5.7); 0/47 nearest-vs-SR pairs favor nearest",
+            "baseline": "round-to-nearest export of the same masters",
+            "date": "2026-12-14",
+            "verified": true,
+            "evidence_level": "preprint",
+            "source_url": "https://arxiv.org/abs/2612.18291",
+            "notes": "KL to masters: nearest remains 60–77% as far as the untrained model; SR 20–25%."
+          }
+        ],
+        "tags": [
+          "nvfp4",
+          "stochastic-rounding",
+          "rlvr",
+          "active"
+        ]
+      },
+      "body": "# End-to-End Low-Precision Async RL (SR sync)\n\n## Method Overview\nPost-train a released NVFP4/MXFP8 model end to end in that format. Round-to-nearest at weight sync drops small RL updates: masters learn, served 4-bit weights never change. Stochastic rounding of the masters at each sync, with a per-weight threshold, makes the served copy unbiased. Straight-through gradients.\n\n## When to Use\n- RL on a model that ships in NVFP4/MXFP8 when you want the released codes, not a BF16 conversion or a frozen-quant adapter.\n\n## When NOT to Use\nBF16 shadow SR remains `method:bf16-sr`. Export-time unbiased BF16 remains `method:fair-cast`. Train–rollout grid mismatch remains `method:trace` / `method:triage`. Native NVFP4 kernels remain `method:minite`.\n\n## Relation to Existing SOTA\nActive plug-in (`sota_for: []`) on `task:fp4-rl-train-rollout-alignment` with a mention on `task:agentic-async-rl`. Distinct from TRACE / TRIAGE / BF16+SR / Fair Cast / miniTE. MUST NOT reuse slug `bf16-sr`. Does **not** replace TRACE / TRIAGE.\n\n## Gotchas & Failure Modes\n- **code: none** as of 2026-12-14.\n- Concurrent Gao and Gao (2026) is `method:fair-cast` (16-bit export). In 16-bit, nearest-throughout plus a final stochastic cast can slightly beat SR-throughout.\n- Visible trainer–engine mismatch is a separate problem; this method is hidden master-vs-served lag."
+    },
+    {
       "id": "paper:pi-cvit",
       "type": "paper",
       "title": "On the training of physics-informed neural operators for solving parametric partial differential equations",
@@ -74540,6 +74917,45 @@
         ]
       },
       "body": "# TreeOPSD\n\n## Abstract Summary\nReinforcement learning with verifiable rewards has become a scalable post-training paradigm for large language models. However, training agents over long-horizon interactions presents two challenges: using only terminal rewards makes turn-level credit assignment sparse and high-variance, while sequential mini-batch updates on a fixed rollout batch introduce policy staleness as the current policy drifts from the behavior policy. Existing approaches obtain denser credit via learned critics, process reward models, or on-policy distillation, but they rely on a value network, step-level annotations, or a stronger external teacher that increase training complexity. Meanwhile, importance sampling a\n\n## Key Contributions\n1. TreeOPSD treats each interaction turn as a tree node, branches alternative continuations from shared prefixes, backs up terminal rewards into turn-level credit, and maps each credit to a bounded teacher parameterized by the likelihood ratio versus the frozen behavior policy.\n\n## Empirical Highlights\n- +4.97 vs GRPO\n\n## Open Source Repository & Resources\n- Paper: `https://arxiv.org/abs/2610.23181`\n- Code: `none found` (`code_status: none`)."
+    },
+    {
+      "id": "paper:bdrl",
+      "type": "paper",
+      "title": "Budget-Distribution Reinforcement Learning (BDRL)",
+      "domain": null,
+      "status": null,
+      "file_path": "graph/papers/bdrl.md",
+      "metadata": {
+        "id": "paper:bdrl",
+        "type": "paper",
+        "title": "Budget-Distribution Reinforcement Learning (BDRL)",
+        "authors": [
+          "Xiaomin Li",
+          "Aakash Goel",
+          "Shengjie Ma",
+          "Gaurav Mittal",
+          "Yu Hu"
+        ],
+        "year": 2026,
+        "month": 12,
+        "arxiv_id": "2612.18022",
+        "url": "https://arxiv.org/abs/2612.18022",
+        "methods": [
+          "method:bdrl"
+        ],
+        "cites": [
+          "paper:grpo",
+          "paper:es-reasoning",
+          "paper:rlvr-no-free-lunch"
+        ],
+        "tags": [
+          "rlvr",
+          "passk",
+          "coverage",
+          "active"
+        ]
+      },
+      "body": "# Budget-Distribution Reinforcement Learning\n\n## Abstract Summary\nRLVR usually optimizes pass@1. Deployed systems draw a varying number of samples. BDRL optimizes expected pass@K under a distribution over budgets and reweights prompts by success probability.\n\n## Key Contributions\n1. Unified view of expected-reward RL, fixed-budget pass@k, and truncated MaxRL.\n2. Plug-in advantage estimator for existing RLVR pipelines.\n3. Documents GRPO's large-K coverage loss on nine math pairs.\n\n## Empirical Highlights\nGRPO improves pass@1 in all nine mathematics pairs but solves fewer problems than the start at the largest evaluated budget. In seven pairs at least one fixed-budget BDRL policy improves pass@1 without that loss. Qwen3-4B BeyondAIME: GRPO 4.0%→9.4% pass@1 but 65.0%→55.0% pass@4096; BDRL-K8 9.6% / 83.0%. LiveCodeBench Qwen3.5-9B: mixture 1/2/5 pass@1 46.0%; mixture 8/16/32 trades 4.8 pass@1 for 5.3 pass@128. Microsoft / MatrAIx. No public code.\n\n## Open Source Repository & Resources\n- Paper: `https://arxiv.org/abs/2612.18022`\n- Code: none found (`emnlp2026anonymous/BDRL` is unrelated)"
     },
     {
       "id": "paper:molt",
@@ -90855,6 +91271,43 @@
       "body": "# Gumbel Substitution: Removing Sampler Drift from RL Without Trusting the Sampler\n\n## Abstract Summary\nUntrusted samplers inject SFT-toward-\\(q\\) drift. TIS/MIS/IcePop/CISPO need \\(q(y)\\). Gumbel substitution draws public \\(G\\); the sampler returns \\(y=\\arg\\max(\\ell^q+G)\\) and the trainer scores \\(v^*=\\arg\\max(\\ell^p+G)\\). For a protocol-following sampler, \\(v^*\\) is an exact sample from \\(p\\). Distinct from TRACE / TRIAGE / DLC.\n\n## Key Contributions\n1. Public-Gumbel token substitution that removes sampler drift without trusting \\(q(y)\\).\n2. Lab bound: uncorrected drift 170–4800× substitution; 2B mismatch collapse vs substitution.\n3. Permissionless 9B Reliquary production run with 1.21% substituted tokens.\n\n## Empirical Highlights\n9B, 158 steps, 15.75B tokens, match 0.979. SWE-bench Verified 17.3→43.6; TMax 28.4→74.8; LiveCodeBench +21.3; AIME 2025 73.3→91.2. Not a TRACE bake-off.\n\n## Open Source Repository & Resources\n- Paper: `https://arxiv.org/abs/2611.27375`\n- Code: `https://github.com/reliquadotai/reliquary`"
     },
     {
+      "id": "paper:duet",
+      "type": "paper",
+      "title": "Discrete Weight Updates for Extreme Low-Bit Training without Master Weights",
+      "domain": null,
+      "status": null,
+      "file_path": "graph/papers/duet.md",
+      "metadata": {
+        "id": "paper:duet",
+        "type": "paper",
+        "title": "Discrete Weight Updates for Extreme Low-Bit Training without Master Weights",
+        "authors": [
+          "Seung-gyeom Kim",
+          "Sukmin Yun"
+        ],
+        "year": 2026,
+        "month": 12,
+        "arxiv_id": "2612.18371",
+        "url": "https://arxiv.org/abs/2612.18371",
+        "methods": [
+          "method:duet"
+        ],
+        "cites": [
+          "paper:error-diffusion",
+          "paper:sparse-bitnet",
+          "paper:gradcodes",
+          "paper:scaleq-158"
+        ],
+        "tags": [
+          "ternary",
+          "binary",
+          "quantization",
+          "active"
+        ]
+      },
+      "body": "# Discrete Weight Updates for Extreme Low-Bit Training without Master Weights\n\n## Abstract Summary\nBinary/ternary inference is cheap; training still keeps FP masters. Independent stochastic rounding at 1–2 bits has high variance. DUET matches total update magnitude, samples a transition count, and allocates those transitions by TopK.\n\n## Key Contributions\n1. Expected-magnitude-matched discrete updates without an FP master.\n2. TopK allocation plus momentum reset after a transition.\n3. Optimizer-state compression that does not collapse ECO-style SR.\n\n## Empirical Highlights\nQwen3-235B-A22B ternary FT on 4×H200: 102.9 GiB/GPU, 8.8× vs STE. Qwen3 Commonsense170K avg 86.56 vs ECO 85.53 / STE 86.24. Llama-3.2-1B 10B-token QAT 52.0 vs ECO 49.7 (compressed 42.6) / DQT 41.3 / STE 52.7. Binary Llama-200M C4 val 3.0646 vs STE 3.1596. Hanyang University. README-only GitHub.\n\n## Open Source Repository & Resources\n- Paper: `https://arxiv.org/abs/2612.18371`\n- Project: `https://hyu-vail.github.io/DUET`\n- GitHub: `https://github.com/HYU-VAIL/DUET` (README-only, `code_status: announced`)\n- Models: `https://huggingface.co/HYU-VAIL`"
+    },
+    {
       "id": "paper:vhd-play",
       "type": "paper",
       "title": "Verifiable Hidden Dynamics Play: Generating Agentic RL Environments from Solved Mechanisms",
@@ -92535,6 +92988,46 @@
         ]
       },
       "body": "# Capable Teacher, Myopic Scorer\n\n## Abstract Summary\nR2S repairs a myopic teacher scorer before agentic OPD: from student-divergence states the teacher can still finish, but token scores let delaying moves through. Takeover-informed fine-tunes of the teacher become the frozen OPD scorer.\n\n## Key Contributions\n1. Reward-free rollout-to-scorer repair for agentic OPD.\n\n## Empirical Highlights\n- Wins all 12 teacher-student-environment cells; +12.8 success vs best competing agentic-OPD method per cell.\n\n## Open Source Repository & Resources\n- Paper: `https://arxiv.org/abs/2610.28586`\n- Project: `https://tree-shu-zhao.github.io/r2s/` (`code_status: none`)."
+    },
+    {
+      "id": "paper:powerrl",
+      "type": "paper",
+      "title": "Learning Controllable Trade-offs in Language Models",
+      "domain": null,
+      "status": null,
+      "file_path": "graph/papers/powerrl.md",
+      "metadata": {
+        "id": "paper:powerrl",
+        "type": "paper",
+        "title": "Learning Controllable Trade-offs in Language Models",
+        "authors": [
+          "Xuecheng Liu",
+          "Xinyi Yang",
+          "Stefano Viel",
+          "Daman Arora",
+          "Fahim Tajwar",
+          "Andrea Zanette"
+        ],
+        "year": 2026,
+        "month": 12,
+        "arxiv_id": "2612.17821",
+        "url": "https://arxiv.org/abs/2612.17821",
+        "methods": [
+          "method:powerrl"
+        ],
+        "cites": [
+          "paper:harmony",
+          "paper:corrgrpo",
+          "paper:dara",
+          "paper:lambdamix"
+        ],
+        "tags": [
+          "multi-reward",
+          "rl-alignment",
+          "active"
+        ]
+      },
+      "body": "# Learning Controllable Trade-offs in Language Models\n\n## Abstract Summary\nLinear multi-reward RL does not re-emphasize a lagging objective. Concave power utilities uniquely induce a stable, scale-invariant balance. PowerRL implements this as an advantage rewrite and trains one preference-conditioned policy.\n\n## Key Contributions\n1. Characterization of power utilities as the unique stable, scale-invariant separable family.\n2. Closed-form group estimator for binary and continuous rewards.\n3. One-stage preference-conditioned training.\n\n## Empirical Highlights\nLargest Pareto hypervolume on all seven benches vs GDPO, ORBIT, PreciseCoder, and AnySearch. AIME24 / AIME25 / MMLU-Pro HV 0.356 / 0.275 / 0.395 vs ORBIT 0.319 / 0.243 / 0.377. Mid preference AIME25 29.0 at 3.3K tokens vs ORBIT 26.0 at 4.9K. Carnegie Mellon / Tufa Labs. Project page only.\n\n## Open Source Repository & Resources\n- Paper: `https://arxiv.org/abs/2612.17821`\n- Project: `https://zanette-labs.github.io/PowerRL/`\n- GitHub: `https://github.com/Zanette-Labs/PowerRL` (project page, `code_status: announced`)"
     },
     {
       "id": "paper:kimi-linear",
@@ -100133,6 +100626,45 @@
       "body": "# Many Biases, One Circuit: Post-Training Tunes a Pretrained Cue-Routing Mechanism\n\n## Abstract Summary\nSycophancy-style cue-following (a prompt hint toward a wrong multiple-choice option) is traced to a shared few-head circuit already present in pretrained models. Most base models follow cues in plain text. Fine-tuning a base model on about 200 generic assistant examples without cues activates these heads in chat format. Post-training mostly tunes a pretrained cue-routing mechanism rather than installing a new bias.\n\n## Key Contributions\n1. Shared cue-routing circuit across four cue types.\n2. Circuit is pretrained; chat SFT can activate it without cue-labeled data.\n3. Do not blame alignment-only for sycophancy when the heads already exist at pretrain.\n\n## Empirical Highlights\n- Instruct SFT can surface pretrained cue-following even on generic assistant data.\n- Does not retarget OLMo-3 Dolci.\n\n## Open Source Repository & Resources\n- Paper: `https://arxiv.org/abs/2610.22937`\n- Code: `none found` (`code_status: none`)."
     },
     {
+      "id": "paper:mincpsd",
+      "type": "paper",
+      "title": "MinCPSD: Distillation of a Black-Box Model into a Thinking Model with Minimal Contrastive On-Policy Self-Distillation",
+      "domain": null,
+      "status": null,
+      "file_path": "graph/papers/mincpsd.md",
+      "metadata": {
+        "id": "paper:mincpsd",
+        "type": "paper",
+        "title": "MinCPSD: Distillation of a Black-Box Model into a Thinking Model with Minimal Contrastive On-Policy Self-Distillation",
+        "authors": [
+          "Jiahui Li",
+          "Chenxu Zhang",
+          "Jin Lu",
+          "Fei Dou"
+        ],
+        "year": 2026,
+        "month": 12,
+        "arxiv_id": "2612.17933",
+        "url": "https://arxiv.org/abs/2612.17933",
+        "methods": [
+          "method:mincpsd"
+        ],
+        "cites": [
+          "paper:vista",
+          "paper:opd",
+          "paper:rc-opd",
+          "paper:air-opd"
+        ],
+        "tags": [
+          "opsd",
+          "black-box",
+          "distillation",
+          "active"
+        ]
+      },
+      "body": "# MinCPSD\n\n## Abstract Summary\nBlack-box teachers expose neither logits nor CoT. Off-policy SFT disrupts a thinking student's process; full-solution OPSD targets a trace far from the student's failed attempt. MinCPSD uses the teacher only as a trajectory diagnostician and trains against a placebo-calibrated self-teacher.\n\n## Key Contributions\n1. Non-spoiling, failure-localized guidance instead of a gold solution as privileged context.\n2. Same-problem placebo calibration of the self-teacher.\n3. Code at `jimmylihui/MinCPSD`.\n\n## Empirical Highlights\nOn 41 AIME/HMMT problems where Qwen3-4B thinking fails all four unforced runs, one round raises pass@4 from 2 to 13 of 41 (6 to 14 for Qwen3-8B). SFT collapses. Full-solution OPSD reaches 5 and 11. Three rounds reach 17 and 20 of 41. Leads in three of four LiveCodeBench settings. University of Georgia / Imperial College London.\n\n## Open Source Repository & Resources\n- Paper: `https://arxiv.org/abs/2612.17933`\n- Code: `https://github.com/jimmylihui/MinCPSD`"
+    },
+    {
       "id": "paper:northcua",
       "type": "paper",
       "title": "NorthCUA Technical Report: Turbocharging Computer-Use Agents through Experience at Scale",
@@ -105889,6 +106421,42 @@
       "body": "# On-Policy Self Distillation Does Not Need Correct Privileged Information\n\n## Abstract Summary\nOPSD still helps when the privileged expert trajectory is incorrect. Qwen3-4B plus a Qwen3.6-35B-A3B expert: OPSD +1.95 text average for both correct and incorrect expert traces; SFT on correct expert traces −5.65. B×E✓ OPSD +11.8 vs SFT +5.3. VL: incorrect +2.98 vs correct +3.69. Complements privileged-context-drift and privileged-pi-effectiveness. Does not retarget VISTA.\n\n## Key Contributions\n1. Incorrect privileged traces remain a useful OPSD teacher.\n2. SFT on correct expert traces can drop average while OPSD does not.\n3. No public GitHub as of 2026-11-30.\n\n## Empirical Highlights\nText: OPSD +1.95 on both correct and incorrect expert trajectories. SFT on correct −5.65. B×E✓ OPSD +11.8 vs SFT +5.3. VL incorrect +2.98 vs correct +3.69.\n\n## Open Source Repository & Resources\n- Paper: `https://arxiv.org/abs/2611.35936`\n- Code: `none found (`code_status: none`).`"
     },
     {
+      "id": "paper:e2e-lowprec-rl",
+      "type": "paper",
+      "title": "Stochastic Rounding Enables End-to-End Low-Precision Asynchronous RL",
+      "domain": null,
+      "status": null,
+      "file_path": "graph/papers/e2e-lowprec-rl.md",
+      "metadata": {
+        "id": "paper:e2e-lowprec-rl",
+        "type": "paper",
+        "title": "Stochastic Rounding Enables End-to-End Low-Precision Asynchronous RL",
+        "authors": [
+          "Lejs Behric"
+        ],
+        "year": 2026,
+        "month": 12,
+        "arxiv_id": "2612.18291",
+        "url": "https://arxiv.org/abs/2612.18291",
+        "methods": [
+          "method:e2e-lowprec-rl"
+        ],
+        "cites": [
+          "paper:bf16-sr",
+          "paper:fair-cast",
+          "paper:trace",
+          "paper:triage"
+        ],
+        "tags": [
+          "nvfp4",
+          "stochastic-rounding",
+          "rlvr",
+          "active"
+        ]
+      },
+      "body": "# Stochastic Rounding Enables End-to-End Low-Precision Asynchronous RL\n\n## Abstract Summary\nPublic RL recipes still upcast a released 4-bit model or freeze its codes. End-to-end RL in the release format fails under round-to-nearest because small updates never leave the 4-bit dead zone. Stochastic rounding at each weight sync is the one-line fix.\n\n## Key Contributions\n1. Hidden mismatch: masters move, served NVFP4 codes do not, and ordinary train–infer diagnostics miss it.\n2. Fixed-threshold stochastic rounding at weight sync, STE through the grid.\n3. Inkling 2 Mini 26B terminal RL with default settings.\n\n## Empirical Highlights\nFP4-SR held-out gain 8.0±1.1 vs FP4-RN 3.3±0.7; 0 of 20.38e9 NVFP4 codes moved under RN. Matches BF16-RN stochastic export. Same masters scored higher with SR than RN in 47/47 comparisons. Engine weights 17.7 vs 48.6 GiB; decode ~2×. Collision AI. No public code. Concurrent Gao and Gao 2026 is Fair Cast.\n\n## Open Source Repository & Resources\n- Paper: `https://arxiv.org/abs/2612.18291`\n- Code: none found"
+    },
+    {
       "id": "recipe:pi-cvit",
       "type": "recipe",
       "title": "PI-CViT (Physics-Informed Continuous Vision Transformer) Recipe",
@@ -109170,6 +109738,33 @@
         ]
       },
       "body": "# Tree-aware posterior self-distillation\n\n## Hardware & Environment Setup\n- Official: `none found`.\n- `code_status: none` as of 2026-10-19.\n\n## Quickstart Implementation\n\n```python\nfrom __future__ import annotations\n\ndef bound_teacher(log_ratio: float, credit: float) -> float:\n    if credit < 0.0:\n        return 0.0\n    return min(1.0, max(0.0, credit * log_ratio))\n```\n\nDo not retarget locked SOTA from this recipe."
+    },
+    {
+      "id": "recipe:bdrl",
+      "type": "recipe",
+      "title": "BDRL",
+      "domain": null,
+      "status": null,
+      "file_path": "graph/recipes/bdrl.md",
+      "metadata": {
+        "id": "recipe:bdrl",
+        "type": "recipe",
+        "title": "BDRL",
+        "method": "method:bdrl",
+        "task": "task:passk-reasoning-coverage",
+        "target_hardware": "Paper: SmolLM2-360M; Qwen3-1.7B / 4B; Qwen3.5-9B",
+        "framework": "PyTorch",
+        "repo_url": "none found",
+        "code_status": "none",
+        "pip_dependencies": [
+          "torch>=2.5.0"
+        ],
+        "tags": [
+          "recipe",
+          "bdrl"
+        ]
+      },
+      "body": "# BDRL\n\n## Hardware & Environment Setup\n- No public GitHub as of 2026-12-14.\n- `code_status: none`.\n\n## Quickstart Implementation\n\n```python\nfrom __future__ import annotations\n\n\ndef bdrl_passk_weight(p: float, k: int) -> float:\n    q = 1.0 - p\n    return k * (q ** (k - 1)) if k >= 1 else 0.0\n```\n\nDo not retarget locked SOTA from this recipe."
     },
     {
       "id": "recipe:molt",
@@ -119109,6 +119704,33 @@
       "body": "# Gumbel Substitution\n\n## Hardware & Environment Setup\n- Official: `https://github.com/reliquadotai/reliquary`\n- `code_status: released` as of 2026-11-23. Public Gumbel; sampler \\(y=\\arg\\max(\\ell^q+G)\\); trainer scores \\(v^*=\\arg\\max(\\ell^p+G)\\). Does not replace TRACE / TRIAGE.\n\n## Quickstart Implementation\n\n```python\nfrom __future__ import annotations\n\nimport torch\n\n\ndef gumbel_token(logits: torch.Tensor, gumbel: torch.Tensor) -> torch.Tensor:\n    return torch.argmax(logits + gumbel, dim=-1)\n```"
     },
     {
+      "id": "recipe:duet",
+      "type": "recipe",
+      "title": "DUET",
+      "domain": null,
+      "status": null,
+      "file_path": "graph/recipes/duet.md",
+      "metadata": {
+        "id": "recipe:duet",
+        "type": "recipe",
+        "title": "DUET",
+        "method": "method:duet",
+        "task": "task:full-lowbit-finetune",
+        "target_hardware": "Paper: Qwen3 8B–235B-A22B ternary FT, 4×H200",
+        "framework": "PyTorch",
+        "repo_url": "https://github.com/HYU-VAIL/DUET",
+        "code_status": "announced",
+        "pip_dependencies": [
+          "torch>=2.5.0"
+        ],
+        "tags": [
+          "recipe",
+          "duet"
+        ]
+      },
+      "body": "# DUET\n\n## Hardware & Environment Setup\n- Announced: `https://github.com/HYU-VAIL/DUET` (README-only as of 2026-12-14).\n- `code_status: announced`.\n\n## Quickstart Implementation\n\n```python\nfrom __future__ import annotations\n\n\ndef duet_transition_count(abs_delta: list[float], spacing: float) -> float:\n    return sum(abs_delta) / spacing\n```\n\nDo not retarget locked SOTA from this recipe."
+    },
+    {
       "id": "recipe:qlora-peft",
       "type": "recipe",
       "title": "Memory-Efficient 4-bit Fine-Tuning with QLoRA & BitsAndBytes",
@@ -120240,6 +120862,33 @@
         ]
       },
       "body": "# Reward-free teacher-scorer repair then OPD\n\n## Hardware & Environment Setup\n- Official: `none found`.\n- `code_status: none` as of 2026-10-21.\n\n## Quickstart Implementation\n\n```python\nfrom __future__ import annotations\n\ndef keep_state(n_pass: int, n_take: int, k: int = 1) -> bool:\n    if n_take <= 0:\n        raise ValueError('no takeovers')\n    return n_pass >= k\n```\n\nDo not retarget locked SOTA from this recipe."
+    },
+    {
+      "id": "recipe:powerrl",
+      "type": "recipe",
+      "title": "PowerRL",
+      "domain": null,
+      "status": null,
+      "file_path": "graph/recipes/powerrl.md",
+      "metadata": {
+        "id": "recipe:powerrl",
+        "type": "recipe",
+        "title": "PowerRL",
+        "method": "method:powerrl",
+        "task": "task:multi-reward-rlvr",
+        "target_hardware": "Paper: DeepSeek-R1-Distill-Qwen-1.5B, 8×GB300, 376 GPU-h",
+        "framework": "PyTorch",
+        "repo_url": "https://github.com/Zanette-Labs/PowerRL",
+        "code_status": "announced",
+        "pip_dependencies": [
+          "torch>=2.5.0"
+        ],
+        "tags": [
+          "recipe",
+          "powerrl"
+        ]
+      },
+      "body": "# PowerRL\n\n## Hardware & Environment Setup\n- Announced: `https://github.com/Zanette-Labs/PowerRL` (project page as of 2026-12-14).\n- `code_status: announced`.\n\n## Quickstart Implementation\n\n```python\nfrom __future__ import annotations\n\n\ndef powerrl_marginal(p: float, r: float = 0.5) -> float:\n    if p <= 0.0:\n        return 0.0\n    return p ** (r - 1.0)\n```\n\nDo not retarget locked SOTA from this recipe."
     },
     {
       "id": "recipe:kimi-linear",
@@ -124883,6 +125532,37 @@
       "body": "# AdaStep Per-State Shrinkage\n\n## Hardware & Environment Setup\n- No official GitHub as of 2026-10-05 (`arXiv:2610.03223`). `repo_url: none found`. `code_status: none`.\n- Tool vs summary token split stays SLCA-GRPO. Sparse-outcome coverage stays CANOPY.\n\n## Quickstart Implementation\n\n```python\nfrom __future__ import annotations\n\n\ndef shrinkage(signal_var: float, total_var: float, eps: float = 1e-8) -> float:\n    if eps <= 0.0:\n        raise ValueError(\"eps must be positive\")\n    if total_var < 0.0 or signal_var < 0.0:\n        raise ValueError(\"variances must be non-negative\")\n    if total_var <= eps:\n        return 0.0\n    coef = signal_var / (total_var + eps)\n    return max(0.0, min(1.0, coef))\n\n\ndef mix_advantage(traj_adv: float, step_adv: float, coef: float) -> float:\n    if not 0.0 <= coef <= 1.0:\n        raise ValueError(\"coef must be in [0, 1]\")\n    return traj_adv + coef * step_adv\n```\n\nKeep the trajectory-level group advantage. For each shared-state group, estimate how much return variance is attributable to the chosen action vs downstream noise, then mix with `shrinkage`.\n\n## Critical Hyperparameters & Tuning Advice\n- Qwen3-1.7B Δ vs GiGPO ends at ScienceWorld +9.36. Qwen3-4B ALFWorld In +4.99.\n- Do not retarget SLCA-GRPO or CANOPY."
     },
     {
+      "id": "recipe:mincpsd",
+      "type": "recipe",
+      "title": "MinCPSD",
+      "domain": null,
+      "status": null,
+      "file_path": "graph/recipes/mincpsd.md",
+      "metadata": {
+        "id": "recipe:mincpsd",
+        "type": "recipe",
+        "title": "MinCPSD",
+        "method": "method:mincpsd",
+        "task": "task:privileged-teacher-opsd",
+        "target_hardware": "Paper: Qwen3-4B / 8B thinking; GPT-6 Luna teacher",
+        "framework": "PyTorch",
+        "repo_url": "https://github.com/jimmylihui/MinCPSD",
+        "code_status": "released",
+        "pip_dependencies": [
+          "torch==2.9.0",
+          "transformers==4.57.6",
+          "peft==0.18.1",
+          "vllm==0.13.0",
+          "accelerate==1.12.0"
+        ],
+        "tags": [
+          "recipe",
+          "mincpsd"
+        ]
+      },
+      "body": "# MinCPSD\n\n## Hardware & Environment Setup\n- Code: `https://github.com/jimmylihui/MinCPSD`.\n- `code_status: released`.\n\n## Quickstart Implementation\n\n```python\nfrom __future__ import annotations\n\nimport torch\nimport torch.nn.functional as F\n\n\ndef mincpsd_teacher_logits(\n    unguided: torch.Tensor,\n    guided: torch.Tensor,\n    placebo: torch.Tensor,\n) -> torch.Tensor:\n    return unguided + guided - placebo\n\n\ndef mincpsd_reverse_kl(student: torch.Tensor, teacher: torch.Tensor) -> torch.Tensor:\n    log_p = F.log_softmax(student, dim=-1)\n    log_q = F.log_softmax(teacher, dim=-1)\n    return F.kl_div(log_q, log_p, log_target=True, reduction=\"batchmean\")\n```\n\nDo not retarget locked SOTA from this recipe."
+    },
+    {
       "id": "recipe:northcua",
       "type": "recipe",
       "title": "NorthCUA",
@@ -127991,60 +128671,6 @@
       "body": "# ScaleRLT\n\n## Hardware & Environment Setup\n- Official: `none found`.\n- `code_status: none` as of 2026-10-27.\n\n## Quickstart Implementation\n\n```python\nfrom __future__ import annotations\n\ndef hybrid_logp(dense: float, sched: float) -> float:\n    return dense + (sched - dense)\n```\n\nDo not retarget locked SOTA from this recipe."
     },
     {
-      "id": "recipe:bdrl",
-      "type": "recipe",
-      "title": "BDRL",
-      "domain": null,
-      "status": null,
-      "file_path": "graph/recipes/bdrl.md",
-      "metadata": {
-        "id": "recipe:bdrl",
-        "type": "recipe",
-        "title": "BDRL",
-        "method": "method:bdrl",
-        "task": "task:passk-reasoning-coverage",
-        "target_hardware": "Paper: SmolLM2-360M; Qwen3-1.7B / 4B; Qwen3.5-9B",
-        "framework": "PyTorch",
-        "repo_url": "none found",
-        "code_status": "none",
-        "pip_dependencies": [
-          "torch>=2.5.0"
-        ],
-        "tags": [
-          "recipe",
-          "bdrl"
-        ]
-      },
-      "body": "# BDRL\n\n## Hardware & Environment Setup\n- No public GitHub as of 2026-12-14.\n- `code_status: none`.\n\n## Quickstart Implementation\n\n```python\nfrom __future__ import annotations\n\n\ndef bdrl_passk_weight(p: float, k: int) -> float:\n    q = 1.0 - p\n    return k * (q ** (k - 1)) if k >= 1 else 0.0\n```\n\nDo not retarget locked SOTA from this recipe."
-    },
-    {
-      "id": "recipe:duet",
-      "type": "recipe",
-      "title": "DUET",
-      "domain": null,
-      "status": null,
-      "file_path": "graph/recipes/duet.md",
-      "metadata": {
-        "id": "recipe:duet",
-        "type": "recipe",
-        "title": "DUET",
-        "method": "method:duet",
-        "task": "task:full-lowbit-finetune",
-        "target_hardware": "Paper: Qwen3 8B–235B-A22B ternary FT, 4×H200",
-        "framework": "PyTorch",
-        "repo_url": "https://github.com/HYU-VAIL/DUET",
-        "code_status": "announced",
-        "pip_dependencies": [
-          "torch>=2.5.0"
-        ],
-        "tags": [
-          "recipe",
-          "duet"
-        ]
-      },
-      "body": "# DUET\n\n## Hardware & Environment Setup\n- Announced: `https://github.com/HYU-VAIL/DUET` (README-only as of 2026-12-14).\n- `code_status: announced`.\n\n## Quickstart Implementation\n\n```python\nfrom __future__ import annotations\n\n\ndef duet_transition_count(abs_delta: list[float], spacing: float) -> float:\n    return sum(abs_delta) / spacing\n```\n\nDo not retarget locked SOTA from this recipe."
-    },
-    {
       "id": "recipe:e2e-lowprec-rl",
       "type": "recipe",
       "title": "End-to-End Low-Precision Async RL (SR sync)",
@@ -128070,632 +128696,6 @@
         ]
       },
       "body": "# End-to-End Low-Precision Async RL (SR sync)\n\n## Hardware & Environment Setup\n- No public GitHub as of 2026-12-14.\n- `code_status: none`. MUST NOT reuse slug `bf16-sr`.\n\n## Quickstart Implementation\n\n```python\nfrom __future__ import annotations\n\n\ndef sr_sync(x: float, g_lo: float, g_hi: float, u: float) -> float:\n    span = g_hi - g_lo\n    f = (abs(x) - g_lo) / span\n    mag = g_lo + (span if f > u else 0.0)\n    return mag if x >= 0.0 else -mag\n```\n\nDo not retarget locked SOTA from this recipe."
-    },
-    {
-      "id": "recipe:mincpsd",
-      "type": "recipe",
-      "title": "MinCPSD",
-      "domain": null,
-      "status": null,
-      "file_path": "graph/recipes/mincpsd.md",
-      "metadata": {
-        "id": "recipe:mincpsd",
-        "type": "recipe",
-        "title": "MinCPSD",
-        "method": "method:mincpsd",
-        "task": "task:privileged-teacher-opsd",
-        "target_hardware": "Paper: Qwen3-4B / 8B thinking; GPT-6 Luna teacher",
-        "framework": "PyTorch",
-        "repo_url": "https://github.com/jimmylihui/MinCPSD",
-        "code_status": "released",
-        "pip_dependencies": [
-          "torch==2.9.0",
-          "transformers==4.57.6",
-          "peft==0.18.1",
-          "vllm==0.13.0",
-          "accelerate==1.12.0"
-        ],
-        "tags": [
-          "recipe",
-          "mincpsd"
-        ]
-      },
-      "body": "# MinCPSD\n\n## Hardware & Environment Setup\n- Code: `https://github.com/jimmylihui/MinCPSD`.\n- `code_status: released`.\n\n## Quickstart Implementation\n\n```python\nfrom __future__ import annotations\n\nimport torch\nimport torch.nn.functional as F\n\n\ndef mincpsd_teacher_logits(\n    unguided: torch.Tensor,\n    guided: torch.Tensor,\n    placebo: torch.Tensor,\n) -> torch.Tensor:\n    return unguided + guided - placebo\n\n\ndef mincpsd_reverse_kl(student: torch.Tensor, teacher: torch.Tensor) -> torch.Tensor:\n    log_p = F.log_softmax(student, dim=-1)\n    log_q = F.log_softmax(teacher, dim=-1)\n    return F.kl_div(log_q, log_p, log_target=True, reduction=\"batchmean\")\n```\n\nDo not retarget locked SOTA from this recipe."
-    },
-    {
-      "id": "recipe:powerrl",
-      "type": "recipe",
-      "title": "PowerRL",
-      "domain": null,
-      "status": null,
-      "file_path": "graph/recipes/powerrl.md",
-      "metadata": {
-        "id": "recipe:powerrl",
-        "type": "recipe",
-        "title": "PowerRL",
-        "method": "method:powerrl",
-        "task": "task:multi-reward-rlvr",
-        "target_hardware": "Paper: DeepSeek-R1-Distill-Qwen-1.5B, 8×GB300, 376 GPU-h",
-        "framework": "PyTorch",
-        "repo_url": "https://github.com/Zanette-Labs/PowerRL",
-        "code_status": "announced",
-        "pip_dependencies": [
-          "torch>=2.5.0"
-        ],
-        "tags": [
-          "recipe",
-          "powerrl"
-        ]
-      },
-      "body": "# PowerRL\n\n## Hardware & Environment Setup\n- Announced: `https://github.com/Zanette-Labs/PowerRL` (project page as of 2026-12-14).\n- `code_status: announced`.\n\n## Quickstart Implementation\n\n```python\nfrom __future__ import annotations\n\n\ndef powerrl_marginal(p: float, r: float = 0.5) -> float:\n    if p <= 0.0:\n        return 0.0\n    return p ** (r - 1.0)\n```\n\nDo not retarget locked SOTA from this recipe."
-    },
-    {
-      "id": "paper:bdrl",
-      "type": "paper",
-      "title": "Budget-Distribution Reinforcement Learning (BDRL)",
-      "domain": null,
-      "status": null,
-      "file_path": "graph/papers/bdrl.md",
-      "metadata": {
-        "id": "paper:bdrl",
-        "type": "paper",
-        "title": "Budget-Distribution Reinforcement Learning (BDRL)",
-        "authors": [
-          "Xiaomin Li",
-          "Aakash Goel",
-          "Shengjie Ma",
-          "Gaurav Mittal",
-          "Yu Hu"
-        ],
-        "year": 2026,
-        "month": 12,
-        "arxiv_id": "2612.18022",
-        "url": "https://arxiv.org/abs/2612.18022",
-        "methods": [
-          "method:bdrl"
-        ],
-        "cites": [
-          "paper:grpo",
-          "paper:es-reasoning",
-          "paper:rlvr-no-free-lunch"
-        ],
-        "tags": [
-          "rlvr",
-          "passk",
-          "coverage",
-          "active"
-        ]
-      },
-      "body": "# Budget-Distribution Reinforcement Learning\n\n## Abstract Summary\nRLVR usually optimizes pass@1. Deployed systems draw a varying number of samples. BDRL optimizes expected pass@K under a distribution over budgets and reweights prompts by success probability.\n\n## Key Contributions\n1. Unified view of expected-reward RL, fixed-budget pass@k, and truncated MaxRL.\n2. Plug-in advantage estimator for existing RLVR pipelines.\n3. Documents GRPO's large-K coverage loss on nine math pairs.\n\n## Empirical Highlights\nGRPO improves pass@1 in all nine mathematics pairs but solves fewer problems than the start at the largest evaluated budget. In seven pairs at least one fixed-budget BDRL policy improves pass@1 without that loss. Qwen3-4B BeyondAIME: GRPO 4.0%→9.4% pass@1 but 65.0%→55.0% pass@4096; BDRL-K8 9.6% / 83.0%. LiveCodeBench Qwen3.5-9B: mixture 1/2/5 pass@1 46.0%; mixture 8/16/32 trades 4.8 pass@1 for 5.3 pass@128. Microsoft / MatrAIx. No public code.\n\n## Open Source Repository & Resources\n- Paper: `https://arxiv.org/abs/2612.18022`\n- Code: none found (`emnlp2026anonymous/BDRL` is unrelated)"
-    },
-    {
-      "id": "paper:duet",
-      "type": "paper",
-      "title": "Discrete Weight Updates for Extreme Low-Bit Training without Master Weights",
-      "domain": null,
-      "status": null,
-      "file_path": "graph/papers/duet.md",
-      "metadata": {
-        "id": "paper:duet",
-        "type": "paper",
-        "title": "Discrete Weight Updates for Extreme Low-Bit Training without Master Weights",
-        "authors": [
-          "Seung-gyeom Kim",
-          "Sukmin Yun"
-        ],
-        "year": 2026,
-        "month": 12,
-        "arxiv_id": "2612.18371",
-        "url": "https://arxiv.org/abs/2612.18371",
-        "methods": [
-          "method:duet"
-        ],
-        "cites": [
-          "paper:error-diffusion",
-          "paper:sparse-bitnet",
-          "paper:gradcodes",
-          "paper:scaleq-158"
-        ],
-        "tags": [
-          "ternary",
-          "binary",
-          "quantization",
-          "active"
-        ]
-      },
-      "body": "# Discrete Weight Updates for Extreme Low-Bit Training without Master Weights\n\n## Abstract Summary\nBinary/ternary inference is cheap; training still keeps FP masters. Independent stochastic rounding at 1–2 bits has high variance. DUET matches total update magnitude, samples a transition count, and allocates those transitions by TopK.\n\n## Key Contributions\n1. Expected-magnitude-matched discrete updates without an FP master.\n2. TopK allocation plus momentum reset after a transition.\n3. Optimizer-state compression that does not collapse ECO-style SR.\n\n## Empirical Highlights\nQwen3-235B-A22B ternary FT on 4×H200: 102.9 GiB/GPU, 8.8× vs STE. Qwen3 Commonsense170K avg 86.56 vs ECO 85.53 / STE 86.24. Llama-3.2-1B 10B-token QAT 52.0 vs ECO 49.7 (compressed 42.6) / DQT 41.3 / STE 52.7. Binary Llama-200M C4 val 3.0646 vs STE 3.1596. Hanyang University. README-only GitHub.\n\n## Open Source Repository & Resources\n- Paper: `https://arxiv.org/abs/2612.18371`\n- Project: `https://hyu-vail.github.io/DUET`\n- GitHub: `https://github.com/HYU-VAIL/DUET` (README-only, `code_status: announced`)\n- Models: `https://huggingface.co/HYU-VAIL`"
-    },
-    {
-      "id": "paper:e2e-lowprec-rl",
-      "type": "paper",
-      "title": "Stochastic Rounding Enables End-to-End Low-Precision Asynchronous RL",
-      "domain": null,
-      "status": null,
-      "file_path": "graph/papers/e2e-lowprec-rl.md",
-      "metadata": {
-        "id": "paper:e2e-lowprec-rl",
-        "type": "paper",
-        "title": "Stochastic Rounding Enables End-to-End Low-Precision Asynchronous RL",
-        "authors": [
-          "Lejs Behric"
-        ],
-        "year": 2026,
-        "month": 12,
-        "arxiv_id": "2612.18291",
-        "url": "https://arxiv.org/abs/2612.18291",
-        "methods": [
-          "method:e2e-lowprec-rl"
-        ],
-        "cites": [
-          "paper:bf16-sr",
-          "paper:fair-cast",
-          "paper:trace",
-          "paper:triage"
-        ],
-        "tags": [
-          "nvfp4",
-          "stochastic-rounding",
-          "rlvr",
-          "active"
-        ]
-      },
-      "body": "# Stochastic Rounding Enables End-to-End Low-Precision Asynchronous RL\n\n## Abstract Summary\nPublic RL recipes still upcast a released 4-bit model or freeze its codes. End-to-end RL in the release format fails under round-to-nearest because small updates never leave the 4-bit dead zone. Stochastic rounding at each weight sync is the one-line fix.\n\n## Key Contributions\n1. Hidden mismatch: masters move, served NVFP4 codes do not, and ordinary train–infer diagnostics miss it.\n2. Fixed-threshold stochastic rounding at weight sync, STE through the grid.\n3. Inkling 2 Mini 26B terminal RL with default settings.\n\n## Empirical Highlights\nFP4-SR held-out gain 8.0±1.1 vs FP4-RN 3.3±0.7; 0 of 20.38e9 NVFP4 codes moved under RN. Matches BF16-RN stochastic export. Same masters scored higher with SR than RN in 47/47 comparisons. Engine weights 17.7 vs 48.6 GiB; decode ~2×. Collision AI. No public code. Concurrent Gao and Gao 2026 is Fair Cast.\n\n## Open Source Repository & Resources\n- Paper: `https://arxiv.org/abs/2612.18291`\n- Code: none found"
-    },
-    {
-      "id": "paper:mincpsd",
-      "type": "paper",
-      "title": "MinCPSD: Distillation of a Black-Box Model into a Thinking Model with Minimal Contrastive On-Policy Self-Distillation",
-      "domain": null,
-      "status": null,
-      "file_path": "graph/papers/mincpsd.md",
-      "metadata": {
-        "id": "paper:mincpsd",
-        "type": "paper",
-        "title": "MinCPSD: Distillation of a Black-Box Model into a Thinking Model with Minimal Contrastive On-Policy Self-Distillation",
-        "authors": [
-          "Jiahui Li",
-          "Chenxu Zhang",
-          "Jin Lu",
-          "Fei Dou"
-        ],
-        "year": 2026,
-        "month": 12,
-        "arxiv_id": "2612.17933",
-        "url": "https://arxiv.org/abs/2612.17933",
-        "methods": [
-          "method:mincpsd"
-        ],
-        "cites": [
-          "paper:vista",
-          "paper:opd",
-          "paper:rc-opd",
-          "paper:air-opd"
-        ],
-        "tags": [
-          "opsd",
-          "black-box",
-          "distillation",
-          "active"
-        ]
-      },
-      "body": "# MinCPSD\n\n## Abstract Summary\nBlack-box teachers expose neither logits nor CoT. Off-policy SFT disrupts a thinking student's process; full-solution OPSD targets a trace far from the student's failed attempt. MinCPSD uses the teacher only as a trajectory diagnostician and trains against a placebo-calibrated self-teacher.\n\n## Key Contributions\n1. Non-spoiling, failure-localized guidance instead of a gold solution as privileged context.\n2. Same-problem placebo calibration of the self-teacher.\n3. Code at `jimmylihui/MinCPSD`.\n\n## Empirical Highlights\nOn 41 AIME/HMMT problems where Qwen3-4B thinking fails all four unforced runs, one round raises pass@4 from 2 to 13 of 41 (6 to 14 for Qwen3-8B). SFT collapses. Full-solution OPSD reaches 5 and 11. Three rounds reach 17 and 20 of 41. Leads in three of four LiveCodeBench settings. University of Georgia / Imperial College London.\n\n## Open Source Repository & Resources\n- Paper: `https://arxiv.org/abs/2612.17933`\n- Code: `https://github.com/jimmylihui/MinCPSD`"
-    },
-    {
-      "id": "paper:powerrl",
-      "type": "paper",
-      "title": "Learning Controllable Trade-offs in Language Models",
-      "domain": null,
-      "status": null,
-      "file_path": "graph/papers/powerrl.md",
-      "metadata": {
-        "id": "paper:powerrl",
-        "type": "paper",
-        "title": "Learning Controllable Trade-offs in Language Models",
-        "authors": [
-          "Xuecheng Liu",
-          "Xinyi Yang",
-          "Stefano Viel",
-          "Daman Arora",
-          "Fahim Tajwar",
-          "Andrea Zanette"
-        ],
-        "year": 2026,
-        "month": 12,
-        "arxiv_id": "2612.17821",
-        "url": "https://arxiv.org/abs/2612.17821",
-        "methods": [
-          "method:powerrl"
-        ],
-        "cites": [
-          "paper:harmony",
-          "paper:corrgrpo",
-          "paper:dara",
-          "paper:lambdamix"
-        ],
-        "tags": [
-          "multi-reward",
-          "rl-alignment",
-          "active"
-        ]
-      },
-      "body": "# Learning Controllable Trade-offs in Language Models\n\n## Abstract Summary\nLinear multi-reward RL does not re-emphasize a lagging objective. Concave power utilities uniquely induce a stable, scale-invariant balance. PowerRL implements this as an advantage rewrite and trains one preference-conditioned policy.\n\n## Key Contributions\n1. Characterization of power utilities as the unique stable, scale-invariant separable family.\n2. Closed-form group estimator for binary and continuous rewards.\n3. One-stage preference-conditioned training.\n\n## Empirical Highlights\nLargest Pareto hypervolume on all seven benches vs GDPO, ORBIT, PreciseCoder, and AnySearch. AIME24 / AIME25 / MMLU-Pro HV 0.356 / 0.275 / 0.395 vs ORBIT 0.319 / 0.243 / 0.377. Mid preference AIME25 29.0 at 3.3K tokens vs ORBIT 26.0 at 4.9K. Carnegie Mellon / Tufa Labs. Project page only.\n\n## Open Source Repository & Resources\n- Paper: `https://arxiv.org/abs/2612.17821`\n- Project: `https://zanette-labs.github.io/PowerRL/`\n- GitHub: `https://github.com/Zanette-Labs/PowerRL` (project page, `code_status: announced`)"
-    },
-    {
-      "id": "method:bdrl",
-      "type": "method",
-      "title": "BDRL",
-      "domain": null,
-      "status": "active",
-      "file_path": "graph/methods/bdrl.md",
-      "metadata": {
-        "id": "method:bdrl",
-        "type": "method",
-        "title": "BDRL",
-        "category": "rl-algorithm",
-        "status": "active",
-        "sota_for": [],
-        "supersedes": [],
-        "do_not_use_for": [
-          {
-            "when": "Pass@K / coverage / no-backward rather than Pass@1",
-            "reason": "ES-reasoning remains the Pass@K first hop; BDRL is a GRPO-host plug-in that reweights by a budget distribution",
-            "use_instead": "method:es-reasoning"
-          },
-          {
-            "when": "single-turn dense math/code Pass@1 RLVR",
-            "reason": "CISPO remains Pass@1; BDRL trains expected pass@K under a mixture of budgets",
-            "use_instead": "method:cispo"
-          },
-          {
-            "when": "intra-group consensus reward plus extrinsic outcome (CaIR)",
-            "reason": "CaIR bonuses intra-prompt cluster diversity; BDRL reweights prompts by success probability",
-            "use_instead": "method:cair"
-          },
-          {
-            "when": "routed off-mode GRPO diversity (ROAM-GRPO)",
-            "reason": "ROAM-GRPO mines off-mode approaches; BDRL is a budget-mixture objective",
-            "use_instead": "method:roam-grpo"
-          }
-        ],
-        "assumptions": [
-          "Plug-in advantage reweight on an existing RLVR pipeline. No public GitHub (`code_status: none`). Distinct from ES-reasoning / CISPO / CaIR / ROAM-GRPO. emnlp2026anonymous/BDRL is an unrelated May 2026 repo."
-        ],
-        "last_reviewed": "2026-12-14",
-        "papers": [
-          "paper:bdrl"
-        ],
-        "recipes": [
-          "recipe:bdrl"
-        ],
-        "claims": [
-          {
-            "benchmark": "Qwen3-4B BeyondAIME vs GRPO",
-            "metric": "pass@1 / pass@4096",
-            "value": "BDRL-K8 9.6% / 83.0% vs GRPO 9.4% / 55.0% vs start 4.0% / 65.0%",
-            "baseline": "GRPO / starting model",
-            "date": "2026-12-14",
-            "verified": true,
-            "evidence_level": "preprint",
-            "source_url": "https://arxiv.org/abs/2612.18022",
-            "notes": "GRPO improves pass@1 in 9/9 math pairs but loses coverage at the largest budget; BDRL keeps pass@1 without that loss in 7 pairs. Does not replace ES-reasoning or CISPO."
-          },
-          {
-            "benchmark": "Qwen3.5-9B LiveCodeBench budget mixture",
-            "metric": "pass@1 vs pass@128",
-            "value": "mixture 1/2/5 pass@1 46.0%; mixture 8/16/32 trades 4.8 pass@1 for 5.3 pass@128",
-            "baseline": "small-budget vs large-budget mixture",
-            "date": "2026-12-14",
-            "verified": true,
-            "evidence_level": "preprint",
-            "source_url": "https://arxiv.org/abs/2612.18022",
-            "notes": "Training on the evaluation budget distribution does not consistently maximize expected success under it."
-          }
-        ],
-        "tags": [
-          "rlvr",
-          "passk",
-          "coverage",
-          "active"
-        ]
-      },
-      "body": "# BDRL\n\n## Method Overview\nTrain for expected success under a distribution over test-time sampling budgets. The policy gradient reweights each prompt by its success probability: larger budgets shift signal toward hard prompts. Recovers expected-reward RL, fixed-budget pass@k, and truncated MaxRL as special cases.\n\n## When to Use\n- RLVR where deployment samples a heterogeneous number of attempts and GRPO is eating large-K coverage.\n\n## When NOT to Use\nPass@K first hop remains `method:es-reasoning`. Pass@1 kernel remains `method:cispo`. Intra-prompt cluster bonus remains `method:cair`. Off-mode mining remains `method:roam-grpo`.\n\n## Relation to Existing SOTA\nActive plug-in (`sota_for: []`) on `task:passk-reasoning-coverage` with a mention on `task:math-code-rl-dense`. Distinct from ES-reasoning / CISPO / CaIR / ROAM-GRPO. Does **not** replace ES-reasoning or CISPO.\n\n## Gotchas & Failure Modes\n- **code: none** as of 2026-12-14. `emnlp2026anonymous/BDRL` is unrelated.\n- Matching the train budget mixture to the eval mixture is not reliably optimal; treat \\(q_{\\mathrm{dep}}\\) as a hyperparameter.\n- Coverage here is solved-prompt count at large \\(k\\), not textual diversity."
-    },
-    {
-      "id": "method:duet",
-      "type": "method",
-      "title": "DUET",
-      "domain": null,
-      "status": "active",
-      "file_path": "graph/methods/duet.md",
-      "metadata": {
-        "id": "method:duet",
-        "type": "method",
-        "title": "DUET",
-        "category": "quantization",
-        "status": "active",
-        "sota_for": [],
-        "supersedes": [],
-        "do_not_use_for": [
-          {
-            "when": "fully low-bit fine-tune in quantized code space (GradCodeS default)",
-            "reason": "GradCodeS remains the 4-bit code-space first hop; DUET is binary/ternary updates without an FP master",
-            "use_instead": "method:gradcodes"
-          },
-          {
-            "when": "native 1.58-bit pretraining from scratch (Sparse-BitNet)",
-            "reason": "Sparse-BitNet remains the 2026 BitNet line; DUET is discrete updates without master weights",
-            "use_instead": "method:sparse-bitnet"
-          },
-          {
-            "when": "error-diffusion residual buffers for binary-weight on-device training",
-            "reason": "Error diffusion keeps a residual buffer; DUET allocates a transition budget then TopK",
-            "use_instead": "method:error-diffusion"
-          },
-          {
-            "when": "post-training ternarization of existing pre-trained LLMs (ScaleQ-1.58)",
-            "reason": "ScaleQ-1.58 is PTQ ternarization; DUET trains ternary/binary weights in place",
-            "use_instead": "method:scaleq-158"
-          }
-        ],
-        "assumptions": [
-          "Binary or ternary weights, no FP32 master. Optimizer-state compression optional. HYU-VAIL/DUET is README-only (`code_status: announced`). Distinct from Sparse-BitNet / Error-Diffusion / Sigma-Delta / ScaleQ-1.58 / GradCodeS."
-        ],
-        "last_reviewed": "2026-12-14",
-        "papers": [
-          "paper:duet"
-        ],
-        "recipes": [
-          "recipe:duet"
-        ],
-        "claims": [
-          {
-            "benchmark": "Qwen3-235B-A22B ternary FT on 4×H200",
-            "metric": "peak memory per GPU / commonsense avg",
-            "value": "102.9 GiB, 8.8× vs STE 908 GiB / 6.8× vs ECO 703 GiB; avg 90.15 vs ECO 89.87",
-            "baseline": "STE with FP32 optimizer states / ECO",
-            "date": "2026-12-14",
-            "verified": true,
-            "evidence_level": "preprint",
-            "source_url": "https://arxiv.org/abs/2612.18371",
-            "notes": "Does not replace GradCodeS or Sparse-BitNet. Weight storage 13.2 GiB vs STE 218.5 GiB."
-          },
-          {
-            "benchmark": "Ternary Qwen3 Commonsense170K FT; Llama-3.2-1B 10B-token QAT",
-            "metric": "average zero-shot accuracy",
-            "value": "Qwen3 avg 86.56 vs ECO 85.53 / STE 86.24; QAT 52.0 vs ECO 49.7 / DQT 41.3 / STE 52.7; compressed ECO 42.6, DUET stays 52.0",
-            "baseline": "ECO / STE / DQT",
-            "date": "2026-12-14",
-            "verified": true,
-            "evidence_level": "preprint",
-            "source_url": "https://arxiv.org/abs/2612.18371",
-            "notes": "Binary Llama-200M C4 val loss 3.0646 vs STE 3.1596."
-          }
-        ],
-        "tags": [
-          "ternary",
-          "binary",
-          "quantization",
-          "active"
-        ]
-      },
-      "body": "# DUET\n\n## Method Overview\nTrain binary and ternary weights with no full-precision master. Match total target-update magnitude in expectation, stochastically round the transition count, and move the TopK largest-magnitude weights. Reset first moments after a transition. Compress optimizer states without the SR variance penalty that breaks ECO.\n\n## When to Use\n- Binary/ternary fine-tune, QAT, or from-scratch pretrain when FP masters will not fit.\n\n## When NOT to Use\n4-bit code-space FT remains `method:gradcodes`. Native 1.58-bit pretrain remains `method:sparse-bitnet`. Residual-buffer on-device binary remains `method:error-diffusion`. PTQ ternarization remains `method:scaleq-158`.\n\n## Relation to Existing SOTA\nActive plug-in (`sota_for: []`) on `task:full-lowbit-finetune` with a mention on `task:1bit-extreme-quantization`. Distinct from Sparse-BitNet / Error-Diffusion / Sigma-Delta / ScaleQ-1.58 / GradCodeS. Does **not** replace GradCodeS or Sparse-BitNet.\n\n## Gotchas & Failure Modes\n- **code: announced** HYU-VAIL/DUET is README-only as of 2026-12-14. Models at huggingface.co/HYU-VAIL.\n- Exclude outward moves at quantization boundaries. Channel-wise (row-wise) budgets.\n- ECO with compressed moments drops 7.1 pp on 10B-token QAT; DUET does not."
-    },
-    {
-      "id": "method:e2e-lowprec-rl",
-      "type": "method",
-      "title": "End-to-End Low-Precision Async RL (SR sync)",
-      "domain": null,
-      "status": "active",
-      "file_path": "graph/methods/e2e-lowprec-rl.md",
-      "metadata": {
-        "id": "method:e2e-lowprec-rl",
-        "type": "method",
-        "title": "End-to-End Low-Precision Async RL (SR sync)",
-        "category": "systems",
-        "status": "active",
-        "sota_for": [],
-        "supersedes": [],
-        "do_not_use_for": [
-          {
-            "when": "stochastic rounding on FP32→BF16 RLVR shadow (BF16+SR; not NVFP4 weight-sync)",
-            "reason": "BF16+SR is train-time SR of a BF16 shadow; this method SR-syncs master weights onto an NVFP4/MXFP8 release grid",
-            "use_instead": "method:bf16-sr"
-          },
-          {
-            "when": "unbiased fp32 to bf16 export of the served copy (Fair Cast)",
-            "reason": "Fair Cast is export-time unbiased BF16 cast; this method SR-syncs at every RL weight update including 4-bit",
-            "use_instead": "method:fair-cast"
-          },
-          {
-            "when": "FP4 RL train-side vs rollout-side quantization mismatch (TRACE / TRIAGE)",
-            "reason": "TRACE/TRIAGE remain the dual-active first hop for train–rollout grid mismatch; this method fixes hidden master-vs-served lag",
-            "use_instead": "method:trace"
-          },
-          {
-            "when": "native NVFP4 RL execution alignment (miniTE)",
-            "reason": "miniTE matches NVFP4 kernels; this method changes the rounding rule at weight sync",
-            "use_instead": "method:minite"
-          }
-        ],
-        "assumptions": [
-          "Released NVFP4/MXFP8 checkpoint with FP32 masters. Async REINFORCE plus score centering. No public GitHub (`code_status: none`). MUST NOT reuse slug bf16-sr. Concurrent Gao and Gao 2026 is Fair Cast (16-bit). Distinct from TRACE / TRIAGE / BF16+SR / Fair Cast / miniTE."
-        ],
-        "last_reviewed": "2026-12-14",
-        "papers": [
-          "paper:e2e-lowprec-rl"
-        ],
-        "recipes": [
-          "recipe:e2e-lowprec-rl"
-        ],
-        "claims": [
-          {
-            "benchmark": "Inkling 2 Mini 26B TMax held-out mean@16 gain, steps 50–250",
-            "metric": "gain over base (points)",
-            "value": "FP4-SR 8.0±1.1 vs FP4-RN 3.3±0.7 vs BF16-RN as served 3.6±0.9; FP4-SR matches BF16-RN stochastic export 7.1±1.5",
-            "baseline": "round-to-nearest release-format / BF16-RN",
-            "date": "2026-12-14",
-            "verified": true,
-            "evidence_level": "preprint",
-            "source_url": "https://arxiv.org/abs/2612.18291",
-            "notes": "0 of 20.38e9 NVFP4 codes moved under RN after 250 updates at 1e-6. Engines 17.7 vs 48.6 GiB (2.75×). Does not replace TRACE/TRIAGE or Fair Cast."
-          },
-          {
-            "benchmark": "Same-master stochastic vs nearest export (Table 2)",
-            "metric": "paired held-out gain difference",
-            "value": "FP4-SR served 8.0 vs nearest export of the same masters 2.3 (+5.7); 0/47 nearest-vs-SR pairs favor nearest",
-            "baseline": "round-to-nearest export of the same masters",
-            "date": "2026-12-14",
-            "verified": true,
-            "evidence_level": "preprint",
-            "source_url": "https://arxiv.org/abs/2612.18291",
-            "notes": "KL to masters: nearest remains 60–77% as far as the untrained model; SR 20–25%."
-          }
-        ],
-        "tags": [
-          "nvfp4",
-          "stochastic-rounding",
-          "rlvr",
-          "active"
-        ]
-      },
-      "body": "# End-to-End Low-Precision Async RL (SR sync)\n\n## Method Overview\nPost-train a released NVFP4/MXFP8 model end to end in that format. Round-to-nearest at weight sync drops small RL updates: masters learn, served 4-bit weights never change. Stochastic rounding of the masters at each sync, with a per-weight threshold, makes the served copy unbiased. Straight-through gradients.\n\n## When to Use\n- RL on a model that ships in NVFP4/MXFP8 when you want the released codes, not a BF16 conversion or a frozen-quant adapter.\n\n## When NOT to Use\nBF16 shadow SR remains `method:bf16-sr`. Export-time unbiased BF16 remains `method:fair-cast`. Train–rollout grid mismatch remains `method:trace` / `method:triage`. Native NVFP4 kernels remain `method:minite`.\n\n## Relation to Existing SOTA\nActive plug-in (`sota_for: []`) on `task:fp4-rl-train-rollout-alignment` with a mention on `task:agentic-async-rl`. Distinct from TRACE / TRIAGE / BF16+SR / Fair Cast / miniTE. MUST NOT reuse slug `bf16-sr`. Does **not** replace TRACE / TRIAGE.\n\n## Gotchas & Failure Modes\n- **code: none** as of 2026-12-14.\n- Concurrent Gao and Gao (2026) is `method:fair-cast` (16-bit export). In 16-bit, nearest-throughout plus a final stochastic cast can slightly beat SR-throughout.\n- Visible trainer–engine mismatch is a separate problem; this method is hidden master-vs-served lag."
-    },
-    {
-      "id": "method:mincpsd",
-      "type": "method",
-      "title": "MinCPSD",
-      "domain": null,
-      "status": "active",
-      "file_path": "graph/methods/mincpsd.md",
-      "metadata": {
-        "id": "method:mincpsd",
-        "type": "method",
-        "title": "MinCPSD",
-        "category": "distillation",
-        "status": "active",
-        "sota_for": [],
-        "supersedes": [],
-        "do_not_use_for": [
-          {
-            "when": "privileged same-size gold teacher OPSD (VISTA; not black-box diagnosis)",
-            "reason": "VISTA remains gold-solution OPSD; MinCPSD uses a black-box teacher only as a trajectory diagnostician",
-            "use_instead": "method:vista"
-          },
-          {
-            "when": "same-tokenizer single-teacher matching distillation",
-            "reason": "OPD remains reverse-KL matching to a white-box teacher; MinCPSD is logit-free black-box diagnosis plus placebo-calibrated self-teacher",
-            "use_instead": "method:opd"
-          },
-          {
-            "when": "adaptive iterative error-to-repair guidance for OPSD (Air-OPD)",
-            "reason": "Air-OPD repairs against a gold solution; MinCPSD writes non-spoiling guidance from a closed teacher",
-            "use_instead": "method:air-opd"
-          },
-          {
-            "when": "root-cause diagnosis of the student failed reasoning then differentiated prefix/error distillation (RC-OPD)",
-            "reason": "RC-OPD still uses privileged gold; MinCPSD never feeds a solution to the student",
-            "use_instead": "method:rc-opd"
-          }
-        ],
-        "assumptions": [
-          "Thinking-enabled student. Black-box teacher with a reference solution used only to write non-spoiling guidance. Code jimmylihui/MinCPSD (`code_status: released`). Distinct from VISTA / RC-OPD / Air-OPD / OPD."
-        ],
-        "last_reviewed": "2026-12-14",
-        "papers": [
-          "paper:mincpsd"
-        ],
-        "recipes": [
-          "recipe:mincpsd"
-        ],
-        "claims": [
-          {
-            "benchmark": "AIME/HMMT all-fail set (41 problems Qwen3-4B/8B thinking fails 4 unforced runs)",
-            "metric": "pass@4 of 41 after one round",
-            "value": "4B 2→13 vs OPSD 5 / SFT collapse; 8B 6→14 vs OPSD 11; three rounds 17 / 20 of 41",
-            "baseline": "full-solution OPSD / SFT / unforced pass@4",
-            "date": "2026-12-14",
-            "verified": true,
-            "evidence_level": "preprint",
-            "source_url": "https://arxiv.org/abs/2612.17933",
-            "notes": "Does not replace VISTA. Leads in 3/4 LiveCodeBench settings. GPT-6 Luna as the closed teacher."
-          }
-        ],
-        "tags": [
-          "opsd",
-          "black-box",
-          "distillation",
-          "active"
-        ]
-      },
-      "body": "# MinCPSD\n\n## Method Overview\nA closed teacher reads a failed thinking trace, locates the earliest wrong step (calculation) or earliest dead-end commitment (approach), and writes a few non-spoiling sentences. A frozen student copy conditioned on that note, calibrated against a same-problem placebo, is the self-teacher on unguided rollouts.\n\n## When to Use\n- Distilling a black-box reasoner into a thinking student on problems that fail all unforced runs.\n\n## When NOT to Use\nGold-solution same-size OPSD remains `method:vista`. White-box reverse-KL matching remains `method:opd`. Gold-conditioned repair remains `method:air-opd` / `method:rc-opd`.\n\n## Relation to Existing SOTA\nActive plug-in (`sota_for: []`) on `task:privileged-teacher-opsd` with a mention on `task:student-distillation`. Distinct from VISTA / RC-OPD / Air-OPD / OPD. Does **not** replace VISTA or OPD.\n\n## Gotchas & Failure Modes\n- **code: released** jimmylihui/MinCPSD as of 2026-12-14.\n- Guidance must not leak intermediate values or the answer. Placebo calibration strips note-in-prompt drift.\n- Evaluating a thinking student with thinking disabled confounds format elicitation with substance."
-    },
-    {
-      "id": "method:powerrl",
-      "type": "method",
-      "title": "PowerRL",
-      "domain": null,
-      "status": "active",
-      "file_path": "graph/methods/powerrl.md",
-      "metadata": {
-        "id": "method:powerrl",
-        "type": "method",
-        "title": "PowerRL",
-        "category": "rl-algorithm",
-        "status": "active",
-        "sota_for": [],
-        "supersedes": [],
-        "do_not_use_for": [
-          {
-            "when": "multi-reward GRPO aggregation (Pearson covariance or density-aware)",
-            "reason": "CorrGRPO + DARA remain the dual-active first hop; PowerRL rewrites advantages with a concave power utility",
-            "use_instead": "method:corrgrpo"
-          },
-          {
-            "when": "weight-free dominance-volume multi-reward RL (Harmony; not Pearson aggregation)",
-            "reason": "Harmony never scalarizes; PowerRL uses preference weights through power utilities",
-            "use_instead": "method:harmony"
-          },
-          {
-            "when": "preference-conditioned jointly trained per-objective LoRA GRPO (LambdaMix)",
-            "reason": "LambdaMix mixes per-objective LoRA adapters; PowerRL is an advantage rewrite",
-            "use_instead": "method:lambdamix"
-          },
-          {
-            "when": "single-turn dense math/code Pass@1 RLVR",
-            "reason": "CISPO remains Pass@1; PowerRL is multi-objective trade-off control",
-            "use_instead": "method:cispo"
-          }
-        ],
-        "assumptions": [
-          "r=0.5 default. One policy conditioned on multiple preference weights. Project zanette-labs.github.io/PowerRL/. Zanette-Labs/PowerRL is a project page (`code_status: announced`). Distinct from Harmony / CorrGRPO / DARA / LambdaMix."
-        ],
-        "last_reviewed": "2026-12-14",
-        "papers": [
-          "paper:powerrl"
-        ],
-        "recipes": [
-          "recipe:powerrl"
-        ],
-        "claims": [
-          {
-            "benchmark": "Reasoning-effort Pareto hypervolume vs ORBIT (DeepSeek-R1-Distill-Qwen-1.5B, Table 9)",
-            "metric": "HV of (accuracy, length reward) front",
-            "value": "AIME24 / AIME25 / MMLU-Pro 0.356 / 0.275 / 0.395 vs ORBIT 0.319 / 0.243 / 0.377",
-            "baseline": "ORBIT / TLMRE / AdaptThink / Laser-DE",
-            "date": "2026-12-14",
-            "verified": true,
-            "evidence_level": "preprint",
-            "source_url": "https://arxiv.org/abs/2612.17821",
-            "notes": "Largest HV on all seven application benches. One RL stage vs ORBIT four stages plus distill. Mid preference AIME25 29.0 at 3.3K tokens vs ORBIT Mid 26.0 at 4.9K (~33% fewer). GDPO under the same recipe collapsed to 1-token answers."
-          }
-        ],
-        "tags": [
-          "multi-reward",
-          "rl-alignment",
-          "active"
-        ]
-      },
-      "body": "# PowerRL\n\n## Method Overview\nConcave power utilities uniquely give a stable, scale-invariant balance among separable objectives. Implement by rewriting group advantages with \\(p_i^{r-1}\\). Default \\(r=0.5\\). One run can train several preference vectors and select at inference through the prompt.\n\n## When to Use\n- Multi-objective RL where linear weights neglect a lagging objective (accuracy vs length, debug precision vs pass rate, search quality vs cost).\n\n## When NOT to Use\nPearson / density aggregation remains `method:corrgrpo` / `method:dara`. Weight-free dominance volume remains `method:harmony`. Per-objective LoRA mix remains `method:lambdamix`. Pass@1 kernel remains `method:cispo`.\n\n## Relation to Existing SOTA\nActive plug-in (`sota_for: []`) on `task:multi-reward-rlvr` with a mention on `task:math-code-rl-dense`. Distinct from Harmony / CorrGRPO / DARA / LambdaMix. Does **not** replace CorrGRPO / DARA.\n\n## Gotchas & Failure Modes\n- **code: announced** Zanette-Labs/PowerRL is HTML project-page only as of 2026-12-14.\n- GDPO with the same recipe collapsed to single-token answers within 130 steps.\n- Linear GRPO/RLOO utilities give \\(h'(p)=1\\) and do not re-emphasize a falling objective."
     }
   ],
   "edges": [
@@ -129952,6 +129952,18 @@
         "value": "up to 26% fewer steps (tool format) / 65% fewer steps (math length); competitive final score",
         "notes": "DARA (2610.00574). Inverse-sqrt density on advantage energy. Dual-active with CorrGRPO. GDPO is prior art, not a library node. Does not replace CISPO."
       }
+    },
+    {
+      "source": "task:multi-reward-rlvr",
+      "target": "method:powerrl",
+      "relation": "addresses_task_method",
+      "properties": {}
+    },
+    {
+      "source": "method:powerrl",
+      "target": "task:multi-reward-rlvr",
+      "relation": "targets_task",
+      "properties": {}
     },
     {
       "source": "task:multi-reward-rlvr",
@@ -132549,6 +132561,18 @@
     },
     {
       "source": "task:fp4-rl-train-rollout-alignment",
+      "target": "method:e2e-lowprec-rl",
+      "relation": "addresses_task_method",
+      "properties": {}
+    },
+    {
+      "source": "method:e2e-lowprec-rl",
+      "target": "task:fp4-rl-train-rollout-alignment",
+      "relation": "targets_task",
+      "properties": {}
+    },
+    {
+      "source": "task:fp4-rl-train-rollout-alignment",
       "target": "method:transport-kl",
       "relation": "addresses_task_method",
       "properties": {}
@@ -134706,6 +134730,18 @@
         "value": "Default SOTA for agentic async RL",
         "notes": "SAO (2607.07508) decouples environment tool execution from policy optimization with importance-corrected replay buffers."
       }
+    },
+    {
+      "source": "task:agentic-async-rl",
+      "target": "method:e2e-lowprec-rl",
+      "relation": "addresses_task_method",
+      "properties": {}
+    },
+    {
+      "source": "method:e2e-lowprec-rl",
+      "target": "task:agentic-async-rl",
+      "relation": "targets_task",
+      "properties": {}
     },
     {
       "source": "task:agentic-async-rl",
@@ -137180,6 +137216,18 @@
         "value": "83.4% headroom recovery in a single deployable student",
         "notes": "Open-MOPD (2608.19098) fixes multi-teacher imbalance with token-share balancing and gap-aware dynamic budgeting."
       }
+    },
+    {
+      "source": "task:student-distillation",
+      "target": "method:mincpsd",
+      "relation": "addresses_task_method",
+      "properties": {}
+    },
+    {
+      "source": "method:mincpsd",
+      "target": "task:student-distillation",
+      "relation": "targets_task",
+      "properties": {}
     },
     {
       "source": "task:student-distillation",
@@ -139713,6 +139761,30 @@
     },
     {
       "source": "task:math-code-rl-dense",
+      "target": "method:bdrl",
+      "relation": "addresses_task_method",
+      "properties": {}
+    },
+    {
+      "source": "method:bdrl",
+      "target": "task:math-code-rl-dense",
+      "relation": "targets_task",
+      "properties": {}
+    },
+    {
+      "source": "task:math-code-rl-dense",
+      "target": "method:powerrl",
+      "relation": "addresses_task_method",
+      "properties": {}
+    },
+    {
+      "source": "method:powerrl",
+      "target": "task:math-code-rl-dense",
+      "relation": "targets_task",
+      "properties": {}
+    },
+    {
+      "source": "task:math-code-rl-dense",
       "target": "method:cair",
       "relation": "addresses_task_method",
       "properties": {}
@@ -141262,6 +141334,18 @@
         "value": "ES beats GRPO on Pass@16/@32 while still lifting Pass@1 over base; ES then GRPO keeps most of GRPO Pass@1 and the best Hard Pass@32",
         "notes": "ES-reasoning (2608.27351). CISPO remains the Pass@1 dense RLVR default on task:math-code-rl-dense. GRPO stays retired."
       }
+    },
+    {
+      "source": "task:passk-reasoning-coverage",
+      "target": "method:bdrl",
+      "relation": "addresses_task_method",
+      "properties": {}
+    },
+    {
+      "source": "method:bdrl",
+      "target": "task:passk-reasoning-coverage",
+      "relation": "targets_task",
+      "properties": {}
     },
     {
       "source": "task:passk-reasoning-coverage",
@@ -143225,6 +143309,18 @@
     },
     {
       "source": "task:1bit-extreme-quantization",
+      "target": "method:duet",
+      "relation": "addresses_task_method",
+      "properties": {}
+    },
+    {
+      "source": "method:duet",
+      "target": "task:1bit-extreme-quantization",
+      "relation": "targets_task",
+      "properties": {}
+    },
+    {
+      "source": "task:1bit-extreme-quantization",
       "target": "method:error-diffusion",
       "relation": "addresses_task_method",
       "properties": {}
@@ -145020,6 +145116,18 @@
         "value": "VISTA 44.0 / 64.3 / 66.9 vs OPSD 43.4 / 63.6 / 64.8 vs GRPO 37.7 / 62.7 / 64.0",
         "notes": "VISTA (2608.28306) keeps the OPSD student update and adapts the privileged teacher on verified rollouts at top-k teacher-first KL positions."
       }
+    },
+    {
+      "source": "task:privileged-teacher-opsd",
+      "target": "method:mincpsd",
+      "relation": "addresses_task_method",
+      "properties": {}
+    },
+    {
+      "source": "method:mincpsd",
+      "target": "task:privileged-teacher-opsd",
+      "relation": "targets_task",
+      "properties": {}
     },
     {
       "source": "task:privileged-teacher-opsd",
@@ -147170,6 +147278,18 @@
         "value": "GradCodeS Full 41.63 vs PV-Tuning 36.92 vs QLoRA-4Merge 24.79 vs Base-4 25.85",
         "notes": "GradCodeS (2608.30908). Does not replace AQLoRA-Q as 4-bit PEFT default or Quartet-II as NVFP4 hardware training."
       }
+    },
+    {
+      "source": "task:full-lowbit-finetune",
+      "target": "method:duet",
+      "relation": "addresses_task_method",
+      "properties": {}
+    },
+    {
+      "source": "method:duet",
+      "target": "task:full-lowbit-finetune",
+      "relation": "targets_task",
+      "properties": {}
     },
     {
       "source": "task:full-lowbit-finetune",
@@ -152798,6 +152918,30 @@
     {
       "source": "recipe:treeopsd",
       "target": "method:treeopsd",
+      "relation": "implements",
+      "properties": {}
+    },
+    {
+      "source": "method:bdrl",
+      "target": "paper:bdrl",
+      "relation": "described_in",
+      "properties": {}
+    },
+    {
+      "source": "paper:bdrl",
+      "target": "method:bdrl",
+      "relation": "introduces",
+      "properties": {}
+    },
+    {
+      "source": "method:bdrl",
+      "target": "recipe:bdrl",
+      "relation": "implemented_by",
+      "properties": {}
+    },
+    {
+      "source": "recipe:bdrl",
+      "target": "method:bdrl",
       "relation": "implements",
       "properties": {}
     },
@@ -165120,6 +165264,30 @@
       "properties": {}
     },
     {
+      "source": "method:duet",
+      "target": "paper:duet",
+      "relation": "described_in",
+      "properties": {}
+    },
+    {
+      "source": "paper:duet",
+      "target": "method:duet",
+      "relation": "introduces",
+      "properties": {}
+    },
+    {
+      "source": "method:duet",
+      "target": "recipe:duet",
+      "relation": "implemented_by",
+      "properties": {}
+    },
+    {
+      "source": "recipe:duet",
+      "target": "method:duet",
+      "relation": "implements",
+      "properties": {}
+    },
+    {
       "source": "method:vhd-play",
       "target": "paper:vhd-play",
       "relation": "described_in",
@@ -166172,6 +166340,30 @@
     {
       "source": "recipe:r2s",
       "target": "method:r2s",
+      "relation": "implements",
+      "properties": {}
+    },
+    {
+      "source": "method:powerrl",
+      "target": "paper:powerrl",
+      "relation": "described_in",
+      "properties": {}
+    },
+    {
+      "source": "paper:powerrl",
+      "target": "method:powerrl",
+      "relation": "introduces",
+      "properties": {}
+    },
+    {
+      "source": "method:powerrl",
+      "target": "recipe:powerrl",
+      "relation": "implemented_by",
+      "properties": {}
+    },
+    {
+      "source": "recipe:powerrl",
+      "target": "method:powerrl",
       "relation": "implements",
       "properties": {}
     },
@@ -171198,6 +171390,30 @@
       "properties": {}
     },
     {
+      "source": "method:mincpsd",
+      "target": "paper:mincpsd",
+      "relation": "described_in",
+      "properties": {}
+    },
+    {
+      "source": "paper:mincpsd",
+      "target": "method:mincpsd",
+      "relation": "introduces",
+      "properties": {}
+    },
+    {
+      "source": "method:mincpsd",
+      "target": "recipe:mincpsd",
+      "relation": "implemented_by",
+      "properties": {}
+    },
+    {
+      "source": "recipe:mincpsd",
+      "target": "method:mincpsd",
+      "relation": "implements",
+      "properties": {}
+    },
+    {
       "source": "method:northcua",
       "target": "paper:northcua",
       "relation": "described_in",
@@ -174612,6 +174828,30 @@
       "properties": {}
     },
     {
+      "source": "method:e2e-lowprec-rl",
+      "target": "paper:e2e-lowprec-rl",
+      "relation": "described_in",
+      "properties": {}
+    },
+    {
+      "source": "paper:e2e-lowprec-rl",
+      "target": "method:e2e-lowprec-rl",
+      "relation": "introduces",
+      "properties": {}
+    },
+    {
+      "source": "method:e2e-lowprec-rl",
+      "target": "recipe:e2e-lowprec-rl",
+      "relation": "implemented_by",
+      "properties": {}
+    },
+    {
+      "source": "recipe:e2e-lowprec-rl",
+      "target": "method:e2e-lowprec-rl",
+      "relation": "implements",
+      "properties": {}
+    },
+    {
       "source": "paper:pi-cvit",
       "target": "paper:cvit",
       "relation": "cites",
@@ -177692,6 +177932,42 @@
     {
       "source": "paper:canopy",
       "target": "paper:treeopsd",
+      "relation": "cited_by",
+      "properties": {}
+    },
+    {
+      "source": "paper:bdrl",
+      "target": "paper:grpo",
+      "relation": "cites",
+      "properties": {}
+    },
+    {
+      "source": "paper:grpo",
+      "target": "paper:bdrl",
+      "relation": "cited_by",
+      "properties": {}
+    },
+    {
+      "source": "paper:bdrl",
+      "target": "paper:es-reasoning",
+      "relation": "cites",
+      "properties": {}
+    },
+    {
+      "source": "paper:es-reasoning",
+      "target": "paper:bdrl",
+      "relation": "cited_by",
+      "properties": {}
+    },
+    {
+      "source": "paper:bdrl",
+      "target": "paper:rlvr-no-free-lunch",
+      "relation": "cites",
+      "properties": {}
+    },
+    {
+      "source": "paper:rlvr-no-free-lunch",
+      "target": "paper:bdrl",
       "relation": "cited_by",
       "properties": {}
     },
@@ -185820,6 +186096,54 @@
       "properties": {}
     },
     {
+      "source": "paper:duet",
+      "target": "paper:error-diffusion",
+      "relation": "cites",
+      "properties": {}
+    },
+    {
+      "source": "paper:error-diffusion",
+      "target": "paper:duet",
+      "relation": "cited_by",
+      "properties": {}
+    },
+    {
+      "source": "paper:duet",
+      "target": "paper:sparse-bitnet",
+      "relation": "cites",
+      "properties": {}
+    },
+    {
+      "source": "paper:sparse-bitnet",
+      "target": "paper:duet",
+      "relation": "cited_by",
+      "properties": {}
+    },
+    {
+      "source": "paper:duet",
+      "target": "paper:gradcodes",
+      "relation": "cites",
+      "properties": {}
+    },
+    {
+      "source": "paper:gradcodes",
+      "target": "paper:duet",
+      "relation": "cited_by",
+      "properties": {}
+    },
+    {
+      "source": "paper:duet",
+      "target": "paper:scaleq-158",
+      "relation": "cites",
+      "properties": {}
+    },
+    {
+      "source": "paper:scaleq-158",
+      "target": "paper:duet",
+      "relation": "cited_by",
+      "properties": {}
+    },
+    {
       "source": "paper:vhd-play",
       "target": "paper:codemidas",
       "relation": "cites",
@@ -186608,6 +186932,54 @@
     {
       "source": "paper:spod",
       "target": "paper:r2s",
+      "relation": "cited_by",
+      "properties": {}
+    },
+    {
+      "source": "paper:powerrl",
+      "target": "paper:harmony",
+      "relation": "cites",
+      "properties": {}
+    },
+    {
+      "source": "paper:harmony",
+      "target": "paper:powerrl",
+      "relation": "cited_by",
+      "properties": {}
+    },
+    {
+      "source": "paper:powerrl",
+      "target": "paper:corrgrpo",
+      "relation": "cites",
+      "properties": {}
+    },
+    {
+      "source": "paper:corrgrpo",
+      "target": "paper:powerrl",
+      "relation": "cited_by",
+      "properties": {}
+    },
+    {
+      "source": "paper:powerrl",
+      "target": "paper:dara",
+      "relation": "cites",
+      "properties": {}
+    },
+    {
+      "source": "paper:dara",
+      "target": "paper:powerrl",
+      "relation": "cited_by",
+      "properties": {}
+    },
+    {
+      "source": "paper:powerrl",
+      "target": "paper:lambdamix",
+      "relation": "cites",
+      "properties": {}
+    },
+    {
+      "source": "paper:lambdamix",
+      "target": "paper:powerrl",
       "relation": "cited_by",
       "properties": {}
     },
@@ -190320,6 +190692,54 @@
       "properties": {}
     },
     {
+      "source": "paper:mincpsd",
+      "target": "paper:vista",
+      "relation": "cites",
+      "properties": {}
+    },
+    {
+      "source": "paper:vista",
+      "target": "paper:mincpsd",
+      "relation": "cited_by",
+      "properties": {}
+    },
+    {
+      "source": "paper:mincpsd",
+      "target": "paper:opd",
+      "relation": "cites",
+      "properties": {}
+    },
+    {
+      "source": "paper:opd",
+      "target": "paper:mincpsd",
+      "relation": "cited_by",
+      "properties": {}
+    },
+    {
+      "source": "paper:mincpsd",
+      "target": "paper:rc-opd",
+      "relation": "cites",
+      "properties": {}
+    },
+    {
+      "source": "paper:rc-opd",
+      "target": "paper:mincpsd",
+      "relation": "cited_by",
+      "properties": {}
+    },
+    {
+      "source": "paper:mincpsd",
+      "target": "paper:air-opd",
+      "relation": "cites",
+      "properties": {}
+    },
+    {
+      "source": "paper:air-opd",
+      "target": "paper:mincpsd",
+      "relation": "cited_by",
+      "properties": {}
+    },
+    {
       "source": "paper:northcua",
       "target": "paper:recreationworld",
       "relation": "cites",
@@ -193464,6 +193884,54 @@
       "properties": {}
     },
     {
+      "source": "paper:e2e-lowprec-rl",
+      "target": "paper:bf16-sr",
+      "relation": "cites",
+      "properties": {}
+    },
+    {
+      "source": "paper:bf16-sr",
+      "target": "paper:e2e-lowprec-rl",
+      "relation": "cited_by",
+      "properties": {}
+    },
+    {
+      "source": "paper:e2e-lowprec-rl",
+      "target": "paper:fair-cast",
+      "relation": "cites",
+      "properties": {}
+    },
+    {
+      "source": "paper:fair-cast",
+      "target": "paper:e2e-lowprec-rl",
+      "relation": "cited_by",
+      "properties": {}
+    },
+    {
+      "source": "paper:e2e-lowprec-rl",
+      "target": "paper:trace",
+      "relation": "cites",
+      "properties": {}
+    },
+    {
+      "source": "paper:trace",
+      "target": "paper:e2e-lowprec-rl",
+      "relation": "cited_by",
+      "properties": {}
+    },
+    {
+      "source": "paper:e2e-lowprec-rl",
+      "target": "paper:triage",
+      "relation": "cites",
+      "properties": {}
+    },
+    {
+      "source": "paper:triage",
+      "target": "paper:e2e-lowprec-rl",
+      "relation": "cited_by",
+      "properties": {}
+    },
+    {
       "source": "recipe:pi-cvit",
       "target": "task:operator-physics-informed",
       "relation": "recipe_for_task",
@@ -194168,6 +194636,12 @@
     {
       "source": "recipe:treeopsd",
       "target": "task:outcome-only-long-horizon-agent-rl",
+      "relation": "recipe_for_task",
+      "properties": {}
+    },
+    {
+      "source": "recipe:bdrl",
+      "target": "task:passk-reasoning-coverage",
       "relation": "recipe_for_task",
       "properties": {}
     },
@@ -196332,6 +196806,12 @@
       "properties": {}
     },
     {
+      "source": "recipe:duet",
+      "target": "task:full-lowbit-finetune",
+      "relation": "recipe_for_task",
+      "properties": {}
+    },
+    {
       "source": "recipe:qlora-peft",
       "target": "task:parameter-efficient-fine-tuning",
       "relation": "recipe_for_task",
@@ -196574,6 +197054,12 @@
     {
       "source": "recipe:r2s",
       "target": "task:student-distillation",
+      "relation": "recipe_for_task",
+      "properties": {}
+    },
+    {
+      "source": "recipe:powerrl",
+      "target": "task:multi-reward-rlvr",
       "relation": "recipe_for_task",
       "properties": {}
     },
@@ -197586,6 +198072,12 @@
       "properties": {}
     },
     {
+      "source": "recipe:mincpsd",
+      "target": "task:privileged-teacher-opsd",
+      "relation": "recipe_for_task",
+      "properties": {}
+    },
+    {
       "source": "recipe:northcua",
       "target": "task:hybrid-computer-use-agent-rl",
       "relation": "recipe_for_task",
@@ -198258,501 +198750,9 @@
       "properties": {}
     },
     {
-      "source": "recipe:bdrl",
-      "target": "method:bdrl",
-      "relation": "implements",
-      "properties": {}
-    },
-    {
-      "source": "method:bdrl",
-      "target": "recipe:bdrl",
-      "relation": "implemented_by",
-      "properties": {}
-    },
-    {
-      "source": "recipe:bdrl",
-      "target": "task:passk-reasoning-coverage",
-      "relation": "recipe_for_task",
-      "properties": {}
-    },
-    {
-      "source": "recipe:duet",
-      "target": "method:duet",
-      "relation": "implements",
-      "properties": {}
-    },
-    {
-      "source": "method:duet",
-      "target": "recipe:duet",
-      "relation": "implemented_by",
-      "properties": {}
-    },
-    {
-      "source": "recipe:duet",
-      "target": "task:full-lowbit-finetune",
-      "relation": "recipe_for_task",
-      "properties": {}
-    },
-    {
-      "source": "recipe:e2e-lowprec-rl",
-      "target": "method:e2e-lowprec-rl",
-      "relation": "implements",
-      "properties": {}
-    },
-    {
-      "source": "method:e2e-lowprec-rl",
-      "target": "recipe:e2e-lowprec-rl",
-      "relation": "implemented_by",
-      "properties": {}
-    },
-    {
       "source": "recipe:e2e-lowprec-rl",
       "target": "task:fp4-rl-train-rollout-alignment",
       "relation": "recipe_for_task",
-      "properties": {}
-    },
-    {
-      "source": "recipe:mincpsd",
-      "target": "method:mincpsd",
-      "relation": "implements",
-      "properties": {}
-    },
-    {
-      "source": "method:mincpsd",
-      "target": "recipe:mincpsd",
-      "relation": "implemented_by",
-      "properties": {}
-    },
-    {
-      "source": "recipe:mincpsd",
-      "target": "task:privileged-teacher-opsd",
-      "relation": "recipe_for_task",
-      "properties": {}
-    },
-    {
-      "source": "recipe:powerrl",
-      "target": "method:powerrl",
-      "relation": "implements",
-      "properties": {}
-    },
-    {
-      "source": "method:powerrl",
-      "target": "recipe:powerrl",
-      "relation": "implemented_by",
-      "properties": {}
-    },
-    {
-      "source": "recipe:powerrl",
-      "target": "task:multi-reward-rlvr",
-      "relation": "recipe_for_task",
-      "properties": {}
-    },
-    {
-      "source": "task:multi-reward-rlvr",
-      "target": "method:powerrl",
-      "relation": "addresses_task_method",
-      "properties": {}
-    },
-    {
-      "source": "method:powerrl",
-      "target": "task:multi-reward-rlvr",
-      "relation": "targets_task",
-      "properties": {}
-    },
-    {
-      "source": "task:passk-reasoning-coverage",
-      "target": "method:bdrl",
-      "relation": "addresses_task_method",
-      "properties": {}
-    },
-    {
-      "source": "method:bdrl",
-      "target": "task:passk-reasoning-coverage",
-      "relation": "targets_task",
-      "properties": {}
-    },
-    {
-      "source": "task:fp4-rl-train-rollout-alignment",
-      "target": "method:e2e-lowprec-rl",
-      "relation": "addresses_task_method",
-      "properties": {}
-    },
-    {
-      "source": "method:e2e-lowprec-rl",
-      "target": "task:fp4-rl-train-rollout-alignment",
-      "relation": "targets_task",
-      "properties": {}
-    },
-    {
-      "source": "task:agentic-async-rl",
-      "target": "method:e2e-lowprec-rl",
-      "relation": "addresses_task_method",
-      "properties": {}
-    },
-    {
-      "source": "method:e2e-lowprec-rl",
-      "target": "task:agentic-async-rl",
-      "relation": "targets_task",
-      "properties": {}
-    },
-    {
-      "source": "task:1bit-extreme-quantization",
-      "target": "method:duet",
-      "relation": "addresses_task_method",
-      "properties": {}
-    },
-    {
-      "source": "method:duet",
-      "target": "task:1bit-extreme-quantization",
-      "relation": "targets_task",
-      "properties": {}
-    },
-    {
-      "source": "task:math-code-rl-dense",
-      "target": "method:bdrl",
-      "relation": "addresses_task_method",
-      "properties": {}
-    },
-    {
-      "source": "method:bdrl",
-      "target": "task:math-code-rl-dense",
-      "relation": "targets_task",
-      "properties": {}
-    },
-    {
-      "source": "task:math-code-rl-dense",
-      "target": "method:powerrl",
-      "relation": "addresses_task_method",
-      "properties": {}
-    },
-    {
-      "source": "method:powerrl",
-      "target": "task:math-code-rl-dense",
-      "relation": "targets_task",
-      "properties": {}
-    },
-    {
-      "source": "task:full-lowbit-finetune",
-      "target": "method:duet",
-      "relation": "addresses_task_method",
-      "properties": {}
-    },
-    {
-      "source": "method:duet",
-      "target": "task:full-lowbit-finetune",
-      "relation": "targets_task",
-      "properties": {}
-    },
-    {
-      "source": "task:student-distillation",
-      "target": "method:mincpsd",
-      "relation": "addresses_task_method",
-      "properties": {}
-    },
-    {
-      "source": "method:mincpsd",
-      "target": "task:student-distillation",
-      "relation": "targets_task",
-      "properties": {}
-    },
-    {
-      "source": "task:privileged-teacher-opsd",
-      "target": "method:mincpsd",
-      "relation": "addresses_task_method",
-      "properties": {}
-    },
-    {
-      "source": "method:mincpsd",
-      "target": "task:privileged-teacher-opsd",
-      "relation": "targets_task",
-      "properties": {}
-    },
-    {
-      "source": "paper:bdrl",
-      "target": "method:bdrl",
-      "relation": "introduces",
-      "properties": {}
-    },
-    {
-      "source": "method:bdrl",
-      "target": "paper:bdrl",
-      "relation": "described_in",
-      "properties": {}
-    },
-    {
-      "source": "paper:bdrl",
-      "target": "paper:grpo",
-      "relation": "cites",
-      "properties": {}
-    },
-    {
-      "source": "paper:grpo",
-      "target": "paper:bdrl",
-      "relation": "cited_by",
-      "properties": {}
-    },
-    {
-      "source": "paper:bdrl",
-      "target": "paper:es-reasoning",
-      "relation": "cites",
-      "properties": {}
-    },
-    {
-      "source": "paper:es-reasoning",
-      "target": "paper:bdrl",
-      "relation": "cited_by",
-      "properties": {}
-    },
-    {
-      "source": "paper:bdrl",
-      "target": "paper:rlvr-no-free-lunch",
-      "relation": "cites",
-      "properties": {}
-    },
-    {
-      "source": "paper:rlvr-no-free-lunch",
-      "target": "paper:bdrl",
-      "relation": "cited_by",
-      "properties": {}
-    },
-    {
-      "source": "paper:duet",
-      "target": "method:duet",
-      "relation": "introduces",
-      "properties": {}
-    },
-    {
-      "source": "method:duet",
-      "target": "paper:duet",
-      "relation": "described_in",
-      "properties": {}
-    },
-    {
-      "source": "paper:duet",
-      "target": "paper:error-diffusion",
-      "relation": "cites",
-      "properties": {}
-    },
-    {
-      "source": "paper:error-diffusion",
-      "target": "paper:duet",
-      "relation": "cited_by",
-      "properties": {}
-    },
-    {
-      "source": "paper:duet",
-      "target": "paper:sparse-bitnet",
-      "relation": "cites",
-      "properties": {}
-    },
-    {
-      "source": "paper:sparse-bitnet",
-      "target": "paper:duet",
-      "relation": "cited_by",
-      "properties": {}
-    },
-    {
-      "source": "paper:duet",
-      "target": "paper:gradcodes",
-      "relation": "cites",
-      "properties": {}
-    },
-    {
-      "source": "paper:gradcodes",
-      "target": "paper:duet",
-      "relation": "cited_by",
-      "properties": {}
-    },
-    {
-      "source": "paper:duet",
-      "target": "paper:scaleq-158",
-      "relation": "cites",
-      "properties": {}
-    },
-    {
-      "source": "paper:scaleq-158",
-      "target": "paper:duet",
-      "relation": "cited_by",
-      "properties": {}
-    },
-    {
-      "source": "paper:e2e-lowprec-rl",
-      "target": "method:e2e-lowprec-rl",
-      "relation": "introduces",
-      "properties": {}
-    },
-    {
-      "source": "method:e2e-lowprec-rl",
-      "target": "paper:e2e-lowprec-rl",
-      "relation": "described_in",
-      "properties": {}
-    },
-    {
-      "source": "paper:e2e-lowprec-rl",
-      "target": "paper:bf16-sr",
-      "relation": "cites",
-      "properties": {}
-    },
-    {
-      "source": "paper:bf16-sr",
-      "target": "paper:e2e-lowprec-rl",
-      "relation": "cited_by",
-      "properties": {}
-    },
-    {
-      "source": "paper:e2e-lowprec-rl",
-      "target": "paper:fair-cast",
-      "relation": "cites",
-      "properties": {}
-    },
-    {
-      "source": "paper:fair-cast",
-      "target": "paper:e2e-lowprec-rl",
-      "relation": "cited_by",
-      "properties": {}
-    },
-    {
-      "source": "paper:e2e-lowprec-rl",
-      "target": "paper:trace",
-      "relation": "cites",
-      "properties": {}
-    },
-    {
-      "source": "paper:trace",
-      "target": "paper:e2e-lowprec-rl",
-      "relation": "cited_by",
-      "properties": {}
-    },
-    {
-      "source": "paper:e2e-lowprec-rl",
-      "target": "paper:triage",
-      "relation": "cites",
-      "properties": {}
-    },
-    {
-      "source": "paper:triage",
-      "target": "paper:e2e-lowprec-rl",
-      "relation": "cited_by",
-      "properties": {}
-    },
-    {
-      "source": "paper:mincpsd",
-      "target": "method:mincpsd",
-      "relation": "introduces",
-      "properties": {}
-    },
-    {
-      "source": "method:mincpsd",
-      "target": "paper:mincpsd",
-      "relation": "described_in",
-      "properties": {}
-    },
-    {
-      "source": "paper:mincpsd",
-      "target": "paper:vista",
-      "relation": "cites",
-      "properties": {}
-    },
-    {
-      "source": "paper:vista",
-      "target": "paper:mincpsd",
-      "relation": "cited_by",
-      "properties": {}
-    },
-    {
-      "source": "paper:mincpsd",
-      "target": "paper:opd",
-      "relation": "cites",
-      "properties": {}
-    },
-    {
-      "source": "paper:opd",
-      "target": "paper:mincpsd",
-      "relation": "cited_by",
-      "properties": {}
-    },
-    {
-      "source": "paper:mincpsd",
-      "target": "paper:rc-opd",
-      "relation": "cites",
-      "properties": {}
-    },
-    {
-      "source": "paper:rc-opd",
-      "target": "paper:mincpsd",
-      "relation": "cited_by",
-      "properties": {}
-    },
-    {
-      "source": "paper:mincpsd",
-      "target": "paper:air-opd",
-      "relation": "cites",
-      "properties": {}
-    },
-    {
-      "source": "paper:air-opd",
-      "target": "paper:mincpsd",
-      "relation": "cited_by",
-      "properties": {}
-    },
-    {
-      "source": "paper:powerrl",
-      "target": "method:powerrl",
-      "relation": "introduces",
-      "properties": {}
-    },
-    {
-      "source": "method:powerrl",
-      "target": "paper:powerrl",
-      "relation": "described_in",
-      "properties": {}
-    },
-    {
-      "source": "paper:powerrl",
-      "target": "paper:harmony",
-      "relation": "cites",
-      "properties": {}
-    },
-    {
-      "source": "paper:harmony",
-      "target": "paper:powerrl",
-      "relation": "cited_by",
-      "properties": {}
-    },
-    {
-      "source": "paper:powerrl",
-      "target": "paper:corrgrpo",
-      "relation": "cites",
-      "properties": {}
-    },
-    {
-      "source": "paper:corrgrpo",
-      "target": "paper:powerrl",
-      "relation": "cited_by",
-      "properties": {}
-    },
-    {
-      "source": "paper:powerrl",
-      "target": "paper:dara",
-      "relation": "cites",
-      "properties": {}
-    },
-    {
-      "source": "paper:dara",
-      "target": "paper:powerrl",
-      "relation": "cited_by",
-      "properties": {}
-    },
-    {
-      "source": "paper:powerrl",
-      "target": "paper:lambdamix",
-      "relation": "cites",
-      "properties": {}
-    },
-    {
-      "source": "paper:lambdamix",
-      "target": "paper:powerrl",
-      "relation": "cited_by",
       "properties": {}
     }
   ]
