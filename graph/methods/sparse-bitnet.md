@@ -9,6 +9,9 @@ sota_for:
 supersedes:
   - method:bitnet-b158
 do_not_use_for:
+  - when: 'discrete binary/ternary updates without FP master (DUET; not Sparse-BitNet default)'
+    reason: 'Sparse-BitNet remains native 1.58-bit pretrain; DUET is discrete binary/ternary updates without an FP master'
+    use_instead: method:duet
   - when: 'train native SwiGLU gate as top-k FFN router (SGA-Sparse)'
     reason: 'Sparse-BitNet remains 1.58-bit pretrain; SGA is SwiGLU-gate sparsity on a dense FFN'
     use_instead: method:sga-sparse

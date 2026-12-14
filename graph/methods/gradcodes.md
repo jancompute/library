@@ -8,6 +8,9 @@ sota_for:
   - task:full-lowbit-finetune
 supersedes: []
 do_not_use_for:
+  - when: "discrete binary/ternary updates without FP master (DUET; not GradCodeS default)"
+    reason: "GradCodeS remains code-space FT of an already-quantized checkpoint; DUET is discrete binary/ternary updates without an FP master"
+    use_instead: "method:duet"
   - when: "block-local N:M mask discovery (BLADE; not GradCodeS default)"
     reason: "GradCodeS remains fully low-bit FT; BLADE discovers N:M masks, not quantization codes"
     use_instead: "method:blade"

@@ -22,6 +22,8 @@ out_of_scope:
   - "Category-aware SWE expert RL (Category-Aware SWE Experts)"
   - "Structural tool vs summary credit under GRPO (SLCA-GRPO)"
 redirects:
+  - when: "end-to-end NVFP4/MXFP8 async RL with SR at weight-sync (not async stragglers / not TRACE / not BF16+SR)"
+    to: "method:e2e-lowprec-rl"
   - when: "dense BF16 anchor plus sparse consecutive-step deltas (CoRoll; not async stragglers / not NeMo-DCR)"
     to: "method:coroll"
   - when: "sampler-side transport KL / HCT (Transport KL; not async stragglers / not TRACE / not Grace)"
@@ -136,6 +138,7 @@ current_sota:
     value: "Default SOTA for agentic async RL"
     notes: "SAO (2607.07508) decouples environment tool execution from policy optimization with importance-corrected replay buffers."
 methods:
+  - method:e2e-lowprec-rl
   - method:coroll
   - method:transport-kl
   - method:proximal-actor-critic
@@ -192,7 +195,7 @@ methods:
   - method:pact
   - method:slca-grpo
   - method:ftw
-last_reviewed: '2026-12-11'
+last_reviewed: '2026-12-14'
 tags:
   - post-training
   - agentic
@@ -209,6 +212,7 @@ This is **policy training**. Building a software-engineering agent loop is `task
 
 ## SOTA Recommendation (as of 2026-09-08)
 
+- **Related end-to-end NVFP4/MXFP8 with SR at weight-sync (not this async default)**: `method:e2e-lowprec-rl` (`arXiv:2612.18291`) on `task:fp4-rl-train-rollout-alignment`. Inkling 2 Mini 26B TMax FP4-SR 8.0±1.1 vs FP4-RN 3.3±0.7. MUST NOT reuse slug `bf16-sr`. Distinct from TRACE / BF16+SR / Fair Cast. No public code. Does not replace SAO or TRACE / TRIAGE.
 - **Related dense BF16 anchor plus sparse consecutive-step deltas (not this async default)**: `method:coroll` (`arXiv:2612.16393`) on `task:frontier-rl-posttrain-stack`. Consecutive 0.32–0.43% of BF16 bytes; up to 2.90× vs Laminar. Distinct from NeMo-DCR / ThunderSyncRL / TIDE. No public code. Does not replace SAO or Miles.
 - **Related sampler-side transport KL (not this async default)**: `method:transport-kl` (`arXiv:2612.08976`) on `task:fp4-rl-train-rollout-alignment`. HCT 43.37/52.69 vs No KL +2.51/+1.43. Distinct from TRACE / Grace / Gumbel. No public code. Does not replace SAO or TRACE / TRIAGE.
 - **Related BCE critic + proximal value smoothing (not this async default)**: `method:proximal-actor-critic` (`arXiv:2612.10857`) on `task:token-level-critic-rl`. MUST NOT reuse slug `pact`. Qwen3-8B SearchGym 3.7× sample / 2.4× wall vs GRPO. Distinct from BPCO / PACT. No public code. Does not replace SAO.

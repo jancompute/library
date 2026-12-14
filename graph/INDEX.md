@@ -309,10 +309,12 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 
 ### task:1bit-extreme-quantization — 1-Bit / Ternary Extreme Weight Quantization
 - **SOTA**: `method:sparse-bitnet` `2611.11223` (as_of 2026-08-26) — Zero-shot CommonSense & Perplexity (3B / 7B scales): 2026 BitNet SOTA line; parity with dense 2B4T baseline
+  - do not use when discrete binary/ternary updates without FP master (DUET; not Sparse-BitNet default) → `method:duet`
   - do not use when train native SwiGLU gate as top-k FFN router (SGA-Sparse) → `method:sga-sparse`
   - do not use when error-diffusion residual buffers for binary-weight on-device training → `method:error-diffusion`
   - do not use when Ising / Sigma-Delta sampling for binary-ternary on-edge training → `method:sigma-delta-sampler`
 - **Redirects**:
+  - when discrete binary/ternary updates without FP master (DUET; not Sparse-BitNet default / not error-diffusion) → `method:duet`
   - when error-diffusion residual buffers for binary-weight on-device training → `method:error-diffusion`
   - when Ising / Sigma-Delta sampling for binary-ternary on-edge training → `method:sigma-delta-sampler`
 
@@ -543,6 +545,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 ### task:full-lowbit-finetune — Fully Low-Bit Fine-Tuning in Quantized Code Space
 - **Scope**: Deployment-faithful fine-tuning over quantization codes and scales (NF4 / INT4 / MXFP4) so the optimized state is the deployed state.
 - **SOTA**: `method:gradcodes` `2612.12170` (as_of 2026-09-01) — Llama-3.2-1B-Instruct GSM8K fully 4-bit: GradCodeS Full 41.63 vs PV-Tuning 36.92 vs QLoRA-4Merge 24.79 vs Base-4 25.85
+  - do not use when discrete binary/ternary updates without FP master (DUET; not GradCodeS default) → `method:duet`
   - do not use when block-local N:M mask discovery (BLADE; not GradCodeS default) → `method:blade`
   - do not use when closed-loop teacher steering for quantized agents (SteerDistill) → `method:steerdistill`
   - do not use when train native SwiGLU gate as top-k FFN router (SGA-Sparse) → `method:sga-sparse`
@@ -555,6 +558,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when native FP4 hardware training from scratch → `method:quartet-ii`
   - do not use when 24GB quality LoRA without a fully quantized checkpoint constraint → `method:lr-matters-lora`
 - **Redirects**:
+  - when discrete binary/ternary updates without FP master (DUET; not GradCodeS default / not Sparse-BitNet) → `method:duet`
   - when block-local N:M mask discovery (BLADE; not GradCodeS default / not Quartet-II) → `method:blade`
   - when closed-loop teacher steering for quantized agents (SteerDistill; not GradCodeS default) → `method:steerdistill`
   - when train native SwiGLU gate as top-k FFN router (SGA-Sparse) → `method:sga-sparse`
@@ -818,6 +822,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when structural credit split for tool-call vs natural-language-summary tokens, not async stragglers → `task:tool-agent-segment-credit`
   - do not use when CEM-style critic-free RFT from replay when group rollouts are impractical (stateful sandboxes) → `method:ftw`
 - **Redirects**:
+  - when end-to-end NVFP4/MXFP8 async RL with SR at weight-sync (not async stragglers / not TRACE / not BF16+SR) → `method:e2e-lowprec-rl`
   - when dense BF16 anchor plus sparse consecutive-step deltas (CoRoll; not async stragglers / not NeMo-DCR) → `method:coroll`
   - when sampler-side transport KL / HCT (Transport KL; not async stragglers / not TRACE / not Grace) → `method:transport-kl`
   - when BCE critic + proximal value smoothing (PAC; not async stragglers / not Actor-then-Critic) → `method:proximal-actor-critic`
@@ -1032,6 +1037,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 ### task:fp4-rl-train-rollout-alignment — FP4 RL Train–Rollout Quantization Alignment
 - **Scope**: Low-precision RL train–rollout mismatch. Dual-active first hops are TRACE (rollout-guided QAT that caches mantissa/scale) and TRIAGE (direction-aware mismatch stabilization). Not native FP4 pretrain from scratch, not the Pass@1 loss, not the production RL engine.
 - **SOTA**: `method:trace` `2612.02058` (as_of 2026-10-07) — Qwen3.5-35B-A3B / 122B-A10B / Qwen3.8-Flash-Next FP4 RL: up to 5.4× rollout speedup
+  - do not use when end-to-end NVFP4/MXFP8 RL with stochastic rounding at weight-sync (not TRACE/TRIAGE default / not BF16+SR / not Fair Cast) → `method:e2e-lowprec-rl`
   - do not use when refresh vs reweight for lag vs engine discrepancy / leak from top-K logp (Grace; not TRACE/TRIAGE default / not DLC) → `method:grace`
   - do not use when sequence-level score centering / optional-stopping mean-one running ratio (SeqSC; not TRACE/TRIAGE default / not RSC) → `method:seqsc`
   - do not use when shared-Gumbel sampler/trainer token substitution (Gumbel Substitution; not TRACE/TRIAGE default) → `method:gumbel-substitution`
@@ -1054,6 +1060,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when rollout-guided QAT that caches mantissa/scale, not direction-aware rebalance → `method:trace`
   - do not use when dense Pass@1 math/code RLVR loss → `method:cispo`
 - **Redirects**:
+  - when end-to-end NVFP4/MXFP8 RL with stochastic rounding at weight-sync (not TRACE/TRIAGE default / not BF16+SR / not Fair Cast) → `method:e2e-lowprec-rl`
   - when sampler-side transport KL / HCT (Transport KL; not TRACE/TRIAGE default / not Grace / not Gumbel) → `method:transport-kl`
   - when refresh vs reweight for lag vs engine discrepancy / leak from top-K logp (Grace; not TRACE/TRIAGE default / not DLC) → `method:grace`
   - when sequence-level score centering / optional-stopping mean-one running ratio (SeqSC; not TRACE/TRIAGE default / not RSC) → `method:seqsc`
@@ -1215,6 +1222,8 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when on-policy parameter update direction SFT (OPSFT), not Pass@1 RLVR → `method:opsft`
   - do not use when adaptive ground-truth rationale scaffolding for sparse-reward RLVR → `method:rgpo`
 - **Redirects**:
+  - when train expected success under a distribution over test-time sampling budgets (BDRL; not Pass@1 CISPO / not ES-reasoning) → `method:bdrl`
+  - when concave power utilities for multi-objective RL (PowerRL; not Pass@1 CISPO / not Harmony / not CorrGRPO) → `method:powerrl`
   - when intra-group consensus reward plus extrinsic outcome (CaIR; not Pass@1 CISPO / not ExpDis / not ROAM-GRPO) → `method:cair`
   - when gradient-norm spike rewrite/filter at the data source (Content Clipping; not Pass@1 CISPO / not ARG / not AGN) → `method:content-clipping`
   - when stop until both outcomes + predictable baseline (stopped-sum; not Pass@1 CISPO / not NGU / not ThinkPrior) → `method:stopped-sum`
@@ -1408,6 +1417,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 ### task:multi-reward-rlvr — Multi-Reward RLVR Aggregation
 - **Scope**: Multi-objective GRPO-family advantage aggregation (sum-then-normalize vs reward-wise then density-correct). First hop is CorrGRPO (correlation scale) + DARA (active-group density). Not single-reward Pass@1, not a CISPO replacement.
 - **SOTA**: `method:corrgrpo` `2612.11922` (as_of 2026-10-02) — Qwen2.5-Coder-7B-Instruct coding Avg Pass@1 (LeetCodeDataset / HumanEval / MBPP / LCB v6): 51.49 vs GRPO 47.28 / GDPO 48.88 / base 47.64
+  - do not use when concave power utilities for multi-objective RL (PowerRL; not Pearson aggregation) → `method:powerrl`
   - do not use when weight-free multi-reward dominance volume (Harmony; not Pearson aggregation) → `method:harmony`
   - do not use when partial-order likelihood over Pareto rankings (POLPO; not Pearson aggregation) → `method:polpo`
   - do not use when two-stage OT baseline + budget-neutral token credit (TACE) → `method:tace`
@@ -1429,6 +1439,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when lexicographic priority multi-objective OPD from reward-specialist teachers (not scalarized multi-reward RL) → `method:lmopd`
   - do not use when preference-conditioned per-objective LoRA GRPO (LambdaMix; not density aggregation) → `method:lambdamix`
 - **Redirects**:
+  - when concave power utilities for multi-objective RL (PowerRL; not Pearson/density aggregation / not Harmony) → `method:powerrl`
   - when calibrated reward-extrapolation multi-teacher OPD of flow-matching (CARE-OPD-flow; not Pearson/density aggregation / not prefix-replay CARE-OPD) → `method:care-opd-flow`
   - when weight-free dominance-volume multi-reward RL (Harmony; not Pearson/density aggregation) → `method:harmony`
   - when partial-order likelihood over Pareto rankings (POLPO; not Pearson aggregation) → `method:polpo`
@@ -1626,10 +1637,12 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 
 ### task:passk-reasoning-coverage — Math/Code RLVR for Pass@K Coverage without Backward Pass
 - **SOTA**: `method:es-reasoning` `2610.39295` (as_of 2026-08-31) — GSM8K Easy Setting averages and DeepScaleR Hard Setting math average (AIME24/AIME25/AMC23/MATH500): ES beats GRPO on Pass@16/@32 while still lifting Pass@1 over base; ES then GRPO keeps most of GRPO Pass@1 and the best Hard Pass@32
+  - do not use when train expected success under a distribution over test-time sampling budgets (BDRL; not ES-reasoning) → `method:bdrl`
   - do not use when pass@1 vs pass@k no-free-lunch under RLVR → `paper:rlvr-no-free-lunch`
   - do not use when difficulty-aware reweighting + targeted replay on an ES trainer → `method:dart-es`
   - do not use when routed off-mode GRPO diversity (ROAM-GRPO; not ES-reasoning) → `method:roam-grpo`
 - **Redirects**:
+  - when train expected success under a distribution over test-time sampling budgets (BDRL; not ES-reasoning / not Pass@1 CISPO) → `method:bdrl`
   - when intra-group consensus reward plus extrinsic outcome (CaIR; not ES-reasoning / not ExpDis / not ROAM-GRPO) → `method:cair`
   - when group-dependent coverage rewards / Team-GRPO (not ES-reasoning) → `method:team-grpo`
   - when routed off-mode GRPO diversity (ROAM-GRPO; not ES-reasoning) → `method:roam-grpo`
@@ -1637,6 +1650,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 
 ### task:privileged-teacher-opsd — Privileged-Teacher On-Policy Self-Distillation
 - **SOTA**: `method:vista` `2612.00577` (as_of 2026-08-31) — AIME24 / AIME25 / HMMT25 Avg@12 (Qwen3-1.7B/4B/8B instruct): VISTA 44.0 / 64.3 / 66.9 vs OPSD 43.4 / 63.6 / 64.8 vs GRPO 37.7 / 62.7 / 64.0
+  - do not use when black-box teacher locates earliest wrong step then placebo-calibrated self-teacher (MinCPSD; not gold-solution VISTA) → `method:mincpsd`
   - do not use when routing-preserving IS for MOPD (VISTA-MOPD; not gold-solution VISTA) → `method:vista-mopd`
   - do not use when reasoning-induced action lock-in / reconsideration marker + action continuation (ReActOPSD; not gold-solution VISTA) → `method:reactopsd`
   - do not use when zero-data on-policy self-evolution / synthesizer GRPO plus privileged OPSD of self-written hints (OPSE; not gold-solution VISTA) → `method:opse`
@@ -1670,6 +1684,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when privileged-context content (demo vs feedback vs rephrase) as OPSD drift, not a trainer → `method:privileged-context-drift`
   - do not use when teachable prefixes + recoverability verification against Teacher Drift (TOPSD) → `method:topsd`
 - **Redirects**:
+  - when black-box teacher locates earliest wrong step then placebo-calibrated self-teacher (MinCPSD; not gold-solution VISTA / not RC-OPD / not Air-OPD) → `method:mincpsd`
   - when reasoning-induced action lock-in / reconsideration marker + action continuation (ReActOPSD; not VISTA / not ActionOPD / not PivotOPD) → `method:reactopsd`
   - when routing-preserving IS for MOPD (VISTA-MOPD; not gold-solution VISTA) → `method:vista-mopd`
   - when zero-data on-policy self-evolution / synthesizer GRPO plus privileged OPSD of self-written hints (OPSE; not VISTA / not J-Zero default) → `method:opse`
@@ -1809,6 +1824,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 
 ### task:student-distillation — Small Local Student Distillation from Strong Teacher
 - **SOTA**: `method:opd` `2612.00078` (as_of 2026-08-26) — GSM8k / HumanEval / MT-Bench Student Evaluation: Default SOTA for single-teacher student distillation
+  - do not use when black-box teacher locates earliest wrong step then placebo-calibrated self-teacher (MinCPSD; not OPD default) → `method:mincpsd`
   - do not use when K-way restricted FKL + windowed rollouts / lagged sync (DWC; not Flash-OPD / not SH-OPD) → `method:dwc`
   - do not use when routing-preserving IS for MOPD (VISTA-MOPD; not gold-solution VISTA / not Open-MOPD default) → `method:vista-mopd`
   - do not use when adaptive OPD / prefix replay of teacher histories (AdaOPD; not CARE-OPD student-prefix replay) → `method:adaopd`
@@ -1925,6 +1941,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when representation-level (hidden-state) multi-teacher OPD → `method:latent-mopd`
   - do not use when parameter-prior MOPD (experts as trainable mixing coefficients; P2-MOPD) → `method:p2-mopd`
 - **Redirects**:
+  - when black-box teacher locates earliest wrong step then placebo-calibrated self-teacher (MinCPSD; not OPD default / not VISTA) → `method:mincpsd`
   - when safety-preserving token mask on OPD (SP-OPD; not OPD default / not OPSA) → `method:sp-opd`
   - when calibrated reward-extrapolation multi-teacher OPD of flow-matching (CARE-OPD-flow; not prefix-replay CARE-OPD / not CARE-PO / not Open-MOPD default) → `method:care-opd-flow`
   - when off-policy hindsight distillation of teacher GRPO traces (OPHD; not live reverse-KL OPD / not Rollout Reuse / not CARE-OPD) → `method:ophd`

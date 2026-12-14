@@ -8,6 +8,9 @@ sota_for:
   - task:passk-reasoning-coverage
 supersedes: []
 do_not_use_for:
+  - when: 'train expected success under a distribution over test-time sampling budgets (BDRL; not ES-reasoning)'
+    reason: 'ES-reasoning remains Pass@K coverage first hop; BDRL reweights prompts by expected success under a budget distribution'
+    use_instead: method:bdrl
   - when: 'pass@1 vs pass@k no-free-lunch under RLVR'
     reason: 'Gotcha on the pass@1 vs pass@k frontier; does not retarget ES-reasoning'
     use_instead: paper:rlvr-no-free-lunch

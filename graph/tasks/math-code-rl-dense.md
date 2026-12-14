@@ -19,6 +19,10 @@ out_of_scope:
   - "Cancellation-aware off-policy sequence masking (CARM)"
   - "MCMC projection sampling then ordinary SFT (Sampling SFT)"
 redirects:
+  - when: "train expected success under a distribution over test-time sampling budgets (BDRL; not Pass@1 CISPO / not ES-reasoning)"
+    to: "method:bdrl"
+  - when: "concave power utilities for multi-objective RL (PowerRL; not Pass@1 CISPO / not Harmony / not CorrGRPO)"
+    to: "method:powerrl"
   - when: "intra-group consensus reward plus extrinsic outcome (CaIR; not Pass@1 CISPO / not ExpDis / not ROAM-GRPO)"
     to: "method:cair"
   - when: "gradient-norm spike rewrite/filter at the data source (Content Clipping; not Pass@1 CISPO / not ARG / not AGN)"
@@ -261,6 +265,8 @@ current_sota:
     value: "Default SOTA for Dense RL"
     notes: "CISPO via MiniMax-M1 (2506.13585) + ScaleRL (2510.13786)."
 methods:
+  - method:bdrl
+  - method:powerrl
   - method:cair
   - method:content-clipping
   - method:stopped-sum
@@ -381,7 +387,7 @@ methods:
   - method:mesh-learning
   - method:opsft
   - method:rgpo
-last_reviewed: '2026-12-11'
+last_reviewed: '2026-12-14'
 tags:
   - post-training
   - reasoning
@@ -397,6 +403,8 @@ Training dense language models to generate long chains of thought (CoT) and veri
 
 ## SOTA Recommendation (as of 2026-09-09)
 
+- **Related expected success under a budget distribution (not Pass@1 CISPO)**: `method:bdrl` (`arXiv:2612.18022`) on `task:passk-reasoning-coverage`. Qwen3-4B BeyondAIME BDRL-K8 pass@1 / pass@4096 9.6 / 83.0 vs GRPO 9.4 / 55.0. Distinct from ES-reasoning / CISPO / CaIR. No public code. Does not replace CISPO or ES-reasoning.
+- **Related concave power utilities (not Pass@1 CISPO)**: `method:powerrl` (`arXiv:2612.17821`) on `task:multi-reward-rlvr`. AIME24/25/MMLU-Pro HV 0.356/0.275/0.395 vs ORBIT 0.319/0.243/0.377. Distinct from Harmony / CorrGRPO / DARA. GitHub Zanette-Labs/PowerRL HTML-only. Does not replace CISPO.
 - **Optional intra-group consensus plus outcome reward (not Pass@1 CISPO)**: `method:cair` (`arXiv:2612.16560`). \(r_{\mathrm{in}}=(N-|C_p|)/(N-1)\); \(r=r_{\mathrm{ex}}(1+\beta r_{\mathrm{in}})\). AIME2025 Qwen3-8B Pass@1 42.2 vs GRPO 36.5 / DAPO 41.3, Pass@256 81.6 vs 67.8 / 77.4. Mention on `task:passk-reasoning-coverage`. Code shi-rq/CaIR. Distinct from CISPO / ExpDis / ROAM-GRPO. Does not replace CISPO or ES-reasoning.
 - **Optional data-source spike rewrite/filter (not Pass@1 CISPO)**: `method:content-clipping` (`arXiv:2612.12169`). Qwen3.5-9B GRPO AIME24 64.6→82.3 / AIME25 56.0→78.7; Omega +7.9; SFT 95th-pct grad-norm −22.6%, downstream 45.8→47.4. Mention on `task:instruct-sft-alignment`. Distinct from CISPO / ARG / AGN. No public code. Does not replace CISPO.
 - **Optional stop-until-both-outcomes sampler (not Pass@1 CISPO)**: `method:stopped-sum` (`arXiv:2612.14065`). Stop until both outcomes plus a predictable baseline. Qwen2.5-Math-1.5B LoRA MATH500 hard 30k-cap 0.463 vs GRPO 0.382; uncapped +5.7 [+4.8,+6.7]; MATH L3–5 0.434 vs GRPO 0.373 vs RA 0.339. Of 8.8 pp, 5.5 is the baseline and 3.3 is stopping. Distinct from NGU / ThinkPrior / C-GRPO. No public code. Does not replace CISPO.

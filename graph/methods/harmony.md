@@ -7,6 +7,9 @@ status: active
 sota_for: []
 supersedes: []
 do_not_use_for:
+- when: 'concave power utilities for multi-objective RL (PowerRL; not Harmony)'
+  reason: 'Harmony never scalarizes; PowerRL rewrites advantages with concave power utilities and preference weights'
+  use_instead: method:powerrl
 - when: 'multi-reward GRPO aggregation (Pearson covariance or density-aware)'
   reason: 'CorrGRPO + DARA remain the dual-active first hop; Harmony never scalarizes and uses dominance volume'
   use_instead: method:corrgrpo

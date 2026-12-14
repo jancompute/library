@@ -155,6 +155,7 @@ task:software-engineering-agent-harness -> method:mini-swe-agent (2611.21020, 20
   when multi-turn agent OPD at pivotal mistakes / SWE-Bench Verified distill, not the issue-to-patch loop -> method:pivotopd
 task:directed-sssp-nonneg -> method:bmssp (2504.17033, 2026-08)
 task:1bit-extreme-quantization -> method:sparse-bitnet (2611.11223, 2026-08-26)
+  when discrete binary/ternary updates without FP master (DUET; not Sparse-BitNet default / not error-diffusion) -> method:duet
   when error-diffusion residual buffers for binary-weight on-device training -> method:error-diffusion
   when Ising / Sigma-Delta sampling for binary-ternary on-edge training -> method:sigma-delta-sampler
 task:fp4-hardware-training -> method:quartet-ii (2612.11732, 2026-08-26) + method:mxfp4-mi355x (2605.09825, 2026-08-26)
@@ -269,6 +270,7 @@ task:diffusion-augmented-ar -> method:uno (2610.31819, 2026-09-08)
   when input-heavy agentic / KV-compressed CED MoE serving -> task:input-heavy-agentic-moe-serving
   when curriculum RL for a discrete diffusion LM (canvas anneal), not AR serving -> task:posttrain-diffusion
 task:full-lowbit-finetune -> method:gradcodes (2612.12170, 2026-09-01)
+  when discrete binary/ternary updates without FP master (DUET; not GradCodeS default / not Sparse-BitNet) -> method:duet
   when block-local N:M mask discovery (BLADE; not GradCodeS default / not Quartet-II) -> method:blade
   when closed-loop teacher steering for quantized agents (SteerDistill; not GradCodeS default) -> method:steerdistill
   when train native SwiGLU gate as top-k FFN router (SGA-Sparse) -> method:sga-sparse
@@ -378,6 +380,7 @@ task:agent-continual-learning -> method:aclarena (2611.34703, 2026-09-23)
   when quota MixRL + tri-buffer sampling for agentic skill add (Maco-RL; not LoRA experts) -> method:maco-rl
   when SFT forgets less at lower LR and batch (Tune for Retention) -> paper:tune-for-retention
 task:agentic-async-rl -> method:sao (2612.02058, 2026-08-26)
+  when end-to-end NVFP4/MXFP8 async RL with SR at weight-sync (not async stragglers / not TRACE / not BF16+SR) -> method:e2e-lowprec-rl
   when dense BF16 anchor plus sparse consecutive-step deltas (CoRoll; not async stragglers / not NeMo-DCR) -> method:coroll
   when sampler-side transport KL / HCT (Transport KL; not async stragglers / not TRACE / not Grace) -> method:transport-kl
   when BCE critic + proximal value smoothing (PAC; not async stragglers / not Actor-then-Critic) -> method:proximal-actor-critic
@@ -502,6 +505,7 @@ task:direct-preference-alignment -> method:olmo-3 (2612.02061, 2026-08-26)
   when DPO hyperparameter landscape and transfer across scale -> paper:dpo-hp-landscape
 task:distill-reasoner-verifier -> method:opdvr (2608.24696, 2026-08-27)
 task:fp4-rl-train-rollout-alignment -> method:trace (2612.02058, 2026-10-07) + method:triage (2612.02058, 2026-10-07)
+  when end-to-end NVFP4/MXFP8 RL with stochastic rounding at weight-sync (not TRACE/TRIAGE default / not BF16+SR / not Fair Cast) -> method:e2e-lowprec-rl
   when sampler-side transport KL / HCT (Transport KL; not TRACE/TRIAGE default / not Grace / not Gumbel) -> method:transport-kl
   when refresh vs reweight for lag vs engine discrepancy / leak from top-K logp (Grace; not TRACE/TRIAGE default / not DLC) -> method:grace
   when sequence-level score centering / optional-stopping mean-one running ratio (SeqSC; not TRACE/TRIAGE default / not RSC) -> method:seqsc
@@ -545,6 +549,8 @@ task:label-free-reasoner-posttrain -> method:u-opsd (2611.20691, 2026-08-28)
 task:label-free-test-time-reasoner -> method:ttpo (2608.27448, 2026-08-28)
   when multiple-solution test-time RL that breaks the frequency conflict (MS-TTRL) -> method:ms-ttrl
 task:math-code-rl-dense -> method:cispo (2612.14065, 2026-08-26)
+  when train expected success under a distribution over test-time sampling budgets (BDRL; not Pass@1 CISPO / not ES-reasoning) -> method:bdrl
+  when concave power utilities for multi-objective RL (PowerRL; not Pass@1 CISPO / not Harmony / not CorrGRPO) -> method:powerrl
   when intra-group consensus reward plus extrinsic outcome (CaIR; not Pass@1 CISPO / not ExpDis / not ROAM-GRPO) -> method:cair
   when gradient-norm spike rewrite/filter at the data source (Content Clipping; not Pass@1 CISPO / not ARG / not AGN) -> method:content-clipping
   when stop until both outcomes + predictable baseline (stopped-sum; not Pass@1 CISPO / not NGU / not ThinkPrior) -> method:stopped-sum
@@ -694,6 +700,7 @@ task:mllm-rl-prompt-curriculum -> method:eps-prompt-scaffolding (2609.15051, 202
   when outcome-only long-horizon agent RL (coverage / anti-drift or rubric credit) -> task:outcome-only-long-horizon-agent-rl
   when region-level RL / fine-grained MLLM perception (not prompt scaffolding) -> task:mllm-finegrained-perception-rl
 task:multi-reward-rlvr -> method:corrgrpo (2612.11922, 2026-10-02) + method:dara (2611.09634, 2026-10-02)
+  when concave power utilities for multi-objective RL (PowerRL; not Pearson/density aggregation / not Harmony) -> method:powerrl
   when calibrated reward-extrapolation multi-teacher OPD of flow-matching (CARE-OPD-flow; not Pearson/density aggregation / not prefix-replay CARE-OPD) -> method:care-opd-flow
   when weight-free dominance-volume multi-reward RL (Harmony; not Pearson/density aggregation) -> method:harmony
   when partial-order likelihood over Pareto rankings (POLPO; not Pearson aggregation) -> method:polpo
@@ -811,11 +818,13 @@ task:outcome-only-long-horizon-agent-rl -> method:canopy (2612.14890, 2026-09-04
   when self-distillation methods vs GRPO on agent benches (no consistent win) -> paper:agentic-self-distill-reality
   when multi-turn RL mainly error recovery / long-horizon, not per-step quality -> paper:multi-turn-rl-budget
 task:passk-reasoning-coverage -> method:es-reasoning (2610.39295, 2026-08-31)
+  when train expected success under a distribution over test-time sampling budgets (BDRL; not ES-reasoning / not Pass@1 CISPO) -> method:bdrl
   when intra-group consensus reward plus extrinsic outcome (CaIR; not ES-reasoning / not ExpDis / not ROAM-GRPO) -> method:cair
   when group-dependent coverage rewards / Team-GRPO (not ES-reasoning) -> method:team-grpo
   when routed off-mode GRPO diversity (ROAM-GRPO; not ES-reasoning) -> method:roam-grpo
   when pass@1 vs pass@k no-free-lunch under RLVR -> paper:rlvr-no-free-lunch
 task:privileged-teacher-opsd -> method:vista (2612.00577, 2026-08-31)
+  when black-box teacher locates earliest wrong step then placebo-calibrated self-teacher (MinCPSD; not gold-solution VISTA / not RC-OPD / not Air-OPD) -> method:mincpsd
   when reasoning-induced action lock-in / reconsideration marker + action continuation (ReActOPSD; not VISTA / not ActionOPD / not PivotOPD) -> method:reactopsd
   when routing-preserving IS for MOPD (VISTA-MOPD; not gold-solution VISTA) -> method:vista-mopd
   when zero-data on-policy self-evolution / synthesizer GRPO plus privileged OPSD of self-written hints (OPSE; not VISTA / not J-Zero default) -> method:opse
@@ -864,6 +873,7 @@ task:privileged-teacher-opsd -> method:vista (2612.00577, 2026-08-31)
 task:reasoning-rl-alignment -> method:cispo (2612.14065, 2026-08-26) + method:sapo (2612.14253, 2026-08-26)
   when NO-THINK-mode GRPO gains that reactivate THINK-mode behavior -> paper:thinking-leakage
 task:student-distillation -> method:opd (2612.00078, 2026-08-26) + method:open-mopd (2611.34397, 2026-08-28)
+  when black-box teacher locates earliest wrong step then placebo-calibrated self-teacher (MinCPSD; not OPD default / not VISTA) -> method:mincpsd
   when safety-preserving token mask on OPD (SP-OPD; not OPD default / not OPSA) -> method:sp-opd
   when calibrated reward-extrapolation multi-teacher OPD of flow-matching (CARE-OPD-flow; not prefix-replay CARE-OPD / not CARE-PO / not Open-MOPD default) -> method:care-opd-flow
   when off-policy hindsight distillation of teacher GRPO traces (OPHD; not live reverse-KL OPD / not Rollout Reuse / not CARE-OPD) -> method:ophd
@@ -2449,6 +2459,16 @@ task:rl-video-mllm -> method:orarl (2612.01875, 2026-08-27)
 
 796. **CoRoll**: **CoRoll** (`method:coroll`, `arXiv:2612.16393`) on `task:frontier-rl-posttrain-stack`. Active plug-in. Dense BF16 anchor plus sparse consecutive-step deltas. Consecutive 0.32–0.43% of BF16 bytes; up to 2.90× vs Laminar / 2.53× vs PSRL. Mention on `task:agentic-async-rl`. Distinct from Miles / SAO / NeMo-DCR / ThunderSyncRL / TIDE. No public code. Does **not** replace Miles or SAO.
 
+797. **MinCPSD**: **MinCPSD** (`method:mincpsd`, `arXiv:2612.17933`) on `task:privileged-teacher-opsd`. Active plug-in. Black-box teacher locates earliest wrong step then placebo-calibrated self-teacher. Qwen3-4B all-fail AIME/HMMT pass@4 2→13 vs OPSD 5 / SFT collapse; 8B 6→14 vs OPSD 11; three rounds 17/20. Mention on `task:student-distillation`. Distinct from VISTA / RC-OPD / Air-OPD / OPD. Code jimmylihui/MinCPSD. Does **not** replace VISTA or OPD.
+
+798. **BDRL**: **BDRL** (`method:bdrl`, `arXiv:2612.18022`) on `task:passk-reasoning-coverage`. Active plug-in. Expected success under a distribution over test-time sampling budgets. Qwen3-4B BeyondAIME BDRL-K8 pass@1 / pass@4096 9.6 / 83.0 vs GRPO 9.4 / 55.0 vs start 4.0 / 65.0. Mention on `task:math-code-rl-dense`. Distinct from ES-reasoning / CISPO / CaIR / ROAM-GRPO. No public code (emnlp2026anonymous/BDRL is unrelated). Does **not** replace ES-reasoning or CISPO.
+
+799. **PowerRL**: **PowerRL** (`method:powerrl`, `arXiv:2612.17821`) on `task:multi-reward-rlvr`. Active plug-in. Concave power utilities; r=0.5 advantage rewrite. AIME24/25/MMLU-Pro HV 0.356/0.275/0.395 vs ORBIT 0.319/0.243/0.377; mid AIME25 29.0 at 3.3K vs ORBIT 26.0 at 4.9K. Mention on `task:math-code-rl-dense`. Distinct from Harmony / CorrGRPO / DARA / LambdaMix. GitHub Zanette-Labs/PowerRL HTML-only. Does **not** replace CorrGRPO / DARA.
+
+800. **End-to-End Low-Precision RL**: **e2e-lowprec-rl** (`method:e2e-lowprec-rl`, `arXiv:2612.18291`) on `task:fp4-rl-train-rollout-alignment`. Active plug-in. Native NVFP4/MXFP8 with SR at every weight sync. Inkling 2 Mini 26B TMax FP4-SR 8.0±1.1 vs FP4-RN 3.3±0.7 vs BF16-RN 3.6±0.9. MUST NOT reuse slug `bf16-sr`. Mention on `task:agentic-async-rl`. Distinct from TRACE / TRIAGE / BF16+SR / Fair Cast / miniTE. No public code. Does **not** replace TRACE / TRIAGE.
+
+801. **DUET**: **DUET** (`method:duet`, `arXiv:2612.18371`) on `task:full-lowbit-finetune`. Active plug-in. Discrete binary/ternary updates without FP master. Qwen3-235B-A22B ternary FT 4×H200 102.9 GiB/GPU, 8.8× vs STE 908 / 6.8× vs ECO 703; avg 90.15 vs ECO 89.87. Mention on `task:1bit-extreme-quantization`. Distinct from Sparse-BitNet / Error-Diffusion / Sigma-Delta / ScaleQ-1.58 / GradCodeS. GitHub HYU-VAIL/DUET README-only. Does **not** replace GradCodeS or Sparse-BitNet.
+
 
 ---
 
@@ -3246,6 +3266,11 @@ The knowledge graph encodes the following explicit supersession relationships:
 - `care-opd-flow` (2612.16783) is an active calibrated reward-extrapolation multi-teacher flow OPD plug-in. MUST NOT reuse slug `care-opd`. Distinct from prefix-replay CARE-OPD / CARE-PO / LMOPD / Open-MOPD / DiffusionOPSD / PrefixOPD / Harmony. It does not supersede `care-opd`, `diffusion-opsd`, or `open-mopd`.
 - `cair` (2612.16560) is an active intra-group consensus plus outcome GRPO-host plug-in. Distinct from CISPO / ExpDis / ROAM-GRPO / TAR. It does not supersede `cispo` or `es-reasoning`.
 - `coroll` (2612.16393) is an active mixed-version rollout storage plug-in. Distinct from Miles / SAO / NeMo-DCR / ThunderSyncRL / TIDE. It does not supersede `miles` or `sao`.
+- `mincpsd` (2612.17933) is an active black-box first-wrong-step then placebo-calibrated self-teacher plug-in. Distinct from VISTA / RC-OPD / Air-OPD / OPD. It does not supersede `vista` or `opd`.
+- `bdrl` (2612.18022) is an active expected-success-under-budget-distribution plug-in. Distinct from ES-reasoning / CISPO / CaIR / ROAM-GRPO. It does not supersede `es-reasoning` or `cispo`.
+- `powerrl` (2612.17821) is an active concave power-utility multi-reward plug-in. Distinct from Harmony / CorrGRPO / DARA / LambdaMix. It does not supersede `corrgrpo` or `dara`.
+- `e2e-lowprec-rl` (2612.18291) is an active native NVFP4/MXFP8 SR-at-sync RL plug-in. MUST NOT reuse slug `bf16-sr`. Distinct from TRACE / TRIAGE / BF16+SR / Fair Cast / miniTE. It does not supersede `trace` or `triage`.
+- `duet` (2612.18371) is an active discrete binary/ternary update plug-in without an FP master. Distinct from Sparse-BitNet / Error-Diffusion / Sigma-Delta / ScaleQ-1.58 / GradCodeS. It does not supersede `gradcodes` or `sparse-bitnet`.
 - `paper:rhi-web-search` (2612.14010) is a first-vs-last RSI gotcha on web-search harnesses. Complements `paper:harness-elicitation-expansion`. It does not retarget `omp2-harness`, `neohorse-1`, or `searchevo`.
 
 
