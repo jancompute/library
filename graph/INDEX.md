@@ -934,6 +934,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 ### task:coding-agent-rl-environment-construction — Coding-Agent RL Environment Construction
 - **Scope**: Data and environment factories for coding-agent RL (explore → behavioral specs → execution-grounded tests → filter). First hop is CodeMidas. Not the SWE loop, not AppWorld coverage, not async stragglers, not a production trainer.
 - **SOTA**: `method:codemidas` `2609.22068` (as_of 2026-09-21) — DeepSWE v1.1 / ProgramBench Almost Solved / Terminal-Bench v2.1, MiMo-V2.5 GRPO: DeepSWE 10.0→21.7; ProgramBench AS 4.5→21.5; TB v2.1 +8.5pp (63.7→72.2)
+  - do not use when adaptive online task rewrite from traces (ArtRL; not CodeMidas source-only / not TMin / not RTE) → `method:artrl`
   - do not use when tool-centric env synthesis from MCP traces (ToolSpace) → `method:toolspace`
   - do not use when error-targeted RL for terminal-agent misbehaviors (MiRL) → `method:mirl`
   - do not use when stateful data-centric agentic RL / SQL env isolation (BIRD-RL) → `method:bird-rl`
@@ -948,6 +949,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when long-horizon terminal-agent data engine / pre-completed work detection → `method:terminalhorizon`
   - do not use when forward+reverse env factory from real repos (ProgramGen; not source-only) → `method:programgen`
 - **Redirects**:
+  - when adaptive online task rewrite from traces (ArtRL; not CodeMidas source-only / not TMin / not RTE) → `method:artrl`
   - when recursive task evolution / skill+state grafting (RTE; not CodeMidas source-only / not ProgramGen / not TMin) → `method:rte`
   - when forward+reverse env factory from real repos (ProgramGen; not CodeMidas source-only / not ProgramGym from-scratch) → `method:programgen`
   - when adaptive env-pool / academic-compute terminal RL (TMin; not CodeMidas factory / not T1 / not TerminalHorizon) → `method:tmin`
@@ -992,11 +994,13 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 ### task:data-free-self-evolution — Data-Free Self-Evolution across Verifiable and Unverifiable Domains
 - **Scope**: Post-train Challenger–Solver–Judge co-evolution from a pretrained chat/base checkpoint with zero external tasks. First hop is J-Zero. Not pretrain-from-scratch.
 - **SOTA**: `method:j-zero` `2612.00577` (as_of 2026-08-31) — Verifiable overall avg and unverifiable overall avg (Qwen3-4B-Base / Qwen3-8B-Base): Verifiable 54.38 / 58.55; unverifiable 20.81 / 23.41
+  - do not use when needs-driven synthesizer then OPD then GRPO after one 1024-problem cold-start (SENS; not J-Zero default / not OPSE) → `method:sens`
   - do not use when zero-data on-policy self-evolution / synthesizer GRPO plus privileged OPSD of self-written hints (OPSE; not J-Zero default) → `method:opse`
   - do not use when adaptive task refresh for zero-data multimodal RSI (A-RSI) → `method:a-rsi`
   - do not use when on-policy self-training from self-generated QA pairs (no external teacher or labeled set) → `method:op-self-training`
   - do not use when zero-data long-context RL from self-proposed tasks (LongZero) → `method:longzero`
 - **Redirects**:
+  - when needs-driven synthesizer then OPD then GRPO after one 1024-problem cold-start (SENS; not J-Zero default / not OPSE) → `method:sens`
   - when zero-data on-policy self-evolution / synthesizer GRPO plus privileged OPSD of self-written hints (OPSE; not J-Zero default) → `method:opse`
   - when adaptive task refresh for zero-data multimodal RSI (A-RSI) → `method:a-rsi`
   - when on-policy self-training from self-generated QA pairs (no external teacher or labeled set) → `method:op-self-training`
@@ -1141,6 +1145,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 ### task:math-code-rl-dense — Mathematical and Code RL Reasoning (Dense Policies)
 - **Scope**: Single-turn (or short-CoT) dense math/code RLVR with a programmatic verifier. Pass@1 default is CISPO.
 - **SOTA**: `method:cispo` `2612.14065` (as_of 2026-08-26) — MATH-500 / AIME 2024 / LiveCodeBench: Default SOTA for Dense RL
+  - do not use when granularity-decoupled privileged OPD then RLVR (DIGE; not Pass@1 CISPO / not VISTA) → `method:dige`
   - do not use when data-source spike rewrite/filter (Content Clipping; not Pass@1 CISPO / not ARG / not AGN) → `method:content-clipping`
   - do not use when stop until both outcomes + predictable baseline (stopped-sum; not Pass@1 CISPO / not NGU / not ThinkPrior) → `method:stopped-sum`
   - do not use when variance-aware GSPO sequence clip (VA-SPO; not Pass@1 CISPO / not GAPO) → `method:va-spo`
@@ -1222,6 +1227,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when on-policy parameter update direction SFT (OPSFT), not Pass@1 RLVR → `method:opsft`
   - do not use when adaptive ground-truth rationale scaffolding for sparse-reward RLVR → `method:rgpo`
 - **Redirects**:
+  - when granularity-decoupled privileged OPD then RLVR (DIGE; not Pass@1 CISPO / not VISTA) → `method:dige`
   - when train expected success under a distribution over test-time sampling budgets (BDRL; not Pass@1 CISPO / not ES-reasoning) → `method:bdrl`
   - when concave power utilities for multi-objective RL (PowerRL; not Pass@1 CISPO / not Harmony / not CorrGRPO) → `method:powerrl`
   - when intra-group consensus reward plus extrinsic outcome (CaIR; not Pass@1 CISPO / not ExpDis / not ROAM-GRPO) → `method:cair`
@@ -1490,6 +1496,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 ### task:outcome-only-long-horizon-agent-rl — Outcome-Only Long-Horizon Agent RL
 - **Scope**: Policy training for multi-turn agents judged only at episode end, where the failure modes are signal starvation (all-success / all-fail groups) and policy drift on a small revisited task pool. Includes the outcome-blind rubric variant when no programmatic checker exists.
 - **SOTA**: `method:canopy` `2612.14890` (as_of 2026-09-04) — AppWorld Test-Normal / Test-Challenge TGC, Qwen3-14B (Feb 2026 leaderboard): 86.9 / 67.6
+  - do not use when adaptive online task rewrite from traces (ArtRL; not CANOPY coverage / not CodeMidas / not TMin) → `method:artrl`
   - do not use when reasoning-induced action lock-in / reconsideration marker (ReActOPSD; not CANOPY coverage) → `method:reactopsd`
   - do not use when adaptive OPD / prefix replay of teacher histories (AdaOPD; not CANOPY coverage / not CARE-OPD) → `method:adaopd`
   - do not use when deferred summarization + suffix-compatibility local reward (SuffiCE; not CANOPY coverage) → `method:suffice`
@@ -1546,6 +1553,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when learning rubric rewards for rubric-based RL (vacuous credit) → `method:metarubric`
   - do not use when per-state shrinkage of step-level advantage for agentic RL (GiGPO-style groups) → `method:adastep`
 - **Redirects**:
+  - when adaptive online task rewrite from traces (ArtRL; not CANOPY coverage / not CodeMidas / not TMin) → `method:artrl`
   - when off-policy hindsight distillation of teacher GRPO traces (OPHD; not CANOPY coverage / not live reverse-KL OPD) → `method:ophd`
   - when BCE critic + proximal value smoothing (PAC; not CANOPY coverage / not Actor-then-Critic) → `method:proximal-actor-critic`
   - when reasoning-induced action lock-in / reconsideration marker (ReActOPSD; not CANOPY coverage / not ActionOPD / not PivotOPD) → `method:reactopsd`
@@ -1650,6 +1658,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 
 ### task:privileged-teacher-opsd — Privileged-Teacher On-Policy Self-Distillation
 - **SOTA**: `method:vista` `2612.00577` (as_of 2026-08-31) — AIME24 / AIME25 / HMMT25 Avg@12 (Qwen3-1.7B/4B/8B instruct): VISTA 44.0 / 64.3 / 66.9 vs OPSD 43.4 / 63.6 / 64.8 vs GRPO 37.7 / 62.7 / 64.0
+  - do not use when granularity-decoupled privileged OPD then RLVR (DIGE; not gold-solution VISTA) → `method:dige`
   - do not use when black-box teacher locates earliest wrong step then placebo-calibrated self-teacher (MinCPSD; not gold-solution VISTA) → `method:mincpsd`
   - do not use when routing-preserving IS for MOPD (VISTA-MOPD; not gold-solution VISTA) → `method:vista-mopd`
   - do not use when reasoning-induced action lock-in / reconsideration marker + action continuation (ReActOPSD; not gold-solution VISTA) → `method:reactopsd`
@@ -1684,6 +1693,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when privileged-context content (demo vs feedback vs rephrase) as OPSD drift, not a trainer → `method:privileged-context-drift`
   - do not use when teachable prefixes + recoverability verification against Teacher Drift (TOPSD) → `method:topsd`
 - **Redirects**:
+  - when granularity-decoupled privileged OPD then RLVR (DIGE; not gold-solution VISTA) → `method:dige`
   - when black-box teacher locates earliest wrong step then placebo-calibrated self-teacher (MinCPSD; not gold-solution VISTA / not RC-OPD / not Air-OPD) → `method:mincpsd`
   - when reasoning-induced action lock-in / reconsideration marker + action continuation (ReActOPSD; not VISTA / not ActionOPD / not PivotOPD) → `method:reactopsd`
   - when routing-preserving IS for MOPD (VISTA-MOPD; not gold-solution VISTA) → `method:vista-mopd`
@@ -1733,6 +1743,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 
 ### task:reasoning-rl-alignment — Reinforcement Learning & Reasoning Post-Training
 - **SOTA**: `method:cispo` `2612.14065` (as_of 2026-08-26) — AIME 2024 / MATH-500: SOTA for Dense Long-CoT
+  - do not use when granularity-decoupled privileged OPD then RLVR (DIGE; not Pass@1 CISPO / not VISTA) → `method:dige`
   - do not use when data-source spike rewrite/filter (Content Clipping; not Pass@1 CISPO / not ARG / not AGN) → `method:content-clipping`
   - do not use when stop until both outcomes + predictable baseline (stopped-sum; not Pass@1 CISPO / not NGU / not ThinkPrior) → `method:stopped-sum`
   - do not use when variance-aware GSPO sequence clip (VA-SPO; not Pass@1 CISPO / not GAPO) → `method:va-spo`
@@ -1823,7 +1834,10 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - when NO-THINK-mode GRPO gains that reactivate THINK-mode behavior → `paper:thinking-leakage`
 
 ### task:student-distillation — Small Local Student Distillation from Strong Teacher
-- **SOTA**: `method:opd` `2612.00078` (as_of 2026-08-26) — GSM8k / HumanEval / MT-Bench Student Evaluation: Default SOTA for single-teacher student distillation
+- **SOTA**: `method:opd` `2612.21617` (as_of 2026-08-26) — GSM8k / HumanEval / MT-Bench Student Evaluation: Default SOTA for single-teacher student distillation
+  - do not use when student continuation outcomes tilt teacher targets at Q2 prefixes (SCOUT-OPD; not OPD default / not SCOUT teacher RL) → `method:scout-opd`
+  - do not use when granularity-decoupled privileged OPD then RLVR (DIGE; not OPD default / not VISTA) → `method:dige`
+  - do not use when needs-driven synthesizer then OPD then GRPO after one cold-start (SENS; not OPD default / not J-Zero) → `method:sens`
   - do not use when black-box teacher locates earliest wrong step then placebo-calibrated self-teacher (MinCPSD; not OPD default) → `method:mincpsd`
   - do not use when K-way restricted FKL + windowed rollouts / lagged sync (DWC; not Flash-OPD / not SH-OPD) → `method:dwc`
   - do not use when routing-preserving IS for MOPD (VISTA-MOPD; not gold-solution VISTA / not Open-MOPD default) → `method:vista-mopd`
@@ -1941,6 +1955,9 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when representation-level (hidden-state) multi-teacher OPD → `method:latent-mopd`
   - do not use when parameter-prior MOPD (experts as trainable mixing coefficients; P2-MOPD) → `method:p2-mopd`
 - **Redirects**:
+  - when student continuation outcomes tilt teacher targets at Q2 prefixes (SCOUT-OPD; not OPD default / not SCOUT teacher RL) → `method:scout-opd`
+  - when granularity-decoupled privileged OPD then RLVR (DIGE; not OPD default / not VISTA) → `method:dige`
+  - when needs-driven synthesizer then OPD then GRPO after one cold-start (SENS; not OPD default / not J-Zero) → `method:sens`
   - when black-box teacher locates earliest wrong step then placebo-calibrated self-teacher (MinCPSD; not OPD default / not VISTA) → `method:mincpsd`
   - when safety-preserving token mask on OPD (SP-OPD; not OPD default / not OPSA) → `method:sp-opd`
   - when calibrated reward-extrapolation multi-teacher OPD of flow-matching (CARE-OPD-flow; not prefix-replay CARE-OPD / not CARE-PO / not Open-MOPD default) → `method:care-opd-flow`
@@ -2688,6 +2705,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 ### task:frontier-rl-posttrain-stack — Frontier RL Post-Training Stack
 - **Scope**: Choosing and operating a production post-training stack (rollout engine, trainer backend, weight sync, LoRA RL / OPD / SFT / async agentic RL) at frontier MoE scale.
 - **SOTA**: `method:miles` `2611.09207` (as_of 2026-09-09) — GLM-5.2 744B-A40B async agentic RL on Terminal-bench-2, 64x GB300: 263s median (first 30 steps); KL mean 0.0369; reward 0.438→0.556 (single run)
+  - do not use when RAM-centric GPU-agnostic train engine (NexTron; not Miles default / not CoRoll / not NeMo-DCR) → `method:nextron`
   - do not use when colocated on-policy GPU reclaim (TIDE; not Miles / not ThunderSyncRL) → `method:tide`
   - do not use when LoRA sync via compressed gradient + local optimizer replay (HiLo/Spar; not NeMo-DCR delta ship) → `method:hilo-lora-sync`
   - do not use when rollout-aware n-gram speculative decoding for structured-generation RL (NgramRL) → `method:ngramrl`
@@ -2711,6 +2729,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when cancellation-aware off-policy response mask (absolute token log-ratios) → `method:carm`
   - do not use when graph IR + runtime for RLM PPO/GRPO pipelines (RPEG; not the production engine) → `method:rpeg`
 - **Redirects**:
+  - when RAM-centric GPU-agnostic train engine (NexTron; not Miles default / not CoRoll / not NeMo-DCR) → `method:nextron`
   - when dense BF16 anchor plus sparse consecutive-step deltas (CoRoll; not Miles default / not NeMo-DCR) → `method:coroll`
   - when acceptance-aligned diffusion streaming / in-model speculative RLVR (DStreamer; not Miles / not Uno / not S3R / not NgramRL) → `method:dstreamer`
   - when colocated on-policy GPU reclaim (TIDE; not Miles / not ThunderSyncRL) → `method:tide`

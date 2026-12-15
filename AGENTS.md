@@ -461,6 +461,7 @@ task:all-zero-verifier-groups -> method:verigate (2612.14890, 2026-08-26)
   when escaping the RLVR zero-advantage trap with recursive calibrated problem synthesis -> method:magicbeanstalk
   when outcome-only RL inducing process supervision / generative PRMs (TIPS) -> method:tips
 task:coding-agent-rl-environment-construction -> method:codemidas (2609.22068, 2026-09-21)
+  when adaptive online task rewrite from traces (ArtRL; not CodeMidas source-only / not TMin / not RTE) -> method:artrl
   when recursive task evolution / skill+state grafting (RTE; not CodeMidas source-only / not ProgramGen / not TMin) -> method:rte
   when forward+reverse env factory from real repos (ProgramGen; not CodeMidas source-only / not ProgramGym from-scratch) -> method:programgen
   when adaptive env-pool / academic-compute terminal RL (TMin; not CodeMidas factory / not T1 / not TerminalHorizon) -> method:tmin
@@ -491,6 +492,7 @@ task:cross-tokenizer-opd -> method:cross-tokenizer-opd (2611.21020, 2026-10-07)
   when privileged same-size gold teacher OPSD -> task:privileged-teacher-opsd
   when OPD used for safety alignment / backdoor transfer risk -> paper:opd-safety-backdoor
 task:data-free-self-evolution -> method:j-zero (2612.00577, 2026-08-31)
+  when needs-driven synthesizer then OPD then GRPO after one 1024-problem cold-start (SENS; not J-Zero default / not OPSE) -> method:sens
   when zero-data on-policy self-evolution / synthesizer GRPO plus privileged OPSD of self-written hints (OPSE; not J-Zero default) -> method:opse
   when adaptive task refresh for zero-data multimodal RSI (A-RSI) -> method:a-rsi
   when on-policy self-training from self-generated QA pairs (no external teacher or labeled set) -> method:op-self-training
@@ -549,6 +551,7 @@ task:label-free-reasoner-posttrain -> method:u-opsd (2611.20691, 2026-08-28)
 task:label-free-test-time-reasoner -> method:ttpo (2608.27448, 2026-08-28)
   when multiple-solution test-time RL that breaks the frequency conflict (MS-TTRL) -> method:ms-ttrl
 task:math-code-rl-dense -> method:cispo (2612.14065, 2026-08-26)
+  when granularity-decoupled privileged OPD then RLVR (DIGE; not Pass@1 CISPO / not VISTA) -> method:dige
   when train expected success under a distribution over test-time sampling budgets (BDRL; not Pass@1 CISPO / not ES-reasoning) -> method:bdrl
   when concave power utilities for multi-objective RL (PowerRL; not Pass@1 CISPO / not Harmony / not CorrGRPO) -> method:powerrl
   when intra-group consensus reward plus extrinsic outcome (CaIR; not Pass@1 CISPO / not ExpDis / not ROAM-GRPO) -> method:cair
@@ -730,6 +733,7 @@ task:olympiad-math-posttrain -> method:nemotron-imo-gold (2609.10712, 2026-09-11
   when general chat / instruct SFT -> task:instruct-sft-alignment
   when choosing the Nemotron 3 Ultra / frontier MoE architecture -> task:pretrain-moe-frontier
 task:outcome-only-long-horizon-agent-rl -> method:canopy (2612.14890, 2026-09-04)
+  when adaptive online task rewrite from traces (ArtRL; not CANOPY coverage / not CodeMidas / not TMin) -> method:artrl
   when off-policy hindsight distillation of teacher GRPO traces (OPHD; not CANOPY coverage / not live reverse-KL OPD) -> method:ophd
   when BCE critic + proximal value smoothing (PAC; not CANOPY coverage / not Actor-then-Critic) -> method:proximal-actor-critic
   when reasoning-induced action lock-in / reconsideration marker (ReActOPSD; not CANOPY coverage / not ActionOPD / not PivotOPD) -> method:reactopsd
@@ -824,6 +828,7 @@ task:passk-reasoning-coverage -> method:es-reasoning (2610.39295, 2026-08-31)
   when routed off-mode GRPO diversity (ROAM-GRPO; not ES-reasoning) -> method:roam-grpo
   when pass@1 vs pass@k no-free-lunch under RLVR -> paper:rlvr-no-free-lunch
 task:privileged-teacher-opsd -> method:vista (2612.00577, 2026-08-31)
+  when granularity-decoupled privileged OPD then RLVR (DIGE; not gold-solution VISTA) -> method:dige
   when black-box teacher locates earliest wrong step then placebo-calibrated self-teacher (MinCPSD; not gold-solution VISTA / not RC-OPD / not Air-OPD) -> method:mincpsd
   when reasoning-induced action lock-in / reconsideration marker + action continuation (ReActOPSD; not VISTA / not ActionOPD / not PivotOPD) -> method:reactopsd
   when routing-preserving IS for MOPD (VISTA-MOPD; not gold-solution VISTA) -> method:vista-mopd
@@ -872,7 +877,10 @@ task:privileged-teacher-opsd -> method:vista (2612.00577, 2026-08-31)
   when self-distillation OOD: SDPO/OPSD gains largely do not transfer -> paper:self-distillation-ood
 task:reasoning-rl-alignment -> method:cispo (2612.14065, 2026-08-26) + method:sapo (2612.14253, 2026-08-26)
   when NO-THINK-mode GRPO gains that reactivate THINK-mode behavior -> paper:thinking-leakage
-task:student-distillation -> method:opd (2612.00078, 2026-08-26) + method:open-mopd (2611.34397, 2026-08-28)
+task:student-distillation -> method:opd (2612.21617, 2026-08-26) + method:open-mopd (2611.34397, 2026-08-28)
+  when student continuation outcomes tilt teacher targets at Q2 prefixes (SCOUT-OPD; not OPD default / not SCOUT teacher RL) -> method:scout-opd
+  when granularity-decoupled privileged OPD then RLVR (DIGE; not OPD default / not VISTA) -> method:dige
+  when needs-driven synthesizer then OPD then GRPO after one cold-start (SENS; not OPD default / not J-Zero) -> method:sens
   when black-box teacher locates earliest wrong step then placebo-calibrated self-teacher (MinCPSD; not OPD default / not VISTA) -> method:mincpsd
   when safety-preserving token mask on OPD (SP-OPD; not OPD default / not OPSA) -> method:sp-opd
   when calibrated reward-extrapolation multi-teacher OPD of flow-matching (CARE-OPD-flow; not prefix-replay CARE-OPD / not CARE-PO / not Open-MOPD default) -> method:care-opd-flow
@@ -1290,6 +1298,7 @@ task:operator-weather -> method:fourcastnet-3 (2507.12144, 2026-08-28)
 task:snn-sequence-modeling -> method:longspike (2606.12895, 2026-08-26)
 task:spiking-neural-networks-training -> method:longspike (2606.12895, 2026-08-26) + method:a2sg (2606.11236, 2026-08-26)
 task:frontier-rl-posttrain-stack -> method:miles (2611.09207, 2026-09-09)
+  when RAM-centric GPU-agnostic train engine (NexTron; not Miles default / not CoRoll / not NeMo-DCR) -> method:nextron
   when dense BF16 anchor plus sparse consecutive-step deltas (CoRoll; not Miles default / not NeMo-DCR) -> method:coroll
   when acceptance-aligned diffusion streaming / in-model speculative RLVR (DStreamer; not Miles / not Uno / not S3R / not NgramRL) -> method:dstreamer
   when colocated on-policy GPU reclaim (TIDE; not Miles / not ThunderSyncRL) -> method:tide
@@ -2469,6 +2478,16 @@ task:rl-video-mllm -> method:orarl (2612.01875, 2026-08-27)
 
 801. **DUET**: **DUET** (`method:duet`, `arXiv:2612.18371`) on `task:full-lowbit-finetune`. Active plug-in. Discrete binary/ternary updates without FP master. Qwen3-235B-A22B ternary FT 4×H200 102.9 GiB/GPU, 8.8× vs STE 908 / 6.8× vs ECO 703; avg 90.15 vs ECO 89.87. Mention on `task:1bit-extreme-quantization`. Distinct from Sparse-BitNet / Error-Diffusion / Sigma-Delta / ScaleQ-1.58 / GradCodeS. GitHub HYU-VAIL/DUET README-only. Does **not** replace GradCodeS or Sparse-BitNet.
 
+802. **ArtRL**: **ArtRL** (`method:artrl`, `arXiv:2612.21970`) on `task:coding-agent-rl-environment-construction`. Active plug-in. Trace-guided online rewrite of instruction / env / reference / verifier when a task yields no signal. Qwen3.5-9B TB2.1 22.2%→40.2% vs fixed-task RL 31.0% / Tmax-9B 26.5 on 15K; 35B-A3B 31.7→46.1 vs 39.6; 122B-A10B 42.9→56.0 vs 50.8. Mention on `task:outcome-only-long-horizon-agent-rl`. Distinct from CodeMidas / TMin / RTE / CANOPY. Code facebookresearch/ArtRL. Does **not** replace CodeMidas or CANOPY.
+
+803. **SCOUT-OPD**: **SCOUT-OPD** (`method:scout-opd`, `arXiv:2612.21617`) on `task:student-distillation`. Active plug-in. Student continuation outcomes tilt frozen-teacher targets at Q2 prefixes. Qwen3-8B teacher → 0.6B/1.7B/4B Pass@8 +2.95/+4.20/+4.66 vs vanilla OPD; Avg@8 +1.69/+1.74/+2.13; ~0.004% tokens; 2.0–7.6× cheaper vs SPOT/OPDVR/GC-OPD. MUST NOT reuse slug `scout`. Distinct from SCOUT / OPD / OPDVR. Code ddll8/SCOUT-OPD. Does **not** replace OPD or SCOUT.
+
+804. **DIGE**: **DIGE** (`method:dige`, `arXiv:2612.20878`) on `task:privileged-teacher-opsd`. Active plug-in. Token-level imitation plus reasoning-step information then teacher-free RLVR. Qwen3-4B/8B non-thinking nine-bench 39.27→63.60 vs GRPO 57.82 / OPD 57.61 / G-OPD 58.90; 8B 42.25→64.02 vs GRPO 52.24 / OPD 60.44 / G-OPD 61.08. Mentions on `task:student-distillation` / `task:math-code-rl-dense`. Distinct from VISTA / OPD / CISPO. No public GitHub. Does **not** replace VISTA or CISPO.
+
+805. **SENS**: **SENS** (`method:sens`, `arXiv:2612.20551`) on `task:data-free-self-evolution`. Active plug-in. One GRPO cold start on 1024 DAPO then teacher–student KL → synthesizer GRPO → OPD → GRPO. Qwen3-4B T10 68.05 vs T1 43.77 (+24.28); AIME24 28.96%→60.42%. Mention on `task:student-distillation`. Distinct from J-Zero / OPSE / VISTA. No public GitHub. Does **not** replace J-Zero.
+
+806. **NexTron**: **NexTron** (`method:nextron`, `arXiv:2612.20313`) on `task:frontier-rl-posttrain-stack`. Active plug-in. RAM-centric GPU-agnostic train engine. Up to 54.9% MFU BF16; 1.13–6.6× Megatron Bridge per-GPU; Qwen3.8-27B GRPO 16 GPUs 1.30× veRL FSDP2 / 2.19× veRL Megatron / 3.26× Miles. Distinct from Miles / CoRoll / NeMo-DCR / TIDE. SDK Physion-Labs/nextron-python is the cloud client, not the engine. Does **not** replace Miles.
+
 
 ---
 
@@ -3271,6 +3290,11 @@ The knowledge graph encodes the following explicit supersession relationships:
 - `powerrl` (2612.17821) is an active concave power-utility multi-reward plug-in. Distinct from Harmony / CorrGRPO / DARA / LambdaMix. It does not supersede `corrgrpo` or `dara`.
 - `e2e-lowprec-rl` (2612.18291) is an active native NVFP4/MXFP8 SR-at-sync RL plug-in. MUST NOT reuse slug `bf16-sr`. Distinct from TRACE / TRIAGE / BF16+SR / Fair Cast / miniTE. It does not supersede `trace` or `triage`.
 - `duet` (2612.18371) is an active discrete binary/ternary update plug-in without an FP master. Distinct from Sparse-BitNet / Error-Diffusion / Sigma-Delta / ScaleQ-1.58 / GradCodeS. It does not supersede `gradcodes` or `sparse-bitnet`.
+- `artrl` (2612.21970) is an active online task-rewrite plug-in. Distinct from CodeMidas / TMin / RTE / CANOPY. It does not supersede `codemidas` or `canopy`.
+- `scout-opd` (2612.21617) is an active Q2-prefix teacher-target tilt plug-in. MUST NOT reuse slug `scout`. Distinct from SCOUT / OPD / OPDVR. It does not supersede `opd` or `scout`.
+- `dige` (2612.20878) is an active granularity-decoupled privileged OPD then RLVR plug-in. Distinct from VISTA / OPD / CISPO. It does not supersede `vista` or `cispo`.
+- `sens` (2612.20551) is an active needs-driven synthesizer then OPD then GRPO plug-in. Distinct from J-Zero / OPSE / VISTA. It does not supersede `j-zero`.
+- `nextron` (2612.20313) is an active RAM-centric GPU-agnostic train engine. Distinct from Miles / CoRoll / NeMo-DCR / TIDE. It does not supersede `miles`.
 - `paper:rhi-web-search` (2612.14010) is a first-vs-last RSI gotcha on web-search harnesses. Complements `paper:harness-elicitation-expansion`. It does not retarget `omp2-harness`, `neohorse-1`, or `searchevo`.
 
 

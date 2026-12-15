@@ -15,6 +15,8 @@ out_of_scope:
   - "Category-aware SWE expert RL on already-executable tasks (Category-Aware SWE Experts)"
   - "Mechanism-first stateful tool envs from solved math dynamics (VHD-Play)"
 redirects:
+  - when: "adaptive online task rewrite from traces (ArtRL; not CodeMidas source-only / not TMin / not RTE)"
+    to: "method:artrl"
   - when: "recursive task evolution / skill+state grafting (RTE; not CodeMidas source-only / not ProgramGen / not TMin)"
     to: "method:rte"
   - when: "forward+reverse env factory from real repos (ProgramGen; not CodeMidas source-only / not ProgramGym from-scratch)"
@@ -65,6 +67,7 @@ current_sota:
     value: "DeepSWE 10.0→21.7; ProgramBench AS 4.5→21.5; TB v2.1 +8.5pp (63.7→72.2)"
     notes: "CodeMidas (2609.22068). Active env factory. Method status active (not sota). Does not replace CANOPY / SAO / Miles / mini-SWE-agent."
 methods:
+  - method:artrl
   - method:rte
   - method:tmin
   - method:programgen
@@ -87,7 +90,7 @@ methods:
   - method:miles
   - method:category-aware-swe-experts
   - method:vhd-play
-last_reviewed: '2026-12-08'
+last_reviewed: '2026-12-15'
 tags:
   - post-training
   - agentic

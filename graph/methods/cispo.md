@@ -10,6 +10,9 @@ sota_for:
 supersedes:
   - method:dapo
 do_not_use_for:
+  - when: 'granularity-decoupled privileged OPD then RLVR (DIGE; not Pass@1 CISPO / not VISTA)'
+    reason: 'CISPO remains Pass@1 RLVR; DIGE Stage II is teacher-free RLVR after privileged Stage I'
+    use_instead: method:dige
   - when: 'data-source spike rewrite/filter (Content Clipping; not Pass@1 CISPO / not ARG / not AGN)'
     reason: 'CISPO remains Pass@1; Content Clipping rewrites or filters gradient-norm spike batches'
     use_instead: method:content-clipping

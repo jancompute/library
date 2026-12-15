@@ -8,6 +8,9 @@ sota_for:
   - task:outcome-only-long-horizon-agent-rl
 supersedes: []
 do_not_use_for:
+  - when: 'adaptive online task rewrite from traces (ArtRL; not CANOPY coverage / not CodeMidas / not TMin)'
+    reason: 'CANOPY remains sparse-outcome coverage; ArtRL rewrites live training tasks during agentic RL'
+    use_instead: method:artrl
   - when: 'reasoning-induced action lock-in / reconsideration marker (ReActOPSD; not CANOPY coverage)'
     reason: 'CANOPY remains sparse-outcome coverage; ReActOPSD is privileged OPSD of action lock-in'
     use_instead: method:reactopsd

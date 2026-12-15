@@ -11,6 +11,8 @@ out_of_scope:
   - "Unlabeled existing math problems (u-OPSD)"
   - "Test-time unlabeled adaptation (TTPO)"
 redirects:
+  - when: "needs-driven synthesizer then OPD then GRPO after one 1024-problem cold-start (SENS; not J-Zero default / not OPSE)"
+    to: "method:sens"
   - when: "zero-data on-policy self-evolution / synthesizer GRPO plus privileged OPSD of self-written hints (OPSE; not J-Zero default)"
     to: "method:opse"
   - when: "adaptive task refresh for zero-data multimodal RSI (A-RSI)"
@@ -35,6 +37,7 @@ current_sota:
     value: "Verifiable 54.38 / 58.55; unverifiable 20.81 / 23.41"
     notes: "J-Zero (2608.26582) vs R-Zero 49.64/54.99 and 12.66/15.54, G-Zero 47.41/53.07 and 10.89/15.31, base 44.91/50.67 and 9.58/13.23. Stated average gains +4.2 verifiable and +8.0 unverifiable."
 methods:
+  - method:sens
   - method:opse
   - method:a-rsi
   - method:op-self-training
@@ -45,7 +48,7 @@ methods:
   - method:cispo
   - method:self-play-pretraining
   - method:synth
-last_reviewed: '2026-12-02'
+last_reviewed: '2026-12-15'
 tags:
   - post-training
   - self-evolution

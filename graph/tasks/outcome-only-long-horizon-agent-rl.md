@@ -15,6 +15,8 @@ out_of_scope:
   - "Data/env construction for coding-agent RL from source code (CodeMidas)"
   - "Multi-stage agent continual learning (ACLArena)"
 redirects:
+  - when: "adaptive online task rewrite from traces (ArtRL; not CANOPY coverage / not CodeMidas / not TMin)"
+    to: "method:artrl"
   - when: "off-policy hindsight distillation of teacher GRPO traces (OPHD; not CANOPY coverage / not live reverse-KL OPD)"
     to: "method:ophd"
   - when: "BCE critic + proximal value smoothing (PAC; not CANOPY coverage / not Actor-then-Critic)"
@@ -197,6 +199,7 @@ current_sota:
     value: "86.9 / 67.6"
     notes: "CANOPY (2609.01245). Sparse outcome reward, n=32, KL-anchored on-policy. Does not replace SAO, FoldGRPO, CISPO, mini-swe-agent, or omp2-harness. DRACO is the outcome-blind rubric sibling, not a supersession."
 methods:
+  - method:artrl
   - method:ophd
   - method:proximal-actor-critic
   - method:reactopsd
@@ -282,7 +285,7 @@ methods:
   - method:scad
   - method:metarubric
   - method:hierarchical-moe-routing-control
-last_reviewed: '2026-12-10'
+last_reviewed: '2026-12-15'
 tags:
   - post-training
   - agentic

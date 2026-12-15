@@ -7,6 +7,9 @@ status: active
 sota_for: []
 supersedes: []
 do_not_use_for:
+- when: 'adaptive online task rewrite from traces (ArtRL; not TMin / not CodeMidas / not RTE)'
+  reason: 'TMin rotates an existing pool by ZPD; ArtRL rewrites instruction, env, reference, and verifier online'
+  use_instead: method:artrl
 - when: 'source-code coding RL env factory (CodeMidas default)'
   reason: 'TMin rotates an existing terminal-agent env pool by ZPD; it is not a source-code env factory'
   use_instead: method:codemidas

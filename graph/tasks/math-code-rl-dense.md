@@ -19,6 +19,8 @@ out_of_scope:
   - "Cancellation-aware off-policy sequence masking (CARM)"
   - "MCMC projection sampling then ordinary SFT (Sampling SFT)"
 redirects:
+  - when: "granularity-decoupled privileged OPD then RLVR (DIGE; not Pass@1 CISPO / not VISTA)"
+    to: "method:dige"
   - when: "train expected success under a distribution over test-time sampling budgets (BDRL; not Pass@1 CISPO / not ES-reasoning)"
     to: "method:bdrl"
   - when: "concave power utilities for multi-objective RL (PowerRL; not Pass@1 CISPO / not Harmony / not CorrGRPO)"
@@ -265,6 +267,7 @@ current_sota:
     value: "Default SOTA for Dense RL"
     notes: "CISPO via MiniMax-M1 (2506.13585) + ScaleRL (2510.13786)."
 methods:
+  - method:dige
   - method:bdrl
   - method:powerrl
   - method:cair
@@ -387,7 +390,7 @@ methods:
   - method:mesh-learning
   - method:opsft
   - method:rgpo
-last_reviewed: '2026-12-14'
+last_reviewed: '2026-12-15'
 tags:
   - post-training
   - reasoning

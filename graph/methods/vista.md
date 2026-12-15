@@ -8,6 +8,9 @@ sota_for:
   - task:privileged-teacher-opsd
 supersedes: []
 do_not_use_for:
+  - when: 'granularity-decoupled privileged OPD then RLVR (DIGE; not gold-solution VISTA)'
+    reason: 'VISTA remains same-size gold-solution OPSD; DIGE splits token imitation from reasoning-step information then runs teacher-free RLVR'
+    use_instead: method:dige
   - when: 'black-box teacher locates earliest wrong step then placebo-calibrated self-teacher (MinCPSD; not gold-solution VISTA)'
     reason: 'VISTA remains gold-solution OPSD; MinCPSD uses a black-box teacher to locate the first wrong step then trains the student as a self-teacher against placebo-calibrated guidance'
     use_instead: method:mincpsd

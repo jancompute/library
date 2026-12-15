@@ -5,6 +5,12 @@ title: "Small Local Student Distillation from Strong Teacher"
 domain: "post-training"
 summary: "Distilling reasoning and conversational capabilities from multi-hundred-billion parameter frontier teachers into small local student models."
 redirects:
+  - when: "student continuation outcomes tilt teacher targets at Q2 prefixes (SCOUT-OPD; not OPD default / not SCOUT teacher RL)"
+    to: "method:scout-opd"
+  - when: "granularity-decoupled privileged OPD then RLVR (DIGE; not OPD default / not VISTA)"
+    to: "method:dige"
+  - when: "needs-driven synthesizer then OPD then GRPO after one cold-start (SENS; not OPD default / not J-Zero)"
+    to: "method:sens"
   - when: "black-box teacher locates earliest wrong step then placebo-calibrated self-teacher (MinCPSD; not OPD default / not VISTA)"
     to: "method:mincpsd"
   - when: "safety-preserving token mask on OPD (SP-OPD; not OPD default / not OPSA)"
@@ -317,6 +323,9 @@ current_sota:
     value: "83.4% headroom recovery in a single deployable student"
     notes: "Open-MOPD (2608.19098) fixes multi-teacher imbalance with token-share balancing and gap-aware dynamic budgeting."
 methods:
+  - method:scout-opd
+  - method:dige
+  - method:sens
   - method:mincpsd
   - method:care-opd-flow
   - method:sp-opd
@@ -470,7 +479,7 @@ methods:
   - method:lmopd
   - method:latent-mopd
   - method:rp-opd
-last_reviewed: '2026-12-14'
+last_reviewed: '2026-12-15'
 tags:
   - post-training
   - distillation

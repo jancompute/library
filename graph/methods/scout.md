@@ -7,6 +7,9 @@ status: active
 sota_for: []
 supersedes: []
 do_not_use_for:
+  - when: "student continuation outcomes tilt teacher targets at Q2 prefixes (SCOUT-OPD; not SCOUT teacher RL)"
+    reason: "MUST NOT reuse slug scout. SCOUT RL-adapts the teacher on student prefixes; SCOUT-OPD keeps a frozen teacher and corrects Q2 prefixes"
+    use_instead: "method:scout-opd"
   - when: "RL-train the teacher on fixed student prefixes then freeze before distillation (prepare-then-freeze)"
     reason: "SCOUT interleaves teacher RL on student prefixes; Prep-OPD prepares then freezes"
     use_instead: "method:prep-opd"
