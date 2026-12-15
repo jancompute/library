@@ -8,6 +8,9 @@ sota_for:
   - task:data-free-self-evolution
 supersedes: []
 do_not_use_for:
+  - when: 'needs-driven synthesizer then OPD then GRPO after one 1024-problem cold-start (SENS; not J-Zero default / not OPSE)'
+    reason: 'J-Zero remains Challenger-Solver-Judge from zero data; SENS needs one GRPO cold start then synthesizes finite-integer tasks from teacher–student KL'
+    use_instead: method:sens
   - when: 'zero-data on-policy self-evolution / synthesizer GRPO plus privileged OPSD of self-written hints (OPSE; not J-Zero default)'
     reason: 'J-Zero remains Challenger-Solver-Judge; OPSE is synthesizer GRPO plus hinted OPSD'
     use_instead: method:opse

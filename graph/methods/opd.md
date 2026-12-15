@@ -9,6 +9,15 @@ sota_for:
 supersedes:
   - method:on-policy-distillation
 do_not_use_for:
+  - when: 'student continuation outcomes tilt teacher targets at Q2 prefixes (SCOUT-OPD; not OPD default / not SCOUT teacher RL)'
+    reason: 'OPD remains reverse-KL matching; SCOUT-OPD keeps a frozen teacher and corrects Q2 prefixes from student continuation outcomes. MUST NOT reuse slug scout'
+    use_instead: method:scout-opd
+  - when: 'granularity-decoupled privileged OPD then RLVR (DIGE; not OPD default / not VISTA)'
+    reason: 'OPD remains reverse-KL matching; DIGE is privileged-teacher then RLVR'
+    use_instead: method:dige
+  - when: 'needs-driven synthesizer then OPD then GRPO after one cold-start (SENS; not OPD default / not J-Zero)'
+    reason: 'OPD remains matching distillation; SENS synthesizes interpreter-verified integer tasks then OPD then GRPO'
+    use_instead: method:sens
   - when: 'black-box teacher locates earliest wrong step then placebo-calibrated self-teacher (MinCPSD; not OPD default)'
     reason: 'OPD remains reverse-KL matching; MinCPSD is privileged first-wrong-step self-teacher, not a matching default'
     use_instead: method:mincpsd
@@ -288,8 +297,11 @@ do_not_use_for:
   - when: "rubric-privileged OPD warm start before rubric-based RL"
     reason: "OPD remains matching distillation; RP-OPD is a rubric-privileged warm start then rubric RL"
     use_instead: "method:rp-opd"
-last_reviewed: '2026-12-09'
+last_reviewed: '2026-12-15'
 papers:
+  - paper:scout-opd
+  - paper:dige
+  - paper:sens
   - paper:adaopd
   - paper:trod
   - paper:care-opd

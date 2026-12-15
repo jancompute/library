@@ -7,6 +7,9 @@ status: active
 sota_for: []
 supersedes: []
 do_not_use_for:
+- when: 'RAM-centric GPU-agnostic train engine (NexTron; not CoRoll / not Miles / not NeMo-DCR)'
+  reason: 'CoRoll is mixed-version rollout storage; NexTron keeps persistent train state in host RAM'
+  use_instead: method:nextron
 - when: 'production post-train stack (SGLang / Megatron / LoRA RL / OPD)'
   reason: 'Miles remains the production engine; CoRoll is mixed-version rollout storage'
   use_instead: method:miles

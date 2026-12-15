@@ -7,6 +7,9 @@ status: active
 sota_for: []
 supersedes: []
 do_not_use_for:
+- when: 'needs-driven synthesizer then OPD then GRPO after one 1024-problem cold-start (SENS; not J-Zero / not OPSE)'
+  reason: 'OPSE writes problem–hint pairs for privileged OPSD; SENS synthesizes interpreter-verified integer tasks then OPD then GRPO'
+  use_instead: method:sens
 - when: 'data-free Challenger-Solver-Judge co-evolution (J-Zero default)'
   reason: 'J-Zero remains that first hop; OPSE is synthesizer GRPO plus privileged OPSD of self-written hints'
   use_instead: method:j-zero

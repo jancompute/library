@@ -19,6 +19,8 @@ out_of_scope:
   - "MoE train–infer mismatch IS correction (CIS-RL)"
   - "Cancellation-aware off-policy sequence masking (CARM)"
 redirects:
+  - when: "RAM-centric GPU-agnostic train engine (NexTron; not Miles default / not CoRoll / not NeMo-DCR)"
+    to: "method:nextron"
   - when: "dense BF16 anchor plus sparse consecutive-step deltas (CoRoll; not Miles default / not NeMo-DCR)"
     to: "method:coroll"
   - when: "acceptance-aligned diffusion streaming / in-model speculative RLVR (DStreamer; not Miles / not Uno / not S3R / not NgramRL)"
@@ -81,6 +83,7 @@ current_sota:
     value: "263s median (first 30 steps); KL mean 0.0369; reward 0.438→0.556 (single run)"
     notes: "Miles v0.1 (2609.08368). Process/system SOTA for the frontier post-train engine. Does not replace Poolside factory, SAO, CISPO, Muon2, or mini-SWE-agent. Reward rise is a single-run observation."
 methods:
+  - method:nextron
   - method:coroll
   - method:dstreamer
   - method:tide
@@ -109,7 +112,7 @@ methods:
   - method:lsd
   - method:carm
   - method:nemo-dcr
-last_reviewed: '2026-12-11'
+last_reviewed: '2026-12-15'
 tags:
   - systems
   - training-systems

@@ -8,6 +8,9 @@ sota_for:
   - task:frontier-rl-posttrain-stack
 supersedes: []
 do_not_use_for:
+  - when: "RAM-centric GPU-agnostic train engine (NexTron; not Miles default / not CoRoll / not NeMo-DCR)"
+    reason: "Miles remains the production engine; NexTron keeps persistent train state in host RAM"
+    use_instead: "method:nextron"
   - when: "colocated on-policy GPU reclaim (TIDE; not Miles / not ThunderSyncRL)"
     reason: "Miles remains the production engine; TIDE reclaims finished colocated rollout GPUs"
     use_instead: "method:tide"

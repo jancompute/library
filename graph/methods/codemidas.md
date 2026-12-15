@@ -7,6 +7,9 @@ status: active
 sota_for: []
 supersedes: []
 do_not_use_for:
+  - when: 'adaptive online task rewrite from traces (ArtRL; not CodeMidas source-only / not TMin / not RTE)'
+    reason: 'CodeMidas remains the source-only env factory; ArtRL rewrites live training tasks during agentic RL'
+    use_instead: method:artrl
   - when: 'tool-centric env synthesis from MCP traces (ToolSpace)'
     reason: 'CodeMidas remains the source-code env factory; ToolSpace builds tool envs from MCP traces'
     use_instead: method:toolspace

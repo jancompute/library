@@ -7,6 +7,9 @@ status: active
 sota_for: []
 supersedes: []
 do_not_use_for:
+- when: 'adaptive online task rewrite from traces (ArtRL; not RTE / not CodeMidas / not TMin)'
+  reason: 'RTE grafts then SFT; ArtRL rewrites tasks online from RL traces'
+  use_instead: method:artrl
 - when: 'data/env construction for coding-agent RL from source code (CodeMidas)'
   reason: 'CodeMidas remains the source-only env factory; RTE is recursive task grafting then SFT'
   use_instead: method:codemidas
