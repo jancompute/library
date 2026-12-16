@@ -22,6 +22,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 ### task:agent-harness-runtime — Agent Harness Runtime
 - **Scope**: Architecture of a production coding-agent harness that must survive multiplexed local workspaces, remote drivers, spectators, and untrusted autonomous factory jobs (the four envelope tests in the Stencil Harness Playbook).
 - **SOTA**: `method:omp2-harness` `2612.14010` (as_of 2026-09-02) — Pi official extension examples (Appendix A) + four envelope tests: 2 correct of 78 Pi examples (60 stateless, 17 stateful); journal covering message tree only ⇒ rewind/fork/resume lie
+  - do not use when structured runtime optimization of local harness controllers (AnchorOpt; not the production kernel / not CLIP AnchorOPT) → `method:anchoropt`
   - do not use when learnable Compression+Steering over typed State during GRPO (ModHarness-RL; not the production kernel) → `method:modharness-rl`
   - do not use when sibling-harness rescue of all-fail GRPO groups (Harness-S; not the production kernel) → `method:harness-s`
   - do not use when MCTS full-harness search (HarnessFlow; not the production kernel) → `method:harnessflow`
@@ -48,6 +49,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when frozen-weight 7-layer search harness RSI (SearchEvo; not the production kernel) → `method:searchevo`
   - do not use when first-vs-last recursive harness improvement on web-search agents → `paper:rhi-web-search`
 - **Redirects**:
+  - when structured runtime optimization of local harness controllers (AnchorOpt; not the production kernel / not CLIP AnchorOPT) → `method:anchoropt`
   - when recursive policy-harness evolution of a memory manager (MemRSI; not the production kernel) → `method:memrsi`
   - when learnable Compression+Steering over typed State during GRPO (ModHarness-RL; not the production kernel) → `method:modharness-rl`
   - when sibling-harness rescue of all-fail GRPO groups (Harness-S; not the production kernel) → `method:harness-s`
@@ -85,6 +87,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 ### task:agent-memory — Agent Memory
 - **Scope**: How an agent stores and updates strategies across tasks. Not dumped-prompt RLM and not a SWE loop.
 - **SOTA**: `method:ace` `2611.16409` (as_of 2025-10) — AppWorld, DeepSeek-V3.1: ACE 59.4 vs ReAct 42.4 (+17); vs GEPA latency −82%
+  - do not use when recite-then-answer readout of a forward-written N-gram table (Looped Delta N-gram; not write-time playbook / not Chorus) → `method:looped-delta-ngram`
   - do not use when recursive policy-harness evolution of a memory manager (MemRSI; not write-time playbook) → `method:memrsi`
   - do not use when Experience-Handoff RL of ACE actor/reflector/curator (ACE-RL; not write-time playbook) → `method:acerl`
   - do not use when multimodal horizontal expansion + vertical evidence composition (HiVe-Mem; not write-time playbook) → `method:hive-mem`
@@ -103,6 +106,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when System-One control plane for memory ops (typing, routing, budget, traversal) → `method:jev-mem`
   - do not use when read-time curation of raw trajectories (not write-time playbook) → `method:jitmem`
 - **Redirects**:
+  - when recite-then-answer readout of a forward-written N-gram table (Looped Delta N-gram; not write-time playbook / not Chorus) → `method:looped-delta-ngram`
   - when recursive policy-harness evolution of a memory manager (MemRSI; not write-time playbook) → `method:memrsi`
   - when graph-grounded skill evolution (G-Skill; not write-time playbook) → `method:g-skill`
   - when Experience-Handoff RL of ACE actor/reflector/curator (ACE-RL; not write-time playbook) → `method:acerl`
@@ -786,6 +790,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 ### task:agentic-async-rl — Agentic Asynchronous Reinforcement Learning
 - **Scope**: Training a tool-use / sandbox policy with asynchronous RL. Not choosing a software-engineering harness.
 - **SOTA**: `method:sao` `2612.02058` (as_of 2026-08-26) — Agentic Tool-Use & Multi-Turn Sandbox Benchmarks: Default SOTA for agentic async RL
+  - do not use when multi-orchestration GRPO pool / D-UCB orchestration curriculum (MORL; not async stragglers) → `method:morl`
   - do not use when refresh vs reweight for lag vs engine discrepancy / leak from top-K logp (Grace; not async stragglers / not TRACE / not DLC) → `method:grace`
   - do not use when original Gradient-Aware Scheduling coupling / record behavior logp then clip (GAS replication; not a method) → `paper:gradient-aware-scheduling`
   - do not use when sequence-level score centering / optional-stopping mean-one running ratio (SeqSC; not async stragglers / not RSC) → `method:seqsc`
@@ -822,6 +827,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when structural credit split for tool-call vs natural-language-summary tokens, not async stragglers → `task:tool-agent-segment-credit`
   - do not use when CEM-style critic-free RFT from replay when group rollouts are impractical (stateful sandboxes) → `method:ftw`
 - **Redirects**:
+  - when multi-orchestration GRPO pool / D-UCB orchestration curriculum (MORL; not async stragglers / not Iris / not CANOPY) → `method:morl`
   - when end-to-end NVFP4/MXFP8 async RL with SR at weight-sync (not async stragglers / not TRACE / not BF16+SR) → `method:e2e-lowprec-rl`
   - when dense BF16 anchor plus sparse consecutive-step deltas (CoRoll; not async stragglers / not NeMo-DCR) → `method:coroll`
   - when sampler-side transport KL / HCT (Transport KL; not async stragglers / not TRACE / not Grace) → `method:transport-kl`
@@ -881,6 +887,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 ### task:agentic-rsi-routing-posttrain — Agentic RSI Routing-Harness Post-Training
 - **Scope**: Agentic post-training that converts routing-harness records (predicted demand, selected tier, interaction) into SFT curriculum and routing-guided OPD, then reallocates the next mix from capability feedback.
 - **SOTA**: `method:neohorse-1` `2612.14010` (as_of 2026-09-09) — 10-bench macro (agentic / coding / IF) vs Qwen3.5 same size: 4B 58.94→64.87; 9B 65.60→69.04
+  - do not use when blackbox-observation SFT-first RSI (Sage Evolve; not routing-guided OPD / not J-Zero) → `method:sage-evolve`
   - do not use when criteria exposure / verifier leakage in embodied RSI → `paper:criteria-exposure`
   - do not use when frozen-weight 7-layer search harness RSI (SearchEvo; not routing-guided OPD) → `method:searchevo`
   - do not use when first-vs-last recursive harness improvement on web-search agents → `paper:rhi-web-search`
@@ -897,6 +904,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when recursive self-rewrite of a research-agent harness (accepted rewrite is the next incumbent) → `method:aide2`
   - do not use when harness curriculum as a non-stationary bandit over failure-pattern arms → `method:activesaddler`
 - **Redirects**:
+  - when blackbox-observation SFT-first RSI (Sage Evolve; not routing-guided OPD / not J-Zero) → `method:sage-evolve`
   - when criteria exposure / verifier leakage in embodied RSI → `paper:criteria-exposure`
   - when first-vs-last RSI comparisons mislead on web-search (RHI) → `paper:rhi-web-search`
   - when frozen-weight 7-layer search harness RSI (SearchEvo; not routing-guided OPD) → `method:searchevo`
@@ -1496,6 +1504,8 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 ### task:outcome-only-long-horizon-agent-rl — Outcome-Only Long-Horizon Agent RL
 - **Scope**: Policy training for multi-turn agents judged only at episode end, where the failure modes are signal starvation (all-success / all-fail groups) and policy drift on a small revisited task pool. Includes the outcome-blind rubric variant when no programmatic checker exists.
 - **SOTA**: `method:canopy` `2612.14890` (as_of 2026-09-04) — AppWorld Test-Normal / Test-Challenge TGC, Qwen3-14B (Feb 2026 leaderboard): 86.9 / 67.6
+  - do not use when progress-aware partial-rollout curriculum from execution feedback (PACE; not CANOPY coverage / not method:pace) → `method:pace-curriculum`
+  - do not use when multi-orchestration GRPO pool / D-UCB orchestration curriculum (MORL; not CANOPY coverage) → `method:morl`
   - do not use when adaptive online task rewrite from traces (ArtRL; not CANOPY coverage / not CodeMidas / not TMin) → `method:artrl`
   - do not use when reasoning-induced action lock-in / reconsideration marker (ReActOPSD; not CANOPY coverage) → `method:reactopsd`
   - do not use when adaptive OPD / prefix replay of teacher histories (AdaOPD; not CANOPY coverage / not CARE-OPD) → `method:adaopd`
@@ -1553,6 +1563,8 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when learning rubric rewards for rubric-based RL (vacuous credit) → `method:metarubric`
   - do not use when per-state shrinkage of step-level advantage for agentic RL (GiGPO-style groups) → `method:adastep`
 - **Redirects**:
+  - when progress-aware partial-rollout curriculum from execution feedback (PACE; not CANOPY coverage / not ReTerm / not method:pace) → `method:pace-curriculum`
+  - when multi-orchestration GRPO pool / D-UCB orchestration curriculum (MORL; not CANOPY coverage / not SAO) → `method:morl`
   - when adaptive online task rewrite from traces (ArtRL; not CANOPY coverage / not CodeMidas / not TMin) → `method:artrl`
   - when off-policy hindsight distillation of teacher GRPO traces (OPHD; not CANOPY coverage / not live reverse-KL OPD) → `method:ophd`
   - when BCE critic + proximal value smoothing (PAC; not CANOPY coverage / not Actor-then-Critic) → `method:proximal-actor-critic`
@@ -1834,7 +1846,8 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - when NO-THINK-mode GRPO gains that reactivate THINK-mode behavior → `paper:thinking-leakage`
 
 ### task:student-distillation — Small Local Student Distillation from Strong Teacher
-- **SOTA**: `method:opd` `2612.21617` (as_of 2026-08-26) — GSM8k / HumanEval / MT-Bench Student Evaluation: Default SOTA for single-teacher student distillation
+- **SOTA**: `method:opd` `2612.23878` (as_of 2026-08-26) — GSM8k / HumanEval / MT-Bench Student Evaluation: Default SOTA for single-teacher student distillation
+  - do not use when anti-OPD defense via student-conditioned signal decoupling (SASR; not a training method / not SP-OPD) → `paper:sasr-opd-defense`
   - do not use when student continuation outcomes tilt teacher targets at Q2 prefixes (SCOUT-OPD; not OPD default / not SCOUT teacher RL) → `method:scout-opd`
   - do not use when granularity-decoupled privileged OPD then RLVR (DIGE; not OPD default / not VISTA) → `method:dige`
   - do not use when needs-driven synthesizer then OPD then GRPO after one cold-start (SENS; not OPD default / not J-Zero) → `method:sens`
@@ -1955,6 +1968,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when representation-level (hidden-state) multi-teacher OPD → `method:latent-mopd`
   - do not use when parameter-prior MOPD (experts as trainable mixing coefficients; P2-MOPD) → `method:p2-mopd`
 - **Redirects**:
+  - when anti-OPD defense via student-conditioned signal decoupling (SASR; not a training method / not SP-OPD) → `paper:sasr-opd-defense`
   - when student continuation outcomes tilt teacher targets at Q2 prefixes (SCOUT-OPD; not OPD default / not SCOUT teacher RL) → `method:scout-opd`
   - when granularity-decoupled privileged OPD then RLVR (DIGE; not OPD default / not VISTA) → `method:dige`
   - when needs-driven synthesizer then OPD then GRPO after one cold-start (SENS; not OPD default / not J-Zero) → `method:sens`
@@ -2185,6 +2199,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
 ### task:web-search-agent-rl — Web Search Agent Training
 - **Scope**: Policy training for ReAct search agents (search/scrape against the live web) with synthetic multi-hop tasks, trajectory/turn filtering, in-cluster judge/summarizer, and iterative SFT-RL climbing.
 - **SOTA**: `method:iris` `2612.15230` (as_of 2026-09-08) — BrowseComp / BrowseComp-ZH / DeepSearchQA / HLE-text, discard-all CM, open-source same-size: Iris-mini 82.2/84.8/86.9/52.3; Iris-pro 88.6/85.1/92.9/56.4
+  - do not use when multi-orchestration GRPO pool on Search QA (MORL; not Iris live-web SFT-RL climbing) → `method:morl`
   - do not use when frozen-weight search harness RSI (SearchEvo; not Iris live-web SFT-RL climbing) → `method:searchevo`
   - do not use when simulated search env co-design from document collections (DR-Anything; not Iris live-web SFT-RL climbing) → `method:dr-anything`
   - do not use when evidence-only document potential credit (ECA; not Iris SFT-RL climbing) → `method:eca`
@@ -2198,6 +2213,7 @@ Regenerate with `python -m library index`. Never hand-edit this file.
   - do not use when the problem is folding a long tool trajectory into a small active context → `method:foldgrpo`
   - do not use when single-turn math/code Pass@1 RLVR → `method:cispo`
 - **Redirects**:
+  - when multi-orchestration GRPO pool on Search QA (MORL; not Iris live-web SFT-RL climbing) → `method:morl`
   - when simulated search env co-design from document collections (DR-Anything; not Iris live-web SFT-RL climbing) → `method:dr-anything`
   - when frozen-weight 7-layer search harness RSI (SearchEvo; not Iris live-web SFT-RL climbing) → `method:searchevo`
   - when evidence-only document potential credit (ECA; not Iris SFT-RL climbing) → `method:eca`

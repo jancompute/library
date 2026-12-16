@@ -16,6 +16,8 @@ out_of_scope:
   - "Recursive self-rewrite of a research-agent harness (AIDE2)"
   - "Harness curriculum as a non-stationary bandit over failure-pattern arms (ActiveSaddler)"
 redirects:
+  - when: "structured runtime optimization of local harness controllers (AnchorOpt; not the production kernel / not CLIP AnchorOPT)"
+    to: "method:anchoropt"
   - when: "recursive policy-harness evolution of a memory manager (MemRSI; not the production kernel)"
     to: "method:memrsi"
   - when: "learnable Compression+Steering over typed State during GRPO (ModHarness-RL; not the production kernel)"
@@ -80,7 +82,7 @@ redirects:
     to: "method:reharness"
   - when: "frozen-weight 7-layer search harness RSI (SearchEvo; not the production kernel / not Iris)"
     to: "method:searchevo"
-last_reviewed: '2026-12-10'
+last_reviewed: '2026-12-16'
 current_sota:
   - method: method:omp2-harness
     as_of: "2026-09-02"
@@ -89,6 +91,7 @@ current_sota:
     value: "2 correct of 78 Pi examples (60 stateless, 17 stateful); journal covering message tree only ⇒ rewind/fork/resume lie"
     notes: "Self-reported blog architecture, not a SWE-bench number. Does not replace mini-SWE-agent, CCA, OpenHands, SAO, FoldGRPO, RLM, MAGIC, CISPO, Muon2, MCP, or ACE."
 methods:
+  - method:anchoropt
   - method:memrsi
   - method:modharness-rl
   - method:harness-s

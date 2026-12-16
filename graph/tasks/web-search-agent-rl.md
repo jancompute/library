@@ -13,6 +13,8 @@ out_of_scope:
   - "Single-turn dense math/code RLVR (CISPO)"
   - "Routing-harness RSI post-train (NeoHorse-1)"
 redirects:
+  - when: "multi-orchestration GRPO pool on Search QA (MORL; not Iris live-web SFT-RL climbing)"
+    to: "method:morl"
   - when: "simulated search env co-design from document collections (DR-Anything; not Iris live-web SFT-RL climbing)"
     to: "method:dr-anything"
   - when: "frozen-weight 7-layer search harness RSI (SearchEvo; not Iris live-web SFT-RL climbing)"
@@ -51,6 +53,7 @@ current_sota:
     value: "Iris-mini 82.2/84.8/86.9/52.3; Iris-pro 88.6/85.1/92.9/56.4"
     notes: "Iris (2609.04304). Strongest overall among reported open-source search agents in the 30-35B and ~400B ranges with CM. Does not replace CANOPY, SAO, mini-SWE-agent, FoldGRPO, or CISPO. DeepSearchQA mini loses to Aquila-mini 89.5. Frontier (Kimi-K3 91.2 BrowseComp) still ahead."
 methods:
+  - method:morl
   - method:searchevo
   - method:dr-anything
   - method:eca
@@ -67,7 +70,7 @@ methods:
   - method:mini-swe-agent
   - method:cispo
   - method:neohorse-1
-last_reviewed: '2026-12-10'
+last_reviewed: '2026-12-16'
 tags:
   - post-training
   - agentic

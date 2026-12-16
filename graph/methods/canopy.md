@@ -8,6 +8,12 @@ sota_for:
   - task:outcome-only-long-horizon-agent-rl
 supersedes: []
 do_not_use_for:
+  - when: 'progress-aware partial-rollout curriculum from execution feedback (PACE; not CANOPY coverage / not method:pace)'
+    reason: 'CANOPY remains sparse-outcome coverage; PACE curriculum schedules a persistent pre-error pool'
+    use_instead: method:pace-curriculum
+  - when: 'multi-orchestration GRPO pool / D-UCB orchestration curriculum (MORL; not CANOPY coverage)'
+    reason: 'CANOPY remains sparse-outcome coverage; MORL diversifies training-time orchestrations'
+    use_instead: method:morl
   - when: 'adaptive online task rewrite from traces (ArtRL; not CANOPY coverage / not CodeMidas / not TMin)'
     reason: 'CANOPY remains sparse-outcome coverage; ArtRL rewrites live training tasks during agentic RL'
     use_instead: method:artrl
@@ -180,7 +186,7 @@ assumptions:
   - "A held-out unit-test / patch verifier exists. Sparse fully-correct reward, not pass-fraction."
   - "Paper: Qwen3-14B on AppWorld train split (90 tasks), veRL, n=32, 50 turns / 32k train, 100 turns / 61k test, KL β=1e-4, lr 3e-6, 90 steps, hardest tier kept."
   - "SWE transfer retunes n=16, KL 1e-2, 80 turns / 36k, and -0.2 for no-patch terminals. Not a literal hyperparameter copy."
-last_reviewed: '2026-12-10'
+last_reviewed: '2026-12-16'
 papers:
   - paper:trace-grpo
   - paper:adaopd
