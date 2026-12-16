@@ -5,6 +5,8 @@ title: "Small Local Student Distillation from Strong Teacher"
 domain: "post-training"
 summary: "Distilling reasoning and conversational capabilities from multi-hundred-billion parameter frontier teachers into small local student models."
 redirects:
+  - when: "anti-OPD defense via student-conditioned signal decoupling (SASR; not a training method / not SP-OPD)"
+    to: "paper:sasr-opd-defense"
   - when: "student continuation outcomes tilt teacher targets at Q2 prefixes (SCOUT-OPD; not OPD default / not SCOUT teacher RL)"
     to: "method:scout-opd"
   - when: "granularity-decoupled privileged OPD then RLVR (DIGE; not OPD default / not VISTA)"
@@ -479,7 +481,7 @@ methods:
   - method:lmopd
   - method:latent-mopd
   - method:rp-opd
-last_reviewed: '2026-12-15'
+last_reviewed: '2026-12-16'
 tags:
   - post-training
   - distillation

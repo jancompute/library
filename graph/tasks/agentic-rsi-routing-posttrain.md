@@ -17,6 +17,8 @@ out_of_scope:
   - "Recursive self-rewrite of a research-agent harness (AIDE2)"
   - "Harness curriculum as a non-stationary bandit over failure-pattern arms (ActiveSaddler)"
 redirects:
+  - when: "blackbox-observation SFT-first RSI (Sage Evolve; not routing-guided OPD / not J-Zero)"
+    to: "method:sage-evolve"
   - when: "criteria exposure / verifier leakage in embodied RSI"
     to: "paper:criteria-exposure"
   - when: "first-vs-last RSI comparisons mislead on web-search (RHI)"
@@ -59,6 +61,7 @@ current_sota:
     value: "4B 58.94→64.87; 9B 65.60→69.04"
     notes: "NeoHorse-1 (2609.08183). First hop for routing-harness RSI post-train only. Does not replace mini-SWE-agent, SAO, CANOPY, Iris, CISPO, or OPD."
 methods:
+  - method:sage-evolve
   - method:searchevo
   - method:rsi-dojo
   - method:harness-scaling
@@ -75,7 +78,7 @@ methods:
   - method:harness-zero
   - method:aide2
   - method:activesaddler
-last_reviewed: '2026-12-10'
+last_reviewed: '2026-12-16'
 tags:
   - post-training
   - agentic

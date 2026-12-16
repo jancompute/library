@@ -8,6 +8,9 @@ sota_for:
   - task:agentic-rsi-routing-posttrain
 supersedes: []
 do_not_use_for:
+  - when: "blackbox-observation SFT-first RSI (Sage Evolve; not routing-guided OPD / not J-Zero)"
+    reason: "NeoHorse-1 remains routing-guided OPD; Sage Evolve is SFT-first RSI with blackbox Atlas"
+    use_instead: "method:sage-evolve"
   - when: "criteria exposure / verifier leakage in embodied RSI"
     reason: "Gotcha: reading the verifier overfits criteria; does not retarget routing-guided OPD"
     use_instead: "paper:criteria-exposure"
@@ -57,7 +60,7 @@ assumptions:
   - "A deployed routing harness over a heterogeneous model pool that logs predicted demand, selected tier, and the interaction."
   - "Paper: 4B and 9B agent-native models; SGLang v0.5.17; thinking mode; eval on ten harness/tool/code/IF benches."
   - "RSI here is one evaluation–selection–update prototype, not an automated research loop."
-last_reviewed: "2026-12-10"
+last_reviewed: "2026-12-16"
 papers:
   - paper:rhi-web-search
   - paper:criteria-exposure

@@ -11,6 +11,8 @@ out_of_scope:
   - "Dumped 10M-token prompt"
   - "System-One control plane for conversational memory ops (Jev-Mem)"
 redirects:
+  - when: "recite-then-answer readout of a forward-written N-gram table (Looped Delta N-gram; not write-time playbook / not Chorus)"
+    to: "method:looped-delta-ngram"
   - when: "recursive policy-harness evolution of a memory manager (MemRSI; not write-time playbook)"
     to: "method:memrsi"
   - when: "graph-grounded skill evolution (G-Skill; not write-time playbook)"
@@ -47,7 +49,7 @@ redirects:
     to: "method:jitmem"
   - when: "recurrent textual harness that backward-revises retrieved reflections (not write-time playbook)"
     to: "method:reharness"
-last_reviewed: '2026-12-03'
+last_reviewed: '2026-12-16'
 current_sota:
   - method: method:ace
     as_of: "2025-10"
@@ -56,6 +58,7 @@ current_sota:
     value: "ACE 59.4 vs ReAct 42.4 (+17); vs GEPA latency −82%"
     notes: "Incremental bullets. Without feedback ACE/DC can degrade. Dynamic Cheatsheet collapse 18282 tok @66.7 → 122 tok @57.1."
 methods:
+  - method:looped-delta-ngram
   - method:memrsi
   - method:g-skill
   - method:acerl

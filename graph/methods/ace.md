@@ -8,6 +8,9 @@ sota_for:
   - task:agent-memory
 supersedes: []
 do_not_use_for:
+  - when: 'recite-then-answer readout of a forward-written N-gram table (Looped Delta N-gram; not write-time playbook / not Chorus)'
+    reason: 'ACE remains write-time playbook; Looped Delta N-gram writes a frozen-backbone N-gram table'
+    use_instead: method:looped-delta-ngram
   - when: 'recursive policy-harness evolution of a memory manager (MemRSI; not write-time playbook)'
     reason: 'ACE remains write-time playbook; MemRSI co-evolves a memory-manager policy with its harness'
     use_instead: method:memrsi
@@ -61,7 +64,7 @@ do_not_use_for:
     use_instead: "method:jitmem"
 assumptions:
   - "Generator / Reflector / Curator. Incremental bullets, not rewrite. Needs execution feedback."
-last_reviewed: "2026-12-03"
+last_reviewed: "2026-12-16"
 papers:
   - paper:acerl
   - paper:hive-mem

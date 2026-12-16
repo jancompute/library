@@ -8,6 +8,9 @@ sota_for:
   - task:agent-harness-runtime
 supersedes: []
 do_not_use_for:
+  - when: 'structured runtime optimization of local harness controllers (AnchorOpt; not the production kernel / not CLIP AnchorOPT)'
+    reason: 'omp2 remains the production kernel; AnchorOpt installs local runtime controllers inside a fixed loop'
+    use_instead: method:anchoropt
   - when: 'learnable Compression+Steering over typed State during GRPO (ModHarness-RL; not the production kernel)'
     reason: 'omp2 remains the production kernel; ModHarness-RL learns Compression+Steering programs during GRPO'
     use_instead: method:modharness-rl
@@ -86,7 +89,7 @@ do_not_use_for:
 assumptions:
   - "You are implementing a harness kernel, not wrapping a 100-line ReAct loop."
   - "The four envelope tests must hold: multiplexed workspace, remote driver, spectator, untrusted factory."
-last_reviewed: '2026-12-10'
+last_reviewed: '2026-12-16'
 papers:
   - paper:rhi-web-search
   - paper:harness-elicitation-expansion

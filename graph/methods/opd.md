@@ -9,6 +9,9 @@ sota_for:
 supersedes:
   - method:on-policy-distillation
 do_not_use_for:
+  - when: 'anti-OPD defense via student-conditioned signal decoupling (SASR; not a training method / not SP-OPD)'
+    reason: 'Gotcha: SASR weakens student-conditioned OPD supervision while keeping teacher top-1. Does not retarget OPD'
+    use_instead: paper:sasr-opd-defense
   - when: 'student continuation outcomes tilt teacher targets at Q2 prefixes (SCOUT-OPD; not OPD default / not SCOUT teacher RL)'
     reason: 'OPD remains reverse-KL matching; SCOUT-OPD keeps a frozen teacher and corrects Q2 prefixes from student continuation outcomes. MUST NOT reuse slug scout'
     use_instead: method:scout-opd
@@ -297,8 +300,9 @@ do_not_use_for:
   - when: "rubric-privileged OPD warm start before rubric-based RL"
     reason: "OPD remains matching distillation; RP-OPD is a rubric-privileged warm start then rubric RL"
     use_instead: "method:rp-opd"
-last_reviewed: '2026-12-15'
+last_reviewed: '2026-12-16'
 papers:
+  - paper:sasr-opd-defense
   - paper:scout-opd
   - paper:dige
   - paper:sens

@@ -26,6 +26,7 @@ task:agent-communication -> method:mcp (2602.11988, 2026-07)
   when building the SWE loop rather than the tool protocol -> task:software-engineering-agent-harness
   when wanting a multi-agent crew as the communication layer -> task:multi-agent-orchestration
 task:agent-harness-runtime -> method:omp2-harness (2612.14010, 2026-09-02)
+  when structured runtime optimization of local harness controllers (AnchorOpt; not the production kernel / not CLIP AnchorOPT) -> method:anchoropt
   when recursive policy-harness evolution of a memory manager (MemRSI; not the production kernel) -> method:memrsi
   when learnable Compression+Steering over typed State during GRPO (ModHarness-RL; not the production kernel) -> method:modharness-rl
   when sibling-harness rescue of all-fail GRPO groups (Harness-S; not the production kernel) -> method:harness-s
@@ -59,6 +60,7 @@ task:agent-harness-runtime -> method:omp2-harness (2612.14010, 2026-09-02)
   when recurrent textual harness for agentic continual learning (not the production kernel) -> method:reharness
   when frozen-weight 7-layer search harness RSI (SearchEvo; not the production kernel / not Iris) -> method:searchevo
 task:agent-memory -> method:ace (2611.16409, 2025-10)
+  when recite-then-answer readout of a forward-written N-gram table (Looped Delta N-gram; not write-time playbook / not Chorus) -> method:looped-delta-ngram
   when recursive policy-harness evolution of a memory manager (MemRSI; not write-time playbook) -> method:memrsi
   when graph-grounded skill evolution (G-Skill; not write-time playbook) -> method:g-skill
   when Experience-Handoff RL of ACE actor/reflector/curator (ACE-RL; not write-time playbook) -> method:acerl
@@ -380,6 +382,7 @@ task:agent-continual-learning -> method:aclarena (2611.34703, 2026-09-23)
   when quota MixRL + tri-buffer sampling for agentic skill add (Maco-RL; not LoRA experts) -> method:maco-rl
   when SFT forgets less at lower LR and batch (Tune for Retention) -> paper:tune-for-retention
 task:agentic-async-rl -> method:sao (2612.02058, 2026-08-26)
+  when multi-orchestration GRPO pool / D-UCB orchestration curriculum (MORL; not async stragglers / not Iris / not CANOPY) -> method:morl
   when end-to-end NVFP4/MXFP8 async RL with SR at weight-sync (not async stragglers / not TRACE / not BF16+SR) -> method:e2e-lowprec-rl
   when dense BF16 anchor plus sparse consecutive-step deltas (CoRoll; not async stragglers / not NeMo-DCR) -> method:coroll
   when sampler-side transport KL / HCT (Transport KL; not async stragglers / not TRACE / not Grace) -> method:transport-kl
@@ -435,6 +438,7 @@ task:agentic-async-rl -> method:sao (2612.02058, 2026-08-26)
   when INT4 KV-cache async RLVR rollouts with INT8 sink/recent protection -> method:kv4-rl
   when async single-rollout SWE recipe (Muon + token-avg loss + truncated IS) -> method:muon-lh-rl
 task:agentic-rsi-routing-posttrain -> method:neohorse-1 (2612.14010, 2026-09-09)
+  when blackbox-observation SFT-first RSI (Sage Evolve; not routing-guided OPD / not J-Zero) -> method:sage-evolve
   when criteria exposure / verifier leakage in embodied RSI -> paper:criteria-exposure
   when first-vs-last RSI comparisons mislead on web-search (RHI) -> paper:rhi-web-search
   when frozen-weight 7-layer search harness RSI (SearchEvo; not routing-guided OPD) -> method:searchevo
@@ -733,6 +737,8 @@ task:olympiad-math-posttrain -> method:nemotron-imo-gold (2609.10712, 2026-09-11
   when general chat / instruct SFT -> task:instruct-sft-alignment
   when choosing the Nemotron 3 Ultra / frontier MoE architecture -> task:pretrain-moe-frontier
 task:outcome-only-long-horizon-agent-rl -> method:canopy (2612.14890, 2026-09-04)
+  when progress-aware partial-rollout curriculum from execution feedback (PACE; not CANOPY coverage / not ReTerm / not method:pace) -> method:pace-curriculum
+  when multi-orchestration GRPO pool / D-UCB orchestration curriculum (MORL; not CANOPY coverage / not SAO) -> method:morl
   when adaptive online task rewrite from traces (ArtRL; not CANOPY coverage / not CodeMidas / not TMin) -> method:artrl
   when off-policy hindsight distillation of teacher GRPO traces (OPHD; not CANOPY coverage / not live reverse-KL OPD) -> method:ophd
   when BCE critic + proximal value smoothing (PAC; not CANOPY coverage / not Actor-then-Critic) -> method:proximal-actor-critic
@@ -877,7 +883,8 @@ task:privileged-teacher-opsd -> method:vista (2612.00577, 2026-08-31)
   when self-distillation OOD: SDPO/OPSD gains largely do not transfer -> paper:self-distillation-ood
 task:reasoning-rl-alignment -> method:cispo (2612.14065, 2026-08-26) + method:sapo (2612.14253, 2026-08-26)
   when NO-THINK-mode GRPO gains that reactivate THINK-mode behavior -> paper:thinking-leakage
-task:student-distillation -> method:opd (2612.21617, 2026-08-26) + method:open-mopd (2611.34397, 2026-08-28)
+task:student-distillation -> method:opd (2612.23878, 2026-08-26) + method:open-mopd (2611.34397, 2026-08-28)
+  when anti-OPD defense via student-conditioned signal decoupling (SASR; not a training method / not SP-OPD) -> paper:sasr-opd-defense
   when student continuation outcomes tilt teacher targets at Q2 prefixes (SCOUT-OPD; not OPD default / not SCOUT teacher RL) -> method:scout-opd
   when granularity-decoupled privileged OPD then RLVR (DIGE; not OPD default / not VISTA) -> method:dige
   when needs-driven synthesizer then OPD then GRPO after one cold-start (SENS; not OPD default / not J-Zero) -> method:sens
@@ -1063,6 +1070,7 @@ task:tool-agent-segment-credit -> method:slca-grpo (2609.29050, 2026-09-25)
   when per-state shrinkage of step-level advantage for agentic RL (GiGPO-style groups) -> method:adastep
   when hindsight-guided tree exploration and turn-level credit (not tool vs summary split) -> method:treehca
 task:web-search-agent-rl -> method:iris (2612.15230, 2026-09-08)
+  when multi-orchestration GRPO pool on Search QA (MORL; not Iris live-web SFT-RL climbing) -> method:morl
   when simulated search env co-design from document collections (DR-Anything; not Iris live-web SFT-RL climbing) -> method:dr-anything
   when frozen-weight 7-layer search harness RSI (SearchEvo; not Iris live-web SFT-RL climbing) -> method:searchevo
   when evidence-only document potential credit (ECA; not Iris SFT-RL climbing) -> method:eca
@@ -2488,6 +2496,18 @@ task:rl-video-mllm -> method:orarl (2612.01875, 2026-08-27)
 
 806. **NexTron**: **NexTron** (`method:nextron`, `arXiv:2612.20313`) on `task:frontier-rl-posttrain-stack`. Active plug-in. RAM-centric GPU-agnostic train engine. Up to 54.9% MFU BF16; 1.13–6.6× Megatron Bridge per-GPU; Qwen3.8-27B GRPO 16 GPUs 1.30× veRL FSDP2 / 2.19× veRL Megatron / 3.26× Miles. Distinct from Miles / CoRoll / NeMo-DCR / TIDE. SDK Physion-Labs/nextron-python is the cloud client, not the engine. Does **not** replace Miles.
 
+807. **MORL**: **MORL** (`method:morl`, `arXiv:2612.24687`) on `task:agentic-async-rl`. Active plug-in. Independent per-orchestration GRPO groups plus D-UCB curriculum. Qwen2.5-3B-Ins Search QA avg EM 43.3 vs ReAct+RL 38.0 (+5.3); 7B 49.5 vs +7.0; D-MORL ~3/5 rollouts per query. Mentions on `task:web-search-agent-rl` / `task:outcome-only-long-horizon-agent-rl`. Distinct from SAO / Iris / CANOPY. Code zzjweb/AgentMORL 404. Does **not** replace SAO, Iris, or CANOPY.
+
+808. **PACE Curriculum**: **PACE Curriculum** (`method:pace-curriculum`, `arXiv:2612.23090`) on `task:outcome-only-long-horizon-agent-rl`. Active plug-in. Progress-aware pre-error pool plus skill-OPSD incidence weighting. MUST NOT reuse slug `pace`. Qwen3-4B ALFWorld 92.15% vs Skill-SD +7.30 / OPID +8.76; Search Avg 49.78% vs OPID +4.72; ~32% fewer queries than OPID. Distinct from CANOPY / ReTerm / ArtRL / `method:pace`. No public code. Does **not** replace CANOPY.
+
+809. **AnchorOpt**: **AnchorOpt** (`method:anchoropt`, `arXiv:2612.25069`) on `task:agent-harness-runtime`. Active plug-in. Backward-localized local runtime controllers inside a fixed loop. BFCL Gemma 4 12B TEST 19.0→30.0; MiniMax M2.5 TEST 42.7→46.7; GEPA composition Granite 4.2-30B 36/84 vs GEPA 30/84 vs AnchorOpt 29/84; τ-bench airline Granite 4.1-30B pass¹ +16.2 / pass⁴ +35.0. Distinct from omp2 / ActiveSaddler / ParetoSaddler / CLIP AnchorOPT 2511.21188. No public code. Does **not** replace omp2.
+
+810. **Looped Delta N-gram**: **Looped Delta N-gram** (`method:looped-delta-ngram`, `arXiv:2612.24932`) on `task:agent-memory`. Active plug-in. Recite-then-answer readout of a forward-written 1–3-gram table on a frozen backbone. Qwen3-8B 499/1307 vs closed-book 21 / full-context 916 (53.4% of full-context memory gain); Bucket-Delta 95.8% vs Mean-Slot 25.0% at 16-round overwrite. Distinct from ACE / Chorus. Code af-74413592/looped-delta-ngram. Does **not** replace ACE.
+
+811. **Sage Evolve**: **Sage Evolve** (`method:sage-evolve`, `arXiv:2612.24800`) on `task:agentic-rsi-routing-posttrain`. Active plug-in. SFT-first RSI plus blackbox Sage Atlas. Sage-Evolve-35B-A3B LongBench v2 66.00 vs Qwen3.5-35B-A3B 58.05 / Base 52.09; MRCR v2 256K 95.84 vs 39.32 / 12.92; Atlas macro 69.94 vs Base 36.03. 24 autonomous iterations. Distinct from NeoHorse-1 / J-Zero / AIDE2. Code InternLM/Sage-Evolve. Does **not** replace NeoHorse-1.
+
+812. **SASR anti-OPD defense** (claim note, no new method): `paper:sasr-opd-defense` (`arXiv:2612.23878`) on `task:student-distillation` / `method:opd`. Student-conditioned OPD supervision can be weakened while keeping teacher top-1; up to −7.26pp student accuracy vs the evaluated SOTA defense. Complements `paper:opd-safety-backdoor` / `paper:native-safety-opd`. Does **not** retarget OPD.
+
 
 ---
 
@@ -3295,6 +3315,12 @@ The knowledge graph encodes the following explicit supersession relationships:
 - `dige` (2612.20878) is an active granularity-decoupled privileged OPD then RLVR plug-in. Distinct from VISTA / OPD / CISPO. It does not supersede `vista` or `cispo`.
 - `sens` (2612.20551) is an active needs-driven synthesizer then OPD then GRPO plug-in. Distinct from J-Zero / OPSE / VISTA. It does not supersede `j-zero`.
 - `nextron` (2612.20313) is an active RAM-centric GPU-agnostic train engine. Distinct from Miles / CoRoll / NeMo-DCR / TIDE. It does not supersede `miles`.
+- `morl` (2612.24687) is an active multi-orchestration GRPO plus D-UCB curriculum plug-in. Distinct from SAO / Iris / CANOPY. It does not supersede `sao`, `iris`, or `canopy`.
+- `pace-curriculum` (2612.23090) is an active progress-aware pre-error-pool curriculum. MUST NOT reuse slug `pace`. Distinct from CANOPY / ReTerm / ArtRL / `method:pace`. It does not supersede `canopy`.
+- `anchoropt` (2612.25069) is an active local-runtime-controller harness plug-in. Distinct from omp2 / ActiveSaddler / ParetoSaddler / CLIP AnchorOPT 2511.21188. It does not supersede `omp2-harness`.
+- `looped-delta-ngram` (2612.24932) is an active recite-then-answer frozen N-gram memory plug-in. Distinct from ACE / Chorus. It does not supersede `ace`.
+- `sage-evolve` (2612.24800) is an active SFT-first blackbox-observation RSI plug-in. Distinct from NeoHorse-1 / J-Zero / AIDE2. It does not supersede `neohorse-1`.
+- `paper:sasr-opd-defense` (2612.23878) is an anti-OPD student-conditioned-supervision gotcha. Complements `paper:opd-safety-backdoor` / `paper:native-safety-opd`. It does not retarget `opd`.
 - `paper:rhi-web-search` (2612.14010) is a first-vs-last RSI gotcha on web-search harnesses. Complements `paper:harness-elicitation-expansion`. It does not retarget `omp2-harness`, `neohorse-1`, or `searchevo`.
 
 

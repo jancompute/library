@@ -10,6 +10,9 @@ supersedes:
   - method:grpo
   - method:dr-grpo
 do_not_use_for:
+  - when: 'multi-orchestration GRPO pool / D-UCB orchestration curriculum (MORL; not async stragglers)'
+    reason: 'SAO remains async straggler replay; MORL jointly trains a shared policy over a fixed orchestration pool'
+    use_instead: method:morl
   - when: 'refresh vs reweight for lag vs engine discrepancy / leak from top-K logp (Grace; not async stragglers / not TRACE / not DLC)'
     reason: 'SAO remains async straggler replay; Grace is refresh vs reweight on leak from top-K logp'
     use_instead: method:grace
@@ -115,7 +118,7 @@ do_not_use_for:
   - when: "CEM-style critic-free RFT from replay when group rollouts are impractical (stateful sandboxes)"
     reason: "SAO remains async straggler replay; FTW is CEM-style ordinal filter on replay when GRPO groups cannot be reconstructed"
     use_instead: "method:ftw"
-last_reviewed: '2026-12-02'
+last_reviewed: '2026-12-16'
 papers:
   - paper:grace
   - paper:gradient-aware-scheduling
