@@ -5,6 +5,8 @@ title: "All-Zero Verifier Groups & Process Supervision"
 domain: "post-training"
 summary: "Robust reinforcement learning gradient estimation and process reward supervision when verification groups contain zero positive solutions."
 redirects:
+  - when: "hindsight process RM / full-trajectory scoring mask (HPRM; not PICO / not TIPS / not VeriGate)"
+    to: "method:hprm"
   - when: "nearest-verified-program SFT on failed GRPO rollouts (Repair Witnesses; not PICO / not GRAFT / not SPLICE)"
     to: "method:repair-witnesses"
   - when: "all-fail GRPO splice salvage (SPLICE; not PICO / not GRAFT)"
@@ -27,6 +29,7 @@ current_sota:
     value: "Default SOTA for verifier gating"
     notes: "VeriGate (2605.30451) gates process supervision strictly behind trusted outcome checks."
 methods:
+  - method:hprm
   - method:repair-witnesses
   - method:splice
   - method:trace-grpo
@@ -40,7 +43,7 @@ methods:
   - method:cliff
   - method:thinkprior
   - method:graft
-last_reviewed: "2026-12-10"
+last_reviewed: "2026-12-17"
 tags:
   - post-training
   - reasoning
@@ -54,6 +57,7 @@ tags:
 Handling hard reasoning problems where all sampled candidate rollouts fail (all-zero verification groups), and preventing un-gated Process Reward Models from rewarding flawed reasoning steps.
 
 ## SOTA Recommendation (as of 2026-09-04)
+- **Related hindsight process RM (not this gated default)**: `method:hprm` (`arXiv:2612.25436`) on `task:outcome-only-long-horizon-agent-rl`. Scoring token at each step reads the full trajectory in one forward pass. +11.7pp vs sparse / +2.6 BiPRM / +5.7 Causal PRM. GitHub WLS04/HPRM empty. Distinct from TIPS / VeriGate / BPCO. Does not replace VeriGate.
 - **Primary Method**: **VeriGate** (`method:verigate`, 2605.30451). Unchanged.
 - **Optional nearest-verified-program SFT on failed GRPO rollouts (not a PRM)**: `method:repair-witnesses` (`arXiv:2611.35651`) on `task:math-code-rl-dense`. Teacher-free bank. HumanEval+ T=0.2 73.2–82.2%; 19/19 wins. Distinct from PICO / GRAFT / SPLICE. No public code. Does not replace VeriGate or CISPO.
 - **Optional first-mistake credit (not a PRM)**: `method:cliff` (`arXiv:2609.02817`) locates one Pitfall Step with an off-the-shelf teacher. Active plug-in. Does not replace VeriGate or CISPO.

@@ -7,6 +7,9 @@ status: active
 sota_for: []
 supersedes: []
 do_not_use_for:
+  - when: 'sign-stratified |A_t| keep-mask (DSD; paper TIDE is not this card)'
+    reason: 'Library TIDE is colocated GPU reclaim; DSD paper TIDE is an OPD token-filter baseline. MUST NOT reuse slug tide'
+    use_instead: method:dsd
   - when: 'production post-train engine (SGLang / Megatron / LoRA RL / OPD)'
     reason: 'Miles remains the production engine; TIDE is colocated on-policy GPU reclaim'
     use_instead: method:miles
@@ -18,9 +21,10 @@ do_not_use_for:
     use_instead: method:thundersyncrl
 assumptions:
   - 'Colocated on-policy RL (DAPO-Math / Text2SQL). Megatron DP+TP or FSDP ZeRO. 4x L40S to 8x H200. No dedicated TIDE repo as of 2026-11-16 (`code_status: none`). Mentions THUDM/slime and ServingStudio.'
-last_reviewed: '2026-11-16'
+last_reviewed: '2026-12-17'
 papers:
 - paper:tide
+- paper:dsd
 recipes:
 - recipe:tide
 claims:

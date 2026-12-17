@@ -16,6 +16,8 @@ out_of_scope:
   - "Recursive self-rewrite of a research-agent harness (AIDE2)"
   - "Harness curriculum as a non-stationary bandit over failure-pattern arms (ActiveSaddler)"
 redirects:
+  - when: "multi-objective harness RSI via evolving Pareto frontier + NavSkill (NavRSI; not the production kernel / not ParetoSaddler)"
+    to: "method:navrsi"
   - when: "structured runtime optimization of local harness controllers (AnchorOpt; not the production kernel / not CLIP AnchorOPT)"
     to: "method:anchoropt"
   - when: "recursive policy-harness evolution of a memory manager (MemRSI; not the production kernel)"
@@ -82,7 +84,7 @@ redirects:
     to: "method:reharness"
   - when: "frozen-weight 7-layer search harness RSI (SearchEvo; not the production kernel / not Iris)"
     to: "method:searchevo"
-last_reviewed: '2026-12-16'
+last_reviewed: '2026-12-17'
 current_sota:
   - method: method:omp2-harness
     as_of: "2026-09-02"
@@ -91,6 +93,7 @@ current_sota:
     value: "2 correct of 78 Pi examples (60 stateless, 17 stateful); journal covering message tree only ⇒ rewind/fork/resume lie"
     notes: "Self-reported blog architecture, not a SWE-bench number. Does not replace mini-SWE-agent, CCA, OpenHands, SAO, FoldGRPO, RLM, MAGIC, CISPO, Muon2, MCP, or ACE."
 methods:
+  - method:navrsi
   - method:anchoropt
   - method:memrsi
   - method:modharness-rl
@@ -142,6 +145,7 @@ This is **not** the SWE-bench start/eval loop. Issue → patch / locked mini har
 
 ## SOTA Landscape
 
+- **Optional multi-objective harness RSI (not this kernel)**: `method:navrsi` (`arXiv:2612.25663`). Evolving Pareto frontier plus NavSkill. Highest HV in 23/30; median +23% HV vs strongest baseline; AgentDyn/DTAP/TB2/SWE L2 1.54/1.60/1.35/1.37 vs Meta-Harness 1.47/1.53/1.20/1.33. Code UCSB-AI/NavRSI. Mention on `task:agentic-rsi-routing-posttrain`. Distinct from omp2 / ParetoSaddler / AnchorOpt / ActiveSaddler. Does not replace omp2.
 - **Optional recursive policy-harness evolution of a memory manager (not this kernel)**: `method:memrsi` (`arXiv:2611.36706`) on `task:agent-memory`. SFT then SC-GRPO; keep a revision only when memory utility rises. +8.6 judge; transfer up to +11.3. Distinct from ACE / RRSI / AIDE2 / Meta2. No public code. Does not replace omp2.
 - **Optional learnable Compression+Steering GRPO (not this kernel)**: `method:modharness-rl` (`arXiv:2611.18533`). Typed State blocks; Steering only for persistent failures. CodeSearch +14–24% vs a fixed harness, +5–12% vs strongest alternative. No public code. Does not replace omp2, HarnessRL, or Self-HPO.
 - **Optional online KEEP/EVOLVE meta-skill (not this kernel)**: `method:meta2` (`arXiv:2611.05139`). TB2.1 81.00% / DeepSWE 1.1 44.44% GPT-5.6-Terra. No public code. Does not replace omp2.

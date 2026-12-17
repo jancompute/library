@@ -7,6 +7,9 @@ status: active
 sota_for: []
 supersedes: []
 do_not_use_for:
+- when: 'learned orthogonal rotations for low-bandwidth pipeline-parallel GRPO (not mixed-version storage)'
+  reason: 'CoRoll stores mixed-version weight deltas; learned rotations compress PP-GRPO activations/grads'
+  use_instead: method:learned-rotations-grpo
 - when: 'RAM-centric GPU-agnostic train engine (NexTron; not CoRoll / not Miles / not NeMo-DCR)'
   reason: 'CoRoll is mixed-version rollout storage; NexTron keeps persistent train state in host RAM'
   use_instead: method:nextron
@@ -30,9 +33,10 @@ do_not_use_for:
   use_instead: method:hilo-lora-sync
 assumptions:
 - 'verl+vLLM. Consecutive policies differ 0.32–0.43% BF16 bytes. No public GitHub (`code_status: none`). Distinct from SAO / TRACE / ThunderSyncRL / NeMo-DCR / HiLo-LoRA-sync / TIDE.'
-last_reviewed: '2026-12-11'
+last_reviewed: '2026-12-17'
 papers:
 - paper:coroll
+- paper:learned-rotations-grpo
 recipes:
 - recipe:coroll
 claims:

@@ -7,6 +7,9 @@ status: active
 sota_for: []
 supersedes: []
 do_not_use_for:
+  - when: "verifier-free think/stop self-distill (SkipStop; not IDAC / not Pass@1 CISPO)"
+    reason: "When2Think is IDAC on a verifier; SkipStop distills skip/stop from a frozen self-teacher"
+    use_instead: "method:skipstop"
   - when: "choosing the dense math/code Pass@1 RLVR loss"
     reason: "When2Think is a Think/NoThink length-control plug-in; CISPO remains Pass@1"
     use_instead: "method:cispo"
@@ -26,9 +29,10 @@ assumptions:
   - "Hybrid Think/NoThink reasoner with a verifier. Paper uses pre-computed reference accuracy and token-usage statistics; no learned RM and no online reference-model queries."
   - "Math-only evidence in the abstract (AIME24/AIME25). Host Pass@1 algorithm stays CISPO."
   - "GitHub JJunShim/When2Think is a stub README as of 2026-09-18."
-last_reviewed: "2026-10-01"
+last_reviewed: "2026-12-17"
 papers:
   - paper:when2think
+  - paper:skipstop
 recipes:
   - recipe:when2think
 claims:

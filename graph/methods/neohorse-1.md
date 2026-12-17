@@ -8,6 +8,9 @@ sota_for:
   - task:agentic-rsi-routing-posttrain
 supersedes: []
 do_not_use_for:
+  - when: "multi-objective harness RSI via evolving Pareto frontier + NavSkill (NavRSI; not routing-guided OPD / not ParetoSaddler)"
+    reason: "NeoHorse-1 remains routing-guided OPD; NavRSI keeps weights frozen"
+    use_instead: "method:navrsi"
   - when: "blackbox-observation SFT-first RSI (Sage Evolve; not routing-guided OPD / not J-Zero)"
     reason: "NeoHorse-1 remains routing-guided OPD; Sage Evolve is SFT-first RSI with blackbox Atlas"
     use_instead: "method:sage-evolve"
@@ -60,9 +63,10 @@ assumptions:
   - "A deployed routing harness over a heterogeneous model pool that logs predicted demand, selected tier, and the interaction."
   - "Paper: 4B and 9B agent-native models; SGLang v0.5.17; thinking mode; eval on ten harness/tool/code/IF benches."
   - "RSI here is one evaluation–selection–update prototype, not an automated research loop."
-last_reviewed: "2026-12-16"
+last_reviewed: "2026-12-17"
 papers:
   - paper:rhi-web-search
+  - paper:navrsi
   - paper:criteria-exposure
   - paper:neohorse-1
 recipes:

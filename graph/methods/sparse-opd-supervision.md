@@ -7,6 +7,9 @@ status: active
 sota_for: []
 supersedes: []
 do_not_use_for:
+  - when: "sign-stratified |A_t| keep-mask (DSD; not global usefulness ranking)"
+    reason: "Sparse OPD ranks |A_t| globally; DSD ranks independently inside each sign"
+    use_instead: "method:dsd"
   - when: "forward-KL from teacher's highest-prob vocab fraction (Sparse Teacher Support)"
     reason: "This card is a reverse-KL student-token keep-mask; Sparse Teacher Support cuts teacher vocab mass under forward-KL"
     use_instead: "method:sparse-teacher-support"
@@ -35,9 +38,10 @@ assumptions:
   - "Host is reverse-KL / sampled-token OPD with per-token A_t = log π_T(y_t|h_t) − log π_θ(y_t|h_t). Paper: veRL 0.8.0, DAPO-Math-17K, n=1 OPD rollout, max response 8192, lr 1e-6, clip 0.2, Qwen3 no-think."
   - "Table 2 names: mintok = highest-reward token; maxtok = lowest-reward token. Figure 1 caption swaps those adjectives — follow Table 2."
   - "No official code as of 2026-09-08."
-last_reviewed: "2026-11-13"
+last_reviewed: "2026-12-17"
 papers:
   - paper:resopd
+  - paper:dsd
   - paper:sparse-opd-supervision
 recipes:
   - recipe:sparse-opd-supervision

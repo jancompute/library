@@ -8,6 +8,9 @@ sota_for:
   - task:outcome-only-long-horizon-agent-rl
 supersedes: []
 do_not_use_for:
+  - when: 'hindsight process RM / full-trajectory scoring mask (HPRM; not CANOPY coverage / not TIPS)'
+    reason: 'CANOPY remains sparse-outcome coverage; HPRM is a hindsight process RM'
+    use_instead: method:hprm
   - when: 'progress-aware partial-rollout curriculum from execution feedback (PACE; not CANOPY coverage / not method:pace)'
     reason: 'CANOPY remains sparse-outcome coverage; PACE curriculum schedules a persistent pre-error pool'
     use_instead: method:pace-curriculum
@@ -186,9 +189,10 @@ assumptions:
   - "A held-out unit-test / patch verifier exists. Sparse fully-correct reward, not pass-fraction."
   - "Paper: Qwen3-14B on AppWorld train split (90 tasks), veRL, n=32, 50 turns / 32k train, 100 turns / 61k test, KL β=1e-4, lr 3e-6, 90 steps, hardest tier kept."
   - "SWE transfer retunes n=16, KL 1e-2, 80 turns / 36k, and -0.2 for no-patch terminals. Not a literal hyperparameter copy."
-last_reviewed: '2026-12-16'
+last_reviewed: '2026-12-17'
 papers:
   - paper:trace-grpo
+  - paper:hprm
   - paper:adaopd
   - paper:suffice
   - paper:splice

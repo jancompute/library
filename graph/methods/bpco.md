@@ -8,6 +8,9 @@ sota_for:
   - task:token-level-critic-rl
 supersedes: []
 do_not_use_for:
+  - when: 'hindsight process RM / full-trajectory scoring mask (HPRM; not Actor-then-Critic / not BPCO default)'
+    reason: 'BPCO remains the single-sample critic first hop; HPRM is a hindsight process RM for multi-turn agents'
+    use_instead: method:hprm
   - when: 'Stabilized Selective Scalable Actor-Critic for long-CoT (S3AC)'
     reason: 'BPCO remains the single-sample critic first hop; S3AC is a long-CoT critic plus DAPS'
     use_instead: method:s3ac
@@ -17,9 +20,10 @@ do_not_use_for:
   - when: "Actor-then-Critic IS-aligned critic after axiomatic token credit"
     reason: "BPCO remains the single-sample critic first hop; PACT is the Actor-then-Critic IS plug-in"
     use_instead: "method:pact"
-last_reviewed: '2026-10-27'
+last_reviewed: '2026-12-17'
 papers:
   - paper:bpco
+  - paper:hprm
 recipes:
   - recipe:bpco
 claims:

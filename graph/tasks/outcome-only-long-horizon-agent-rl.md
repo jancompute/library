@@ -15,6 +15,8 @@ out_of_scope:
   - "Data/env construction for coding-agent RL from source code (CodeMidas)"
   - "Multi-stage agent continual learning (ACLArena)"
 redirects:
+  - when: "hindsight process RM / full-trajectory scoring mask (HPRM; not CANOPY coverage / not TIPS / not VeriGate)"
+    to: "method:hprm"
   - when: "progress-aware partial-rollout curriculum from execution feedback (PACE; not CANOPY coverage / not ReTerm / not method:pace)"
     to: "method:pace-curriculum"
   - when: "multi-orchestration GRPO pool / D-UCB orchestration curriculum (MORL; not CANOPY coverage / not SAO)"
@@ -203,6 +205,7 @@ current_sota:
     value: "86.9 / 67.6"
     notes: "CANOPY (2609.01245). Sparse outcome reward, n=32, KL-anchored on-policy. Does not replace SAO, FoldGRPO, CISPO, mini-swe-agent, or omp2-harness. DRACO is the outcome-blind rubric sibling, not a supersession."
 methods:
+  - method:hprm
   - method:pace-curriculum
   - method:morl
   - method:artrl
@@ -291,7 +294,7 @@ methods:
   - method:scad
   - method:metarubric
   - method:hierarchical-moe-routing-control
-last_reviewed: '2026-12-16'
+last_reviewed: '2026-12-17'
 tags:
   - post-training
   - agentic
@@ -316,6 +319,7 @@ Two siblings share this task and are not substitutes:
 
 ## SOTA Recommendation (as of 2026-09-04)
 
+- **Optional hindsight process RM (not this coverage default)**: `method:hprm` (`arXiv:2612.25436`). Scoring token at each step reads the full trajectory in one forward pass. +11.7pp vs sparse / +2.6 BiPRM / +5.7 Causal PRM; ALFWorld/ScienceWorld/Endless-Terminal F1 vs causal +7.0/+4.1/+5.1. Mentions on `task:all-zero-verifier-groups` / `task:token-level-critic-rl`. GitHub WLS04/HPRM empty. Distinct from TIPS / VeriGate / BPCO. Does not replace CANOPY.
 - **Related off-policy hindsight distill (not this coverage default)**: `method:ophd` (`arXiv:2612.08251`) on `task:student-distillation`. Qwen3-8B MOPHD (D) 38.9 vs GRPO 35.7. Distinct from OPD / Rollout Reuse. No public code. Does not replace CANOPY or OPD.
 - **Related BCE critic + proximal value smoothing (not this coverage default)**: `method:proximal-actor-critic` (`arXiv:2612.10857`) on `task:token-level-critic-rl`. MUST NOT reuse slug `pact`. Qwen3-8B SearchGym 3.7× sample / 2.4× wall vs GRPO. Distinct from BPCO / PACT. No public code. Does not replace CANOPY.
 - **Optional observation-masked GRPO (not this coverage default)**: `method:veilgrpo` (`arXiv:2612.05497`). Sample full-context trajectories; mask tool observations at the update and drop the next response. WebShop latest-obs 4.60%→43.87%; ALFWorld latest-step 16.42%→63.43%. Distinct from CANOPY / RECAP / SuffiCE / FoldGRPO. No public code. Mention on `task:agentic-async-rl`. Does not replace CANOPY.

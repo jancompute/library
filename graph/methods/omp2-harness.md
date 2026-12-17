@@ -8,6 +8,9 @@ sota_for:
   - task:agent-harness-runtime
 supersedes: []
 do_not_use_for:
+  - when: 'multi-objective harness RSI via evolving Pareto frontier + NavSkill (NavRSI; not the production kernel / not ParetoSaddler)'
+    reason: 'omp2 remains the production kernel; NavRSI searches multi-objective harness edits on a frozen backbone'
+    use_instead: method:navrsi
   - when: 'structured runtime optimization of local harness controllers (AnchorOpt; not the production kernel / not CLIP AnchorOPT)'
     reason: 'omp2 remains the production kernel; AnchorOpt installs local runtime controllers inside a fixed loop'
     use_instead: method:anchoropt
@@ -89,9 +92,10 @@ do_not_use_for:
 assumptions:
   - "You are implementing a harness kernel, not wrapping a 100-line ReAct loop."
   - "The four envelope tests must hold: multiplexed workspace, remote driver, spectator, untrusted factory."
-last_reviewed: '2026-12-16'
+last_reviewed: '2026-12-17'
 papers:
   - paper:rhi-web-search
+  - paper:navrsi
   - paper:harness-elicitation-expansion
   - paper:harness-playbook
 recipes:

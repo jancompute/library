@@ -7,6 +7,9 @@ status: niche
 sota_for: []
 supersedes: []
 do_not_use_for:
+  - when: "sign-stratified |A_t| keep-mask (DSD; not entropy A_y reweight)"
+    reason: "IDA-OPD reweights sampled-token advantages; DSD drops tokens by signed rank"
+    use_instead: "method:dsd"
   - when: "choosing the single-teacher distillation algorithm"
     reason: "IDA-OPD is a sampled-token entropy plug-in on OPD, not a new distill default"
     use_instead: "method:opd"
@@ -28,9 +31,10 @@ do_not_use_for:
 assumptions:
   - "Running sampled-token (K1) OPD: A_y = log q(y|h) - log p(y|h). Student next-token distribution is available so D_y can be computed."
   - "Paper: Qwen3-8B/4B Non-Thinking students distilled from GRPO-trained same-size math/code teachers; DeepMath103K level-6; n=128 eval for unbiased pass@k."
-last_reviewed: "2026-09-04"
+last_reviewed: "2026-12-17"
 papers:
   - paper:ida-opd
+  - paper:dsd
 recipes:
   - recipe:ida-opd
 claims:

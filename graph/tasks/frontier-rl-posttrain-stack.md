@@ -19,6 +19,8 @@ out_of_scope:
   - "MoE train–infer mismatch IS correction (CIS-RL)"
   - "Cancellation-aware off-policy sequence masking (CARM)"
 redirects:
+  - when: "learned orthogonal rotations for low-bandwidth pipeline-parallel GRPO (not Miles default / not CoRoll / not TRACE)"
+    to: "method:learned-rotations-grpo"
   - when: "RAM-centric GPU-agnostic train engine (NexTron; not Miles default / not CoRoll / not NeMo-DCR)"
     to: "method:nextron"
   - when: "dense BF16 anchor plus sparse consecutive-step deltas (CoRoll; not Miles default / not NeMo-DCR)"
@@ -83,6 +85,7 @@ current_sota:
     value: "263s median (first 30 steps); KL mean 0.0369; reward 0.438→0.556 (single run)"
     notes: "Miles v0.1 (2609.08368). Process/system SOTA for the frontier post-train engine. Does not replace Poolside factory, SAO, CISPO, Muon2, or mini-SWE-agent. Reward rise is a single-run observation."
 methods:
+  - method:learned-rotations-grpo
   - method:nextron
   - method:coroll
   - method:dstreamer
@@ -112,7 +115,7 @@ methods:
   - method:lsd
   - method:carm
   - method:nemo-dcr
-last_reviewed: '2026-12-15'
+last_reviewed: '2026-12-17'
 tags:
   - systems
   - training-systems
@@ -131,6 +134,7 @@ Frontier post-training is a systems problem: multi-turn tool rollouts on trillio
 - **Evaluation Pitfalls**: Do not treat a single-run reward curve as a bake-off against SAO or CISPO. Do not retarget Poolside factory current_sota.
 
 ## SOTA Recommendation (as of 2026-09-09)
+- **Optional learned orthogonal rotations for low-bandwidth PP-GRPO (not this engine default)**: `method:learned-rotations-grpo` (`arXiv:2612.25732`). 11.46× payload; Qwen2.5-Math-1.5B MATH-500 avg@8 62.4% vs original basis 21.2% vs uncompressed GRPO 63.0%; packed 2.81× at emulated 20 Mbit/s. Distinct from Miles / CoRoll / NeMo-DCR / TIDE / TRACE. No public code. Does not replace Miles.
 - **Optional dense BF16 anchor plus sparse consecutive-step deltas (not this engine default)**: `method:coroll` (`arXiv:2612.16393`). Consecutive 0.32–0.43% of BF16 bytes; up to 2.90× vs Laminar / 2.53× vs PSRL. Mention on `task:agentic-async-rl`. Distinct from Miles / NeMo-DCR / ThunderSyncRL / TIDE. No public code. Does not replace Miles.
 - **Optional acceptance-aligned diffusion streaming for serving / RLVR (not this engine default)**: `method:dstreamer` (`arXiv:2612.04814`). Lossless in-model speculative adapter on the target KV. Up to 3.8× serving; DStreamer++ 1.93–2.15× E2E RLVR on Qwen3-4B/8B/14B 8×H100. Distinct from Uno / S3R / NgramRL / SpecOPD. Code apple-aiml-research/ml-dStreamer. Mention on `task:diffusion-augmented-ar`. Does not replace Miles or Uno.
 - **Optional colocated on-policy GPU reclaim (not this engine default)**: `method:tide` (`arXiv:2611.17924`). Reclaim finished rollout GPUs; migrate leftover; barrier only before the weight update. Up to 1.36× vs colocated; 77–97% of optimal. Distinct from `method:thundersyncrl`. No public code. Mention on `task:agentic-async-rl`. Does not replace Miles or SAO.

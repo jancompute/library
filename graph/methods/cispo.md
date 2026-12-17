@@ -10,6 +10,12 @@ sota_for:
 supersedes:
   - method:dapo
 do_not_use_for:
+  - when: 'verifier-free think/stop self-distill (SkipStop; not Pass@1 CISPO / not When2Think)'
+    reason: 'CISPO remains Pass@1 RLVR; SkipStop distills skip/stop from a frozen self-teacher without a domain verifier'
+    use_instead: method:skipstop
+  - when: 'weight-space programming as a GRPO substitute (WSP; not Pass@1 CISPO)'
+    reason: 'Gotcha: WSP is format/termination repair, not a GRPO substitute. Does not retarget CISPO'
+    use_instead: paper:wsp-vs-grpo
   - when: 'granularity-decoupled privileged OPD then RLVR (DIGE; not Pass@1 CISPO / not VISTA)'
     reason: 'CISPO remains Pass@1 RLVR; DIGE Stage II is teacher-free RLVR after privileged Stage I'
     use_instead: method:dige
@@ -253,9 +259,11 @@ do_not_use_for:
   - when: "adaptive ground-truth rationale scaffolding for sparse-reward RLVR"
     reason: "CISPO remains Pass@1; RGPO scaffolds GT rationales"
     use_instead: "method:rgpo"
-last_reviewed: '2026-12-10'
+last_reviewed: '2026-12-17'
 papers:
   - paper:stopped-sum
+  - paper:skipstop
+  - paper:wsp-vs-grpo
   - paper:va-spo
   - paper:content-clipping
   - paper:seqsc

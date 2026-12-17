@@ -7,14 +7,18 @@ status: active
 sota_for: []
 supersedes: []
 do_not_use_for:
+- when: 'multi-objective harness RSI via evolving Pareto frontier + NavSkill (NavRSI; not quality+cost search)'
+  reason: 'ParetoSaddler is quality+cost search; NavRSI uses the evolving frontier plus NavSkill'
+  use_instead: method:navrsi
 - when: 'the locked first hop on task:agent-harness-runtime'
   reason: 'omp2 remains the production kernel; ParetoSaddler is quality+cost harness search'
   use_instead: method:omp2-harness
 assumptions:
 - 'Domain-disjoint ClawMark / GAIA2 splits. Sibling of ActiveSaddler. Code announced.'
-last_reviewed: '2026-11-03'
+last_reviewed: '2026-12-17'
 papers:
 - paper:paretosaddler
+- paper:navrsi
 recipes:
 - recipe:paretosaddler
 claims:

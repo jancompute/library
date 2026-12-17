@@ -26,6 +26,7 @@ task:agent-communication -> method:mcp (2602.11988, 2026-07)
   when building the SWE loop rather than the tool protocol -> task:software-engineering-agent-harness
   when wanting a multi-agent crew as the communication layer -> task:multi-agent-orchestration
 task:agent-harness-runtime -> method:omp2-harness (2612.14010, 2026-09-02)
+  when multi-objective harness RSI via evolving Pareto frontier + NavSkill (NavRSI; not the production kernel / not ParetoSaddler) -> method:navrsi
   when structured runtime optimization of local harness controllers (AnchorOpt; not the production kernel / not CLIP AnchorOPT) -> method:anchoropt
   when recursive policy-harness evolution of a memory manager (MemRSI; not the production kernel) -> method:memrsi
   when learnable Compression+Steering over typed State during GRPO (ModHarness-RL; not the production kernel) -> method:modharness-rl
@@ -438,6 +439,7 @@ task:agentic-async-rl -> method:sao (2612.02058, 2026-08-26)
   when INT4 KV-cache async RLVR rollouts with INT8 sink/recent protection -> method:kv4-rl
   when async single-rollout SWE recipe (Muon + token-avg loss + truncated IS) -> method:muon-lh-rl
 task:agentic-rsi-routing-posttrain -> method:neohorse-1 (2612.14010, 2026-09-09)
+  when multi-objective harness RSI via evolving Pareto frontier + NavSkill (NavRSI; not routing-guided OPD) -> method:navrsi
   when blackbox-observation SFT-first RSI (Sage Evolve; not routing-guided OPD / not J-Zero) -> method:sage-evolve
   when criteria exposure / verifier leakage in embodied RSI -> paper:criteria-exposure
   when first-vs-last RSI comparisons mislead on web-search (RHI) -> paper:rhi-web-search
@@ -457,6 +459,7 @@ task:agentic-rsi-routing-posttrain -> method:neohorse-1 (2612.14010, 2026-09-09)
   when recursive self-rewrite of a research-agent harness, not routing-guided OPD -> method:aide2
   when harness curriculum as a non-stationary bandit over failure-pattern arms -> method:activesaddler
 task:all-zero-verifier-groups -> method:verigate (2612.14890, 2026-08-26)
+  when hindsight process RM / full-trajectory scoring mask (HPRM; not PICO / not TIPS / not VeriGate) -> method:hprm
   when nearest-verified-program SFT on failed GRPO rollouts (Repair Witnesses; not PICO / not GRAFT / not SPLICE) -> method:repair-witnesses
   when all-fail GRPO splice salvage (SPLICE; not PICO / not GRAFT) -> method:splice
   when draft-then-act all-fail salvage (TRACE-GRPO; not PICO / not GRAFT / not SPLICE / not method:trace) -> method:trace-grpo
@@ -555,6 +558,8 @@ task:label-free-reasoner-posttrain -> method:u-opsd (2611.20691, 2026-08-28)
 task:label-free-test-time-reasoner -> method:ttpo (2608.27448, 2026-08-28)
   when multiple-solution test-time RL that breaks the frequency conflict (MS-TTRL) -> method:ms-ttrl
 task:math-code-rl-dense -> method:cispo (2612.14065, 2026-08-26)
+  when verifier-free think/stop self-distillation (SkipStop; not Pass@1 CISPO / not When2Think / not LoCo) -> method:skipstop
+  when weight-space programming is format/termination repair, not a GRPO substitute (WSP) -> paper:wsp-vs-grpo
   when granularity-decoupled privileged OPD then RLVR (DIGE; not Pass@1 CISPO / not VISTA) -> method:dige
   when train expected success under a distribution over test-time sampling budgets (BDRL; not Pass@1 CISPO / not ES-reasoning) -> method:bdrl
   when concave power utilities for multi-objective RL (PowerRL; not Pass@1 CISPO / not Harmony / not CorrGRPO) -> method:powerrl
@@ -737,6 +742,7 @@ task:olympiad-math-posttrain -> method:nemotron-imo-gold (2609.10712, 2026-09-11
   when general chat / instruct SFT -> task:instruct-sft-alignment
   when choosing the Nemotron 3 Ultra / frontier MoE architecture -> task:pretrain-moe-frontier
 task:outcome-only-long-horizon-agent-rl -> method:canopy (2612.14890, 2026-09-04)
+  when hindsight process RM / full-trajectory scoring mask (HPRM; not CANOPY coverage / not TIPS / not VeriGate) -> method:hprm
   when progress-aware partial-rollout curriculum from execution feedback (PACE; not CANOPY coverage / not ReTerm / not method:pace) -> method:pace-curriculum
   when multi-orchestration GRPO pool / D-UCB orchestration curriculum (MORL; not CANOPY coverage / not SAO) -> method:morl
   when adaptive online task rewrite from traces (ArtRL; not CANOPY coverage / not CodeMidas / not TMin) -> method:artrl
@@ -884,6 +890,7 @@ task:privileged-teacher-opsd -> method:vista (2612.00577, 2026-08-31)
 task:reasoning-rl-alignment -> method:cispo (2612.14065, 2026-08-26) + method:sapo (2612.14253, 2026-08-26)
   when NO-THINK-mode GRPO gains that reactivate THINK-mode behavior -> paper:thinking-leakage
 task:student-distillation -> method:opd (2612.23878, 2026-08-26) + method:open-mopd (2611.34397, 2026-08-28)
+  when sign-stratified |A_t| keep-mask on reverse-KL OPD (DSD; not global |A_t| ranking / not IER / not library TIDE) -> method:dsd
   when anti-OPD defense via student-conditioned signal decoupling (SASR; not a training method / not SP-OPD) -> paper:sasr-opd-defense
   when student continuation outcomes tilt teacher targets at Q2 prefixes (SCOUT-OPD; not OPD default / not SCOUT teacher RL) -> method:scout-opd
   when granularity-decoupled privileged OPD then RLVR (DIGE; not OPD default / not VISTA) -> method:dige
@@ -1054,6 +1061,7 @@ task:teacher-free-on-policy-self-adaptation -> method:opsa (2608.31046, 2026-09-
   when verifier-grounded same-model self-improvement with privileged hindsight -> task:math-code-rl-dense
   when zero-natural-data self-play pretraining from random init (UTM programs) -> task:zero-natural-data-self-play-pretrain
 task:token-level-critic-rl -> method:bpco (2608.23566, 2026-08-27)
+  when hindsight process RM / full-trajectory scoring mask (HPRM; not Actor-then-Critic / not BPCO default) -> method:hprm
   when BCE critic + proximal value smoothing (PAC; not Actor-then-Critic / not BPCO default) -> method:proximal-actor-critic
   when Stabilized Selective Scalable Actor-Critic for long-CoT (S3AC) -> method:s3ac
   when sparse prefix probes then redistributed GRPO credit (ProbePO), not a learned critic -> method:probe-po
@@ -1306,6 +1314,7 @@ task:operator-weather -> method:fourcastnet-3 (2507.12144, 2026-08-28)
 task:snn-sequence-modeling -> method:longspike (2606.12895, 2026-08-26)
 task:spiking-neural-networks-training -> method:longspike (2606.12895, 2026-08-26) + method:a2sg (2606.11236, 2026-08-26)
 task:frontier-rl-posttrain-stack -> method:miles (2611.09207, 2026-09-09)
+  when learned orthogonal rotations for low-bandwidth pipeline-parallel GRPO (not Miles default / not CoRoll / not TRACE) -> method:learned-rotations-grpo
   when RAM-centric GPU-agnostic train engine (NexTron; not Miles default / not CoRoll / not NeMo-DCR) -> method:nextron
   when dense BF16 anchor plus sparse consecutive-step deltas (CoRoll; not Miles default / not NeMo-DCR) -> method:coroll
   when acceptance-aligned diffusion streaming / in-model speculative RLVR (DStreamer; not Miles / not Uno / not S3R / not NgramRL) -> method:dstreamer
@@ -2508,6 +2517,18 @@ task:rl-video-mllm -> method:orarl (2612.01875, 2026-08-27)
 
 812. **SASR anti-OPD defense** (claim note, no new method): `paper:sasr-opd-defense` (`arXiv:2612.23878`) on `task:student-distillation` / `method:opd`. Student-conditioned OPD supervision can be weakened while keeping teacher top-1; up to −7.26pp student accuracy vs the evaluated SOTA defense. Complements `paper:opd-safety-backdoor` / `paper:native-safety-opd`. Does **not** retarget OPD.
 
+813. **DSD**: **DSD** (`method:dsd`, `arXiv:2612.26111`) on `task:student-distillation`. Active plug-in. Sign-stratified |A_t| keep-mask; ρ=0.4. 1.5B math Avg 35.22 vs vanilla OPD 33.24 (+5.96%) / paper TIDE 33.69 / teacher 34.41; 14B→4B 22.46 vs 22.06. MUST NOT confuse paper TIDE with `method:tide`. Distinct from sparse-opd-supervision / IER-OPD / IDA-OPD. Code baidu-frontier-research/DSD. Does **not** replace OPD.
+
+814. **HPRM**: **HPRM** (`method:hprm`, `arXiv:2612.25436`) on `task:outcome-only-long-horizon-agent-rl`. Active plug-in. Full-trajectory scoring mask. +11.7pp vs sparse / +2.6 BiPRM / +5.7 Causal PRM. Mentions on `task:all-zero-verifier-groups` / `task:token-level-critic-rl`. Distinct from TIPS / VeriGate / BPCO. GitHub WLS04/HPRM empty. Does **not** replace CANOPY.
+
+815. **SkipStop**: **SkipStop** (`method:skipstop`, `arXiv:2612.25461`) on `task:math-code-rl-dense`. Active plug-in. Verifier-free think/stop self-distill from frozen self. Qwen3-8B LoRA 40% fewer tokens than thinking mode at −0.52 acc. Sibling of When2Think / LoCo / AES / LSD. No public code. Does **not** replace CISPO.
+
+816. **NavRSI**: **NavRSI** (`method:navrsi`, `arXiv:2612.25663`) on `task:agent-harness-runtime`. Active plug-in. Evolving Pareto frontier plus NavSkill. Highest HV in 23/30; median +23% HV vs strongest baseline. Mention on `task:agentic-rsi-routing-posttrain`. Distinct from omp2 / ParetoSaddler / AnchorOpt / ActiveSaddler. Code UCSB-AI/NavRSI. Does **not** replace omp2.
+
+817. **Learned Rotations GRPO**: **Learned Rotations GRPO** (`method:learned-rotations-grpo`, `arXiv:2612.25732`) on `task:frontier-rl-posttrain-stack`. Active plug-in. Orthogonal coding bases for low-bandwidth PP-GRPO. 11.46× payload; Qwen2.5-Math-1.5B MATH-500 avg@8 62.4% vs original basis 21.2% vs uncompressed GRPO 63.0%. Distinct from Miles / CoRoll / NeMo-DCR / TIDE / TRACE. No public code. Does **not** replace Miles.
+
+818. **WSP vs GRPO** (claim note, no new method): `paper:wsp-vs-grpo` (`arXiv:2612.25872`) on `task:math-code-rl-dense` / `method:cispo`. WSP is format/termination repair, not a GRPO substitute. On parsed-base questions WSP improves 1/20 settings vs GRPO 12. Constrained decoding matches WSP. Code day333/wsp-vs-grpo. Complements `paper:grpo-vs-rft`. Does **not** retarget CISPO.
+
 
 ---
 
@@ -3322,6 +3343,12 @@ The knowledge graph encodes the following explicit supersession relationships:
 - `sage-evolve` (2612.24800) is an active SFT-first blackbox-observation RSI plug-in. Distinct from NeoHorse-1 / J-Zero / AIDE2. It does not supersede `neohorse-1`.
 - `paper:sasr-opd-defense` (2612.23878) is an anti-OPD student-conditioned-supervision gotcha. Complements `paper:opd-safety-backdoor` / `paper:native-safety-opd`. It does not retarget `opd`.
 - `paper:rhi-web-search` (2612.14010) is a first-vs-last RSI gotcha on web-search harnesses. Complements `paper:harness-elicitation-expansion`. It does not retarget `omp2-harness`, `neohorse-1`, or `searchevo`.
+- `dsd` (2612.26111) is an active sign-stratified OPD keep-mask plug-in. Distinct from sparse-opd-supervision / IER-OPD / IDA-OPD. MUST NOT confuse paper TIDE with `method:tide`. It does not supersede `opd`.
+- `hprm` (2612.25436) is an active hindsight process RM plug-in. Distinct from TIPS / VeriGate / BPCO / CANOPY. It does not supersede `canopy`, `verigate`, `tips`, or `bpco`.
+- `skipstop` (2612.25461) is an active verifier-free think/stop self-distill plug-in. Distinct from When2Think / LoCo / AES / LSD. It does not supersede `cispo`.
+- `navrsi` (2612.25663) is an active multi-objective harness RSI plug-in. Distinct from omp2 / ParetoSaddler / ActiveSaddler / AnchorOpt. It does not supersede `omp2-harness` or `neohorse-1`.
+- `learned-rotations-grpo` (2612.25732) is an active PP-GRPO activation/grad coding plug-in. Distinct from Miles / CoRoll / NeMo-DCR / TIDE / TRACE. It does not supersede `miles`.
+- `paper:wsp-vs-grpo` (2612.25872) is a WSP-vs-GRPO format/termination gotcha. Complements `paper:grpo-vs-rft`. It does not retarget `cispo`.
 
 
 ---
