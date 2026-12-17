@@ -7,6 +7,9 @@ status: active
 sota_for: []
 supersedes: []
 do_not_use_for:
+  - when: 'multi-objective harness RSI via evolving Pareto frontier + NavSkill (NavRSI; not local runtime controllers)'
+    reason: AnchorOpt installs local runtime controllers in a fixed loop; NavRSI rewrites harness hooks
+    use_instead: method:navrsi
   - when: production kernel (rewind, sandbox, remote, TUI)
     reason: omp² remains the production kernel; AnchorOpt installs local runtime controllers inside a fixed loop
     use_instead: method:omp2-harness
@@ -20,9 +23,10 @@ assumptions:
   - The agent loop and its runtime boundaries are already exposed.
   - Residual failures can be traced to earlier consequential decisions.
   - Downstream task value, not local proxy loss, is the accept criterion.
-last_reviewed: '2026-12-16'
+last_reviewed: '2026-12-17'
 papers:
   - paper:anchoropt
+  - paper:navrsi
 recipes:
   - recipe:anchoropt
 claims:

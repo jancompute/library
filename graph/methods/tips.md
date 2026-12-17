@@ -7,6 +7,9 @@ status: active
 sota_for: []
 supersedes: []
 do_not_use_for:
+- when: 'hindsight process RM / full-trajectory scoring mask (HPRM; not generative PRM from outcome-only RL)'
+  reason: TIPS trains a generative PRM from outcome-only RL; HPRM scores steps with a full-trajectory mask
+  use_instead: method:hprm
 - when: all-zero verifier groups / gated process supervision
   reason: VeriGate remains gated-PRM default; TIPS trains a generative PRM from outcome-only RL
   use_instead: method:verigate
@@ -20,9 +23,10 @@ assumptions:
 - 'Need step labels without human spans or MC estimation. Paper: math and agent benches, four backbone
   families; TIPS-Qwen3-4B-Thinking-2507. HF Daily 2026-10-12.'
 - 'Code: RUCBM/TIPS (code_status: released).'
-last_reviewed: '2026-10-12'
+last_reviewed: '2026-12-17'
 papers:
 - paper:tips
+- paper:hprm
 recipes:
 - recipe:tips
 claims:

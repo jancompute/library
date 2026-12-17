@@ -8,6 +8,9 @@ sota_for:
   - task:frontier-rl-posttrain-stack
 supersedes: []
 do_not_use_for:
+  - when: "learned orthogonal rotations for low-bandwidth pipeline-parallel GRPO (not Miles default / not CoRoll / not NeMo-DCR / not TIDE / not TRACE)"
+    reason: "Miles remains the production engine; learned rotations compress PP-GRPO activations/grads"
+    use_instead: "method:learned-rotations-grpo"
   - when: "RAM-centric GPU-agnostic train engine (NexTron; not Miles default / not CoRoll / not NeMo-DCR)"
     reason: "Miles remains the production engine; NexTron keeps persistent train state in host RAM"
     use_instead: "method:nextron"
@@ -81,9 +84,10 @@ assumptions:
   - "Frontier MoE post-train with a split rollout/train fleet. Paper case study: GLM-5.2 744B-A40B on 64 GB300 (32/32), Megatron trainer, optimizer-state streaming to disk."
   - "SGLang rollouts; Megatron or FSDP trainer. LoRA RL is Megatron-only in v0.1."
   - "Does not replace the train-kernel defaults run inside the stack (CISPO, OPD, Muon2)."
-last_reviewed: "2026-11-16"
+last_reviewed: "2026-12-17"
 papers:
   - paper:rpeg
+  - paper:learned-rotations-grpo
   - paper:thundersyncrl
   - paper:miles
 recipes:

@@ -17,6 +17,8 @@ out_of_scope:
   - "Recursive self-rewrite of a research-agent harness (AIDE2)"
   - "Harness curriculum as a non-stationary bandit over failure-pattern arms (ActiveSaddler)"
 redirects:
+  - when: "multi-objective harness RSI via evolving Pareto frontier + NavSkill (NavRSI; not routing-guided OPD)"
+    to: "method:navrsi"
   - when: "blackbox-observation SFT-first RSI (Sage Evolve; not routing-guided OPD / not J-Zero)"
     to: "method:sage-evolve"
   - when: "criteria exposure / verifier leakage in embodied RSI"
@@ -61,6 +63,7 @@ current_sota:
     value: "4B 58.94→64.87; 9B 65.60→69.04"
     notes: "NeoHorse-1 (2609.08183). First hop for routing-harness RSI post-train only. Does not replace mini-SWE-agent, SAO, CANOPY, Iris, CISPO, or OPD."
 methods:
+  - method:navrsi
   - method:sage-evolve
   - method:searchevo
   - method:rsi-dojo
@@ -78,7 +81,7 @@ methods:
   - method:harness-zero
   - method:aide2
   - method:activesaddler
-last_reviewed: '2026-12-16'
+last_reviewed: '2026-12-17'
 tags:
   - post-training
   - agentic
@@ -97,6 +100,7 @@ Recursive self-improvement needs a concrete loop: observe capability demand from
 - **Evaluation Pitfalls**: Do not mix this with SWE-bench harness choice. Routing-guided OPD is a curriculum on OPD, not a replacement of `method:opd`.
 
 ## SOTA Recommendation (as of 2026-09-09)
+- **Related multi-objective harness RSI (not this first hop)**: `method:navrsi` (`arXiv:2612.25663`) on `task:agent-harness-runtime`. Frozen-weight Pareto+NavSkill search. Highest HV in 23/30. Code UCSB-AI/NavRSI. Does not replace NeoHorse-1.
 - **Gotcha (criteria exposure)**: `paper:criteria-exposure` (`arXiv:2611.08318`). Reading the verifier scores $51.6\%$ vs $27.8\%$ under original criteria and $45.0\%$ vs $47.2\%$ under instruction-faithful criteria. Skills transfer poorly. Does not retarget NeoHorse-1.
 - **Gotcha (first-vs-last RSI on web-search)**: `paper:rhi-web-search` (`arXiv:2612.14010`). First-versus-last RHI scores look like progress; intermediate checkpoints do not. Complements `paper:harness-elicitation-expansion`. Does not retarget NeoHorse-1 or SearchEvo.
 - **Related frozen-weight search harness RSI (not this first hop)**: `method:searchevo` (`arXiv:2612.15230`) on `task:agent-harness-runtime`. 9B DRACO 52.85 (+10.09). Distinct from routing-guided OPD. Does not replace NeoHorse-1.

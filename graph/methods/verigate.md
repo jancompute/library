@@ -7,6 +7,9 @@ status: sota
 sota_for:
   - task:all-zero-verifier-groups
 do_not_use_for:
+  - when: "hindsight process RM / full-trajectory scoring mask (HPRM; not PICO / not TIPS / not VeriGate)"
+    reason: "VeriGate gates process supervision; HPRM is a hindsight attention PRM, not a gated all-zero default"
+    use_instead: "method:hprm"
   - when: "draft-then-act in-context salvage of all-fail GRPO groups (TRACE-GRPO; not PICO / not GRAFT / not SPLICE)"
     reason: "VeriGate gates process supervision; TRACE-GRPO drafts then acts so later rollouts can copy a salvageable prefix. MUST NOT reuse slug trace"
     use_instead: "method:trace-grpo"
@@ -21,6 +24,7 @@ do_not_use_for:
     use_instead: "method:graft"
 papers:
   - paper:trace-grpo
+  - paper:hprm
   - paper:splice
   - paper:verigate
 recipes:

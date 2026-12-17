@@ -7,6 +7,9 @@ status: active
 sota_for: []
 supersedes: []
 do_not_use_for:
+  - when: "sign-stratified |A_t| keep-mask (DSD; not gradient-estimation SNR)"
+    reason: "IER-OPD ranks reverse-KL gradient SNR; DSD balances positive vs negative A_t"
+    use_instead: "method:dsd"
   - when: "choosing the single-teacher distillation algorithm"
     reason: "IER-OPD is a sparse-token reliability plug-in on sampled reverse-KL OPD, not a new distill default"
     use_instead: "method:opd"
@@ -29,9 +32,10 @@ assumptions:
   - "Host is sampled reverse-KL OPD. Paper: slime + TA-OPD, DAPO-Math-17k or RaR-Medicine, 4 prompts × 16 responses, lr 1e-6, prompt/response/context 2048/8192/16384."
   - "IER is approximated on a top-K candidate set from student and teacher logits plus the sampled token. High IER is reliability, not usefulness."
   - "Code: BruceSheng1202/IER-OPD."
-last_reviewed: "2026-09-22"
+last_reviewed: "2026-12-17"
 papers:
   - paper:ier-opd
+  - paper:dsd
 recipes:
   - recipe:ier-opd
 claims:

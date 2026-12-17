@@ -19,6 +19,10 @@ out_of_scope:
   - "Cancellation-aware off-policy sequence masking (CARM)"
   - "MCMC projection sampling then ordinary SFT (Sampling SFT)"
 redirects:
+  - when: "verifier-free think/stop self-distillation (SkipStop; not Pass@1 CISPO / not When2Think / not LoCo)"
+    to: "method:skipstop"
+  - when: "weight-space programming is format/termination repair, not a GRPO substitute (WSP)"
+    to: "paper:wsp-vs-grpo"
   - when: "granularity-decoupled privileged OPD then RLVR (DIGE; not Pass@1 CISPO / not VISTA)"
     to: "method:dige"
   - when: "train expected success under a distribution over test-time sampling budgets (BDRL; not Pass@1 CISPO / not ES-reasoning)"
@@ -267,6 +271,7 @@ current_sota:
     value: "Default SOTA for Dense RL"
     notes: "CISPO via MiniMax-M1 (2506.13585) + ScaleRL (2510.13786)."
 methods:
+  - method:skipstop
   - method:dige
   - method:bdrl
   - method:powerrl
@@ -390,7 +395,7 @@ methods:
   - method:mesh-learning
   - method:opsft
   - method:rgpo
-last_reviewed: '2026-12-15'
+last_reviewed: '2026-12-17'
 tags:
   - post-training
   - reasoning
@@ -406,6 +411,8 @@ Training dense language models to generate long chains of thought (CoT) and veri
 
 ## SOTA Recommendation (as of 2026-09-09)
 
+- **Optional verifier-free think/stop self-distill (not Pass@1 CISPO)**: `method:skipstop` (`arXiv:2612.25461`). Frozen self as teacher; skip/stop without a domain verifier. Qwen3-8B LoRA 40% fewer tokens than thinking mode at −0.52 acc; easy skip 40% / −55% tokens; multi-turn 23–35% thinking-token save. Sibling of When2Think / LoCo / AES / LSD. No public code. Does not replace CISPO.
+- **Gotcha (WSP vs GRPO)**: `paper:wsp-vs-grpo` (`arXiv:2612.25872`). Weight-space programming is format/termination repair, not a GRPO substitute. On parsed-base questions WSP improves 1/20 settings vs GRPO 12. Constrained decoding matches WSP. Code day333/wsp-vs-grpo. Does not retarget CISPO.
 - **Related expected success under a budget distribution (not Pass@1 CISPO)**: `method:bdrl` (`arXiv:2612.18022`) on `task:passk-reasoning-coverage`. Qwen3-4B BeyondAIME BDRL-K8 pass@1 / pass@4096 9.6 / 83.0 vs GRPO 9.4 / 55.0. Distinct from ES-reasoning / CISPO / CaIR. No public code. Does not replace CISPO or ES-reasoning.
 - **Related concave power utilities (not Pass@1 CISPO)**: `method:powerrl` (`arXiv:2612.17821`) on `task:multi-reward-rlvr`. AIME24/25/MMLU-Pro HV 0.356/0.275/0.395 vs ORBIT 0.319/0.243/0.377. Distinct from Harmony / CorrGRPO / DARA. GitHub Zanette-Labs/PowerRL HTML-only. Does not replace CISPO.
 - **Optional intra-group consensus plus outcome reward (not Pass@1 CISPO)**: `method:cair` (`arXiv:2612.16560`). \(r_{\mathrm{in}}=(N-|C_p|)/(N-1)\); \(r=r_{\mathrm{ex}}(1+\beta r_{\mathrm{in}})\). AIME2025 Qwen3-8B Pass@1 42.2 vs GRPO 36.5 / DAPO 41.3, Pass@256 81.6 vs 67.8 / 77.4. Mention on `task:passk-reasoning-coverage`. Code shi-rq/CaIR. Distinct from CISPO / ExpDis / ROAM-GRPO. Does not replace CISPO or ES-reasoning.

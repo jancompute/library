@@ -5,6 +5,8 @@ title: "Small Local Student Distillation from Strong Teacher"
 domain: "post-training"
 summary: "Distilling reasoning and conversational capabilities from multi-hundred-billion parameter frontier teachers into small local student models."
 redirects:
+  - when: "sign-stratified |A_t| keep-mask on reverse-KL OPD (DSD; not global |A_t| ranking / not IER / not library TIDE)"
+    to: "method:dsd"
   - when: "anti-OPD defense via student-conditioned signal decoupling (SASR; not a training method / not SP-OPD)"
     to: "paper:sasr-opd-defense"
   - when: "student continuation outcomes tilt teacher targets at Q2 prefixes (SCOUT-OPD; not OPD default / not SCOUT teacher RL)"
@@ -325,6 +327,7 @@ current_sota:
     value: "83.4% headroom recovery in a single deployable student"
     notes: "Open-MOPD (2608.19098) fixes multi-teacher imbalance with token-share balancing and gap-aware dynamic budgeting."
 methods:
+  - method:dsd
   - method:scout-opd
   - method:dige
   - method:sens
@@ -481,7 +484,7 @@ methods:
   - method:lmopd
   - method:latent-mopd
   - method:rp-opd
-last_reviewed: '2026-12-16'
+last_reviewed: '2026-12-17'
 tags:
   - post-training
   - distillation
@@ -496,6 +499,7 @@ Training small local students (1B–8B) from large teacher models (70B–405B) w
 
 ## SOTA Recommendation (as of 2026-09-09)
 
+- **Optional sign-stratified |A_t| keep-mask (not this matching default)**: `method:dsd` (`arXiv:2612.26111`). Partition OPD tokens by sign of $A_t$ and keep $\rho=0.4$ from each side. 1.5B math Avg 35.22 vs vanilla OPD 33.24 (+5.96%) / paper TIDE 33.69 / teacher 34.41; 14B→4B 22.46 vs 22.06. MUST NOT confuse paper TIDE with `method:tide`. Code baidu-frontier-research/DSD. Distinct from sparse-opd-supervision / IER-OPD / IDA-OPD. Does not replace OPD.
 - **Related black-box first-wrong-step then placebo-calibrated self-teacher (not this matching default)**: `method:mincpsd` (`arXiv:2612.17933`) on `task:privileged-teacher-opsd`. Qwen3-4B all-fail AIME/HMMT pass@4 2→13 vs OPSD 5. Distinct from VISTA / OPD. Code jimmylihui/MinCPSD. Does not replace OPD or VISTA.
 - **Related calibrated reward-extrapolation flow OPD (not this matching default; not prefix-replay CARE-OPD)**: `method:care-opd-flow` (`arXiv:2612.16783`) on `task:posttrain-diffusion`. SD3.5-M LoRA r=32 dense Pick / OCR / GenEval 23.70 / 95.09 / 97.00 in 4.1h vs teachers 23.70 / 93.77 / 95.08. MUST NOT reuse slug `care-opd`. GitHub tankuccino/CARE-OPD 404. Distinct from CARE-OPD prefix-replay / LMOPD / Open-MOPD. Does not replace OPD or Open-MOPD.
 - **Optional safety-preserving token mask (not this matching default)**: `method:sp-opd` (`arXiv:2612.12969`). Gradient-guided keep-mask of OPD KL terms that conflict with a safety reference. Qwen3-1.7B Biology SDFT 80.00/17.57 → 76.00/7.99; Chem 64.89/13.10 → 61.93/6.07; Physics 67.50/22.04 → 67.50/8.63; ToolAlpaca OPD(RL) 54.64/43.45 → 53.61/36.42. Complements `paper:opd-safety-backdoor` / `paper:native-safety-opd`. Distinct from OPD / OPSA / EOPSA (not a library node). No public code. Does not replace OPD.
